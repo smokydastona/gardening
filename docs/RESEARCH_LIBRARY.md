@@ -241,3 +241,30 @@ conflicts resolved or explicitly retained, and the appropriate human review comp
 Keep taxonomy, cultivar, profile, timing and illustration statuses separate. The existing
 Arugula conflict is unresolved. This library does not verify the 137 plant records or
 approve the publication.
+
+## User-provided source-access snapshot
+
+The following classifications were supplied by the user on 2026-11-28. No access logs or
+claim-level excerpts accompanied the report, and the URLs were not independently fetched
+during this update. “Reachable” records reported URL access only; it does not establish
+content quality, support for a particular claim, source independence, local applicability,
+or reuse rights. Review the exact page and record evidence before citing a claim.
+
+| Source | URL or repository path | Reported access status | Appropriate use and limits |
+|---|---|---|---|
+| Errington Master Plan | [`ERRINGTON_MASTER_PLAN.md`](../ERRINGTON_MASTER_PLAN.md) | Confirmed reachable; repository file | Project specification and source hierarchy, not independent climate or botanical evidence. |
+| Errington full calendar transcription | [`ERRINGTON_CALENDAR_FULL_TEXT.md`](../ERRINGTON_CALENDAR_FULL_TEXT.md) | Confirmed reachable; repository file | Transcription of the supplied local calendar, not independent confirmation of its climate or planting claims. |
+| *Botany Illustrated: Introduction to Plants, Major Groups, Flowering Plant Families*, 2nd ed. | [User-provided OneDrive PDF](https://onedrive.live.com?cid=870D0757124A49BA&id=870D0757124A49BA%21sebc6f82381d8400abed32cd56da45dad&EntityRepresentationId=490e7404-5a2f-4f9b-b604-18b10c2c0690) | User reports the PDF was opened and its contents and bibliography reviewed; the book is not checked into this repository | General botany foundations and classification. Cite the relevant page; it does not establish Errington-specific growing dates or recommendations. Confirm bibliographic details and permissions for any reproduced material. |
+| “When to Plant Vegetables in BC” | https://agripure.org/articles/when-to-plant-vegetables-in-bc | User reports reachable | Secondary BC crop-timing lead. Review authorship, evidence, methods, and applicability to Central Vancouver Island before using. |
+| British Columbia Hardiness Zones | https://www.plantmaps.com/en/ca/c/hz/province/british-columbia/plant-hardiness-zones | User reports reachable and identifies NRCan 1991–2020 data | Secondary presentation; compare with the official Canadian dataset and methodology rather than treating this page as the authority. |
+| Gardening & Growing Food on Vancouver Island | https://islandparadise.ca/gardening-growing-food-vancouver-island | User reports reachable | Regional secondary guidance; verify individual claims and geography. |
+| Alternate Island Paradise URL | https://islandparadise.ca/gardening-growing-food-vancouver-island.html | Partially checked; user reports it may mirror the preceding page, but no line-by-line comparison | Do not count as an independent corroborating source unless duplication and provenance are assessed. |
+| Kew Plants of the World Online | https://powo.science.kew.org/ | Not retrieved in the user's reported audit | Candidate taxonomic authority; retrieve the relevant taxon record and compare its concept and synonyms. |
+| USDA GRIN Taxonomy | https://npgsweb.ars-grin.gov/gringlobal/taxon/taxonomysearch | Not retrieved in the user's reported audit | Candidate taxonomic resource; use a taxon-level record, not the search homepage. |
+| Royal Horticultural Society | https://www.rhs.org.uk/ | Not retrieved in the user's reported audit | Candidate horticultural reference; locate and assess the exact plant or topic page. |
+
+For official Canadian hardiness data, start with the [Government of Canada's Plant
+Hardiness Zones dataset](https://open.canada.ca/data/en/dataset/adda404d-93e4-48e9-b6bf-5d1d3952ff22)
+already listed above, and document the map edition and method. The user's access snapshot
+does not independently verify that dataset or resolve the supplied Errington calendar's
+Zone 8a/8b discrepancy.

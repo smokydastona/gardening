@@ -568,3 +568,19 @@ For food preservation, use current public-health guidance and tested methods. He
 [home canning safety](https://www.canada.ca/en/health-canada/services/general-food-safety-tips/home-canning-safety.html)
 and [sprout safety](https://www.canada.ca/en/health-canada/services/food-safety-fruits-vegetables/sprouts.html)
 pages are starting points, not crop-specific storage tables.
+
+### Additional source leads from the 2026-11-28 access audit
+
+The user-reported access classifications and their limitations are recorded in the
+[research library](docs/RESEARCH_LIBRARY.md#user-provided-source-access-snapshot). The local
+master plan and calendar transcription document project scope and supplied-calendar
+wording; neither is independent scientific corroboration. *Botany Illustrated:
+Introduction to Plants, Major Groups, Flowering Plant Families* is a general botanical
+foundation, not a local growing guide. The BC planting article and Vancouver Island guide
+are secondary regional leads, and PlantMaps is a secondary presentation of hardiness data.
+Check the exact page, evidence, date, and geographic applicability before using any of them
+to support a recommendation. The alternate Island Paradise URL has not been compared
+line-by-line and must not be counted as independent corroboration. Kew POWO, USDA GRIN, and
+RHS remain candidate resources whose relevant records or pages were not retrieved in that
+user-reported audit. None of these access classifications changes claim or plant verification
+statuses.
