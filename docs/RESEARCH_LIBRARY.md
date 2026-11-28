@@ -108,9 +108,11 @@ captured: the map layer must still be retrieved and sampled.
 The capture job also retrieved the BC vegetable guide, Vancouver Island guide, WSU
 vegetable handbook, and Nanaimo 1981–2010 climate-normal page. The NRCan hardiness site
 failed certificate verification and the selected Oregon page returned HTTP 404; the job
-correctly reported failure despite uploading the successful snapshots. A later source
-capture uses an OSU vegetable gardening publication as a replacement candidate; its
-accessibility and contents still need direct review. Those pages require
+correctly reported failure despite uploading the successful snapshots. A
+[subsequent capture](https://github.com/smokydastona/gardening/actions/runs/46201059473)
+retrieved the replacement OSU vegetable gardening publication on 2026-11-28 (HTML
+SHA-256 `dd1613b6207857a69328525b0b877ce6db03c2bca1592a5bf7152e95521454e2`);
+the NRCan hardiness site still failed certificate verification. Those pages require
 claim-by-claim assessment and do not by themselves validate the planting charts.
 
 Dispatch `build-encyclopedia.yml` with `capture_sources=true` and download the
