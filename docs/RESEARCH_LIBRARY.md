@@ -114,6 +114,13 @@ claim-by-claim assessment and do not by themselves validate the planting charts.
 Dispatch `build-encyclopedia.yml` with `capture_sources=true` and download the
 `research-source-snapshots` artifact. Each run records source URL, access time, content
 type and SHA-256; failed retrievals remain visible in the manifest and fail the job.
+The same job generates `chart-source-review.json`: it checks snapshot hashes, flags
+unmatched or repeated OCR names, and finds exact common-name mentions for review. These
+mentions are discovery leads, not verified claims or planting dates. Every row still
+requires image, source-context, regional applicability, and timing review. The existing
+OCR summaries are not hash-bound to their images and must be checked before use.
+Run locally with `python review_chart_sources.py --snapshots build/research-snapshots`
+after a capture; use `--output` to select a different report path.
 
 The user also supplied a [PlantMaps BC hardiness page](https://www.plantmaps.com/en/ca/c/hz/province/british-columbia/plant-hardiness-zones)
 and reported 8a for Courtenay and Campbell River and 8b for Duncan. The same source-capture

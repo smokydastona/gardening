@@ -69,13 +69,18 @@ jobs:
           python-version: '3.12'
       - name: Capture source snapshots
         run: python capture_research_sources.py
+      - name: Generate chart source review
+        if: ${{ !cancelled() }}
+        run: python review_chart_sources.py
       - name: Upload source snapshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: research-source-snapshots
           if-no-files-found: error
-          path: build/research-snapshots/
+          path: |
+            build/research-snapshots/
+            build/chart-source-review.json
 
   build:
     if: github.event_name != 'workflow_dispatch' || !inputs.capture_sources
