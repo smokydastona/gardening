@@ -6,10 +6,10 @@ This working publication is not approved for publication. The PDF is a reproduci
 pre-review build, not evidence that botanical claims, local planting timing, illustrations,
 or editorial content are correct.
 
-## Current baseline — 2026-11-23
+## Current baseline — 2026-11-28
 
 The current local suite passes 78 tests. `gardening build all` rebuilt and structurally
-validated the five PDFs: 219, 25, 25, 138, and 37 pages respectively. The dimensioned
+validated the five PDFs: 226, 25, 25, 138, and 37 pages respectively. The dimensioned
 verification audit is `NOT_READY`; it records zero supported claim extracts/locations among
 two conflicting claim-source rows, 36 figures without source references, and zero approved
 plant illustrations or educational figures. This build did not rerender every page for visual
@@ -22,14 +22,14 @@ No hosted CI result is reported for this local increment.
 | B — Botanical accuracy | `FAILED` | 0 independently verified taxonomy records and 0 individually reviewed horticultural profiles. |
 | C — Local horticultural accuracy | `FAILED` | 8a/8b conflict unresolved; no independently sourced Errington frost normals or plant-specific local timings. |
 | D — Illustration integrity | `PARTIAL — unapproved artwork withheld` | 0 botanical illustrations and 0 educational figures are approved. The owner confirms rights to the 70 branch images; they and the generated candidates are excluded from all PDFs pending identity, anatomy, and independent botanical review. Figure concept descriptions are listed in the encyclopedia, not presented as reviewed diagrams. |
-| E — Editorial quality | `PARTIAL` | The core handbook includes expanded climate-risk, microclimate, planning, botany, soil, bed-building, propagation, irrigation, and diagnostic instruction. The plant index now cross-references exact calendar transcriptions and available claim research without treating them as recommendations. A complete claim-level bibliography, plant-specific research, and editorial sign-off remain outstanding. |
-| F — Publication quality | `PARTIAL` | Current PDFs have 219, 25, 25, 138, and 37 pages. Only the encyclopedia cover image is embedded; all other PDFs contain no images. Body text uses Times-Roman. Full-publication print review remains open. |
+| E — Editorial quality | `PARTIAL` | The core and grower handbooks include expanded plant science, climate and microclimate, soil testing and nutrition, irrigation, propagation, protected growing, IPM, disease, weeds, pollination, harvest, storage, and troubleshooting instruction. Research links remain leads pending direct review; local plant profiles, claim-level evidence, and editorial sign-off remain outstanding. |
+| F — Publication quality | `PARTIAL` | Current PDFs have 226, 25, 25, 138, and 37 pages. Only the encyclopedia cover image is embedded; all other PDFs contain no images. Body text uses Times-Roman. Full-publication print review remains open. |
 | G — Software quality | `PARTIAL` | `gardening build all`, publication validation, and 78 tests pass locally. No hosted check is reported for this increment. |
 | H — Pre-owned encyclopedia theme | `PARTIAL — release blocked` | The automated gate requires distributed editorial notes in three embedded handwriting fonts and at least three ink colors. Representative pages were inspected, but a full human print-size review of the theme and legibility remains mandatory. |
 
 ## Latest build and visual scan
 
-The regenerated products are `Errington_Gardening_Encyclopedia.pdf` (219 pages),
+The regenerated products are `Errington_Gardening_Encyclopedia.pdf` (226 pages),
 `Errington_Monthly_Gardening_Guide.pdf` (25 pages),
 `Errington_Illustrated_Plant_Directory.pdf` (25 pages),
 `Errington_Botanical_Illustration_Collection.pdf` (138 pages), and
@@ -38,13 +38,16 @@ cover image; the other PDFs contain no images. All 137 plant plates and 36 educa
 figure images remain unapproved concepts and are withheld. The encyclopedia now includes
 plant-by-plant calendar cross-references, available claim research, and text descriptions
 of the educational figure concepts; none is represented as verified advice or reviewed
-artwork. The botanical and educational review registers retain the detailed descriptions
+artwork. The grower handbook now adds general chapters on plant function, climate systems,
+soil testing, irrigation, propagation, protected growing, IPM, harvest, storage, and field
+troubleshooting; these do not complete plant-specific or local verification. The botanical
+and educational review registers retain the detailed descriptions
 and identify where artwork is pending. The monthly
 guide uses wrapping table cells and separates months; extracted-text checks confirm long
 calendar entries and the source-marked pea sowing action remain intact. The current rebuilt
 PDFs have not received a full visual scan; publication review remains open. Earlier page
 renders and contact sheets are historical artifacts and are not represented as a visual
-inspection of this 219-page build.
+inspection of this 226-page build.
 
 The encyclopedia includes aged-paper styling and editorial handwritten-style notes in
 Reenie Beanie, Indie Flower, and Architects Daughter, with several pen-ink colors. The

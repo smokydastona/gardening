@@ -143,11 +143,11 @@
     }
   ],
   "inputs_sha256": {
-    "Errington_Botanical_Illustration_Collection.pdf": "5b144f8db35e1935fd7f98898a74bfc62a23ad0c9c94dfb4cbc54d8a6a86997c",
-    "Errington_Educational_Figure_Collection.pdf": "4451ba20a3672c34a916f13169f8ea1cf95de9025fda37432cbcf5883f078dbd",
-    "Errington_Gardening_Encyclopedia.pdf": "26535b1e2b777e391cbcc9fd0b3481e987e71b494ed0e94e84ab6df56bc7eb68",
-    "Errington_Illustrated_Plant_Directory.pdf": "d9ed8a1e31f756f3afd4475ac330ef326ad8aae48f5c70c64600c64e75937373",
-    "Errington_Monthly_Gardening_Guide.pdf": "f520b9cd564e1bcad122629902421e5649da7609f4951d86294112ac601fa018",
+    "Errington_Botanical_Illustration_Collection.pdf": "204337a680462b4aa65603246226be15f16d239158f6fc0f0b9fac2b455dfe36",
+    "Errington_Educational_Figure_Collection.pdf": "736c1cabf4760ebdb09b63806eb0f1f3b4446cb40b047642e0d06fb3151e31b5",
+    "Errington_Gardening_Encyclopedia.pdf": "ae9491aca2a58ba1a8c323772c5a361693bae0af25ce87106eae8529b165015a",
+    "Errington_Illustrated_Plant_Directory.pdf": "cd42968bc66aa1a66b8b8ca744f946e951b4432639fd9a55727baaf8fe4db4e6",
+    "Errington_Monthly_Gardening_Guide.pdf": "f4ab72ded9090124d3475ef48efce4733430792baf633414720a7319d7ac690d",
     "SOURCE_SHA256SUMS.txt": "89ef4a6f090158a53939801eeef52e345145e5bd3be92cfb57e72106c695aa46",
     "calendar_actions.csv": "dcbda05d8f36a382638bee5cd3fc1bbeea5d1864cea2e36c834ed4bdf6321789",
     "claims/CLAIM_SOURCES.csv": "084cdd362044b8cf6f7a0e9aeb97c3b0d1d4bb963bc98c515ac5c4f973c33070",
@@ -2758,8 +2758,8 @@
       },
       "Errington_Gardening_Encyclopedia.pdf": {
         "metadata_author": "Errington Gardening Encyclopedia Editorial Project",
-        "pdf_bytes": 4091845,
-        "pdf_pages": 219
+        "pdf_bytes": 4118613,
+        "pdf_pages": 226
       },
       "Errington_Illustrated_Plant_Directory.pdf": {
         "metadata_author": "Errington Gardening Encyclopedia Editorial Project",

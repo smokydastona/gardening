@@ -1,6 +1,6 @@
 # Implementation register
 
-## Status snapshot — 2026-11-23
+## Status snapshot — 2026-11-28
 
 This register distinguishes working software from completed research and human approval.
 Passing a software test does not establish botanical accuracy or publication readiness.
@@ -16,7 +16,7 @@ Passing a software test does not establish botanical accuracy or publication rea
 | Plant illustrations | 137 local concept candidates generated; 0 approved. Separate branch has 70 valid PNGs, 68 unique image payloads, and visible cross-plant labels. | `ILLUSTRATION_AUDIT.md`; `plant_illustrations/concept_candidates/`; `test_illustration_pipeline.py` | Replace category concepts with species-specific evidence-reviewed art, resolve identities and rights, and complete individual human review. |
 | Educational figure library | 36 concept figures generated with stable IDs, captions and accessibility text. | `educational_figures/figure_manifest.csv`; `Errington_Educational_Figure_Collection.pdf` | Attach authoritative sources and complete botanical/horticultural human review. |
 | Worked instructions and complete chapters | 137 plant field entries and 18 worked examples are included in the supplement. | `ERRINGTON_COMPLETE_SUPPLEMENT.md`; rendered encyclopedia PDF | Fact-check profiles and examples, and complete all claim-level citations. |
-| Publications | Five PDFs structurally validate: encyclopedia (219 pages), monthly guide (25), plant directory (25), botanical collection (138), and figure collection (37). | `gardening build all`; `reports/CURRENT_RELEASE_STATUS.md` | Complete botanical approval and editorial/print approval. |
+| Publications | Five PDFs structurally validate: encyclopedia (226 pages), monthly guide (25), plant directory (25), botanical collection (138), and figure collection (37). | `gardening build all`; `reports/CURRENT_RELEASE_STATUS.md` | Complete botanical approval and editorial/print approval. |
 | Visual QA | Current build passed structural PDF checks; page-by-page rendering and human print-size review were not rerun in this snapshot. | `render_publication.py`; `PUBLICATION_QA_REPORT.md` | Render every page and inspect clipping, legibility, overlap, accessibility, and design; complete human sign-off. |
 | Build and CI | Current local run: 78 tests passed; all five PDFs rebuilt and structurally validated. No hosted CI result is available for this increment. | `gardening test`; `gardening build all`; `.github/workflows/build-encyclopedia.yml` | Obtain a successful hosted CI run after push; review dependency/action supply-chain risk. |
 

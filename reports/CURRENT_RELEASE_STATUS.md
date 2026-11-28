@@ -38,7 +38,7 @@ PDF publication-set structural validation: **PASS** (5 PDFs passed structural an
 
 | Publication PDF | Current file check |
 |---|---|
-| `Errington_Gardening_Encyclopedia.pdf` | Present; 219 pages |
+| `Errington_Gardening_Encyclopedia.pdf` | Present; 226 pages |
 | `Errington_Monthly_Gardening_Guide.pdf` | Present; 25 pages |
 | `Errington_Illustrated_Plant_Directory.pdf` | Present; 25 pages |
 | `Errington_Botanical_Illustration_Collection.pdf` | Present; 138 pages |

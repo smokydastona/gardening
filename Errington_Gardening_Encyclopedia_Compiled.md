@@ -876,11 +876,235 @@ maturity cue _____; quality/storage result _____; next year's note _____.
 - **pH:** a measure of acidity or alkalinity; it is not a fertilizer analysis.
 - **Transplant:** a young plant moved from its starting container or site to another location.
 
+## Additional Grower's Reference
+
+These chapters expand the field handbook into a broader growing reference. They explain
+methods and decision-making; they do not supply unsupported prescriptions for every species
+or claim that regional guidance has been verified for Errington.
+
+### Plant structure and function
+
+Roots anchor a plant and absorb water and minerals. A dominant primary root is commonly
+described as a taproot; a dense network of similarly sized roots as fibrous; and roots that
+form from stems or other non-root tissues as adventitious. Stems support leaves and flowers
+and transport water and sugars. A node is a point where leaves or buds arise; an internode is
+the stem segment between nodes. Leaves capture light and exchange gases. Flowers, fruits, and
+seeds are reproductive structures, though their form varies widely among plant groups.
+
+Photosynthesis uses light energy to build sugars from water and carbon dioxide. Respiration
+releases usable energy from sugars and continues in living tissue day and night. Transpiration
+is water loss, mainly through leaf pores; water moving through a plant also carries dissolved
+minerals. Heat, light, humidity, air movement, root health, and available water affect this
+movement. A wilted plant does not automatically need more water: inspect root-zone moisture
+and drainage before acting.
+
+### Climate, microclimates, and site design
+
+Canadian and USDA hardiness ratings use different methods. Canada's map combines multiple
+climate variables; the USDA map is based on average annual extreme minimum temperatures.
+Neither is a frost-date forecast, and ratings from the two systems should not be compared as
+if they were equivalent [H8, H9]. Record the system and map edition when noting a plant's
+rating. Keep hardiness, frost probability, summer heat, rainfall, and a garden's microclimate
+as separate questions.
+
+On a site sketch, mark slope and aspect, buildings, fences, large trees, paved surfaces,
+water, wind exposure, low frost-prone spots, and places that remain wet. South-facing walls
+can reflect heat; low points can collect cold air; windbreaks may shelter one bed while
+shading another. Treat these as hypotheses to test. Record temperatures and sun at the
+location and height of the crop over time, especially during unusual weather. A single
+observation or nearby weather station cannot represent every property.
+
+Choose bed dimensions and paths around access, reach, drainage, sunlight, irrigation, crop
+height, and future maintenance. Rows, raised beds, square-foot layouts, market beds, food
+forests, and keyhole beds are different design approaches, not guarantees of productivity.
+Draw a scale plan with a north arrow, dimensions, access routes, water points, and planting
+dates; update it as trees grow and shade changes [H13, H14].
+
+### Soil testing and nutrient decisions
+
+Before amending soil, write down the question: crop suitability, pH, a suspected deficiency,
+salinity, or a change after management. Separate beds or areas with different history,
+drainage, or visible soil. Follow the selected laboratory's instructions for sampling depth,
+number of subsamples, sample preparation, and container. Label each sample with location and
+date. A composite sample represents only the area sampled. Ask whether the laboratory's
+methods and recommendations are appropriate for the region and crop [H10, H11].
+
+Field tests are useful for comparison, not as universal ratings. A texture-by-feel or jar
+test is approximate. An infiltration test depends on starting moisture, dimensions, and
+method. A compaction probe is affected by soil texture and moisture. Earthworm counts and
+visible roots are observations, not a complete assessment of soil biology. No single result
+proves that soil is healthy or unhealthy.
+
+Laboratory values depend on the test method. Ask which method, units, sampling depth, and
+crop calibration the report uses; results from different extraction methods may not be
+comparable. Standard soil tests do not necessarily include nitrogen, salinity, or every
+micronutrient. pH is not a fertilizer analysis. Apply only an amendment supported by a
+suitable recommendation, at its stated rate and timing, and keep the report with a record of
+what was applied.
+
+Nitrogen, phosphorus, and potassium are primary macronutrients; calcium, magnesium, and
+sulfur are secondary macronutrients. Plants also require smaller amounts of iron, zinc,
+manganese, boron, copper, molybdenum, chlorine, and nickel. Excess nutrients can harm plants,
+interfere with uptake of other nutrients, or leave the site through runoff or leaching.
+Fertilizer labels and soil tests answer different questions; neither replaces the other.
+
+Yellowing, purpling, leaf-edge browning, distortion, or stunting can be associated with
+nutrient problems, but also with cold, poor drainage, drought, salinity, root damage, pests,
+disease, or chemical injury. Record whether old or new growth is affected, the pattern on
+the leaf, the plant's stage, and whether nearby plants show the same signs. Use a symptom
+chart to frame a diagnosis, then confirm with an appropriate test before applying nutrients
+[H17].
+
+### Irrigation and water quality
+
+Hand watering is flexible but depends on consistent coverage and reaching the root zone.
+Drip lines and soaker hoses apply water near roots but need checks for leaks, blocked
+emitters, pressure, and wetting pattern. Sprinklers cover more area but can be affected by
+wind and evaporation and may wet foliage. Sub-irrigation suits only some crops and systems.
+No irrigation method removes the need to inspect soil moisture and plant response [H12].
+
+For each bed, record rainfall, crop stage, root depth, soil type, mulch, irrigation method,
+and how deeply water penetrates. Check more than one place below the surface; a dry crust can
+hide moist soil, or a damp surface can hide a dry root zone. Sensors can help when placed at
+representative depths and interpreted for that soil. Adjust after observing infiltration
+and rooting, rather than copying a fixed number of minutes or days from another garden.
+
+If water quality is a concern, request a test suited to the question. pH alone does not
+describe salinity, hardness, alkalinity, or sodium hazard. A home strip is not a complete
+irrigation-water assessment. Record source, method, units, and date, and seek local
+interpretation before changing water or soil.
+
+### Seed, propagation, and crop-specific practice
+
+Seed germination depends on viable seed and suitable moisture, oxygen, temperature, and
+sometimes light or dormancy-breaking conditions. Use the packet and a crop-specific source
+for sowing depth and temperature. Record the seed lot, cultivar, date, and conditions. A
+germination test is a sample, not a guarantee of field performance. Seed longevity depends
+on species, initial quality, moisture, temperature, and storage history; do not treat a
+generic longevity table as a promise for an individual packet [H3, H16].
+
+Saving seed requires knowing whether a plant is an open-pollinated variety or hybrid, how
+it is pollinated, whether nearby varieties can cross, and how the seed matures. Isolation,
+population size, cleaning, and storage are crop-specific. Keep every seed lot labeled and
+separate. Wet- and dry-seed cleaning methods differ; do not ferment every crop [H5, H16].
+
+Sexual propagation raises seedlings from seed. Asexual methods include stem, leaf, and root
+cuttings, division, layering, grafting, budding, and tissue culture. Each requires a
+suitable species, parent, season, and method. Record parent identity, date, material,
+conditions, and success. Use a species-specific protocol; tissue culture is a specialized
+sterile process, not a routine home shortcut. Check propagation rights and plant-health
+restrictions before moving material [H13].
+
+Vegetables, tree fruit, small fruit, vines, herbs, annuals, biennials, perennials, and bulbs
+need different profile fields. In addition to identity and cultivation, record pollination
+compatibility, training and pruning, fruit thinning, harvest cues, and storage for fruit;
+harvested plant part and regrowth for herbs; and bloom, dormancy, spread, and toxicity where
+relevant for flowers. For every crop, record units and the starting point for "days to
+maturity." Do not copy one crop's spacing, temperature, fertility, or harvest cue to another.
+The plant registry is not yet a complete cultivation library [H13, H14].
+
+### Protected growing, lighting, and compost
+
+Greenhouses, high tunnels, hoop houses, and cold frames differ in structure and control.
+Plan anchoring, drainage, access, ventilation, water delivery, and safe heating or power.
+Covered spaces can heat rapidly in sun. Monitor minimum and maximum temperatures at crop
+height, and manage ventilation for the crop and conditions. Regional high-tunnel guidance
+does not establish an Errington-specific design or planting date [H19].
+
+For indoor starts, match light duration and intensity to crop and growth stage. A timer helps
+maintain a consistent photoperiod; lamp distance affects intensity and heat. Compare
+fixtures using horticultural measurements and manufacturer safety instructions rather than
+watts alone. Fluorescent, LED, and discharge fixtures differ in spectrum, heat, efficiency,
+and installation requirements. Record fixture, distance, hours, and seedling response; do
+not transfer an indoor recipe to field crops [H13].
+
+Composting depends on feedstock, particle size, moisture, aeration, temperature, and time.
+Carbon-to-nitrogen ratio describes material chemistry; it is not a universal bucket recipe.
+Hot piles need monitoring and safe management; cooler piles generally take longer. Finished
+compost is an amendment, not a guaranteed balanced fertilizer. Keep uncertain or
+contaminated feedstocks out of food-garden compost and follow current local guidance [H2].
+Mulches can reduce evaporation and weeds and protect the soil surface, but their material,
+depth, placement, and timing matter. Keep material away from crowns and stems where it may
+cause injury or excess moisture.
+
+### IPM, disease, weeds, and pollination
+
+Integrated pest management (IPM) is a decision process, not a spray schedule. Identify the
+plant, organism or symptom, life stage, affected area, and likely cause; scout and keep dated
+records. Traps are useful only when they answer a monitoring question. Beneficial insects
+and pollinators may be present alongside damage, so identify before removing or treating
+organisms [H18, H20].
+
+Choose among prevention, cultural changes, physical controls, biological controls, and
+chemical controls according to the identified problem and evidence. Consider side effects
+and recheck after acting. In Canada, use a registered pesticide only according to its label
+and applicable rules; "natural" or "organic" does not mean harmless [H21].
+
+Fungal, bacterial, and viral diseases differ in cause and management. Physiological
+disorders can resemble infection, and both can occur together. Photograph whole-plant and
+close-up symptoms, record recent weather and management, and compare affected with
+unaffected plants before deciding. Seek diagnostic help when the plant is valuable, the
+problem is spreading, or a treatment decision depends on an accurate diagnosis [H20].
+
+Identify weeds and their life cycle before choosing control. Prevention, timely hand
+removal, cultivation, mulch, and cover crops each suit different situations and can also
+disturb soil or injure desired plants. Flame weeding carries fire and burn hazards and
+requires appropriate conditions, equipment, training, and compliance with local rules.
+Record the weed and control method so results can be evaluated [H13].
+
+Pollination is pollen transfer to a compatible stigma; fruit set depends on the plant's
+biology and conditions. Some crops rely on wind, some on animal visitors, and some on
+self-compatible flowers. Poor fruit set may also follow unsuitable temperature, water
+stress, or cultivar incompatibility. Identify the crop's pollination type before adding a
+partner or attempting hand pollination. Diverse flowering habitat can support pollinators,
+but does not prove a specific crop requirement [H13].
+
+### Harvest, storage, stewardship, and troubleshooting
+
+Harvest maturity cues differ by crop and intended use; colour alone may not indicate
+readiness. Record cultivar, maturity signs, date, weather, method, quantity, and quality.
+Handle produce gently, keep it out of direct sun, and cool it when crop-specific guidance
+calls for it. Separate damaged or diseased produce from sound items. A useful storage
+reference names the crop, temperature, humidity, preparation, duration, and source; generic
+"root cellar" advice is not enough [H15, H23].
+
+Refrigeration, cool-dry storage, freezing, drying, fermentation, and canning have different
+food-safety requirements. Do not invent canning times or alter tested recipes. Use current
+public-health guidance and tested preservation methods; the Health Canada resources listed
+below are starting points, not a complete crop-by-crop table.
+
+Organic growing is a system of prevention, soil management, crop planning, and permitted
+inputs, not simply replacing a synthetic product with a natural one. Confirm a product's
+ingredients, label, intended use, and certification requirements. Choose locally
+appropriate native plants when habitat is the goal; native status is geographic and should
+not be inferred from a common name or garden presence. Avoid moving invasive plants or
+contaminated soil, and record water use, amendments, pest decisions, plant survival, and
+harvests so ecological claims can be checked [H13, H22].
+
+Use symptoms to start an investigation, not to make a diagnosis:
+
+| Observation | First checks | Record |
+|---|---|---|
+| Yellow leaves | Old or new growth; root-zone moisture; drainage; cold or recent feeding | Plant, leaf pattern, affected area, test results |
+| Wilting | Moisture below surface; root health; heat, wind, recent transplanting | Time of day, recovery, irrigation location and amount |
+| Poor flowering or fruit drop | Plant age; light; temperature; pollination compatibility; water stress | Cultivar, bloom dates, flower visitors, weather |
+| Poor germination | Seed lot; depth; temperature; moisture; oxygen; light requirement | Seeds sown, normal seedlings, elapsed time, medium |
+| Slow or uneven growth | Identity; compaction; roots; light; nutrients; pests | Bed position, affected plants, soil test, amendments |
+| Root damage | Drainage; compaction; root pests; depth; waterlogging | Photograph, soil moisture, root condition, disturbance |
+
+Compare affected and unaffected plants, then change one manageable factor at a time where
+possible. Do not apply fertilizer, pesticide, lime, or fungicide solely from a symptom chart.
+Keep a season record of planting dates, weather, germination, soil tests, amendments and
+labels, pest scouting, interventions, flowering, harvest quantities and units, storage
+losses, and next-season changes. Separate observations from interpretations.
+
 ## Sources and scope for this working addition
 
-Indexed source summaries were consulted on 2026-11-23. These links are research leads and
-general horticultural references; full-page access and claim-level human review are still
-required before publication. Their geography is not Errington.
+Indexed source summaries were consulted on 2026-11-23 and 2026-11-28. Network access did not
+allow direct page retrieval during this update. These links are research leads and general
+horticultural references; direct source review, claim-level evidence capture, and human
+review are still required before publication. Their geography is not Errington unless
+explicitly stated.
 
 - [H1] North Carolina State University Extension, *Extension Gardener Handbook: Soils and Plant Nutrients*, soil properties, pH, CEC, and nutrients; publication date not established. <https://content.ces.ncsu.edu/extension-gardener-handbook/1-soils-and-plant-nutrients>
 - [H2] Oregon State University Extension, *Garden soil and compost*, compost and soil-management overview; publication date not established. <https://extension.oregonstate.edu/gardening/soil-compost>
@@ -889,6 +1113,22 @@ required before publication. Their geography is not Errington.
 - [H5] Colorado State University Extension, *Saving Seed*, pollination, hybrid seed, and seed collection; publication date not established. <https://extension.colostate.edu/resource/saving-seed/>
 - [H6] Washington State University, *The Pacific Northwest Gardener's Handbook*, chapter 7, vegetable gardening and rotation; publication date not established. <https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/>
 - [H7] University of Minnesota Extension, *Diagnose a problem*, plant, insect, and weed diagnostic resources; publication date not established. <https://apps.extension.umn.edu/garden/diagnose/index.html>
+- [H8] Government of Canada, *Plant Hardiness Zones of Canada* dataset, climate variables and map documentation. <https://open.canada.ca/data/en/dataset/adda404d-93e4-48e9-b6bf-5d1d3952ff22>
+- [H9] USDA Agricultural Research Service, *Map Creation*, methodology for the USDA Plant Hardiness Zone Map. <https://planthardiness.ars.usda.gov/pages/map-creation>
+- [H10] Oregon State University Extension, *A Guide to Collecting Soil Samples for Farms and Gardens*, soil sampling and laboratory testing; Oregon guidance. <https://extension.oregonstate.edu/pub/ec-628>
+- [H11] University of Minnesota Extension, *Soil testing for lawns and gardens*, sampling and basic field observations; Minnesota guidance. <https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/soil-testing-for-lawns-and-gardens>
+- [H12] Oregon State University Extension, *Watering Basics*, irrigation methods and checking soil moisture; Oregon guidance. <https://extension.oregonstate.edu/imported-publication/watering-basics>
+- [H13] Washington State University Extension, *The Pacific Northwest Gardener's Handbook: Growing for the Future*, revised 2025; regional reference requiring chapter-level consultation. <https://extension.wsu.edu/pnw-gardeners-handbook/>
+- [H14] Purdue University Extension, *HO-32: Home Gardener's Guide*, garden planning and crop guidance; Indiana context, not local planting dates. <https://ag.purdue.edu/department/hla/extension/extension-publications-library/ext-pubs/ho-32-w.html>
+- [H15] Purdue University Extension, *HO-125: Storing Vegetables and Fruits at Home*, post-harvest storage reference; crop-specific conditions require review. <https://ag.purdue.edu/department/hla/extension/extension-publications-library/ext-pubs/ho-125-w.html>
+- [H16] Oregon State University Extension, *A Step-by-Step Guide to Saving Seeds*, seed saving and storage; crop-specific isolation still required. <https://extension.oregonstate.edu/catalog/em-9663-step-step-guide-saving-seeds>
+- [H17] Royal Horticultural Society, *Nutrient deficiencies*, symptom reference; symptoms are not a diagnosis and UK guidance is not locally calibrated. <https://www.rhs.org.uk/prevention-protection/nutrient-deficiencies>
+- [H18] Oregon State University Extension, *Integrated Pest Management*, IPM approach and beneficial organisms. <https://extension.oregonstate.edu/pests-weeds-diseases/ipm>
+- [H19] Utah State University Extension, *High Tunnels*, ventilation and protected-crop management; Utah conditions are not Errington specifications. <https://extension.usu.edu/vegetableguide/production/high-tunnels>
+- [H20] University of Minnesota Extension, *Disease and insect management for vegetable crops*, crop-specific diagnostic and management index. <https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-and-insect-management>
+- [H21] Health Canada, *Pesticides compliance and enforcement: Information for regulated parties*, Canadian label-use requirements. <https://www.canada.ca/en/health-canada/services/pest-control-products/pesticides-compliance-enforcement/information-regulated-parties.html>
+- [H22] Royal Horticultural Society, *RHS Soil Health Project*, research context for soil biology and soil-health measurements. <https://www.rhs.org.uk/science/research/soil-health-project>
+- [H23] Oregon State University Extension, *Storing Food for Safety and Quality*, post-harvest conditions and food-safety context. <https://extension.oregonstate.edu/sites/extd8/files/2023-08/pnw612.pdf>
 
 For food preservation, use current public-health guidance and tested methods. Health Canada's
 [home canning safety](https://www.canada.ca/en/health-canada/services/general-food-safety-tips/home-canning-safety.html)
