@@ -10,6 +10,9 @@ from typing import Sequence
 
 from gardening.assets import audit_assets, pending_review
 from gardening.config import find_repository_root
+from gardening.edition.coverage import write_coverage, write_templates
+from gardening.edition.gate import validate_publish
+from gardening.edition.prompts import generate_prompts
 from gardening.research.gbif import collect_gbif_candidates, write_candidate_report
 from gardening.verification.engine import (
     VerificationInputError,
@@ -243,6 +246,41 @@ def build_parser() -> argparse.ArgumentParser:
     )
     figure_audit.set_defaults(handler=lambda args: _show_asset_audit(args.repo, "figure"))
 
+    edition = commands.add_parser("edition", help="Complete-edition gap registers and templates")
+    edition_commands = edition.add_subparsers(dest="edition_command", required=True)
+    edition_commands.add_parser(
+        "coverage", help="Write plant-profile and photo gap registers to reports/"
+    ).set_defaults(handler=lambda args: _write_edition(args.repo, write_coverage))
+    edition_commands.add_parser(
+        "templates", help="Write empty field-journal and reference-table templates"
+    ).set_defaults(handler=lambda args: _write_edition(args.repo, write_templates))
+
+    prompts = edition_commands.add_parser(
+        "prompts", help="Write illustration prompts (candidates only) for the edition"
+    )
+    prompts.add_argument("--output", type=Path, default=Path("build/prompts"))
+    prompts.add_argument("--plant", action="append", help="Limit to this plant ID (repeatable)")
+    prompts.add_argument(
+        "--allow-unverified",
+        action="store_true",
+        help="Also write prompts for plants whose taxonomy is unverified, marked as candidates",
+    )
+    prompts.set_defaults(
+        handler=lambda args: _write_prompts(
+            args.repo, _repository_path(args.repo, args.output), args.plant, args.allow_unverified
+        )
+    )
+
+    gate = edition_commands.add_parser(
+        "validate-publish", help="Fail unless the edition meets publication requirements"
+    )
+    gate.add_argument(
+        "--plant",
+        action="append",
+        help="Check only this stable plant ID's records (repeatable; skips table and figure checks)",
+    )
+    gate.set_defaults(handler=lambda args: _validate_publish(args.repo, args.plant))
+
     publish = commands.add_parser("publish", help="Build one or more publications")
     publish_commands = publish.add_subparsers(dest="publication", required=True)
     _external_command(
@@ -287,6 +325,52 @@ def build_parser() -> argparse.ArgumentParser:
         ("build_all.py",),
     )
     return parser
+
+
+def _write_edition(repository: Path, writer) -> int:
+    try:
+        paths = writer(repository)
+    except (OSError, KeyError) as error:
+        LOGGER.error("Edition output failed: %s", error)
+        return 2
+    for path in paths:
+        print(f"Wrote {path.relative_to(repository)}")
+    return 0
+
+
+def _write_prompts(
+    repository: Path, output: Path, plants: list[str] | None, allow_unverified: bool
+) -> int:
+    try:
+        count, blocked = generate_prompts(
+            repository, output, set(plants) if plants else None, allow_unverified
+        )
+    except (OSError, KeyError, ValueError) as error:
+        LOGGER.error("Prompt generation failed: %s", error)
+        return 2
+    print(f"Wrote {count} prompt(s) to {output}; images stay unapproved until human review.")
+    if blocked:
+        print(
+            f"Skipped {len(blocked)} plant(s) with unverified taxonomy "
+            "(use --allow-unverified for candidate-only prompts).",
+            file=sys.stderr,
+        )
+    return 0
+
+
+def _validate_publish(repository: Path, plants: list[str] | None = None) -> int:
+    try:
+        failures = validate_publish(repository, set(plants) if plants else None)
+    except (OSError, KeyError, ValueError) as error:
+        LOGGER.error("Publication gate could not run: %s", error)
+        return 2
+    for failure in failures:
+        print(f"FAIL: {failure}", file=sys.stderr)
+    if failures:
+        print(f"Publication gate failed with {len(failures)} issue(s).", file=sys.stderr)
+        return 1
+    print("Publication gate passed.")
+    return 0
 
 
 def _review_illustrations(repository: Path, plant_id: str | None) -> int:

@@ -1,0 +1,138 @@
+plant_id,display_name,Identity (recorded/total),Botany (recorded/total),Growing requirements (recorded/total),Propagation (recorded/total),Cultivation (recorded/total),Problems (recorded/total),Harvest (recorded/total),fields_missing,review_status
+plant-arugula,Arugula,3/11,1/10,4/13,0/7,2/11,2/9,0/10,59,unverified
+plant-asparagus,Asparagus,3/11,1/10,4/13,0/7,2/11,2/9,0/10,59,unverified
+plant-beans,Beans,3/11,1/10,4/13,0/7,2/11,2/9,0/10,59,unverified
+plant-beets,Beets,3/11,1/10,4/13,0/7,2/11,2/9,0/10,59,unverified
+plant-bell-pepper,Bell Pepper,3/11,1/10,4/13,0/7,2/11,2/9,0/10,59,unverified
+plant-broccoli,Broccoli,3/11,1/10,4/13,0/7,2/11,2/9,0/10,59,unverified
+plant-brussels-sprouts,Brussels Sprouts,3/11,1/10,4/13,0/7,2/11,2/9,0/10,59,unverified
+plant-cabbage,Cabbage,3/11,1/10,4/13,0/7,2/11,2/9,0/10,59,unverified
+plant-cantaloupe,Cantaloupe,3/11,1/10,4/13,0/7,2/11,2/9,0/10,59,unverified
+plant-carrots,Carrots,3/11,1/10,4/13,0/7,2/11,2/9,0/10,59,unverified
+plant-cauliflower,Cauliflower,3/11,1/10,4/13,0/7,2/11,2/9,0/10,59,unverified
+plant-celery,Celery,3/11,1/10,4/13,0/7,2/11,2/9,0/10,59,unverified
+plant-corn,Corn,3/11,1/10,4/13,0/7,2/11,2/9,0/10,59,unverified
+plant-cucumber,Cucumber,3/11,1/10,4/13,0/7,2/11,2/9,0/10,59,unverified
+plant-garlic,Garlic,3/11,1/10,4/13,0/7,2/11,2/9,0/10,59,unverified
+plant-kohlrabi,Kohlrabi,3/11,1/10,4/13,0/7,2/11,2/9,0/10,59,unverified
+plant-leeks,Leeks,3/11,1/10,4/13,0/7,2/11,2/9,0/10,59,unverified
+plant-lettuce,Lettuce,3/11,1/10,4/13,0/7,2/11,2/9,0/10,59,unverified
+plant-eggplant,Eggplant,3/11,1/10,4/13,0/7,2/11,2/9,0/10,59,unverified
+plant-melons,Melons,3/11,1/10,4/13,0/7,2/11,2/9,0/10,59,unverified
+plant-okra,Okra,3/11,1/10,4/13,0/7,2/11,2/9,0/10,59,unverified
+plant-parsnips,Parsnips,3/11,1/10,4/13,0/7,2/11,2/9,0/10,59,unverified
+plant-peas,Peas,3/11,1/10,4/13,0/7,2/11,2/9,0/10,59,unverified
+plant-potatoes,Potatoes,3/11,1/10,4/13,0/7,2/11,2/9,0/10,59,unverified
+plant-spinach,Spinach,3/11,1/10,4/13,0/7,2/11,2/9,0/10,59,unverified
+plant-sweet-potato,Sweet Potato,3/11,1/10,4/13,0/7,2/11,2/9,0/10,59,unverified
+plant-summer-squash,Summer Squash,3/11,1/10,4/13,0/7,2/11,2/9,0/10,59,unverified
+plant-swiss-chard,Swiss Chard,3/11,1/10,4/13,0/7,2/11,2/9,0/10,59,unverified
+plant-tomatoes,Tomatoes,3/11,1/10,4/13,0/7,2/11,2/9,0/10,59,unverified
+plant-marigold,Marigold,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-zinnia,Zinnia,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-cosmos,Cosmos,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-nasturtium,Nasturtium,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-sunflower,Sunflower,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-sweet-pea,Sweet Pea,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-calendula,Calendula,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-dahlia,Dahlia,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-peony,Peony,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-iris,Iris,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-daylily,Daylily,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-lavender,Lavender,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-echinacea,Echinacea,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-rudbeckia,Rudbeckia,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-tulip,Tulip,3/11,4/10,3/13,0/7,2/11,2/9,0/10,57,unverified
+plant-daffodil,Daffodil,3/11,4/10,3/13,0/7,2/11,2/9,0/10,57,unverified
+plant-crocus,Crocus,3/11,4/10,3/13,0/7,2/11,2/9,0/10,57,unverified
+plant-allium,Allium,3/11,4/10,3/13,0/7,2/11,2/9,0/10,57,unverified
+plant-hyacinth,Hyacinth,3/11,4/10,3/13,0/7,2/11,2/9,0/10,57,unverified
+plant-hostas,Hostas,3/11,5/10,4/13,0/7,2/11,2/9,0/10,55,unverified
+plant-ferns,Ferns,3/11,5/10,4/13,0/7,2/11,2/9,0/10,55,unverified
+plant-ornamental-grasses,Ornamental Grasses,3/11,5/10,4/13,0/7,2/11,2/9,0/10,55,unverified
+plant-sedum,Sedum,3/11,5/10,4/13,0/7,2/11,2/9,0/10,55,unverified
+plant-heuchera,Heuchera,3/11,5/10,4/13,0/7,2/11,2/9,0/10,55,unverified
+plant-astilbe,Astilbe,3/11,5/10,4/13,0/7,2/11,2/9,0/10,55,unverified
+plant-rosemary,Rosemary,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-thyme,Thyme,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-oregano,Oregano,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-parsley,Parsley,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-chives,Chives,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-basil,Basil,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-dill,Dill,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-cilantro,Cilantro,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-chervil,Chervil,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-fennel,Fennel,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-apple,Apple,3/11,3/10,3/13,0/7,2/11,2/9,0/10,58,unverified
+plant-pear,Pear,3/11,3/10,3/13,0/7,2/11,2/9,0/10,58,unverified
+plant-plum,Plum,3/11,3/10,3/13,0/7,2/11,2/9,0/10,58,unverified
+plant-cherry,Cherry,3/11,3/10,3/13,0/7,2/11,2/9,0/10,58,unverified
+plant-grapes,Grapes,3/11,3/10,3/13,0/7,2/11,2/9,0/10,58,unverified
+plant-strawberries,Strawberries,3/11,3/10,3/13,0/7,2/11,2/9,0/10,58,unverified
+plant-raspberries,Raspberries,3/11,3/10,3/13,0/7,2/11,2/9,0/10,58,unverified
+plant-blueberries,Blueberries,3/11,3/10,3/13,0/7,2/11,2/9,0/10,58,unverified
+plant-currants,Currants,3/11,3/10,3/13,0/7,2/11,2/9,0/10,58,unverified
+plant-gooseberries,Gooseberries,3/11,3/10,3/13,0/7,2/11,2/9,0/10,58,unverified
+plant-rhubarb,Rhubarb,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-globe-artichoke,Globe Artichoke,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-snapdragons,Snapdragons,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-petunias,Petunias,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-lobelia,Lobelia,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-pansy,Pansy,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-stocks,Stocks,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-statice,Statice,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-antirrhinum,Antirrhinum,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-impatiens,Impatiens,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-nicotiana,Nicotiana,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-cleome,Cleome,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-larkspur,Larkspur,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-poppy,Poppy,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-nigella,Nigella,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-borage,Borage,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-cornflower,Cornflower,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-ammi-majus,Ammi majus,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-orlaya,Orlaya,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-celosia,Celosia,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-strawflower,Strawflower,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-scabiosa,Scabiosa,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-hellebores,Hellebores,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-snowdrops,Snowdrops,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-delphinium,Delphinium,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-salvia-nemorosa,Salvia nemorosa,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-gaillardia,Gaillardia,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-asters,Asters,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-primula,Primula,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-wallflower,Wallflower,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-aubretia,Aubretia,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-iberis,Iberis,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-hyacinths,Hyacinths,3/11,4/10,3/13,0/7,2/11,2/9,0/10,57,unverified
+plant-muscari,Muscari,3/11,4/10,3/13,0/7,2/11,2/9,0/10,57,unverified
+plant-gladiolus,Gladiolus,3/11,4/10,3/13,0/7,2/11,2/9,0/10,57,unverified
+plant-anemone,Anemone,3/11,4/10,3/13,0/7,2/11,2/9,0/10,57,unverified
+plant-camassia,Camassia,3/11,4/10,3/13,0/7,2/11,2/9,0/10,57,unverified
+plant-witch-hazel,Witch Hazel,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-buddleja,Buddleja,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-deutzia,Deutzia,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-hydrangea-paniculata,Hydrangea paniculata,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-roses,Roses,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-forsythia,Forsythia,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-philadelphus,Philadelphus,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-pieris,Pieris,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-magnolia,Magnolia,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-camellia,Camellia,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-rhododendron,Rhododendron,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-spiraea,Spiraea,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-azalea,Azalea,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-kerria,Kerria,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-garry-oak,Garry Oak,3/11,1/10,3/13,0/7,2/11,2/9,0/10,60,unverified
+plant-wisteria,Wisteria,3/11,4/10,3/13,0/7,2/11,2/9,0/10,57,unverified
+plant-clematis-group-3,Clematis Group 3,3/11,4/10,3/13,0/7,2/11,2/9,0/10,57,unverified
+plant-clematis-montana,Clematis montana,3/11,4/10,3/13,0/7,2/11,2/9,0/10,57,unverified
+plant-honeysuckle,Honeysuckle,3/11,4/10,3/13,0/7,2/11,2/9,0/10,57,unverified
+plant-morning-glory,Morning Glory,3/11,4/10,3/13,0/7,2/11,2/9,0/10,57,unverified
+plant-osoberry,Osoberry,3/11,4/10,4/13,0/7,2/11,2/9,0/10,56,unverified
+plant-red-flowering-currant,Red-flowering Currant,3/11,4/10,4/13,0/7,2/11,2/9,0/10,56,unverified
+plant-trillium,Trillium,3/11,4/10,4/13,0/7,2/11,2/9,0/10,56,unverified
+plant-bleeding-heart,Bleeding Heart,3/11,4/10,4/13,0/7,2/11,2/9,0/10,56,unverified
+plant-camas,Camas,3/11,4/10,4/13,0/7,2/11,2/9,0/10,56,unverified
+plant-sword-fern,Sword Fern,3/11,4/10,4/13,0/7,2/11,2/9,0/10,56,unverified

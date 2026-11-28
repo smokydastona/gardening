@@ -1,0 +1,138 @@
+plant_id,display_name,seed,germination,seedling,juvenile plant,mature plant,root system,flower,fruit,seed (mature),seasonal dormancy,common diseases,common deficiencies,common pests
+plant-arugula,Arugula,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-asparagus,Asparagus,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-beans,Beans,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-beets,Beets,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-bell-pepper,Bell Pepper,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-broccoli,Broccoli,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-brussels-sprouts,Brussels Sprouts,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-cabbage,Cabbage,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-cantaloupe,Cantaloupe,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-carrots,Carrots,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-cauliflower,Cauliflower,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-celery,Celery,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-corn,Corn,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-cucumber,Cucumber,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-garlic,Garlic,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-kohlrabi,Kohlrabi,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-leeks,Leeks,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-lettuce,Lettuce,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-eggplant,Eggplant,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-melons,Melons,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-okra,Okra,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-parsnips,Parsnips,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-peas,Peas,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-potatoes,Potatoes,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-spinach,Spinach,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-sweet-potato,Sweet Potato,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-summer-squash,Summer Squash,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-swiss-chard,Swiss Chard,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-tomatoes,Tomatoes,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-marigold,Marigold,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-zinnia,Zinnia,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-cosmos,Cosmos,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-nasturtium,Nasturtium,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-sunflower,Sunflower,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-sweet-pea,Sweet Pea,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-calendula,Calendula,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-dahlia,Dahlia,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-peony,Peony,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-iris,Iris,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-daylily,Daylily,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-lavender,Lavender,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-echinacea,Echinacea,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-rudbeckia,Rudbeckia,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-tulip,Tulip,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-daffodil,Daffodil,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-crocus,Crocus,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-allium,Allium,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-hyacinth,Hyacinth,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-hostas,Hostas,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-ferns,Ferns,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-ornamental-grasses,Ornamental Grasses,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-sedum,Sedum,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-heuchera,Heuchera,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-astilbe,Astilbe,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-rosemary,Rosemary,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-thyme,Thyme,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-oregano,Oregano,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-parsley,Parsley,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-chives,Chives,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-basil,Basil,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-dill,Dill,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-cilantro,Cilantro,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-chervil,Chervil,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-fennel,Fennel,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-apple,Apple,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-pear,Pear,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-plum,Plum,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-cherry,Cherry,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-grapes,Grapes,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-strawberries,Strawberries,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-raspberries,Raspberries,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-blueberries,Blueberries,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-currants,Currants,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-gooseberries,Gooseberries,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-rhubarb,Rhubarb,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-globe-artichoke,Globe Artichoke,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-snapdragons,Snapdragons,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-petunias,Petunias,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-lobelia,Lobelia,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-pansy,Pansy,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-stocks,Stocks,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-statice,Statice,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-antirrhinum,Antirrhinum,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-impatiens,Impatiens,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-nicotiana,Nicotiana,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-cleome,Cleome,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-larkspur,Larkspur,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-poppy,Poppy,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-nigella,Nigella,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-borage,Borage,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-cornflower,Cornflower,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-ammi-majus,Ammi majus,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-orlaya,Orlaya,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-celosia,Celosia,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-strawflower,Strawflower,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-scabiosa,Scabiosa,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-hellebores,Hellebores,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-snowdrops,Snowdrops,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-delphinium,Delphinium,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-salvia-nemorosa,Salvia nemorosa,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-gaillardia,Gaillardia,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-asters,Asters,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-primula,Primula,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-wallflower,Wallflower,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-aubretia,Aubretia,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-iberis,Iberis,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-hyacinths,Hyacinths,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-muscari,Muscari,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-gladiolus,Gladiolus,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-anemone,Anemone,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-camassia,Camassia,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-witch-hazel,Witch Hazel,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-buddleja,Buddleja,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-deutzia,Deutzia,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-hydrangea-paniculata,Hydrangea paniculata,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-roses,Roses,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-forsythia,Forsythia,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-philadelphus,Philadelphus,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-pieris,Pieris,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-magnolia,Magnolia,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-camellia,Camellia,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-rhododendron,Rhododendron,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-spiraea,Spiraea,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-azalea,Azalea,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-kerria,Kerria,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-garry-oak,Garry Oak,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-wisteria,Wisteria,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-clematis-group-3,Clematis Group 3,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-clematis-montana,Clematis montana,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-honeysuckle,Honeysuckle,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-morning-glory,Morning Glory,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-osoberry,Osoberry,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-red-flowering-currant,Red-flowering Currant,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-trillium,Trillium,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-bleeding-heart,Bleeding Heart,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-camas,Camas,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing
+plant-sword-fern,Sword Fern,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing

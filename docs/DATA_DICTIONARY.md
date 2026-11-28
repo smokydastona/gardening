@@ -19,6 +19,25 @@ header; the data-model validator rejects rows with missing or extra cells.
 independence group until shared authorship or underlying evidence has been assessed.
 `contradicts_claim_ids` uses semicolon-separated claim IDs.
 
+### Standards informing the evidence schema
+
+The claim-source schema is informed by, not derived from, FAIR Principles, Dublin Core
+terms, the DataCite Metadata Schema, the ICN, the ICNCP, and ISHS cultivar registration.
+These standards justify the fields conceptually; they do not define this schema's structure.
+Only the wording below was checked against the retrieved pages (owner-reviewed 2026-11-28);
+cite these as given and do not paraphrase them as quotations.
+
+| Source | URL | Usable wording |
+|---|---|---|
+| FAIR principles | https://www.go-fair.org/fair-principles/ | "(Meta)data are assigned a globally unique and persistent identifier" |
+| FAIR R1.2 | https://www.gofair.foundation/fair-principles/r1-2-metadata-associated-detailed-provenance | "(Meta)data are associated with detailed provenance" |
+| DCMI Metadata Terms | https://www.dublincore.org/specifications/dublin-core/dcmi-terms/ | Listed terms only (creator, date, identifier, publisher, provenance, references, source); not a sentence |
+| DataCite overview | https://msi.dublincore.org/standards/datacite-metadata-schema/ | "requiring properties such as identifier, creator, title, publisher, and publication year" |
+| ICN (Melbourne) | https://www.iapt-taxon.org/melbourne/main.php | Table-of-contents headings "CHAPTER VI. Citation" and "SECTION 1. Author citations" |
+| ICN Art. 46 | https://www.iapt-taxon.org/icbn/frameset/0050Ch4Sec3a046.htm | "it may be desirable ... to cite the author(s) of the name concerned" |
+| ICNCP 9th ed. | https://www.production.publicgardens.org/wp-content/uploads/2018/09/scriptahorticulturae18.pdf | Section references only: "Article 2: The cultivar", "Article 21: Names of cultivars" |
+| ISHS ICRA | https://www.ishs.org/scientific-structure/cmnr-cultivar-registration/ | "The scheme operates under the International Code of Nomenclature for Cultivated Plants (ICNCP)." and "The ICRA will check each new epithet to ensure that it has not been used before" |
+
 ### `plant_registry.csv`
 
 The 137-row working plant inventory. Existing names, taxonomy values, and notes are retained
