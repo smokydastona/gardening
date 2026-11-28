@@ -31,11 +31,13 @@ def test_audit_reports_each_plant_and_keeps_project_unverified():
 
     assert report["scope"]["plants"] == 137
     assert report["scope"]["calendar_entries"] == 359
-    assert report["scope"]["claim_source_records"] == 2
+    assert report["scope"]["claim_source_records"] == 13
     assert report["claim_sources"]["status_counts"] == {
-        "CONFLICTING_EVIDENCE": 2
+        "CONFLICTING_EVIDENCE": 5,
+        "REQUIRES_HUMAN_REVIEW": 8,
     }
-    assert report["claim_sources"]["records_with_supporting_location_or_extract"] == 0
+    assert report["claim_sources"]["scope_counts"] == {"plant": 2, "project": 11}
+    assert report["claim_sources"]["records_with_supporting_location_or_extract"] == 11
     claim_records = {
         record["claim_id"]: record for record in report["claim_sources"]["records"]
     }
@@ -46,6 +48,34 @@ def test_audit_reports_each_plant_and_keeps_project_unverified():
         "arugula-identity-kew"
     )
     assert not claim_records["arugula-identity-kew"]["source_sha256"]
+    zone_claims = {
+        claim_id: claim_records[claim_id]
+        for claim_id in (
+            "errington-calendar-zone-8a",
+            "errington-crop-chart-zone-8b",
+            "errington-ornamental-chart-zone-8b",
+        )
+    }
+    assert all(claim["claim_scope"] == "project" for claim in zone_claims.values())
+    assert all(claim["status"] == "CONFLICTING_EVIDENCE" for claim in zone_claims.values())
+    assert zone_claims["errington-calendar-zone-8a"]["contradicts_claim_ids"] == (
+        "errington-crop-chart-zone-8b;errington-ornamental-chart-zone-8b"
+    )
+    climate_conflicts = {
+        finding["entity_id"]: finding
+        for finding in report["findings"]
+        if finding["code"] == "CONFLICTING_CLAIM_EVIDENCE"
+        and finding["entity_id"] in zone_claims
+    }
+    assert all(
+        finding["dimension"] == "climate_applicability"
+        for finding in climate_conflicts.values()
+    )
+    assert any(
+        finding["code"] == "MISSING_CLAIM_ACCESS_DATE"
+        and finding["entity_id"] == "arugula-identity-kew"
+        for finding in report["findings"]
+    )
     assert report["readiness"]["decision"] == "NOT_READY"
     assert report["structural_validation"]["source_hashes"] == "PASS"
     assert report["structural_validation"]["publications"]

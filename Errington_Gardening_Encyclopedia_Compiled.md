@@ -587,6 +587,14 @@ calendar describes wet winters and dry summer spells; it is not a set of indepen
 local rainfall normals. A site's rain gauge and thermometer are useful observations, but a
 single year cannot establish a climate normal.
 
+**Hardiness planning label: 8a, provisional.** The supplied Errington calendar uses 8a
+(PDF page 1, accessed 2026-11-28); the two supplied charts use 8b (title bands, accessed
+2026-11-28). The source documents do not identify their map system or edition. Neither an
+official map result for an Errington location nor an 8b microclimate has been independently
+verified. Treat 8a as the calendar's planning label, not a confirmed NRCan classification.
+See [local climate methodology](docs/LOCAL_CLIMATE_METHODOLOGY.md) and
+the [claim register](claims/CLAIM_SOURCES.csv) for sources and verification status.
+
 Growing degree days (GDD) are another way to describe accumulated warmth, not a planting date.
 One common daily calculation is the average of that day's maximum and minimum temperatures,
 minus a stated base temperature, with negative results set to zero. Sum the daily values over

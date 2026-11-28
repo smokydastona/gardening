@@ -69,7 +69,17 @@ def validate_authoritative_registry(base_dir: Path) -> dict[str, int]:
         raise ValueError("Calendar CSV missing columns: " + ", ".join(sorted(missing_calendar)))
 
     claims = read_csv(base_dir / "claims" / "CLAIM_SOURCES.csv")
-    claim_required = {"claim_id", "plant_id", "claim_text", "source_title", "url", "status"}
+    claim_required = {
+        "claim_id",
+        "claim_scope",
+        "plant_id",
+        "claim_text",
+        "source_title",
+        "url",
+        "access_date",
+        "page_or_section",
+        "status",
+    }
     missing_claim = claim_required - set(claims[0])
     if missing_claim:
         raise ValueError("CLAIM_SOURCES.csv missing columns: " + ", ".join(sorted(missing_claim)))
@@ -84,9 +94,22 @@ def validate_authoritative_registry(base_dir: Path) -> dict[str, int]:
             + ", ".join(malformed_claims)
         )
     known_ids = set(ids)
-    orphan_claims = sorted({row["plant_id"] for row in claims if row["plant_id"] not in known_ids})
+    invalid_claims = []
+    for row in claims:
+        scope = row["claim_scope"].strip()
+        plant_id = row["plant_id"].strip()
+        if scope == "plant" and plant_id not in known_ids:
+            invalid_claims.append(row["claim_id"])
+        elif scope == "project" and plant_id:
+            invalid_claims.append(row["claim_id"])
+        elif scope not in {"plant", "project"}:
+            invalid_claims.append(row["claim_id"])
+    orphan_claims = sorted(invalid_claims)
     if orphan_claims:
-        raise ValueError("Claim source references unknown plant IDs: " + ", ".join(orphan_claims))
+        raise ValueError(
+            "Claim source has an invalid scope or plant_id relationship: "
+            + ", ".join(orphan_claims)
+        )
     duplicate_claims = sorted(
         value for value, count in Counter(row["claim_id"] for row in claims).items() if value and count > 1
     )

@@ -4,11 +4,14 @@
 
 ### `claims/CLAIM_SOURCES.csv`
 
-Claim-level source evidence, with separate rows for individual sources. Record the exact
-claim, source identifier/version/hash, supporting passage, source location, access details,
-geographic applicability, evidence quality, independent-source group, contradictions,
-review and status. Blank evidence fields mean evidence has not been captured; do not
-reconstruct quotations from a title, search result or API match. Use notes to connect
+Claim-level source evidence, with separate rows for individual sources. Every claim must
+identify its source URL, ISO 8601 access date, citation location (page/section or exact
+supporting passage), and verification status. Record scope (`plant` or `project`), source
+identifier/version/hash, geographic applicability, evidence quality, independent-source
+group, contradictions, and review details. Plant-scoped claims require a valid `plant_id`;
+project-scoped claims leave it blank. Missing access dates or citation locations are audit
+blockers, not permission to infer or invent them. Do not reconstruct quotations from a title,
+search result or API match. Use notes to connect
 cross-checks, limitations and publication suitability. See [research library](RESEARCH_LIBRARY.md);
 a listed candidate source is not itself a verified claim. Each row must align with the CSV
 header; the data-model validator rejects rows with missing or extra cells.

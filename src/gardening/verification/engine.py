@@ -6,6 +6,7 @@ import json
 import re
 import tempfile
 from collections import Counter
+from datetime import date
 from enum import StrEnum
 from pathlib import Path
 from typing import Any
@@ -183,11 +184,13 @@ def build_verification_report(repository: Path) -> dict[str, Any]:
         repository / "claims" / "CLAIM_SOURCES.csv",
         {
             "claim_id",
+            "claim_scope",
             "plant_id",
             "claim_text",
             "source_title",
             "organization",
             "url",
+            "access_date",
             "page_or_section",
             "source_id",
             "source_version",
@@ -255,11 +258,54 @@ def build_verification_report(repository: Path) -> dict[str, Any]:
     for claim in claims:
         claim_id = claim["claim_id"].strip()
         plant_id = claim["plant_id"].strip()
-        if plant_id not in known_claim_plants:
+        claim_scope = claim["claim_scope"].strip()
+        if claim_scope == "plant" and plant_id not in known_claim_plants:
             findings.append(
                 _finding("ORPHANED_CLAIM", "ERROR", "Claim references an unknown plant.", entity_id=claim_id)
             )
+        elif claim_scope == "project" and plant_id:
+            findings.append(
+                _finding(
+                    "INVALID_PROJECT_CLAIM_SCOPE",
+                    "ERROR",
+                    "Project-level claims must not reference a plant_id.",
+                    entity_id=claim_id,
+                )
+            )
+        elif claim_scope not in {"plant", "project"}:
+            findings.append(
+                _finding(
+                    "INVALID_CLAIM_SCOPE",
+                    "ERROR",
+                    "Claim scope must be 'plant' or 'project'.",
+                    entity_id=claim_id,
+                )
+            )
         status = normalize_status(claim["status"])
+        access_date = claim["access_date"].strip()
+        if not access_date:
+            findings.append(
+                _finding(
+                    "MISSING_CLAIM_ACCESS_DATE",
+                    "ERROR" if status is VerificationStatus.VERIFIED else "BLOCKER",
+                    "Claim source access date has not been recorded.",
+                    entity_id=claim_id,
+                    dimension=VerificationDimension.SOURCE_PROVENANCE,
+                )
+            )
+        else:
+            try:
+                date.fromisoformat(access_date)
+            except ValueError:
+                findings.append(
+                    _finding(
+                        "INVALID_CLAIM_ACCESS_DATE",
+                        "ERROR",
+                        "Claim source access date must be an ISO 8601 date.",
+                        entity_id=claim_id,
+                        dimension=VerificationDimension.SOURCE_PROVENANCE,
+                    )
+                )
         if (
             not claim["claim_text"].strip()
             or not claim["source_title"].strip()
@@ -299,15 +345,22 @@ def build_verification_report(repository: Path) -> dict[str, Any]:
                 )
             )
         if status is VerificationStatus.CONFLICTING_EVIDENCE:
+            claim_text = claim["claim_text"].casefold()
+            conflict_dimension = (
+                VerificationDimension.TAXONOMY
+                if "taxon" in claim["evidence_type"].casefold()
+                else VerificationDimension.CLIMATE_APPLICABILITY
+                if claim_scope == "project"
+                and any(term in claim_text for term in ("zone", "climate", "frost"))
+                else None
+            )
             findings.append(
                 _finding(
                     "CONFLICTING_CLAIM_EVIDENCE",
                     "BLOCKER",
-                    "Conflicting evidence is retained and requires botanical review.",
+                    "Conflicting evidence is retained and requires qualified review in the relevant subject area.",
                     entity_id=claim_id,
-                    dimension=VerificationDimension.TAXONOMY
-                    if "taxon" in claim["evidence_type"].casefold()
-                    else None,
+                    dimension=conflict_dimension,
                 )
             )
         if not claim["source_version"].strip() or not claim["source_sha256"].strip():
@@ -654,6 +707,7 @@ def build_verification_report(repository: Path) -> dict[str, Any]:
             "records": [
                 {
                     "claim_id": claim["claim_id"].strip(),
+                    "claim_scope": claim["claim_scope"].strip(),
                     "plant_id": claim["plant_id"].strip(),
                     "status": normalize_status(claim["status"]).value,
                     "evidence_type": claim["evidence_type"].strip(),
@@ -683,6 +737,9 @@ def build_verification_report(repository: Path) -> dict[str, Any]:
                 for claim in sorted(claims, key=lambda row: row["claim_id"])
             ],
             "status_counts": claim_status_counts,
+            "scope_counts": dict(
+                sorted(Counter(claim["claim_scope"].strip() for claim in claims).items())
+            ),
             "records_with_supporting_location_or_extract": claim_evidence_complete,
         },
         "calendar": {

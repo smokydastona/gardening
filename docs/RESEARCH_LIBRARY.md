@@ -94,6 +94,40 @@ or absence.
 
 ## Climate, hardiness, and frost
 
+### Current map and station evidence audit
+
+On 2026-11-28, a GitHub Actions source-capture job retrieved the official
+[Plant Hardiness Zones of Canada dataset](https://open.canada.ca/data/en/dataset/adda404d-93e4-48e9-b6bf-5d1d3952ff22)
+landing page, which describes a fourth edition based on 1991–2020 averages and seven
+climate variables and a separate USDA extreme-minimum-temperature approach. The captured
+HTML SHA-256 is `98cb3e9e4e6dc05e212cd212f9834bfe628bac32b55b76e63672ef512d6f1390`;
+the [workflow artifact](https://github.com/smokydastona/gardening/actions/runs/46199091186)
+contains the snapshot and access manifest. No Errington coordinate sample or zone is
+captured: the map layer must still be retrieved and sampled.
+
+The capture job also retrieved the BC vegetable guide, Vancouver Island guide, WSU
+vegetable handbook, and Nanaimo 1981–2010 climate-normal page. The NRCan hardiness site
+failed certificate verification and the selected Oregon page returned HTTP 404; the job
+correctly reported failure despite uploading the successful snapshots. Those pages require
+claim-by-claim assessment and do not by themselves validate the planting charts.
+
+Dispatch `build-encyclopedia.yml` with `capture_sources=true` and download the
+`research-source-snapshots` artifact. Each run records source URL, access time, content
+type and SHA-256; failed retrievals remain visible in the manifest and fail the job.
+
+The user also supplied a [PlantMaps BC hardiness page](https://www.plantmaps.com/en/ca/c/hz/province/british-columbia/plant-hardiness-zones)
+and reported 8a for Courtenay and Campbell River and 8b for Duncan. The same source-capture
+job retrieved the page on 2026-11-28 and confirmed those table entries, as well as Parksville
+8a. Its HTML SHA-256 is
+`6963ee92fde7580ee9ec59b14b92fe9352601455cbbb20dafdea5fe80bfca24e`. This is a secondary
+presentation and not an Errington map extraction.
+
+On the same date, the official ECCC 1991–2020 normals result pages were discoverable by
+search but direct retrieval failed DNS resolution. No station result, climate normal, frost
+probability, or source snapshot was captured. The nearest candidate station is not yet
+established by comparative coordinates and exposure. Do not use a search snippet as
+claim-level evidence.
+
 | Resource | URL | Use |
 |---|---|---|
 | Canadian climate normals | https://climate.weather.gc.ca/climate_normals/ | Station climate normals |

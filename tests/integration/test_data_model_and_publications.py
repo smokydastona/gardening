@@ -48,8 +48,8 @@ def test_authoritative_registry_rejects_misaligned_claim_rows(tmp_path: Path) ->
     claims_dir = tmp_path / "claims"
     claims_dir.mkdir()
     (claims_dir / "CLAIM_SOURCES.csv").write_text(
-        "claim_id,plant_id,claim_text,source_title,url,status\n"
-        "claim-1,plant-arugula,Test claim,Test source,https://example.test,unreviewed,extra\n",
+        "claim_id,claim_scope,plant_id,claim_text,source_title,url,status,access_date,page_or_section\n"
+        "claim-1,plant,plant-arugula,Test claim,Test source,https://example.test,unreviewed,,,extra\n",
         encoding="utf-8",
     )
 

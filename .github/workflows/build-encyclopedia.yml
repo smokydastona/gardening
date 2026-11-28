@@ -2,6 +2,11 @@ name: Build Encyclopedia
 
 on:
   workflow_dispatch:
+    inputs:
+      capture_sources:
+        description: Capture selected research sources instead of running the build
+        type: boolean
+        default: false
   push:
     branches:
       - main
@@ -14,7 +19,7 @@ permissions:
 
 jobs:
   research-links:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' && !inputs.capture_sources
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -51,7 +56,29 @@ jobs:
             build/research-link-check.json
             build/research-source-metadata.json
 
+  capture-sources:
+    if: github.event_name == 'workflow_dispatch' && inputs.capture_sources
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Capture source snapshots
+        run: python capture_research_sources.py
+      - name: Upload source snapshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: research-source-snapshots
+          if-no-files-found: error
+          path: build/research-snapshots/
+
   build:
+    if: github.event_name != 'workflow_dispatch' || !inputs.capture_sources
     runs-on: ubuntu-latest
 
     steps:
