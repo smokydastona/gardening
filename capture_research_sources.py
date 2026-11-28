@@ -15,7 +15,7 @@ SOURCES = {
     "plantmaps-bc": "https://www.plantmaps.com/en/ca/c/hz/province/british-columbia/plant-hardiness-zones",
     "bc-vegetable-planting": "https://agripure.org/articles/when-to-plant-vegetables-in-bc",
     "vancouver-island-growing": "https://islandparadise.ca/gardening-growing-food-vancouver-island",
-    "oregon-vegetable-planting": "https://extension.oregonstate.edu/gardening/techniques/planting-vegetable-garden",
+    "oregon-vegetable-planting": "https://extension.oregonstate.edu/catalog/pub/ec-871-vegetable-gardening-oregon",
     "wsu-garden-handbook": "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/",
     "nanaimo-climate-normals": (
         "https://climate.weather.gc.ca/climate_normals/results_1981_2010_e.html?"

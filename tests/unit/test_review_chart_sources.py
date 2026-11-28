@@ -59,3 +59,17 @@ def test_review_rejects_modified_snapshot(tmp_path):
     (sources / "source.html").write_text("modified", encoding="utf-8")
     with pytest.raises(ValueError, match="hash mismatch"):
         build_report(tmp_path, sources)
+
+
+def test_review_retains_match_late_in_long_source_line(tmp_path):
+    sources = fixture_inputs(tmp_path)
+    body = ("<p>" + "x " * 400 + "Carrots are mentioned here.</p>").encode()
+    (sources / "source.html").write_bytes(body)
+    manifest_path = sources / "manifest.json"
+    manifest = json.loads(manifest_path.read_text())
+    manifest["results"][0]["sha256"] = hashlib.sha256(body).hexdigest()
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    report = build_report(tmp_path, sources)
+    line = report["charts"][0]["rows"][0]["source_mentions"][0]["matching_lines"][0]
+    assert "Carrots" in line
+    assert len(line) <= 500

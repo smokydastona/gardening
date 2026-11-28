@@ -35,13 +35,13 @@ class VisibleText(HTMLParser):
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if tag in {"script", "style", "noscript"}:
             self.hidden += 1
-        elif tag in {"p", "li", "tr", "h1", "h2", "h3", "h4"}:
+        elif tag in {"p", "li", "tr", "td", "th", "h1", "h2", "h3", "h4"}:
             self.parts.append("\n")
 
     def handle_endtag(self, tag: str) -> None:
         if tag in {"script", "style", "noscript"} and self.hidden:
             self.hidden -= 1
-        elif tag in {"p", "li", "tr", "h1", "h2", "h3", "h4"}:
+        elif tag in {"p", "li", "tr", "td", "th", "h1", "h2", "h3", "h4"}:
             self.parts.append("\n")
 
     def handle_data(self, data: str) -> None:
@@ -67,6 +67,14 @@ def load_sources(directory: Path) -> tuple[list[dict], list[dict]]:
         lines = [" ".join(line.split()) for line in "".join(parser.parts).splitlines()]
         sources.append({**record, "lines": [line for line in lines if line]})
     return sources, failures
+
+
+def excerpt(line: str, pattern: re.Pattern[str], limit: int = 500) -> str:
+    match = pattern.search(line)
+    if match is None:
+        raise ValueError("Excerpt line does not contain the search term")
+    start = max(0, min(match.start() - (limit - len(match.group())) // 2, len(line) - limit))
+    return line[start : start + limit]
 
 
 def build_report(root: Path, snapshots: Path) -> dict:
@@ -97,7 +105,7 @@ def build_report(root: Path, snapshots: Path) -> dict:
                             "url": source["final_url"],
                             "accessed_at_utc": source["accessed_at_utc"],
                             "sha256": source["sha256"],
-                            "matching_lines": [line[:500] for line in hits[:3]],
+                            "matching_lines": [excerpt(line, pattern) for line in hits[:3]],
                         })
             flags = ["ocr_and_chart_cells_require_review", "timing_not_verified"]
             if len(candidates) != 1:
