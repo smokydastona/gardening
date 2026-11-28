@@ -89,20 +89,8 @@ jobs:
         run: |
           gardening build all
           python render_publication.py \
-            --pdf Errington_Gardening_Encyclopedia.pdf \
-            --output-dir build/pdf_qa/encyclopedia
-          python render_publication.py \
-            --pdf Errington_Monthly_Gardening_Guide.pdf \
-            --output-dir build/pdf_qa/monthly
-          python render_publication.py \
-            --pdf Errington_Illustrated_Plant_Directory.pdf \
-            --output-dir build/pdf_qa/directory
-          python render_publication.py \
-            --pdf Errington_Botanical_Illustration_Collection.pdf \
-            --output-dir build/pdf_qa/botanical
-          python render_publication.py \
-            --pdf Errington_Educational_Figure_Collection.pdf \
-            --output-dir build/pdf_qa/figures
+            --pdf Errington_Complete_Gardening_Handbook.pdf \
+            --output-dir build/pdf_qa/complete-handbook
 
       - name: Upload encyclopedia outputs
         uses: actions/upload-artifact@v4
@@ -111,6 +99,7 @@ jobs:
           if-no-files-found: error
           path: |
             Errington_Gardening_Encyclopedia.pdf
+            Errington_Complete_Gardening_Handbook.pdf
             Errington_Gardening_Encyclopedia_Compiled.md
             AUDIT_REPORT.md
             SOURCE_AUDIT.md

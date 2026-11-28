@@ -10,6 +10,10 @@ from pathlib import Path
 from pypdf import PdfReader
 
 from data_model import validate_authoritative_registry
+from gardening.publishing.combined_pdf import (
+    COMPONENT_PDFS,
+    PRIMARY_DELIVERABLE_PDF,
+)
 from validate_pipeline import (
     RELEASE_PDFS,
     validate_publication_set,
@@ -261,15 +265,30 @@ def generate_status(base_dir: Path = BASE_DIR) -> str:
         path = base_dir / filename
         if not path.is_file():
             missing_pdfs.append(filename)
-            pdf_lines.append(f"| `{filename}` | Missing |")
+            role = (
+                "Primary reader-facing edition"
+                if filename == PRIMARY_DELIVERABLE_PDF
+                else "Validated component / build input"
+            )
+            pdf_lines.append(f"| {role} | `{filename}` — Missing |")
             continue
         try:
             page_count = len(PdfReader(str(path)).pages)
         except Exception as error:
             missing_pdfs.append(filename)
-            pdf_lines.append(f"| `{filename}` | Invalid PDF: {error} |")
+            role = (
+                "Primary reader-facing edition"
+                if filename == PRIMARY_DELIVERABLE_PDF
+                else "Validated component / build input"
+            )
+            pdf_lines.append(f"| {role} | `{filename}` — Invalid PDF: {error} |")
             continue
-        pdf_lines.append(f"| `{filename}` | Present; {page_count} pages |")
+        role = (
+            "Primary reader-facing edition"
+            if filename == PRIMARY_DELIVERABLE_PDF
+            else "Validated component / build input"
+        )
+        pdf_lines.append(f"| {role} | `{filename}` — Present; {page_count} pages |")
 
     profile_states = Counter(
         row.get("profile_status", "").strip() for row in verification
@@ -325,7 +344,8 @@ def generate_status(base_dir: Path = BASE_DIR) -> str:
     try:
         validated_pdfs = validate_publication_set(base_dir)
         publication_validation_details = (
-            f"{len(validated_pdfs)} PDFs passed structural and metadata checks."
+            f"The complete reader edition and {len(COMPONENT_PDFS)} component PDFs "
+            "passed structural and metadata checks."
         )
     except (OSError, ValueError) as error:
         publication_validation = f"FAIL — {error}"
@@ -419,7 +439,7 @@ def generate_status(base_dir: Path = BASE_DIR) -> str:
             f"PDF publication-set structural validation: **{publication_validation}** "
             f"({publication_validation_details})",
             "",
-            "| Publication PDF | Current file check |",
+            "| PDF role | Current file check |",
             "|---|---|",
             *pdf_lines,
             "",

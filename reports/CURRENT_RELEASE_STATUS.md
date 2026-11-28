@@ -34,15 +34,16 @@ Regenerate with `python generate_release_status.py`.
 - Educational figures without recorded source references: 36.
 - Export-format completeness beyond the PNG files declared by current manifests is not assessable; required per-asset export formats are not recorded.
 
-PDF publication-set structural validation: **PASS** (5 PDFs passed structural and metadata checks.)
+PDF publication-set structural validation: **PASS** (The complete reader edition and 5 component PDFs passed structural and metadata checks.)
 
-| Publication PDF | Current file check |
+| PDF role | Current file check |
 |---|---|
-| `Errington_Gardening_Encyclopedia.pdf` | Present; 226 pages |
-| `Errington_Monthly_Gardening_Guide.pdf` | Present; 25 pages |
-| `Errington_Illustrated_Plant_Directory.pdf` | Present; 25 pages |
-| `Errington_Botanical_Illustration_Collection.pdf` | Present; 138 pages |
-| `Errington_Educational_Figure_Collection.pdf` | Present; 37 pages |
+| Validated component / build input | `Errington_Gardening_Encyclopedia.pdf` — Present; 226 pages |
+| Validated component / build input | `Errington_Monthly_Gardening_Guide.pdf` — Present; 25 pages |
+| Validated component / build input | `Errington_Illustrated_Plant_Directory.pdf` — Present; 25 pages |
+| Validated component / build input | `Errington_Botanical_Illustration_Collection.pdf` — Present; 138 pages |
+| Validated component / build input | `Errington_Educational_Figure_Collection.pdf` — Present; 37 pages |
+| Primary reader-facing edition | `Errington_Complete_Gardening_Handbook.pdf` — Present; 452 pages |
 
 ## Outstanding release gates
 

@@ -43,7 +43,7 @@ are migrated.
 | Core handbook | Expanded foundations on climate risk, microclimates, planning, soil, raised beds, seed starting, watering, and plant-health diagnosis; plant-specific research remains pending |
 | Grower's handbook | Working skills chapters, standardized plant-profile template, seasonal worksheets, calculations, and garden logs; external sources still need direct review |
 | Illustrations | 0 approved; owner-confirmed 70-image branch set includes exact duplicates and visibly mismatched labels; taxonomic and anatomical review remains pending |
-| PDF pipeline | One reproducible build command generates the working encyclopedia, monthly guide, plant directory, and two illustration review registers; only approved plant artwork is embedded |
+| PDF pipeline | One reproducible build command generates a single complete reader edition from five validated component PDFs; only approved plant artwork is embedded |
 | Encyclopedia design | Pre-owned-book styling with editorial handwritten-style notes in multiple fonts and ink colors; automated theme gate and human visual review are mandatory |
 | Encyclopedia field index | 137 plant records are alphabetized within recorded categories and cross-referenced to verbatim calendar mentions and available claim research; growing profiles, taxonomy, and timing remain unverified |
 | Learning aids | 18 practical worked examples and 36 figure concepts are included in the encyclopedia; unreviewed figure artwork is withheld |
@@ -51,13 +51,11 @@ are migrated.
 
 ## Key deliverables
 
-- [Working encyclopedia PDF](Errington_Gardening_Encyclopedia.pdf)
-- The single encyclopedia volume brings together the gardener-facing handbook, all 12 months of calendar transcriptions, the 137-plant index with calendar source cross-references, available claim research, and practical examples. Technical build files, audit records, raw evidence, and unapproved artwork remain separate so they are not mistaken for gardening advice.
+- [Complete Gardening Handbook PDF](Errington_Complete_Gardening_Handbook.pdf) — the single reader-facing edition combining all five publication volumes, with a master contents page, clickable section links, and PDF bookmarks.
+- The complete edition brings together the working encyclopedia, monthly source calendar, illustrated plant directory, botanical illustration review register, and educational figure collection. Each component retains its own pages and navigation; the five component PDFs remain generated for build validation but are not separate reader-facing deliverables.
+- The encyclopedia includes the gardener-facing handbook, all 12 months of calendar transcriptions, the 137-plant index with calendar source cross-references, available claim research, and practical examples. Technical build files, audit records, raw evidence, and unapproved artwork remain separate so they are not mistaken for gardening advice.
 - The current encyclopedia includes its cover image only. All 137 plant concept plates and 36 educational figure concepts are withheld from PDFs until independently reviewed and approved.
-- Errington Monthly Gardening Guide PDF
-- Errington Illustrated Plant Directory PDF
-- [Errington Botanical Illustration Collection PDF](Errington_Botanical_Illustration_Collection.pdf)
-- [Errington Educational Figure Collection PDF](Errington_Educational_Figure_Collection.pdf)
+- Component PDFs retained as build/QA inputs: `Errington_Gardening_Encyclopedia.pdf`, `Errington_Monthly_Gardening_Guide.pdf`, `Errington_Illustrated_Plant_Directory.pdf`, `Errington_Botanical_Illustration_Collection.pdf`, and `Errington_Educational_Figure_Collection.pdf`.
 - [Plant field index, figure concepts, and worked examples](ERRINGTON_COMPLETE_SUPPLEMENT.md)
 - [Editorial manuscript](ERRINGTON_GARDENING_ENCYCLOPEDIA_MANUSCRIPT.md)
 - [Grower's handbook and field reference](ERRINGTON_GROWER_HANDBOOK.md)

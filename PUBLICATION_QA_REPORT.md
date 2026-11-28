@@ -8,12 +8,15 @@ or editorial content are correct.
 
 ## Current baseline — 2026-11-28
 
-The current local suite passes 78 tests. `gardening build all` rebuilt and structurally
-validated the five PDFs: 226, 25, 25, 138, and 37 pages respectively. The dimensioned
+The current local suite passes 79 tests. `gardening build all` rebuilt and structurally
+validated the five component PDFs: 226, 25, 25, 138, and 37 pages respectively, then assembled
+the single 452-page `Errington_Complete_Gardening_Handbook.pdf`. Its master contents page has
+clickable links and bookmarks into each preserved volume. The dimensioned
 verification audit is `NOT_READY`; it records zero supported claim extracts/locations among
 two conflicting claim-source rows, 36 figures without source references, and zero approved
-plant illustrations or educational figures. This build did not rerender every page for visual
-inspection. The full-resolution and human print-size review checklist below remains open.
+plant illustrations or educational figures. The complete-edition contents page was rendered
+and inspected; this build did not rerender every page for visual inspection. The full-resolution
+and human print-size review checklist below remains open.
 No hosted CI result is reported for this local increment.
 
 | Gate | Status | Evidence / remaining work |
@@ -23,18 +26,21 @@ No hosted CI result is reported for this local increment.
 | C — Local horticultural accuracy | `FAILED` | 8a/8b conflict unresolved; no independently sourced Errington frost normals or plant-specific local timings. |
 | D — Illustration integrity | `PARTIAL — unapproved artwork withheld` | 0 botanical illustrations and 0 educational figures are approved. The owner confirms rights to the 70 branch images; they and the generated candidates are excluded from all PDFs pending identity, anatomy, and independent botanical review. Figure concept descriptions are listed in the encyclopedia, not presented as reviewed diagrams. |
 | E — Editorial quality | `PARTIAL` | The core and grower handbooks include expanded plant science, climate and microclimate, soil testing and nutrition, irrigation, propagation, protected growing, IPM, disease, weeds, pollination, harvest, storage, and troubleshooting instruction. Research links remain leads pending direct review; local plant profiles, claim-level evidence, and editorial sign-off remain outstanding. |
-| F — Publication quality | `PARTIAL` | Current PDFs have 226, 25, 25, 138, and 37 pages. Only the encyclopedia cover image is embedded; all other PDFs contain no images. Body text uses Times-Roman. Full-publication print review remains open. |
-| G — Software quality | `PARTIAL` | `gardening build all`, publication validation, and 78 tests pass locally. No hosted check is reported for this increment. |
+| F — Publication quality | `PARTIAL` | The single 452-page reader edition combines the five structurally validated component PDFs and adds linked contents and bookmarks. Only the encyclopedia cover image is embedded; all other pages contain no images. Body text uses Times-Roman. Full-publication print review remains open. |
+| G — Software quality | `PARTIAL` | `gardening build all`, publication validation, and 79 tests pass locally. No hosted check is reported for this increment. |
 | H — Pre-owned encyclopedia theme | `PARTIAL — release blocked` | The automated gate requires distributed editorial notes in three embedded handwriting fonts and at least three ink colors. Representative pages were inspected, but a full human print-size review of the theme and legibility remains mandatory. |
 
 ## Latest build and visual scan
 
-The regenerated products are `Errington_Gardening_Encyclopedia.pdf` (226 pages),
+The five regenerated components are `Errington_Gardening_Encyclopedia.pdf` (226 pages),
 `Errington_Monthly_Gardening_Guide.pdf` (25 pages),
 `Errington_Illustrated_Plant_Directory.pdf` (25 pages),
 `Errington_Botanical_Illustration_Collection.pdf` (138 pages), and
-`Errington_Educational_Figure_Collection.pdf` (37 pages). The encyclopedia contains only its
-cover image; the other PDFs contain no images. All 137 plant plates and 36 educational
+`Errington_Educational_Figure_Collection.pdf` (37 pages). The reader-facing
+`Errington_Complete_Gardening_Handbook.pdf` is one 452-page edition with a linked master
+contents page; it preserves all five components and their existing section pages. The
+encyclopedia contains only its cover image; the other component PDFs contain no images. All
+137 plant plates and 36 educational
 figure images remain unapproved concepts and are withheld. The encyclopedia now includes
 plant-by-plant calendar cross-references, available claim research, and text descriptions
 of the educational figure concepts; none is represented as verified advice or reviewed
@@ -44,8 +50,9 @@ troubleshooting; these do not complete plant-specific or local verification. The
 and educational review registers retain the detailed descriptions
 and identify where artwork is pending. The monthly
 guide uses wrapping table cells and separates months; extracted-text checks confirm long
-calendar entries and the source-marked pea sowing action remain intact. The current rebuilt
-PDFs have not received a full visual scan; publication review remains open. Earlier page
+calendar entries and the source-marked pea sowing action remain intact. The complete-edition
+contents page was visually inspected, but the current rebuilt PDFs have not received a full
+visual scan; publication review remains open. Earlier page
 renders and contact sheets are historical artifacts and are not represented as a visual
 inspection of this 226-page build.
 

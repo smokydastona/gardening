@@ -1,0 +1,139 @@
+"""Assemble the five publication components into one navigable reader edition."""
+
+from __future__ import annotations
+
+from io import BytesIO
+from pathlib import Path
+
+from pypdf import PdfReader, PdfWriter
+from reportlab.lib import colors
+from reportlab.lib.pagesizes import letter
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.pdfgen import canvas
+
+
+BASE_DIR = Path(__file__).resolve().parents[3]
+READER_NOTE_FONT = "ReenieBeanie"
+
+COMPONENT_PDFS = (
+    ("Errington Gardening Encyclopedia", "Errington_Gardening_Encyclopedia.pdf"),
+    ("Monthly Gardening Guide", "Errington_Monthly_Gardening_Guide.pdf"),
+    ("Illustrated Plant Directory", "Errington_Illustrated_Plant_Directory.pdf"),
+    ("Botanical Illustration Collection", "Errington_Botanical_Illustration_Collection.pdf"),
+    ("Educational Figure Collection", "Errington_Educational_Figure_Collection.pdf"),
+)
+PRIMARY_DELIVERABLE_PDF = "Errington_Complete_Gardening_Handbook.pdf"
+READER_EDITION_TITLE = "Errington Complete Gardening Handbook"
+AUTHOR = "Errington Gardening Encyclopedia Editorial Project"
+
+
+def _build_contents_page(
+    section_rows: list[tuple[str, int, int]],
+) -> tuple[PdfReader, list[tuple[float, float, int]]]:
+    if READER_NOTE_FONT not in pdfmetrics.getRegisteredFontNames():
+        pdfmetrics.registerFont(
+            TTFont(READER_NOTE_FONT, str(BASE_DIR / "fonts" / "ReenieBeanie.ttf"))
+        )
+    buffer = BytesIO()
+    page_width, page_height = letter
+    pdf = canvas.Canvas(buffer, pagesize=letter, pageCompression=1)
+    pdf.setTitle(READER_EDITION_TITLE)
+    pdf.setAuthor(AUTHOR)
+    pdf.setSubject("Complete reader edition assembled from five validated publication components")
+
+    pdf.setFillColor(colors.HexColor("#f4efe2"))
+    pdf.rect(0, 0, page_width, page_height, stroke=0, fill=1)
+    pdf.setStrokeColor(colors.HexColor("#a58a65"))
+    pdf.setLineWidth(1.2)
+    pdf.rect(36, 36, page_width - 72, page_height - 72, stroke=1, fill=0)
+    pdf.setLineWidth(0.35)
+    pdf.rect(42, 42, page_width - 84, page_height - 84, stroke=1, fill=0)
+
+    pdf.setFillColor(colors.HexColor("#344b36"))
+    pdf.setFont("Times-Bold", 24)
+    pdf.drawString(54, page_height - 72, READER_EDITION_TITLE)
+    pdf.setFillColor(colors.HexColor("#333333"))
+    pdf.setFont("Times-Roman", 12)
+    pdf.drawString(54, page_height - 98, "A single, navigable edition of all five publication volumes")
+
+    pdf.setFont("Times-Bold", 16)
+    pdf.drawString(54, page_height - 150, "Contents")
+    pdf.setStrokeColor(colors.HexColor("#9c9c92"))
+    pdf.line(54, page_height - 158, page_width - 54, page_height - 158)
+
+    links: list[tuple[float, float, int]] = []
+    y = page_height - 194
+    for title, start_page, end_page in section_rows:
+        pdf.setFillColor(colors.HexColor("#222222"))
+        pdf.setFont("Times-Roman", 12)
+        pdf.drawString(60, y, title)
+        page_label = str(start_page) if start_page == end_page else f"{start_page}–{end_page}"
+        pdf.drawRightString(page_width - 60, y, page_label)
+        links.append((48, y - 5, start_page - 1))
+        y -= 30
+
+    pdf.setFillColor(colors.HexColor("#31557b"))
+    pdf.setFont(READER_NOTE_FONT, 14)
+    pdf.drawString(54, 91, "Note: Use the bookmarks to jump between volumes.")
+    pdf.setFillColor(colors.HexColor("#555555"))
+    pdf.setFont("Times-Italic", 8)
+    pdf.drawString(54, 76, "Handwritten-style additions are editorial design, not historical annotations or evidence.")
+    pdf.save()
+    buffer.seek(0)
+    return PdfReader(buffer, strict=True), links
+
+
+def build_combined_pdf(base_dir: Path) -> Path:
+    components: list[tuple[str, Path, int]] = []
+    for title, filename in COMPONENT_PDFS:
+        path = base_dir / filename
+        if not path.is_file():
+            raise FileNotFoundError(f"Required publication component is missing: {filename}")
+        reader = PdfReader(str(path), strict=True)
+        if not reader.pages:
+            raise ValueError(f"Publication component has no pages: {filename}")
+        components.append((title, path, len(reader.pages)))
+
+    page_cursor = 2
+    contents_rows = []
+    for title, _, page_count in components:
+        contents_rows.append((title, page_cursor, page_cursor + page_count - 1))
+        page_cursor += page_count
+
+    contents_reader, link_rows = _build_contents_page(contents_rows)
+    writer = PdfWriter()
+    writer.append(contents_reader, import_outline=False)
+    for title, path, _ in components:
+        writer.append(path, outline_item=title, import_outline=True)
+
+    for x1, y1, page_index in link_rows:
+        y2 = y1 + 20
+        writer.add_annotation(
+            0,
+            {
+                "/Type": "/Annot",
+                "/Subtype": "/Link",
+                "/Rect": [x1, y1, 565, y2],
+                "/Border": [0, 0, 0],
+                "/A": {
+                    "/S": "/GoTo",
+                    "/D": [
+                        writer.pages[page_index].indirect_reference,
+                        "/Fit",
+                    ],
+                },
+            },
+        )
+
+    writer.add_metadata(
+        {
+            "/Title": READER_EDITION_TITLE,
+            "/Author": AUTHOR,
+            "/Subject": "Complete edition combining five validated publication components",
+        }
+    )
+    output = base_dir / PRIMARY_DELIVERABLE_PDF
+    with output.open("wb") as handle:
+        writer.write(handle)
+    return output

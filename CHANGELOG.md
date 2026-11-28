@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added one complete reader-facing PDF combining the five validated publication volumes,
+  with a linked master contents page and section bookmarks; component PDFs remain build
+  and QA inputs.
 - Added a deterministic verification audit with separate taxonomy, cultivation, timing,
   safety, illustration, source, publication, accessibility, and visual-review dimensions.
   The audit preserves conflicts and reports missing evidence without promoting populated

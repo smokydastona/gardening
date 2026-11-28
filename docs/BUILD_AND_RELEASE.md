@@ -12,8 +12,10 @@ python3.12 -m venv .venv
 ```
 
 `build_all.py` validates source counts, rebuilds calendar and registry outputs, regenerates the
-three PDFs, and validates all release PDFs. It fails on source, build, or publication validation
-errors.
+five component PDFs, assembles `Errington_Complete_Gardening_Handbook.pdf` with one master
+contents page and section bookmarks, and validates all six generated PDFs. The complete reader
+edition is the sole all-in-one publication deliverable; component PDFs remain build and QA
+inputs. The build fails on source, build, or publication validation errors.
 
 `generate_release_status.py` validates source checksums and the authoritative registry,
 reconciles all historical master-plan entries against the retained registry, checks asset
@@ -21,11 +23,16 @@ hashes and approval states, and reports the current PDF files and page counts. I
 `reports/CURRENT_RELEASE_STATUS.md` and `reports/PLANT_SCOPE_RECONCILIATION.csv`. It does
 not run tests or CI and does not infer scientific verification or human approval.
 
-## Generated deliverables
+## Reader-facing deliverable
 
-- `Errington_Gardening_Encyclopedia.pdf`
-- `Errington_Monthly_Gardening_Guide.pdf`
-- `Errington_Illustrated_Plant_Directory.pdf`
+- `Errington_Complete_Gardening_Handbook.pdf` combines all five validated components, preserves
+  their pages and internal navigation, and adds a linked master contents page and PDF bookmarks.
+
+The five source PDFs remain generated and structurally validated as component build outputs:
+`Errington_Gardening_Encyclopedia.pdf`, `Errington_Monthly_Gardening_Guide.pdf`,
+`Errington_Illustrated_Plant_Directory.pdf`,
+`Errington_Botanical_Illustration_Collection.pdf`, and
+`Errington_Educational_Figure_Collection.pdf`.
 
 Generated Markdown, CSV, reports, and PDFs are outputs. Source PDFs and chart images, the
 plant registry, the calendar transcription, botanical evidence, claims, and release records

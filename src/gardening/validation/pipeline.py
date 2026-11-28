@@ -11,6 +11,11 @@ from pathlib import Path
 from pypdf import PdfReader
 
 from gardening.config import find_repository_root
+from gardening.publishing.combined_pdf import (
+    COMPONENT_PDFS,
+    PRIMARY_DELIVERABLE_PDF,
+    READER_EDITION_TITLE,
+)
 
 
 EXPECTED_COUNTS = {
@@ -53,12 +58,8 @@ HASHED_SOURCE_FILES = (
     "claims/CLAIM_SOURCES.csv",
 )
 
-RELEASE_PDFS = (
-    "Errington_Gardening_Encyclopedia.pdf",
-    "Errington_Monthly_Gardening_Guide.pdf",
-    "Errington_Illustrated_Plant_Directory.pdf",
-    "Errington_Botanical_Illustration_Collection.pdf",
-    "Errington_Educational_Figure_Collection.pdf",
+RELEASE_PDFS = tuple(filename for _, filename in COMPONENT_PDFS) + (
+    PRIMARY_DELIVERABLE_PDF,
 )
 HANDWRITING_FONTS = frozenset(
     ("IndieFlower-Regular", "ArchitectsDaughter-Regular", "ReenieBeanie")
@@ -394,6 +395,9 @@ def validate_publication_set(base_dir: Path) -> dict[str, dict[str, int | str]]:
         reader = PdfReader(str(path), strict=True)
         if not reader.pages:
             raise ValueError(f"Publication PDF has no pages: {filename}")
+        if filename == PRIMARY_DELIVERABLE_PDF:
+            results[filename] = validate_complete_reader_pdf(base_dir, reader)
+            continue
         if any(not (page.extract_text() or "").strip() for page in reader.pages[1:]):
             raise ValueError(f"Publication PDF contains an empty page: {filename}")
         metadata = reader.metadata or {}
@@ -406,6 +410,81 @@ def validate_publication_set(base_dir: Path) -> dict[str, dict[str, int | str]]:
             "metadata_author": author,
         }
     return results
+
+
+def validate_complete_reader_pdf(
+    base_dir: Path, reader: PdfReader
+) -> dict[str, int | str]:
+    metadata = reader.metadata or {}
+    if metadata.get("/Title") != READER_EDITION_TITLE:
+        raise ValueError("Complete reader PDF title metadata is missing or incorrect.")
+    author = str(metadata.get("/Author", ""))
+    if not author or "copilot" in author.casefold():
+        raise ValueError("Complete reader PDF has invalid author metadata.")
+
+    component_pages = []
+    for title, filename in COMPONENT_PDFS:
+        component_path = base_dir / filename
+        if not component_path.is_file():
+            raise ValueError(f"Missing component needed to validate reader PDF: {filename}")
+        component_pages.append((title, len(PdfReader(str(component_path), strict=True).pages)))
+    expected_pages = 1 + sum(page_count for _, page_count in component_pages)
+    if len(reader.pages) != expected_pages:
+        raise ValueError(
+            "Complete reader PDF page count does not preserve all five components: "
+            f"expected {expected_pages}, found {len(reader.pages)}."
+        )
+
+    cover_text = reader.pages[0].extract_text() or ""
+    if "Contents" not in cover_text:
+        raise ValueError("Complete reader PDF is missing its master contents page.")
+
+    destinations: dict[str, int] = {}
+
+    def collect_outline(items: list) -> None:
+        for item in items:
+            if isinstance(item, list):
+                collect_outline(item)
+                continue
+            destinations[str(item.title)] = reader.get_destination_page_number(item)
+
+    collect_outline(reader.outline)
+    page_number = 1
+    for title, page_count in component_pages:
+        destination = destinations.get(title)
+        if destination != page_number:
+            raise ValueError(
+                f"Complete reader PDF bookmark for {title!r} has an invalid destination."
+            )
+        if title not in cover_text:
+            raise ValueError(f"Complete reader PDF contents page is missing {title!r}.")
+        page_number += page_count
+
+    annotations = [
+        annotation.get_object()
+        for annotation in reader.pages[0].get("/Annots", [])
+        if annotation.get_object().get("/Subtype") == "/Link"
+    ]
+    if len(annotations) != len(COMPONENT_PDFS):
+        raise ValueError("Complete reader PDF contents must link to all five components.")
+    linked_pages = set()
+    for annotation in annotations:
+        action = annotation.get("/A")
+        destination = action.get("/D") if action and action.get("/S") == "/GoTo" else None
+        if destination and len(destination):
+            linked_pages.add(reader.get_page_number(destination[0]))
+    expected_targets = {
+        1 + sum(count for _, count in component_pages[:index])
+        for index in range(len(COMPONENT_PDFS))
+    }
+    if linked_pages != expected_targets:
+        raise ValueError("Complete reader PDF contents links do not target all five sections.")
+
+    return {
+        "pdf_pages": len(reader.pages),
+        "pdf_bytes": (base_dir / PRIMARY_DELIVERABLE_PDF).stat().st_size,
+        "metadata_author": author,
+    }
 
 
 def main() -> None:

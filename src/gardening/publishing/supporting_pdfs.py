@@ -16,6 +16,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import Image, SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak
 
 from gardening.config import find_repository_root
+from gardening.publishing.combined_pdf import build_combined_pdf
 from gardening.publishing.encyclopedia_pdf import load_plant_illustrations
 
 
@@ -297,6 +298,7 @@ def main() -> None:
     print(build_directory_pdf(BASE_DIR).name)
     print(build_botanical_collection_pdf(BASE_DIR).name)
     print(build_figure_collection_pdf(BASE_DIR).name)
+    print(build_combined_pdf(BASE_DIR).name)
 
 
 if __name__ == "__main__":
