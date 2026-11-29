@@ -19,7 +19,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-test = ["pytest==9.0.3"]
+test = ["pytest==9.2.0"]
 
 [project.scripts]
 gardening = "gardening.cli:main"
