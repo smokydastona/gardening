@@ -1,0 +1,124 @@
+{
+  "generated_at_utc": "2026-11-29T06:20:51+00:00",
+  "note": "Retrieval records only; a successful fetch is not verification of content.",
+  "results": [
+    {
+      "url": "https://api.weather.gc.ca/collections?f=json",
+      "retrieved_at_utc": "2026-11-29T06:20:47+00:00",
+      "fetch_status": "OK",
+      "http_status": 200,
+      "final_url": "https://api.weather.gc.ca/collections?f=json",
+      "redirects": [],
+      "content_type": "application/json",
+      "bytes": 321670,
+      "sha256": "0cc5645f14fae4b87cfa2487b8855e3b887b889bdf05dea81dcab398cd302440",
+      "body_file": "001_0cc5645f14fa.body",
+      "error": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://climate.weather.gc.ca/climate_normals/results_1991_2020_e.html?searchType=stnName&txtStationName=comox&searchMethod=contains&txtCentralLatMin=0&txtCentralLatSec=0&txtCentralLongMin=0&txtCentralLongSec=0&stnID=&dispBack=0",
+      "retrieved_at_utc": "2026-11-29T06:20:47+00:00",
+      "fetch_status": "OK",
+      "http_status": 200,
+      "final_url": "https://climate.weather.gc.ca/climate_normals/index_e.html",
+      "redirects": [
+        {
+          "from": "https://climate.weather.gc.ca/climate_normals/results_1991_2020_e.html?searchType=stnName&txtStationName=comox&searchMethod=contains&txtCentralLatMin=0&txtCentralLatSec=0&txtCentralLongMin=0&txtCentralLongSec=0&stnID=&dispBack=0",
+          "status": 302,
+          "to": "https://climate.weather.gc.ca/climate_normals/index_e.html"
+        }
+      ],
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 106578,
+      "sha256": "08780aae9806876354f8986017ff67c2286a9ba335840d1e06fad73811b74cff",
+      "body_file": "002_08780aae9806.body",
+      "error": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Buddleja%20davidii",
+      "retrieved_at_utc": "2026-11-29T06:20:47+00:00",
+      "fetch_status": "OK",
+      "http_status": 200,
+      "final_url": "https://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Buddleja%20davidii",
+      "redirects": [],
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 48278,
+      "sha256": "3caff1eaae02728f3c8de886a915c9c7d29520ec4cd8f98bb4db422ad527bf23",
+      "body_file": "003_3caff1eaae02.body",
+      "error": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Camassia%20quamash",
+      "retrieved_at_utc": "2026-11-29T06:20:48+00:00",
+      "fetch_status": "OK",
+      "http_status": 200,
+      "final_url": "https://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Camassia%20quamash",
+      "redirects": [],
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 52630,
+      "sha256": "13abadafd5456243a235d8d18df70bf732fb4adf92b824194082d0e2b7109d8f",
+      "body_file": "004_13abadafd545.body",
+      "error": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://bcinvasives.ca/invasives/butterfly-bush/",
+      "retrieved_at_utc": "2026-11-29T06:20:48+00:00",
+      "fetch_status": "OK",
+      "http_status": 200,
+      "final_url": "https://bcinvasives.ca/invasives/butterfly-bush/",
+      "redirects": [],
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 461714,
+      "sha256": "64cf8652027bf6f4b42a1d9767003fbc0c6e1d3b3fd6207c723124331cea29cb",
+      "body_file": "005_64cf8652027b.body",
+      "error": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://www.inaturalist.org/taxa/53371-Buddleja-davidii",
+      "retrieved_at_utc": "2026-11-29T06:20:50+00:00",
+      "fetch_status": "HTTP_ERROR",
+      "http_status": 403,
+      "final_url": "https://www.inaturalist.org/taxa/53371-Buddleja-davidii",
+      "redirects": [],
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 5650,
+      "sha256": "de298dbc3cfdce9220021b7d5d30dfbb6a54e49d37c18de22674c90455e8c2ec",
+      "body_file": "006_de298dbc3cfd.body",
+      "error": "HTTP 403: Forbidden",
+      "attempts": 1
+    },
+    {
+      "url": "https://api.gbif.org/v1/species/2769084/vernacularNames?limit=50",
+      "retrieved_at_utc": "2026-11-29T06:20:50+00:00",
+      "fetch_status": "OK",
+      "http_status": 200,
+      "final_url": "https://api.gbif.org/v1/species/2769084/vernacularNames?limit=50",
+      "redirects": [],
+      "content_type": "application/json",
+      "bytes": 5435,
+      "sha256": "0acde79bcf273b4ce9e8c48d3584aff196877a6923aae437a0d4ab484dde6079",
+      "body_file": "007_0acde79bcf27.body",
+      "error": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://api.gbif.org/v1/species/3173338/distributions?limit=50",
+      "retrieved_at_utc": "2026-11-29T06:20:50+00:00",
+      "fetch_status": "OK",
+      "http_status": 200,
+      "final_url": "https://api.gbif.org/v1/species/3173338/distributions?limit=50",
+      "redirects": [],
+      "content_type": "application/json",
+      "bytes": 10960,
+      "sha256": "aa2634ee2ec8057af8d165505c314942f4ada0d9526f08491622950773a419a6",
+      "body_file": "008_aa2634ee2ec8.body",
+      "error": "",
+      "attempts": 1
+    }
+  ]
+}

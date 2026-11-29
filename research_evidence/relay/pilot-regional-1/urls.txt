@@ -1,0 +1,8 @@
+https://api.weather.gc.ca/collections?f=json
+https://climate.weather.gc.ca/climate_normals/results_1991_2020_e.html?searchType=stnName&txtStationName=comox&searchMethod=contains&txtCentralLatMin=0&txtCentralLatSec=0&txtCentralLongMin=0&txtCentralLongSec=0&stnID=&dispBack=0
+https://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Buddleja%20davidii
+https://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Camassia%20quamash
+https://bcinvasives.ca/invasives/butterfly-bush/
+https://www.inaturalist.org/taxa/53371-Buddleja-davidii
+https://api.gbif.org/v1/species/2769084/vernacularNames?limit=50
+https://api.gbif.org/v1/species/3173338/distributions?limit=50
