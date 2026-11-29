@@ -245,3 +245,16 @@ def test_annotation_is_deterministic_and_validates(tmp_path):
                 {"scientific_name": "s", "common_name": "c", "scale_bar": {"label": "1 cm", "fraction_of_width": 0.1}}):
         with pytest.raises(annotate.AnnotationError):
             annotate.annotate(master, bad, tmp_path / "bad.png")
+
+
+def test_exploratory_drafts_are_labelled_separate_and_not_approvable(repo, tmp_path):
+    row = {**ROW, "display_name": "Unverified Thing", "latin_name": "Nonexistus herba"}
+    client = FakeClient()
+    tally = manager.generate_exploratory(repo, [row], adapter(client), size="1536x2304", log=lambda _: None)
+    assert tally["generated"] == 1
+    sidecar = next((repo / manager.EXPLORATORY).rglob("*.json"))
+    meta = json.loads(sidecar.read_text())
+    assert meta["status"] == "exploratory-unverified-not-approvable" and "Nonexistus herba" in meta["prompt"]
+    assert not (repo / manager.PENDING).exists()
+    again = manager.generate_exploratory(repo, [row], adapter(client), size="1536x2304", log=lambda _: None)
+    assert again["skipped_existing"] == 1 and client.calls == 1

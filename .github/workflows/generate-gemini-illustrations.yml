@@ -20,6 +20,10 @@ on:
         description: Candidates per plant
         type: string
         default: '1'
+      exploratory:
+        description: Unverified drafts without evidence (separate folder, never approvable)
+        type: boolean
+        default: false
       dry_run:
         description: List eligibility only; make no provider calls
         type: boolean
@@ -54,18 +58,21 @@ jobs:
           PLANT_IDS: ${{ inputs.plant_ids }}
           COUNT: ${{ inputs.count }}
           DRY_RUN: ${{ inputs.dry_run }}
+          EXPLORATORY: ${{ inputs.exploratory }}
         run: |
           args=(--provider "$PROVIDER" --count "$COUNT")
           [ -n "$MODEL" ] && args+=(--model "$MODEL")
           for id in $PLANT_IDS; do args+=(--plant "$id"); done
           [ "$DRY_RUN" = "true" ] && args+=(--dry-run)
+          [ "$EXPLORATORY" = "true" ] && args+=(--exploratory)
           gardening illustrations batch "${args[@]}"
       - name: Commit pending candidates
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -d plant_illustrations/pending_review ]; then
-            git add plant_illustrations/pending_review plant_illustrations/reports
+          mkdir -p plant_illustrations/pending_review plant_illustrations/exploratory plant_illustrations/reports
+          if true; then
+            git add plant_illustrations/pending_review plant_illustrations/exploratory plant_illustrations/reports
           fi
           if git diff --cached --quiet; then
             echo "No Gemini candidates or report changes to commit"

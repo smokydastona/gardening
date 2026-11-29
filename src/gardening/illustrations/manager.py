@@ -24,6 +24,7 @@ from gardening.illustrations.publication_gate import keyify, publication_problem
 from gardening.illustrations.quality import dhash, inspect_image
 
 PENDING = "plant_illustrations/pending_review"
+EXPLORATORY = "plant_illustrations/exploratory"
 REJECTED = "plant_illustrations/rejected"
 APPROVED = "plant_illustrations/approved"
 JOURNAL = "plant_illustrations/reports/generation_journal.jsonl"
@@ -242,3 +243,69 @@ def reject_candidate(repo: Path, plant_key: str, candidate: str, reviewer: str, 
     _write_json(destination / meta_path.name, meta)
     meta_path.unlink()
     return destination / source.name
+
+
+def exploratory_prompt(row: dict[str, str]) -> dict:
+    """Identity-only prompt for unverified exploratory drafts; no morphology is asserted."""
+    import hashlib
+
+    from gardening.illustrations.prompts import OUTPUT_RULES, STYLE
+
+    latin = row.get("latin_name", "").strip()
+    subject = f"{row['display_name']} ({latin})" if latin else row["display_name"]
+    text = (
+        f"Subject: {subject}. Draw one botanically typical specimen of exactly this plant as it "
+        "naturally grows, showing only features you are confident are characteristic of it; "
+        "when unsure, leave a feature out. Do not invent organs or mix species.\n\n"
+        + STYLE + "\n\n" + OUTPUT_RULES
+    )
+    return {
+        "prompt_version": "exploratory-1",
+        "prompt": text,
+        "prompt_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
+    }
+
+
+def generate_exploratory(
+    repo: Path, rows: list[dict[str, str]], adapter: Adapter, *, count: int = 1, size: str,
+    quality: str = "high", log: Callable[[str], None] = print,
+) -> dict[str, int]:
+    """Unverified drafts for visual exploration only: stored outside pending_review, never approvable."""
+    tally = {"generated": 0, "skipped_existing": 0, "failed": 0}
+    for row in rows:
+        key = keyify(row["display_name"])
+        spec = exploratory_prompt(row)
+        for index in range(1, count + 1):
+            name = candidate_name(adapter, spec["prompt_version"], index, size, quality)
+            target = repo / EXPLORATORY / key / f"{name}.png"
+            if target.exists():
+                tally["skipped_existing"] += 1
+                continue
+            try:
+                result = adapter.generate(GenerationRequest(spec["prompt"], [], size=size, quality=quality))
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(result.image)
+                with Image.open(target) as image:
+                    image.verify()
+            except (ProviderError, OSError) as error:
+                target.unlink(missing_ok=True)
+                tally["failed"] += 1
+                journal(repo, {"plant_id": row["plant_id"], "candidate": name, "event": "exploratory-failed", "error": str(error)})
+                log(f"FAILED {row['plant_id']} {name}: {error}")
+                continue
+            _write_json(target.with_suffix(".json"), {
+                "schema_version": 1,
+                "status": "exploratory-unverified-not-approvable",
+                "warning": "Generated without verified botanical evidence or reference photographs; not usable as botanical evidence and cannot be approved.",
+                "plant_id": row["plant_id"], "display_name": row["display_name"], "latin_name": row.get("latin_name", ""),
+                "file": target.name, "backend": result.provider, "model": result.model,
+                "provider_parameters": result.parameters, "usage": result.usage,
+                "requested_size": size, "requested_quality": quality, "generated_at_utc": _now(),
+                "prompt_version": spec["prompt_version"], "prompt": spec["prompt"], "prompt_sha256": spec["prompt_sha256"],
+                "image_sha256": sha256_file(target),
+                "automated_inspection": inspect_image(target),
+            })
+            tally["generated"] += 1
+            journal(repo, {"plant_id": row["plant_id"], "candidate": name, "event": "exploratory-generated"})
+            log(f"GENERATED {row['plant_id']} {name} (EXPLORATORY, unverified)")
+    return tally

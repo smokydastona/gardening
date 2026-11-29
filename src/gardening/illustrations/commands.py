@@ -79,6 +79,10 @@ def _batch(args: argparse.Namespace) -> int:
                 print(f"{row['plant_id']}\t{status}\t{'; '.join(notes[:2])}")
             print(f"Dry run: {adapter.provider}/{model} size={size} quality={args.quality}; no provider calls made.")
             return 0
+        if args.exploratory:
+            tally = manager.generate_exploratory(args.repo, rows, adapter, count=args.count, size=size, quality=args.quality)
+            print(f"Exploratory batch finished: {tally}. Drafts are unverified and cannot be approved.")
+            return 0 if not tally["failed"] else 1
         tally = manager.generate_candidates(
             args.repo, rows, adapter, count=args.count, size=size, quality=args.quality,
             style_reference=args.style_reference, force=args.force,
@@ -138,6 +142,7 @@ def register(commands: argparse._SubParsersAction) -> None:
     batch.add_argument("--style-reference", type=Path)
     batch.add_argument("--force", action="store_true", help="Also generate where approved art exists (never overwrites it)")
     batch.add_argument("--dry-run", action="store_true")
+    batch.add_argument("--exploratory", action="store_true", help="Evidence-free unverified drafts in plant_illustrations/exploratory (never approvable)")
     batch.set_defaults(handler=_batch)
 
     inspect = commands.add_parser("inspect", help="Mechanical screening of one image")
