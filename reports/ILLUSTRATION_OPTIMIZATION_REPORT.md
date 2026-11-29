@@ -48,3 +48,6 @@ audit-illustration-candidates, audit-illustration-library; ComfyUI and Gemini wo
 * OCR/blockiness/noise are heuristics with false positives and negatives; none measures botanical accuracy.
 * Workflow YAML is parse/lint-tested only, never executed on GitHub.
 * Commons adapter is tested against mocked responses only.
+* Executed once on GitHub (success): historical acquisition, metadata fetch, catalogue, evidence audit. Link check examined 0 URLs (no sourced dossiers).
+* Validate Botanical Evidence push runs are `action_required` (approval gate); unresolved.
+* Reference conditioning is still a 2-reference latent blend; IP-Adapter/ControlNet not implemented.

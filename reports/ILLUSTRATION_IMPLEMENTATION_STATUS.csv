@@ -19,3 +19,9 @@ Review checklist (identity/overall),implemented,tested,
 Documentation (6 docs),updated,reviewed,commands listed were run in this environment except network ones
 Live generation,blocked,none,no GPU/checkpoint/network/keys
 Plant approval,blocked,none,no plant has verified evidence
+Historical reference acquisition,implemented,ran on GitHub,16 unverified BL candidates; none promoted
+Reference catalogue/search/export,implemented,tested + ran on GitHub,16 entries all UNVERIFIED
+Evidence audit workflow + JSON + link check,implemented,tested + ran on GitHub,0 URLs checked; 0 eligible
+Validate Botanical Evidence push run,blocked,none,action_required approval gate; owner action
+SDXL checkpoint record,partial,metadata fetched,licence flags false pending owner
+IP-Adapter/ControlNet,not started,none,

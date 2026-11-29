@@ -94,3 +94,4 @@ gardening illustrations verify-artifact DIR                      # publish-job g
 * Current status: all 137 plants fail the evidence gate (human verification missing), so no
   candidate can be generated; the historical style-reference library is empty pending
   rights-verified acquisition. No live generation, GPU run or network acquisition has been tested.
+* Reference commands: `references catalogue | search | export`, `references acquire-historical | promote-historical | verify-historical`; `validate-evidence --check-links` also writes `reports/BOTANICAL_EVIDENCE_VALIDATION.json` and the source-link report (0 URLs checked today because no dossier has sources).

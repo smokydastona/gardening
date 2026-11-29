@@ -56,3 +56,15 @@ All actions are pinned to commit SHAs. `workflow_file` inputs are restricted to
 `comfyui/workflows/*.json`. Tests parse every workflow YAML (`tests/unit/test_illustration_optimization.py`).
 Required repository setup not testable here: the `illustration-gpu` environment with reviewers,
 the `illustration-gpu-trusted` runner group, and an https `COMFYUI_SERVER` variable.
+
+## Added workflows (all run successfully once on `main`)
+* `acquire-historical-references.yml` – BL engravings to unverified candidates (commits via `verify-historical` guard).
+* `historical-reference-catalogue.yml` – read-only catalogue + ZIP artifact.
+* `botanical-evidence-audit.yml` – manual + weekly evidence/link audit, uploads reports.
+* `fetch-model-metadata.yml` – read-only Hugging Face checkpoint metadata.
+
+## Known `action_required` on Validate Botanical Evidence
+Push-triggered runs of `validate-botanical-evidence.yml` finish `action_required` with zero jobs. This
+is GitHub's run-approval gate (Settings → Actions → General → fork/approval policy), not a code
+failure; it was not bypassed. A repository admin must approve the run or adjust the policy.
+Workflow-dispatch runs of the other workflows are unaffected.
