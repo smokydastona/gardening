@@ -70,13 +70,15 @@ def test_three_publication_pdf_set(tmp_path: Path) -> None:
     monthly = build_monthly_pdf(tmp_path)
     directory = build_directory_pdf(tmp_path)
     monthly_reader = PdfReader(str(monthly))
-    monthly_text = "\n".join(page.extract_text() or "" for page in monthly_reader.pages)
+    monthly_text = " ".join(
+        " ".join((page.extract_text() or "").split()) for page in monthly_reader.pages
+    )
     assert "Wk 3–4 (cold-tolerant)" in monthly_text
     assert "Direct sowing" in monthly_text
     reader = PdfReader(str(directory))
     assert reader.pages
     assert reader.metadata["/Title"] == "Errington Plant Directory — Verified Illustrations Pending"
-    assert "Unapproved concept art is withheld" in reader.pages[0].extract_text()
+    assert "Unapproved concept art is withheld" in " ".join(reader.pages[0].extract_text().split())
     assert sum(len(page.images) for page in reader.pages) == 0
 
 
@@ -148,3 +150,34 @@ def test_generated_collection_pdfs_exist(tmp_path: Path) -> None:
     assert len(PdfReader(str(figures)).pages) == 37
     assert sum(len(page.images) for page in PdfReader(str(botanical)).pages) == 0
     assert sum(len(page.images) for page in PdfReader(str(figures)).pages) == 0
+
+
+def test_volumes_share_one_portrait_page_and_calendar_is_complete(tmp_path: Path) -> None:
+    import csv
+
+    from gardening.publishing import design
+    from gardening.publishing.supporting_pdfs import (
+        build_botanical_collection_pdf,
+        build_figure_collection_pdf,
+        build_monthly_pdf,
+    )
+
+    for name in ("errington_calendar_entries.csv", "calendar_actions.csv", "plant_registry.csv"):
+        shutil.copy(name, tmp_path)
+    (tmp_path / "plant_illustrations").mkdir()
+    shutil.copy("plant_illustrations/illustration_manifest.csv", tmp_path / "plant_illustrations")
+    (tmp_path / "educational_figures").mkdir()
+    shutil.copy("educational_figures/figure_manifest.csv", tmp_path / "educational_figures")
+    for build in (build_monthly_pdf, build_botanical_collection_pdf, build_figure_collection_pdf):
+        reader = PdfReader(str(build(tmp_path)))
+        for page in reader.pages:
+            assert (float(page.mediabox.width), float(page.mediabox.height)) == pytest.approx(design.BOOK_PAGE_SIZE, abs=0.5)
+        assert reader.outline
+    text = " ".join(" ".join((p.extract_text() or "").split()) for p in PdfReader(str(tmp_path / "Errington_Monthly_Gardening_Guide.pdf")).pages)
+    rows = list(csv.DictReader(open("errington_calendar_entries.csv", encoding="utf-8")))
+    assert len(rows) == 359
+    snowdrops = [r for r in rows if r["plant_text"].lower().startswith("snowdrop")]
+    assert {r["section"] for r in snowdrops} >= {"HARDY PERENNIALS", "BULBS & CORMS"}
+    assert "Hardy Perennials" in text and "Bulbs & Corms" in text
+    assert "Late Feb if ground" in text
+    assert "[Bloom]" in text and "Source pictograms" in text

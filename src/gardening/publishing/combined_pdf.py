@@ -7,7 +7,7 @@ from pathlib import Path
 
 from pypdf import PdfReader, PdfWriter
 from reportlab.lib import colors
-from reportlab.lib.pagesizes import letter
+from gardening.publishing.design import BOOK_PAGE_SIZE
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
@@ -36,8 +36,8 @@ def _build_contents_page(
             TTFont(READER_NOTE_FONT, str(BASE_DIR / "fonts" / "ReenieBeanie.ttf"))
         )
     buffer = BytesIO()
-    page_width, page_height = letter
-    pdf = canvas.Canvas(buffer, pagesize=letter, pageCompression=1)
+    page_width, page_height = BOOK_PAGE_SIZE
+    pdf = canvas.Canvas(buffer, pagesize=BOOK_PAGE_SIZE, pageCompression=1)
     pdf.setTitle(READER_EDITION_TITLE)
     pdf.setAuthor(AUTHOR)
     pdf.setSubject("Complete reader edition assembled from five validated publication components")
@@ -46,39 +46,40 @@ def _build_contents_page(
     pdf.rect(0, 0, page_width, page_height, stroke=0, fill=1)
     pdf.setStrokeColor(colors.HexColor("#a58a65"))
     pdf.setLineWidth(1.2)
-    pdf.rect(36, 36, page_width - 72, page_height - 72, stroke=1, fill=0)
+    pdf.rect(24, 24, page_width - 48, page_height - 48, stroke=1, fill=0)
     pdf.setLineWidth(0.35)
-    pdf.rect(42, 42, page_width - 84, page_height - 84, stroke=1, fill=0)
+    pdf.rect(29, 29, page_width - 58, page_height - 58, stroke=1, fill=0)
 
     pdf.setFillColor(colors.HexColor("#344b36"))
-    pdf.setFont("Times-Bold", 24)
-    pdf.drawString(54, page_height - 72, READER_EDITION_TITLE)
+    pdf.setFont("Times-Bold", 19)
+    pdf.drawString(45, page_height - 72, READER_EDITION_TITLE)
     pdf.setFillColor(colors.HexColor("#333333"))
-    pdf.setFont("Times-Roman", 12)
-    pdf.drawString(54, page_height - 98, "A single, navigable edition of all five publication volumes")
+    pdf.setFont("Times-Roman", 10.5)
+    pdf.drawString(45, page_height - 98, "A single, navigable edition of all five publication volumes")
 
     pdf.setFont("Times-Bold", 16)
-    pdf.drawString(54, page_height - 150, "Contents")
+    pdf.drawString(45, page_height - 150, "Contents")
     pdf.setStrokeColor(colors.HexColor("#9c9c92"))
-    pdf.line(54, page_height - 158, page_width - 54, page_height - 158)
+    pdf.line(45, page_height - 158, page_width - 45, page_height - 158)
 
     links: list[tuple[float, float, int]] = []
     y = page_height - 194
     for title, start_page, end_page in section_rows:
         pdf.setFillColor(colors.HexColor("#222222"))
         pdf.setFont("Times-Roman", 12)
-        pdf.drawString(60, y, title)
+        pdf.drawString(50, y, title)
         page_label = str(start_page) if start_page == end_page else f"{start_page}–{end_page}"
-        pdf.drawRightString(page_width - 60, y, page_label)
-        links.append((48, y - 5, start_page - 1))
+        pdf.drawRightString(page_width - 50, y, page_label)
+        links.append((40, y - 5, start_page - 1))
         y -= 30
 
     pdf.setFillColor(colors.HexColor("#31557b"))
     pdf.setFont(READER_NOTE_FONT, 14)
-    pdf.drawString(54, 91, "Note: Use the bookmarks to jump between volumes.")
+    pdf.drawString(45, 91, "Note: Use the bookmarks to jump between volumes.")
     pdf.setFillColor(colors.HexColor("#555555"))
-    pdf.setFont("Times-Italic", 8)
-    pdf.drawString(54, 76, "Handwritten-style additions are editorial design, not historical annotations or evidence.")
+    pdf.setFont("Times-Italic", 9)
+    pdf.drawString(45, 70, "Handwritten-style additions are editorial design,")
+    pdf.drawString(45, 59, "not historical annotations or evidence.")
     pdf.save()
     buffer.seek(0)
     return PdfReader(buffer, strict=True), links
@@ -114,7 +115,7 @@ def build_combined_pdf(base_dir: Path) -> Path:
             {
                 "/Type": "/Annot",
                 "/Subtype": "/Link",
-                "/Rect": [x1, y1, 565, y2],
+                "/Rect": [x1, y1, BOOK_PAGE_SIZE[0] - 40, y2],
                 "/Border": [0, 0, 0],
                 "/A": {
                     "/S": "/GoTo",
