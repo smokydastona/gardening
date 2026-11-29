@@ -1,0 +1,7 @@
+https://api.weather.gc.ca/collections/climate-daily/items?f=json&limit=2000&sortby=LOCAL_DATE&CLIMATE_IDENTIFIER=1024638&datetime=1991-01-01/1995-12-31
+https://api.weather.gc.ca/collections/climate-daily/items?f=json&limit=2000&sortby=LOCAL_DATE&CLIMATE_IDENTIFIER=1024638&datetime=1996-01-01/2000-12-31
+https://api.weather.gc.ca/collections/climate-daily/items?f=json&limit=2000&sortby=LOCAL_DATE&CLIMATE_IDENTIFIER=1024638&datetime=2001-01-01/2005-12-31
+https://api.weather.gc.ca/collections/climate-daily/items?f=json&limit=2000&sortby=LOCAL_DATE&CLIMATE_IDENTIFIER=1024638&datetime=2006-01-01/2010-12-31
+https://api.weather.gc.ca/collections/climate-daily/items?f=json&limit=2000&sortby=LOCAL_DATE&CLIMATE_IDENTIFIER=1024638&datetime=2011-01-01/2015-12-31
+https://api.weather.gc.ca/collections/climate-daily/items?f=json&limit=2000&sortby=LOCAL_DATE&CLIMATE_IDENTIFIER=1024638&datetime=2016-01-01/2020-12-31
+https://api.weather.gc.ca/collections/climate-daily/items?f=json&limit=2000&sortby=LOCAL_DATE&CLIMATE_IDENTIFIER=1024638&datetime=2021-01-01/2026-12-31
