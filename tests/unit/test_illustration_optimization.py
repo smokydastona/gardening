@@ -946,3 +946,128 @@ def test_historical_review_decisions_need_named_human_and_full_provenance():
     assert hr.validate_manifest([{**base, "review_date": ""}])
     assert hr.validate_manifest([{**base, "licence": "UNKNOWN"}])
     assert hr.validate_manifest([{**base, "licence_decision": "UNRESOLVED"}])
+
+
+def _gpu_manifest(tmp_path, cleared=True):
+    entry = {"kind": "checkpoint", "version": "v", "sha256": hashlib.sha256(b"weights").hexdigest(),
+             "weights_licence": "L", "weights_licence_url": "https://e.org/l", "source_url": "https://e.org/w.safetensors",
+             "size_bytes": 7, "weights_licence_verified": cleared, "ai_illustration_use_permitted": cleared}
+    if cleared:
+        entry.update(licence_reviewed_by="Jo Owner", licence_reviewed_on="2026-02-02")
+    path = tmp_path / "manifest.json"
+    path.write_text(json.dumps({"schema_version": 1, "models": {"sd_xl_base_1.0.safetensors": entry}, "workflows": {}, "allowed_node_classes": []}))
+    return path
+
+
+def _fake_factory(checkpoint):
+    def generate(prompt, negative, init, strength, steps, guidance, seed, width, height):
+        return Image.new("RGB", (width, height), (seed % 255, 120, 90))
+    return generate, {"torch": "fixture"}
+
+
+def _gpu_run(tmp_path, repo, request, **kwargs):
+    from gardening.illustrations import gpu_jobs, gpu_runner
+    (tmp_path / "w.bin").write_bytes(b"weights")
+    out = repo / gpu_jobs.RESULTS_DIR / request["job_id"]
+    request_file = repo / gpu_jobs.JOBS_DIR / request["job_id"] / "request.json"
+    code = gpu_runner.run(request_file, out, repo, tmp_path / "w.bin", backend="kaggle", log=lambda m: None,
+                          gpu_probe=kwargs.pop("gpu_probe", lambda: {"name": "Tesla T4", "vram_mb": 15360}),
+                          pipeline_factory=_fake_factory, **kwargs)
+    return code, out
+
+
+def test_gpu_prepare_refuses_without_evidence_or_cleared_model(tmp_path):
+    from gardening.illustrations import gpu_jobs
+    repo = _pilot_repo(tmp_path)
+    with pytest.raises(gpu_jobs.JobError, match="licence"):
+        gpu_jobs.prepare(repo, "plant-bleeding-heart", manifest=_gpu_manifest(tmp_path, cleared=False), write=False)
+    (tmp_path / "other").mkdir()
+    unverified = _pilot_repo(tmp_path / "other", taxon_verified=False)
+    with pytest.raises(gpu_jobs.JobError, match="taxon"):
+        gpu_jobs.prepare(unverified, "plant-bleeding-heart", manifest=_gpu_manifest(tmp_path), write=False)
+
+
+def test_gpu_job_round_trip_ingests_only_pending_candidates(tmp_path):
+    from gardening.illustrations import gpu_jobs
+    repo = _pilot_repo(tmp_path)
+    manifest = _gpu_manifest(tmp_path)
+    request = gpu_jobs.prepare(repo, "plant-bleeding-heart", count=2, size="256x384", manifest=manifest)
+    assert [i["seed"] for i in request["images"]] == [i["seed"] for i in gpu_jobs.prepare(repo, "plant-bleeding-heart", count=2, size="256x384", manifest=manifest, write=False)["images"]]
+    code, out = _gpu_run(tmp_path, repo, request)
+    assert code == 0 and json.loads((out / "result.json").read_text())["status"] == "completed"
+    assert gpu_jobs.validate_result(repo, out, manifest=manifest)[2] == []
+    stored = gpu_jobs.ingest(repo, out, manifest=manifest)
+    assert len(stored) == 2 and all("pending_review" in str(p) for p in stored)
+    sidecar = json.loads(stored[0].with_suffix(".json").read_text())
+    assert sidecar["status"] == "pending-human-review" and sidecar["backend"] == "gpu-kaggle"
+    assert not (repo / "plant_illustrations/approved").exists()
+    assert gpu_jobs.ingest(repo, out, manifest=manifest) == []
+
+
+def test_gpu_ingest_rejects_tampering_and_changed_evidence(tmp_path):
+    from gardening.illustrations import gpu_jobs
+    repo = _pilot_repo(tmp_path)
+    manifest = _gpu_manifest(tmp_path)
+    request = gpu_jobs.prepare(repo, "plant-bleeding-heart", size="256x384", manifest=manifest)
+    _, out = _gpu_run(tmp_path, repo, request)
+    image = next(out.glob("*.png"))
+    original = image.read_bytes()
+    Image.new("RGB", (256, 384), (1, 2, 3)).save(image)
+    assert any("hash mismatch" in p for p in gpu_jobs.validate_result(repo, out, manifest=manifest)[2])
+    image.write_bytes(original)
+    (out / "extra.sh").write_text("x")
+    assert any("not an allowed" in p for p in gpu_jobs.validate_result(repo, out, manifest=manifest)[2])
+    (out / "extra.sh").unlink()
+    path = repo / "botanical_evidence/BLEEDING_HEART.json"
+    data = json.loads(path.read_text())
+    data["diagnostic_traits"]["growth_habit"] = "FIXTURE changed"
+    path.write_text(json.dumps(data))
+    assert any("changed since" in p for p in gpu_jobs.validate_result(repo, out, manifest=manifest)[2])
+    with pytest.raises(gpu_jobs.JobError):
+        gpu_jobs.ingest(repo, out, manifest=manifest)
+    assert not (repo / "plant_illustrations/pending_review").exists()
+
+
+def test_gpu_runner_stops_cleanly_without_gpu_and_never_loads_wrong_checkpoint(tmp_path):
+    from gardening.illustrations import gpu_jobs, gpu_runner
+    repo = _pilot_repo(tmp_path)
+    request = gpu_jobs.prepare(repo, "plant-bleeding-heart", size="256x384", manifest=_gpu_manifest(tmp_path))
+    def no_gpu():
+        raise gpu_runner.GpuUnavailable("none")
+    code, out = _gpu_run(tmp_path, repo, request, gpu_probe=no_gpu)
+    assert code == gpu_runner.EXIT_NO_GPU and not out.exists()
+    code, _ = _gpu_run(tmp_path, repo, request, gpu_probe=lambda: {"name": "small", "vram_mb": 4096})
+    assert code == gpu_runner.EXIT_NO_GPU
+    (tmp_path / "w.bin").write_bytes(b"other")
+    request_file = repo / gpu_jobs.JOBS_DIR / request["job_id"] / "request.json"
+    code = gpu_runner.run(request_file, out, repo, tmp_path / "w.bin", gpu_probe=lambda: {"name": "T4", "vram_mb": 15360},
+                          pipeline_factory=lambda c: (_ for _ in ()).throw(AssertionError("must not load")), log=lambda m: None)
+    assert code == gpu_runner.EXIT_REFUSED
+
+
+def test_gpu_runner_resumes_after_time_budget(tmp_path):
+    from gardening.illustrations import gpu_jobs, gpu_runner
+    repo = _pilot_repo(tmp_path)
+    request = gpu_jobs.prepare(repo, "plant-bleeding-heart", count=3, size="256x384", manifest=_gpu_manifest(tmp_path))
+    ticks = iter([0, 0, 0, 1, 1, 2, 9999, 9999, 9999])
+    code, out = _gpu_run(tmp_path, repo, request, max_minutes=1, clock=lambda: next(ticks) * 60)
+    assert code == gpu_runner.EXIT_BUDGET and len(json.loads((out / "result.json").read_text())["images"]) == 1
+    code, _ = _gpu_run(tmp_path, repo, request)
+    assert code == 0 and len(json.loads((out / "result.json").read_text())["images"]) == 3
+
+
+def test_gpu_backend_detection_and_notebooks_share_one_interface():
+    from gardening.illustrations import gpu_notebooks, gpu_runner
+    assert gpu_runner.detect_backend({"KAGGLE_KERNEL_RUN_TYPE": "x"}, {}) == "kaggle"
+    assert gpu_runner.detect_backend({}, {"google.colab": object()}) == "colab"
+    assert gpu_runner.detect_backend({}, {}) == "local"
+    root = Path(__file__).resolve().parents[2]
+    sources = {}
+    for backend, rel in gpu_notebooks.NOTEBOOKS.items():
+        committed = json.loads((root / rel).read_text())
+        assert committed == gpu_notebooks.render(backend)
+        sources[backend] = "".join("".join(c["source"]) for c in committed["cells"])
+    for text in sources.values():
+        assert "gardening.illustrations.gpu_runner" in text and "gpu\", \"prepare" in text
+        assert "pip install" not in text.lower() or "nvidia-smi" in text
+        assert "token" not in text.lower() and "api_key" not in text.lower()

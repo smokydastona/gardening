@@ -8,7 +8,7 @@ import logging
 import os
 from pathlib import Path
 
-from gardening.illustrations import pilot, acquisition, artifact_guard, audit, benchmark, historical_acquisition, historical_review, manager, reference_catalogue, providers, reference_library
+from gardening.illustrations import pilot, acquisition, artifact_guard, audit, benchmark, historical_acquisition, historical_review, gpu_jobs, gpu_notebooks, manager, reference_catalogue, providers, reference_library
 from gardening.illustrations.annotate import AnnotationError, annotate_file
 from gardening.illustrations.evidence import load_evidence, read_registry
 from gardening.illustrations.prompts import build_prompt
@@ -261,6 +261,50 @@ def _historical_review(args: argparse.Namespace) -> int:
           f"{summary['exact_duplicate_groups']} exact-duplicate groups, {summary['near_duplicate_pairs']} near-duplicate pairs, "
           f"{summary['approved']} approved")
     return 1 if summary["problems"] else 0
+
+
+def _gpu_prepare(args: argparse.Namespace) -> int:
+    try:
+        request = gpu_jobs.prepare(args.repo, args.plant, style_id=args.style, count=args.count, size=args.size,
+                                   steps=args.steps, manifest=args.model_manifest, write=not args.check)
+    except (gpu_jobs.JobError, ValueError, OSError) as error:
+        print(f"STOPPED: no GPU job prepared. {providers.redact(str(error))}")
+        return 1
+    print(f"{'Checked' if args.check else 'Prepared'} {request['job_id']} ({len(request['images'])} image(s)); evidence and model clearance passed.")
+    return 0
+
+
+def _gpu_validate(args: argparse.Namespace) -> int:
+    try:
+        _, _, problems = gpu_jobs.validate_result(args.repo, args.results, manifest=args.model_manifest)
+    except (gpu_jobs.JobError, ValueError, OSError) as error:
+        problems = [str(error)]
+    for problem in problems:
+        print(f"PROBLEM {problem}")
+    print(f"GPU result: {len(problems)} problem(s)")
+    return 1 if problems else 0
+
+
+def _gpu_ingest(args: argparse.Namespace) -> int:
+    try:
+        stored = gpu_jobs.ingest(args.repo, args.results, manifest=args.model_manifest)
+    except (gpu_jobs.JobError, ValueError, OSError) as error:
+        print(f"REFUSED: {providers.redact(str(error))}")
+        return 1
+    print(f"Ingested {len(stored)} candidate(s) as pending human review; none is approved.")
+    return 0
+
+
+def _gpu_status(args: argparse.Namespace) -> int:
+    for row in gpu_jobs.status(args.repo):
+        print(f"{row['job_id']}: {row['result']}")
+    return 0
+
+
+def _gpu_notebooks(args: argparse.Namespace) -> int:
+    for path in gpu_notebooks.write_all(args.repo):
+        print(f"Wrote {path}")
+    return 0
 
 
 def _references_acquire(args: argparse.Namespace) -> int:
@@ -553,6 +597,26 @@ def register(commands: argparse._SubParsersAction) -> None:
     rv = pil_sub.add_parser("review-package", help="Write the per-feature human review checklist for pilot candidates")
     pilot_common(rv)
     rv.set_defaults(handler=_pilot_review)
+
+    gpu = commands.add_parser("gpu", help="Free-GPU job contract (Kaggle/Colab): prepare, validate and ingest; CPU only")
+    gpu_sub = gpu.add_subparsers(dest="gpu_command", required=True)
+    gp = gpu_sub.add_parser("prepare", help="Build a hashed job request; stops with reasons unless evidence and model licence are cleared")
+    gp.add_argument("--plant", required=True)
+    gp.add_argument("--style", default="edwardian-watercolour")
+    gp.add_argument("--count", type=int, default=1)
+    gp.add_argument("--size", default="832x1216")
+    gp.add_argument("--steps", type=int, default=40)
+    gp.add_argument("--model-manifest", type=Path, default=None)
+    gp.add_argument("--check", action="store_true", help="Check eligibility only; write nothing")
+    gp.set_defaults(handler=_gpu_prepare)
+    for name, handler, text in (("validate-result", _gpu_validate, "Validate a returned result folder without storing it"),
+                                ("ingest", _gpu_ingest, "Validate and store returned images as pending-review candidates")):
+        sp = gpu_sub.add_parser(name, help=text)
+        sp.add_argument("results", type=Path, help="Folder plant_illustrations/gpu_results/<job_id>")
+        sp.add_argument("--model-manifest", type=Path, default=None)
+        sp.set_defaults(handler=handler)
+    gpu_sub.add_parser("status", help="List prepared jobs and whether results returned").set_defaults(handler=_gpu_status)
+    gpu_sub.add_parser("notebooks", help="Regenerate the Kaggle and Colab notebooks").set_defaults(handler=_gpu_notebooks)
 
     refs = commands.add_parser("references", help="Historical reference library and reference-photo acquisition")
     refs_sub = refs.add_subparsers(dest="references_command", required=True)
