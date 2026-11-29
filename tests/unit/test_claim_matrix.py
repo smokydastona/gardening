@@ -137,3 +137,14 @@ def test_reviewer_packets_cover_every_plant_and_never_pre_fill_sign_off():
     folder = REPO / cm.PACKET_DIR
     assert {p.name for p in folder.glob("*.md")} == set(packets)
     assert all((folder / name).read_text(encoding="utf-8") == text for name, text in packets.items())
+
+
+def test_illustration_review_sheet_is_blank_and_blocked(tmp_path):
+    from pathlib import Path
+    from gardening.illustrations import review_sheet
+
+    rows = review_sheet.build(Path(__file__).resolve().parents[2], write=False)
+    assert len(rows) == 137
+    assert all(r["reviewer"] == "" and r["identity"] == "" for r in rows)
+    assert all("no human sign-off" in r["blockers"] for r in rows)
+    assert all(r["taxonomy_outcome"] != "VERIFIED" for r in rows)

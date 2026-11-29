@@ -8,7 +8,7 @@ import logging
 import os
 from pathlib import Path
 
-from gardening.illustrations import pilot, acquisition, artifact_guard, audit, benchmark, historical_acquisition, historical_review, gpu_jobs, gpu_notebooks, manager, reference_catalogue, providers, reference_library
+from gardening.illustrations import review_sheet, pilot, acquisition, artifact_guard, audit, benchmark, historical_acquisition, historical_review, gpu_jobs, gpu_notebooks, manager, reference_catalogue, providers, reference_library
 from gardening.illustrations.annotate import AnnotationError, annotate_file
 from gardening.illustrations.evidence import load_evidence, read_registry
 from gardening.illustrations.prompts import build_prompt
@@ -217,6 +217,13 @@ def _audit_candidates(args: argparse.Namespace) -> int:
     bad = [r for r in results if r["problems"]]
     print(f"{len(results)} candidates audited; {len(bad)} with integrity problems; all require botanical review. Report: {audit.CANDIDATE_JSON}")
     return 1 if bad and args.strict else 0
+
+
+def _review_sheet(args: argparse.Namespace) -> int:
+    rows = review_sheet.build(args.repo)
+    broken = sum(r["file_ok"] != "yes" for r in rows)
+    print(f"Review sheet: {len(rows)} candidates, {broken} with file problems, 0 approved. Report: {review_sheet.OUTPUT}")
+    return 1 if broken else 0
 
 
 def _audit_library(args: argparse.Namespace) -> int:
@@ -557,6 +564,7 @@ def register(commands: argparse._SubParsersAction) -> None:
     candidates.add_argument("--strict", action="store_true", help="Exit non-zero on integrity problems")
     candidates.set_defaults(handler=_audit_candidates)
 
+    commands.add_parser("review-sheet", help="Write the blank per-candidate human review sheet (approves nothing)").set_defaults(handler=_review_sheet)
     commands.add_parser("audit-library", help="Inventory, provenance and registry alignment of the illustration library").set_defaults(handler=_audit_library)
     guard = commands.add_parser("verify-artifact", help="Validate an untrusted candidate artifact before publishing")
     guard.add_argument("directory", type=Path)
