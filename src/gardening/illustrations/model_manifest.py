@@ -10,6 +10,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
+from datetime import date
 from pathlib import Path
 
 MODEL_INPUTS = {
@@ -52,6 +54,14 @@ def model_problems(name: str, entry: object) -> list[str]:
         problems.append(f"model {name}: weights licence not verified by a person")
     if entry.get("ai_illustration_use_permitted") is not True:
         problems.append(f"model {name}: licence does not record permission for this use")
+    if entry.get("weights_licence_verified") is True or entry.get("ai_illustration_use_permitted") is True:
+        reviewer = str(entry.get("licence_reviewed_by", "")).strip()
+        if not reviewer or re.search(r"bot\b|\[bot\]|copilot|github-actions|automat|\bai\b", reviewer, re.IGNORECASE):
+            problems.append(f"model {name}: licence_reviewed_by must name the person who read the licence")
+        try:
+            date.fromisoformat(str(entry.get("licence_reviewed_on", "")).strip())
+        except ValueError:
+            problems.append(f"model {name}: licence_reviewed_on must be an ISO date")
     return problems
 
 

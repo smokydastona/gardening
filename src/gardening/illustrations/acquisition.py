@@ -50,6 +50,14 @@ def classify_licence(short_name: str) -> dict[str, str]:
     return {"class": "unknown", "ai_input": "unverified"}
 
 
+AI_INPUT_STATUS = {"permitted": "AI_INPUT_PERMITTED", "not-permitted": "AI_INPUT_PROHIBITED"}
+
+
+def ai_input_status(basis: str) -> str:
+    """Three-state rights outcome; anything unresolved stays pending a person's review."""
+    return AI_INPUT_STATUS.get(basis, "AI_INPUT_PENDING_REVIEW")
+
+
 def _strip(value: object) -> str:
     return html.unescape(re.sub(r"<[^>]+>", "", str(value or ""))).strip()
 
@@ -179,6 +187,7 @@ def acquire(repo: Path, plant_name: str, record: dict, fetch: Fetcher, *, view: 
         "licence_class": record["licence_class"],
         "ai_input_permitted": record["licence_ai_input"] == "permitted",
         "ai_input_basis": record["licence_ai_input"],
+        "ai_input_status": ai_input_status(record["licence_ai_input"]),
         "view_guess": view,
         "width": width,
         "height": height,

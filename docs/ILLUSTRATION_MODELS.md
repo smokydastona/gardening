@@ -65,3 +65,9 @@ real SHA-256 (`31e35c80…7e5b`), pinned Hub commit and source URL, taken from t
 the licence and sets them; the adapter refuses to run until then. The 2-reference latent-blend
 workflow is still the untested baseline: IP-Adapter/ControlNet conditioning is not implemented,
 no GPU validation has occurred and no model comparison has been run.
+
+## Recording the licence review
+Setting `weights_licence_verified` and `ai_illustration_use_permitted` to true also requires
+`licence_reviewed_by` (a named person, not a bot) and `licence_reviewed_on` (ISO date); the manifest check
+refuses the model otherwise. Confirm the downloaded file's SHA-256 matches the manifest first. The
+flags are currently false.

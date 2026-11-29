@@ -28,7 +28,7 @@ OUT_HTML = "plant_illustrations/reports/reference_catalogue.html"
 THUMBS = "plant_illustrations/reports/catalogue_thumbs"
 FIELDS = (
     "id", "category", "purpose", "title", "creator", "date", "institution", "licence", "copyright_status",
-    "ai_input_permitted", "verification", "source_url", "width", "height", "sha256", "file", "plant",
+    "ai_input_permitted", "ai_input_status", "verification", "source_url", "width", "height", "sha256", "file", "plant",
 )
 
 
@@ -57,7 +57,8 @@ def collect(repo: Path) -> list[dict]:
             "width": r.get("width", 0), "height": r.get("height", 0), "sha256": r.get("sha256", ""),
             "file": f"{historical_acquisition.UNVERIFIED}/{r.get('file', '')}", "plant": "",
         })
-    for r in _json(repo / acquisition.QUEUE, []):
+    queue = _json(repo / acquisition.QUEUE, [])
+    for r in queue:
         entries.append({
             "id": f"ev-{r['sha256'][:12]}", "category": "botanical-evidence", "purpose": r.get("view_guess", "unclassified"),
             "title": r.get("original_filename", ""), "creator": r.get("creator", ""), "date": r.get("downloaded_at_utc", "")[:10],
@@ -66,6 +67,13 @@ def collect(repo: Path) -> list[dict]:
             "source_url": r.get("source_url", ""), "width": r.get("width", 0), "height": r.get("height", 0),
             "sha256": r.get("sha256", ""), "file": r.get("path", ""), "plant": r.get("plant_key", ""),
         })
+    for entry in entries:
+        entry["ai_input_status"] = "AI_INPUT_PENDING_REVIEW"
+    for entry, source in zip(entries[:len(library)], library):
+        entry["ai_input_status"] = "AI_INPUT_PERMITTED" if source.get("ai_input_permitted") else "AI_INPUT_PENDING_REVIEW"
+    for entry, source in zip(entries[-len(queue):] if queue else [], queue):
+        basis = source.get("ai_input_basis") or ("permitted" if source.get("ai_input_permitted") else "unverified")
+        entry["ai_input_status"] = acquisition.ai_input_status(basis)
     return sorted(entries, key=lambda e: (e["category"], e["id"]))
 
 

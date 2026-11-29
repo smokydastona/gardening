@@ -173,6 +173,7 @@ def good_manifest(workflow_path: Path, workflow: dict) -> dict:
                 "kind": "checkpoint", "version": "1", "sha256": "a" * 64, "weights_licence": "OpenRAIL++-M",
                 "weights_licence_url": "https://example.org/l", "source_url": "https://example.org/m",
                 "weights_licence_verified": True, "ai_illustration_use_permitted": True,
+                "licence_reviewed_by": "Fixture Owner", "licence_reviewed_on": "2026-01-01",
             }
         },
     }
@@ -872,3 +873,31 @@ def test_pilot_generation_workflow_runs_preflight_before_generating():
     text = (root / ".github/workflows/pilot-generate-bleeding-heart.yml").read_text()
     assert text.index("pilot preflight") < text.index("pilot run") and "dry_run" not in text
     assert "verify-artifact" in text and "persist-credentials: false" in text
+
+
+def test_ai_input_status_has_three_states_and_creative_commons_stays_pending():
+    from gardening.illustrations import acquisition
+    assert acquisition.classify_licence("CC BY 4.0")["ai_input"] == "unverified"
+    assert acquisition.classify_licence("CC BY-SA 3.0")["ai_input"] == "unverified"
+    assert acquisition.ai_input_status("unverified") == "AI_INPUT_PENDING_REVIEW"
+    assert acquisition.ai_input_status("permitted") == "AI_INPUT_PERMITTED"
+    assert acquisition.ai_input_status("not-permitted") == "AI_INPUT_PROHIBITED"
+
+
+def test_catalogue_marks_queued_commons_photographs_pending_not_permitted():
+    from gardening.illustrations import reference_catalogue as cat
+    root = Path(__file__).resolve().parents[2]
+    queued = [e for e in cat.collect(root) if e["category"] == "botanical-evidence"]
+    assert queued and {e["ai_input_status"] for e in queued} == {"AI_INPUT_PENDING_REVIEW"}
+
+
+def test_model_flags_need_a_named_dated_human_reviewer():
+    from gardening.illustrations import model_manifest
+    root = Path(__file__).resolve().parents[2]
+    entry = dict(json.loads((root / "comfyui/model_manifest.json").read_text())["models"]["sd_xl_base_1.0.safetensors"])
+    entry.update(weights_licence_verified=True, ai_illustration_use_permitted=True)
+    assert any("licence_reviewed_by" in p for p in model_manifest.model_problems("m", entry))
+    entry.update(licence_reviewed_by="GitHub Copilot", licence_reviewed_on="2026-02-01")
+    assert any("licence_reviewed_by" in p for p in model_manifest.model_problems("m", entry))
+    entry.update(licence_reviewed_by="Jo Owner")
+    assert model_manifest.model_problems("m", entry) == []

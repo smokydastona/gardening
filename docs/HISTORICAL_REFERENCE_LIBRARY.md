@@ -26,3 +26,10 @@ Current content: 16 unverified British Library candidates; no verified records y
 `botanical-evidence-audit.yml` (manual + weekly) runs `validate-evidence --check-links` and uploads
 CSV/JSON/Markdown reports. A reachable link does not prove it supports the claim; nothing is
 marked verified.
+
+## AI-input rights status
+Catalogue entries carry `ai_input_status`: `AI_INPUT_PERMITTED` (public domain/CC0 or person-verified),
+`AI_INPUT_PROHIBITED` (NC/ND) or `AI_INPUT_PENDING_REVIEW` (everything else). CC BY and CC BY-SA
+photographs stay pending until a person reviews each one individually; CC BY-SA additionally needs a
+project decision on ShareAlike obligations. A permissive licence never makes a photograph botanical
+evidence: identity and diagnostic features still need human verification.

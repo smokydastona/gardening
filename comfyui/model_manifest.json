@@ -34,7 +34,7 @@
       "hardware_note": "SDXL base needs roughly 8-12 GB VRAM at 1536x2304 with tiled/low-VRAM settings; untested here.",
       "weights_licence_verified": false,
       "ai_illustration_use_permitted": false,
-      "owner_action": "After reading the licence, set both flags above to true. Until then the adapter refuses to run."
+      "owner_action": "After reading the licence and confirming the downloaded file matches sha256, set both flags above to true AND add licence_reviewed_by (your name) and licence_reviewed_on (ISO date). Until then the adapter refuses to run."
     }
   }
 }

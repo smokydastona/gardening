@@ -1,5 +1,215 @@
 [
   {
+    "id": "ev-229f947d7a85",
+    "category": "botanical-evidence",
+    "purpose": "unclassified",
+    "title": "Dicentra_formosa_flower.jpg",
+    "creator": "The Modern Polymath",
+    "date": "2026-11-29",
+    "institution": "Wikimedia Commons",
+    "licence": "CC BY-SA 4.0",
+    "copyright_status": "cc-by-sa",
+    "ai_input_permitted": false,
+    "verification": "UNVERIFIED: identification and licence need human review",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Dicentra_formosa_flower.jpg",
+    "width": 3840,
+    "height": 2880,
+    "sha256": "229f947d7a850a53f6dc9ca25d10536bb50b8bac039d75d22b502f61f84c5c7d",
+    "file": "plant_illustrations/references/BLEEDING_HEART/229f947d7a85-Dicentra_formosa_flower.jpg",
+    "plant": "BLEEDING_HEART",
+    "ai_input_status": "AI_INPUT_PENDING_REVIEW",
+    "thumb": "catalogue_thumbs/ev-229f947d7a85.jpg"
+  },
+  {
+    "id": "ev-2d0d524d868b",
+    "category": "botanical-evidence",
+    "purpose": "unclassified",
+    "title": "Dicentra_formosa_626596045.jpg",
+    "creator": "Alex Abair",
+    "date": "2026-11-29",
+    "institution": "Wikimedia Commons",
+    "licence": "CC BY 4.0",
+    "copyright_status": "cc-by",
+    "ai_input_permitted": false,
+    "verification": "UNVERIFIED: identification and licence need human review",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Dicentra_formosa_626596045.jpg",
+    "width": 1349,
+    "height": 1912,
+    "sha256": "2d0d524d868b14993895dab9dbfa6d5c7b35da03268397dac3fc9db17950706c",
+    "file": "plant_illustrations/references/BLEEDING_HEART/2d0d524d868b-Dicentra_formosa_626596045.jpg",
+    "plant": "BLEEDING_HEART",
+    "ai_input_status": "AI_INPUT_PENDING_REVIEW",
+    "thumb": "catalogue_thumbs/ev-2d0d524d868b.jpg"
+  },
+  {
+    "id": "ev-41b4d57dd802",
+    "category": "botanical-evidence",
+    "purpose": "unclassified",
+    "title": "Dicentra_formosa_closeup.jpg",
+    "creator": "Peter Stevens",
+    "date": "2026-11-29",
+    "institution": "Wikimedia Commons",
+    "licence": "CC BY 2.0",
+    "copyright_status": "cc-by",
+    "ai_input_permitted": false,
+    "verification": "UNVERIFIED: identification and licence need human review",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Dicentra_formosa_closeup.jpg",
+    "width": 3000,
+    "height": 4000,
+    "sha256": "41b4d57dd8021f98f756bc76288708713f18e7f1518cc460d18d6214352fdbca",
+    "file": "plant_illustrations/references/BLEEDING_HEART/41b4d57dd802-Dicentra_formosa_closeup.jpg",
+    "plant": "BLEEDING_HEART",
+    "ai_input_status": "AI_INPUT_PENDING_REVIEW",
+    "thumb": "catalogue_thumbs/ev-41b4d57dd802.jpg"
+  },
+  {
+    "id": "ev-5e6501caf1d4",
+    "category": "botanical-evidence",
+    "purpose": "unclassified",
+    "title": "Dicentra_formosa_subsp_formosa_RF.jpg",
+    "creator": "Robert Flogaus-Faust",
+    "date": "2026-11-29",
+    "institution": "Wikimedia Commons",
+    "licence": "CC BY 4.0",
+    "copyright_status": "cc-by",
+    "ai_input_permitted": false,
+    "verification": "UNVERIFIED: identification and licence need human review",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Dicentra_formosa_subsp_formosa_RF.jpg",
+    "width": 2304,
+    "height": 3072,
+    "sha256": "5e6501caf1d4447486aae520789334294c216fdbf402e8865491f74cadc20b79",
+    "file": "plant_illustrations/references/BLEEDING_HEART/5e6501caf1d4-Dicentra_formosa_subsp_formosa_RF.jpg",
+    "plant": "BLEEDING_HEART",
+    "ai_input_status": "AI_INPUT_PENDING_REVIEW",
+    "thumb": "catalogue_thumbs/ev-5e6501caf1d4.jpg"
+  },
+  {
+    "id": "ev-8e5b1ffc81b5",
+    "category": "botanical-evidence",
+    "purpose": "unclassified",
+    "title": "Dicentra_formosa_6897.JPG",
+    "creator": "Walter Siegmund (talk)",
+    "date": "2026-11-29",
+    "institution": "Wikimedia Commons",
+    "licence": "CC BY-SA 3.0",
+    "copyright_status": "cc-by-sa",
+    "ai_input_permitted": false,
+    "verification": "UNVERIFIED: identification and licence need human review",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Dicentra_formosa_6897.JPG",
+    "width": 2848,
+    "height": 4272,
+    "sha256": "8e5b1ffc81b5e2b5cdf99e11b817df7c0c6b1c5e6bd46ca65c90f4faaaf2299f",
+    "file": "plant_illustrations/references/BLEEDING_HEART/8e5b1ffc81b5-Dicentra_formosa_6897.JPG",
+    "plant": "BLEEDING_HEART",
+    "ai_input_status": "AI_INPUT_PENDING_REVIEW",
+    "thumb": "catalogue_thumbs/ev-8e5b1ffc81b5.jpg"
+  },
+  {
+    "id": "ev-c8fedd0066aa",
+    "category": "botanical-evidence",
+    "purpose": "unclassified",
+    "title": "Dicentra_formosa_626595752.jpg",
+    "creator": "Alex Abair",
+    "date": "2026-11-29",
+    "institution": "Wikimedia Commons",
+    "licence": "CC BY 4.0",
+    "copyright_status": "cc-by",
+    "ai_input_permitted": false,
+    "verification": "UNVERIFIED: identification and licence need human review",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Dicentra_formosa_626595752.jpg",
+    "width": 897,
+    "height": 864,
+    "sha256": "c8fedd0066aa963d15991e5cb1405fe7b7488b4007f9f8e81258f7841b9f6f7c",
+    "file": "plant_illustrations/references/BLEEDING_HEART/c8fedd0066aa-Dicentra_formosa_626595752.jpg",
+    "plant": "BLEEDING_HEART",
+    "ai_input_status": "AI_INPUT_PENDING_REVIEW",
+    "thumb": "catalogue_thumbs/ev-c8fedd0066aa.jpg"
+  },
+  {
+    "id": "ev-ceb56bc400c9",
+    "category": "botanical-evidence",
+    "purpose": "unclassified",
+    "title": "Dicentra_formosa_closeup3_cropped.png",
+    "creator": "Peter Stevens",
+    "date": "2026-11-29",
+    "institution": "Wikimedia Commons",
+    "licence": "CC BY 2.0",
+    "copyright_status": "cc-by",
+    "ai_input_permitted": false,
+    "verification": "UNVERIFIED: identification and licence need human review",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Dicentra_formosa_closeup3_cropped.png",
+    "width": 896,
+    "height": 1356,
+    "sha256": "ceb56bc400c994f008fbf21db9b7a4e6ee91354768e7f69848c62a5009903137",
+    "file": "plant_illustrations/references/BLEEDING_HEART/ceb56bc400c9-Dicentra_formosa_closeup3_cropped.png",
+    "plant": "BLEEDING_HEART",
+    "ai_input_status": "AI_INPUT_PENDING_REVIEW",
+    "thumb": "catalogue_thumbs/ev-ceb56bc400c9.jpg"
+  },
+  {
+    "id": "ev-d3be40bf8c7d",
+    "category": "botanical-evidence",
+    "purpose": "unclassified",
+    "title": "Dicentra_formosa_6899.JPG",
+    "creator": "Walter Siegmund (talk)",
+    "date": "2026-11-29",
+    "institution": "Wikimedia Commons",
+    "licence": "CC BY-SA 3.0",
+    "copyright_status": "cc-by-sa",
+    "ai_input_permitted": false,
+    "verification": "UNVERIFIED: identification and licence need human review",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Dicentra_formosa_6899.JPG",
+    "width": 4272,
+    "height": 2848,
+    "sha256": "d3be40bf8c7d6ba02d8d77c8156ec1b19476ba2512aa944f652f06cfe7156054",
+    "file": "plant_illustrations/references/BLEEDING_HEART/d3be40bf8c7d-Dicentra_formosa_6899.JPG",
+    "plant": "BLEEDING_HEART",
+    "ai_input_status": "AI_INPUT_PENDING_REVIEW",
+    "thumb": "catalogue_thumbs/ev-d3be40bf8c7d.jpg"
+  },
+  {
+    "id": "ev-dbf77df82744",
+    "category": "botanical-evidence",
+    "purpose": "unclassified",
+    "title": "Dicentra_formosa_'Aurora'_kz01.jpg",
+    "creator": "Krzysztof Ziarnek, Kenraiz",
+    "date": "2026-11-29",
+    "institution": "Wikimedia Commons",
+    "licence": "CC BY-SA 4.0",
+    "copyright_status": "cc-by-sa",
+    "ai_input_permitted": false,
+    "verification": "UNVERIFIED: identification and licence need human review",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Dicentra_formosa_%27Aurora%27_kz01.jpg",
+    "width": 4777,
+    "height": 3185,
+    "sha256": "dbf77df82744705fe71d1b26bef37ee4f09308b21a4bd0416ea75f68c4fdb299",
+    "file": "plant_illustrations/references/BLEEDING_HEART/dbf77df82744-Dicentra_formosa__Aurora__kz01.jpg",
+    "plant": "BLEEDING_HEART",
+    "ai_input_status": "AI_INPUT_PENDING_REVIEW",
+    "thumb": "catalogue_thumbs/ev-dbf77df82744.jpg"
+  },
+  {
+    "id": "ev-f155b3827c12",
+    "category": "botanical-evidence",
+    "purpose": "unclassified",
+    "title": "Dicentra_formosa_'Bacchanal'_Serduszka_piękne_2006-05-03_01.jpg",
+    "creator": "Agnieszka Kwiecień, Nova",
+    "date": "2026-11-29",
+    "institution": "Wikimedia Commons",
+    "licence": "CC BY-SA 4.0",
+    "copyright_status": "cc-by-sa",
+    "ai_input_permitted": false,
+    "verification": "UNVERIFIED: identification and licence need human review",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Dicentra_formosa_%27Bacchanal%27_Serduszka_pi%C4%99kne_2006-05-03_01.jpg",
+    "width": 1082,
+    "height": 1441,
+    "sha256": "f155b3827c124eed0bc5e406fd42ff9d975cad95b09e2ba87bb0a13c87410528",
+    "file": "plant_illustrations/references/BLEEDING_HEART/f155b3827c12-Dicentra_formosa__Bacchanal__Serduszka_pi_kne_2006-05-03_01.jpg",
+    "plant": "BLEEDING_HEART",
+    "ai_input_status": "AI_INPUT_PENDING_REVIEW",
+    "thumb": "catalogue_thumbs/ev-f155b3827c12.jpg"
+  },
+  {
     "id": "bl-093ef4bf6b01",
     "category": "historical-style",
     "purpose": "engraving-technique",
@@ -17,6 +227,7 @@
     "sha256": "093ef4bf6b015171611842c4bba11c3b92836840837842481a9a49c6f78ef13a",
     "file": "plant_illustrations/historical_style_references/_unverified/bl-bl_002668471_0_000532_1_Studier_och_Forskningar_fo_ranledda_-093ef4bf6b.jpg",
     "plant": "",
+    "ai_input_status": "AI_INPUT_PENDING_REVIEW",
     "thumb": "catalogue_thumbs/bl-093ef4bf6b01.jpg"
   },
   {
@@ -37,6 +248,7 @@
     "sha256": "0cae7d5c0957616c88053deecfff51c9da03a147542e97343bd10f939cb479bd",
     "file": "plant_illustrations/historical_style_references/_unverified/bl-bl_002279037_0_000042_1_The_Log_of_the_Tantallon_Castle_Illu-0cae7d5c09.jpg",
     "plant": "",
+    "ai_input_status": "AI_INPUT_PENDING_REVIEW",
     "thumb": "catalogue_thumbs/bl-0cae7d5c0957.jpg"
   },
   {
@@ -57,6 +269,7 @@
     "sha256": "0d75496917e24fdd83fb3474acc46439267223e432c3619d055e3b9c650b3ac6",
     "file": "plant_illustrations/historical_style_references/_unverified/bl-bl_000001079_0_000114_1_Twilight_Shadows_and_other_poems_by_-0d75496917.jpg",
     "plant": "",
+    "ai_input_status": "AI_INPUT_PENDING_REVIEW",
     "thumb": "catalogue_thumbs/bl-0d75496917e2.jpg"
   },
   {
@@ -77,6 +290,7 @@
     "sha256": "0db1311041803a691ea8eae6b750b2832c43467f3a41342a7f691f7b572c87f6",
     "file": "plant_illustrations/historical_style_references/_unverified/bl-bl_000928319_01_000502_1_Expedic_a_o_portugueza_ao_Muatia_nv-0db1311041.jpg",
     "plant": "",
+    "ai_input_status": "AI_INPUT_PENDING_REVIEW",
     "thumb": "catalogue_thumbs/bl-0db131104180.jpg"
   },
   {
@@ -97,6 +311,7 @@
     "sha256": "220249a26fbe2d1e52489954511e112e28cae49d50a899e0c55ddad05734d7a9",
     "file": "plant_illustrations/historical_style_references/_unverified/bl-bl_002378816_0_000459_1_Exploration_of_the_Red_River_of_Loui-220249a26f.jpg",
     "plant": "",
+    "ai_input_status": "AI_INPUT_PENDING_REVIEW",
     "thumb": "catalogue_thumbs/bl-220249a26fbe.jpg"
   },
   {
@@ -117,6 +332,7 @@
     "sha256": "25cfad09828c5f8984e54aa4ccfd3056747eee14104ac610acef742972170939",
     "file": "plant_illustrations/historical_style_references/_unverified/bl-bl_002784658_0_000100_1_Notes_in_Japan_With_illustrations_by-25cfad0982.jpg",
     "plant": "",
+    "ai_input_status": "AI_INPUT_PENDING_REVIEW",
     "thumb": "catalogue_thumbs/bl-25cfad09828c.jpg"
   },
   {
@@ -137,6 +353,7 @@
     "sha256": "416a3375e96dad15841a5043d51b00e6a9e22c6ac8142f9fda803b806c25ce3a",
     "file": "plant_illustrations/historical_style_references/_unverified/bl-bl_001648772_0_000458_1_Lahore_to_Ya_rkand_Incidents_of_the_-416a3375e9.jpg",
     "plant": "",
+    "ai_input_status": "AI_INPUT_PENDING_REVIEW",
     "thumb": "catalogue_thumbs/bl-416a3375e96d.jpg"
   },
   {
@@ -157,6 +374,7 @@
     "sha256": "46b4a208604fcd30ce4829cf90ba4a9cfb7f66cf2bfaaf8f6b72f25aba641e60",
     "file": "plant_illustrations/historical_style_references/_unverified/bl-bl_000928319_01_000369_1_Expedic_a_o_portugueza_ao_Muatia_nv-46b4a20860.jpg",
     "plant": "",
+    "ai_input_status": "AI_INPUT_PENDING_REVIEW",
     "thumb": "catalogue_thumbs/bl-46b4a208604f.jpg"
   },
   {
@@ -177,6 +395,7 @@
     "sha256": "4736fce6e333562963be86dffb2757dc286d3efbf027c122874aa51d61bd41e9",
     "file": "plant_illustrations/historical_style_references/_unverified/bl-bl_003673654_0_000443_1_Ice_Bound_on_Kolguev_A_chapter_in_th-4736fce6e3.jpg",
     "plant": "",
+    "ai_input_status": "AI_INPUT_PENDING_REVIEW",
     "thumb": "catalogue_thumbs/bl-4736fce6e333.jpg"
   },
   {
@@ -197,6 +416,7 @@
     "sha256": "67b3652f418ab99c2961c2035595191790de4d18c3aae455446c19bc6993c998",
     "file": "plant_illustrations/historical_style_references/_unverified/bl-bl_002995169_0_000213_1_Legends_and_Lyrics_Fourth_edition_18-67b3652f41.jpg",
     "plant": "",
+    "ai_input_status": "AI_INPUT_PENDING_REVIEW",
     "thumb": "catalogue_thumbs/bl-67b3652f418a.jpg"
   },
   {
@@ -217,6 +437,7 @@
     "sha256": "7359828dafadf7ce896118d906fccdbce94506835e78feefbdd856dea42f5b8b",
     "file": "plant_illustrations/historical_style_references/_unverified/bl-bl_001020357_0_000650_1_Exploration_du_Sahara_tom_1_Les_Toua-7359828daf.jpg",
     "plant": "",
+    "ai_input_status": "AI_INPUT_PENDING_REVIEW",
     "thumb": "catalogue_thumbs/bl-7359828dafad.jpg"
   },
   {
@@ -237,6 +458,7 @@
     "sha256": "82277884476846b0e9b95152f73cdd0f111e95bb2e2588c647c93d68da6c3c69",
     "file": "plant_illustrations/historical_style_references/_unverified/bl-bl_001020357_0_000641_1_Exploration_du_Sahara_tom_1_Les_Toua-8227788447.jpg",
     "plant": "",
+    "ai_input_status": "AI_INPUT_PENDING_REVIEW",
     "thumb": "catalogue_thumbs/bl-822778844768.jpg"
   },
   {
@@ -257,6 +479,7 @@
     "sha256": "a431d32ed25f0d5b43c6a19a380bc6a13d0640f53d43a7df8b56a2082c980f47",
     "file": "plant_illustrations/historical_style_references/_unverified/bl-bl_002668467_01_000225_1_Vegas_Reise_omkring_Asia_og_Europa_-a431d32ed2.jpg",
     "plant": "",
+    "ai_input_status": "AI_INPUT_PENDING_REVIEW",
     "thumb": "catalogue_thumbs/bl-a431d32ed25f.jpg"
   },
   {
@@ -277,6 +500,7 @@
     "sha256": "c25cdc0170ca2d70eb91bfc44bd6f41dea0ac4038101494c0095a28ed97be438",
     "file": "plant_illustrations/historical_style_references/_unverified/bl-bl_002534073_02_000075_1_Seaforth_A_novel_1878_jpg-c25cdc0170.jpg",
     "plant": "",
+    "ai_input_status": "AI_INPUT_PENDING_REVIEW",
     "thumb": "catalogue_thumbs/bl-c25cdc0170ca.jpg"
   },
   {
@@ -297,6 +521,7 @@
     "sha256": "e5e1d32c681080e470683d7cba27718480bea109d3f385f804e93fc7dd8cda6e",
     "file": "plant_illustrations/historical_style_references/_unverified/bl-bl_002168981_0_000318_1_Menniskan_Femte_upplagan_Genomsedd_o-e5e1d32c68.jpg",
     "plant": "",
+    "ai_input_status": "AI_INPUT_PENDING_REVIEW",
     "thumb": "catalogue_thumbs/bl-e5e1d32c6810.jpg"
   },
   {
@@ -317,6 +542,7 @@
     "sha256": "f5173b23bad873803e89571c2515394136a764d0433ad71355d469efdfe79af5",
     "file": "plant_illustrations/historical_style_references/_unverified/bl-bl_002378816_0_000463_1_Exploration_of_the_Red_River_of_Loui-f5173b23ba.jpg",
     "plant": "",
+    "ai_input_status": "AI_INPUT_PENDING_REVIEW",
     "thumb": "catalogue_thumbs/bl-f5173b23bad8.jpg"
   }
 ]
