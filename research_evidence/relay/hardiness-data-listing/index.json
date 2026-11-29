@@ -1,0 +1,34 @@
+{
+  "generated_at_utc": "2026-11-29T04:48:56+00:00",
+  "note": "Retrieval records only; a successful fetch is not verification of content.",
+  "results": [
+    {
+      "url": "https://ftp.maps.canada.ca/pub/nrcan_rncan/Climate-archives_Archives-climatologiques/",
+      "retrieved_at_utc": "2026-11-29T04:47:10+00:00",
+      "fetch_status": "OK",
+      "http_status": 200,
+      "final_url": "https://ftp.maps.canada.ca/pub/nrcan_rncan/Climate-archives_Archives-climatologiques/",
+      "redirects": [],
+      "content_type": "text/html;charset=ISO-8859-1",
+      "bytes": 4429,
+      "sha256": "ce309ce65732173055d69dd34ff8c861bcbaf5263dc0fb739ba9a93e4a61b7f3",
+      "body_file": "001_ce309ce65732.body",
+      "error": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://ftp.maps.canada.ca/pub/nrcan_rncan/",
+      "retrieved_at_utc": "2026-11-29T04:47:19+00:00",
+      "fetch_status": "ERROR",
+      "http_status": null,
+      "final_url": "",
+      "redirects": [],
+      "content_type": "",
+      "bytes": 0,
+      "sha256": "",
+      "body_file": "",
+      "error": "TimeoutError: The read operation timed out",
+      "attempts": 3
+    }
+  ]
+}
