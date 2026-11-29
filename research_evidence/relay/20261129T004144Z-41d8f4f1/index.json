@@ -1,0 +1,100 @@
+{
+  "generated_at_utc": "2026-11-29T00:42:18+00:00",
+  "note": "Retrieval records only; a successful fetch is not verification of content.",
+  "results": [
+    {
+      "url": "https://platform.openai.com/docs/guides/image-generation",
+      "retrieved_at_utc": "2026-11-29T00:42:17+00:00",
+      "fetch_status": "OK",
+      "http_status": 200,
+      "final_url": "https://developers.openai.com/api/docs/guides/image-generation",
+      "redirects": [
+        {
+          "from": "https://platform.openai.com/docs/guides/image-generation",
+          "status": 301,
+          "to": "https://developers.openai.com/api/docs/guides/image-generation"
+        }
+      ],
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 1450259,
+      "sha256": "7c65c2496726a605c873be1101084a77a8b8bab60d1e04056717f2ea66660625",
+      "body_file": "001_7c65c2496726.body",
+      "error": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://platform.openai.com/docs/models/gpt-image-1",
+      "retrieved_at_utc": "2026-11-29T00:42:17+00:00",
+      "fetch_status": "OK",
+      "http_status": 200,
+      "final_url": "https://developers.openai.com/api/docs/models/gpt-image-1",
+      "redirects": [
+        {
+          "from": "https://platform.openai.com/docs/models/gpt-image-1",
+          "status": 301,
+          "to": "https://developers.openai.com/api/docs/models/gpt-image-1"
+        }
+      ],
+      "content_type": "text/html",
+      "bytes": 474601,
+      "sha256": "a8dc458d4d98f8f98cc4dd4e36b631c312a548d6927cfa5ffce7034880c01aab",
+      "body_file": "002_a8dc458d4d98.body",
+      "error": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://ai.google.dev/gemini-api/docs/image-generation",
+      "retrieved_at_utc": "2026-11-29T00:42:17+00:00",
+      "fetch_status": "OK",
+      "http_status": 200,
+      "final_url": "https://aistudio.google.com/docs/image-generation",
+      "redirects": [
+        {
+          "from": "https://ai.google.dev/gemini-api/docs/image-generation",
+          "status": 301,
+          "to": "https://aistudio.google.com/docs/image-generation"
+        }
+      ],
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 299273,
+      "sha256": "c258c866c404d614858f194ab477664f478297906ec6ddcde4453a3409196df6",
+      "body_file": "003_c258c866c404.body",
+      "error": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://ai.google.dev/gemini-api/docs/models",
+      "retrieved_at_utc": "2026-11-29T00:42:18+00:00",
+      "fetch_status": "OK",
+      "http_status": 200,
+      "final_url": "https://aistudio.google.com/docs/models",
+      "redirects": [
+        {
+          "from": "https://ai.google.dev/gemini-api/docs/models",
+          "status": 301,
+          "to": "https://aistudio.google.com/docs/models"
+        }
+      ],
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 63183,
+      "sha256": "1e86138d66f0a6754ec912a9f4f11e605fc129b672acefe12046bbd4d4ecb247",
+      "body_file": "004_1e86138d66f0.body",
+      "error": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/image_model.py",
+      "retrieved_at_utc": "2026-11-29T00:42:18+00:00",
+      "fetch_status": "OK",
+      "http_status": 200,
+      "final_url": "https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/image_model.py",
+      "redirects": [],
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 814,
+      "sha256": "77d7d62ece5f5be651336693d1e141f8bb421c3e2c604b8c07a87c62e4a709e6",
+      "body_file": "005_77d7d62ece5f.body",
+      "error": "",
+      "attempts": 1
+    }
+  ]
+}
