@@ -1,0 +1,558 @@
+{
+  "bm0": {
+    "page": 2,
+    "title": "Botanical Illustration Atlas"
+  },
+  "bm1": {
+    "page": 2,
+    "title": "Publication information"
+  },
+  "bm10": {
+    "page": 12,
+    "title": "Astilbe"
+  },
+  "bm100": {
+    "page": 102,
+    "title": "Petunias"
+  },
+  "bm101": {
+    "page": 103,
+    "title": "Philadelphus"
+  },
+  "bm102": {
+    "page": 104,
+    "title": "Pieris"
+  },
+  "bm103": {
+    "page": 105,
+    "title": "Plum"
+  },
+  "bm104": {
+    "page": 106,
+    "title": "Poppy"
+  },
+  "bm105": {
+    "page": 107,
+    "title": "Potatoes"
+  },
+  "bm106": {
+    "page": 108,
+    "title": "Primula"
+  },
+  "bm107": {
+    "page": 109,
+    "title": "Raspberries"
+  },
+  "bm108": {
+    "page": 110,
+    "title": "Red-flowering Currant"
+  },
+  "bm109": {
+    "page": 111,
+    "title": "Rhododendron"
+  },
+  "bm11": {
+    "page": 13,
+    "title": "Aubretia"
+  },
+  "bm110": {
+    "page": 112,
+    "title": "Rhubarb"
+  },
+  "bm111": {
+    "page": 113,
+    "title": "Rosemary"
+  },
+  "bm112": {
+    "page": 114,
+    "title": "Roses"
+  },
+  "bm113": {
+    "page": 115,
+    "title": "Rudbeckia"
+  },
+  "bm114": {
+    "page": 116,
+    "title": "Salvia nemorosa"
+  },
+  "bm115": {
+    "page": 117,
+    "title": "Scabiosa"
+  },
+  "bm116": {
+    "page": 118,
+    "title": "Sedum"
+  },
+  "bm117": {
+    "page": 119,
+    "title": "Snapdragons"
+  },
+  "bm118": {
+    "page": 120,
+    "title": "Snowdrops"
+  },
+  "bm119": {
+    "page": 121,
+    "title": "Spinach"
+  },
+  "bm12": {
+    "page": 14,
+    "title": "Azalea"
+  },
+  "bm120": {
+    "page": 122,
+    "title": "Spiraea"
+  },
+  "bm121": {
+    "page": 123,
+    "title": "Statice"
+  },
+  "bm122": {
+    "page": 124,
+    "title": "Stocks"
+  },
+  "bm123": {
+    "page": 125,
+    "title": "Strawberries"
+  },
+  "bm124": {
+    "page": 126,
+    "title": "Strawflower"
+  },
+  "bm125": {
+    "page": 127,
+    "title": "Summer Squash"
+  },
+  "bm126": {
+    "page": 128,
+    "title": "Sunflower"
+  },
+  "bm127": {
+    "page": 129,
+    "title": "Sweet Pea"
+  },
+  "bm128": {
+    "page": 130,
+    "title": "Sweet Potato"
+  },
+  "bm129": {
+    "page": 131,
+    "title": "Swiss Chard"
+  },
+  "bm13": {
+    "page": 15,
+    "title": "Basil"
+  },
+  "bm130": {
+    "page": 132,
+    "title": "Sword Fern"
+  },
+  "bm131": {
+    "page": 133,
+    "title": "Thyme"
+  },
+  "bm132": {
+    "page": 134,
+    "title": "Tomatoes"
+  },
+  "bm133": {
+    "page": 135,
+    "title": "Trillium"
+  },
+  "bm134": {
+    "page": 136,
+    "title": "Tulip"
+  },
+  "bm135": {
+    "page": 137,
+    "title": "Wallflower"
+  },
+  "bm136": {
+    "page": 138,
+    "title": "Wisteria"
+  },
+  "bm137": {
+    "page": 139,
+    "title": "Witch Hazel"
+  },
+  "bm138": {
+    "page": 140,
+    "title": "Zinnia"
+  },
+  "bm14": {
+    "page": 16,
+    "title": "Beans"
+  },
+  "bm15": {
+    "page": 17,
+    "title": "Beets"
+  },
+  "bm16": {
+    "page": 18,
+    "title": "Bell Pepper"
+  },
+  "bm17": {
+    "page": 19,
+    "title": "Bleeding Heart"
+  },
+  "bm18": {
+    "page": 20,
+    "title": "Blueberries"
+  },
+  "bm19": {
+    "page": 21,
+    "title": "Borage"
+  },
+  "bm2": {
+    "page": 4,
+    "title": "Allium"
+  },
+  "bm20": {
+    "page": 22,
+    "title": "Broccoli"
+  },
+  "bm21": {
+    "page": 23,
+    "title": "Brussels Sprouts"
+  },
+  "bm22": {
+    "page": 24,
+    "title": "Buddleja"
+  },
+  "bm23": {
+    "page": 25,
+    "title": "Cabbage"
+  },
+  "bm24": {
+    "page": 26,
+    "title": "Calendula"
+  },
+  "bm25": {
+    "page": 27,
+    "title": "Camas"
+  },
+  "bm26": {
+    "page": 28,
+    "title": "Camassia"
+  },
+  "bm27": {
+    "page": 29,
+    "title": "Camellia"
+  },
+  "bm28": {
+    "page": 30,
+    "title": "Cantaloupe"
+  },
+  "bm29": {
+    "page": 31,
+    "title": "Carrots"
+  },
+  "bm3": {
+    "page": 5,
+    "title": "Ammi majus"
+  },
+  "bm30": {
+    "page": 32,
+    "title": "Cauliflower"
+  },
+  "bm31": {
+    "page": 33,
+    "title": "Celery"
+  },
+  "bm32": {
+    "page": 34,
+    "title": "Celosia"
+  },
+  "bm33": {
+    "page": 35,
+    "title": "Cherry"
+  },
+  "bm34": {
+    "page": 36,
+    "title": "Chervil"
+  },
+  "bm35": {
+    "page": 37,
+    "title": "Chives"
+  },
+  "bm36": {
+    "page": 38,
+    "title": "Cilantro"
+  },
+  "bm37": {
+    "page": 39,
+    "title": "Clematis Group 3"
+  },
+  "bm38": {
+    "page": 40,
+    "title": "Clematis montana"
+  },
+  "bm39": {
+    "page": 41,
+    "title": "Cleome"
+  },
+  "bm4": {
+    "page": 6,
+    "title": "Anemone"
+  },
+  "bm40": {
+    "page": 42,
+    "title": "Corn"
+  },
+  "bm41": {
+    "page": 43,
+    "title": "Cornflower"
+  },
+  "bm42": {
+    "page": 44,
+    "title": "Cosmos"
+  },
+  "bm43": {
+    "page": 45,
+    "title": "Crocus"
+  },
+  "bm44": {
+    "page": 46,
+    "title": "Cucumber"
+  },
+  "bm45": {
+    "page": 47,
+    "title": "Currants"
+  },
+  "bm46": {
+    "page": 48,
+    "title": "Daffodil"
+  },
+  "bm47": {
+    "page": 49,
+    "title": "Dahlia"
+  },
+  "bm48": {
+    "page": 50,
+    "title": "Daylily"
+  },
+  "bm49": {
+    "page": 51,
+    "title": "Delphinium"
+  },
+  "bm5": {
+    "page": 7,
+    "title": "Antirrhinum"
+  },
+  "bm50": {
+    "page": 52,
+    "title": "Deutzia"
+  },
+  "bm51": {
+    "page": 53,
+    "title": "Dill"
+  },
+  "bm52": {
+    "page": 54,
+    "title": "Echinacea"
+  },
+  "bm53": {
+    "page": 55,
+    "title": "Eggplant"
+  },
+  "bm54": {
+    "page": 56,
+    "title": "Fennel"
+  },
+  "bm55": {
+    "page": 57,
+    "title": "Ferns"
+  },
+  "bm56": {
+    "page": 58,
+    "title": "Forsythia"
+  },
+  "bm57": {
+    "page": 59,
+    "title": "Gaillardia"
+  },
+  "bm58": {
+    "page": 60,
+    "title": "Garlic"
+  },
+  "bm59": {
+    "page": 61,
+    "title": "Garry Oak"
+  },
+  "bm6": {
+    "page": 8,
+    "title": "Apple"
+  },
+  "bm60": {
+    "page": 62,
+    "title": "Gladiolus"
+  },
+  "bm61": {
+    "page": 63,
+    "title": "Globe Artichoke"
+  },
+  "bm62": {
+    "page": 64,
+    "title": "Gooseberries"
+  },
+  "bm63": {
+    "page": 65,
+    "title": "Grapes"
+  },
+  "bm64": {
+    "page": 66,
+    "title": "Hellebores"
+  },
+  "bm65": {
+    "page": 67,
+    "title": "Heuchera"
+  },
+  "bm66": {
+    "page": 68,
+    "title": "Honeysuckle"
+  },
+  "bm67": {
+    "page": 69,
+    "title": "Hostas"
+  },
+  "bm68": {
+    "page": 70,
+    "title": "Hyacinth"
+  },
+  "bm69": {
+    "page": 71,
+    "title": "Hyacinths"
+  },
+  "bm7": {
+    "page": 9,
+    "title": "Arugula"
+  },
+  "bm70": {
+    "page": 72,
+    "title": "Hydrangea paniculata"
+  },
+  "bm71": {
+    "page": 73,
+    "title": "Iberis"
+  },
+  "bm72": {
+    "page": 74,
+    "title": "Impatiens"
+  },
+  "bm73": {
+    "page": 75,
+    "title": "Iris"
+  },
+  "bm74": {
+    "page": 76,
+    "title": "Kerria"
+  },
+  "bm75": {
+    "page": 77,
+    "title": "Kohlrabi"
+  },
+  "bm76": {
+    "page": 78,
+    "title": "Larkspur"
+  },
+  "bm77": {
+    "page": 79,
+    "title": "Lavender"
+  },
+  "bm78": {
+    "page": 80,
+    "title": "Leeks"
+  },
+  "bm79": {
+    "page": 81,
+    "title": "Lettuce"
+  },
+  "bm8": {
+    "page": 10,
+    "title": "Asparagus"
+  },
+  "bm80": {
+    "page": 82,
+    "title": "Lobelia"
+  },
+  "bm81": {
+    "page": 83,
+    "title": "Magnolia"
+  },
+  "bm82": {
+    "page": 84,
+    "title": "Marigold"
+  },
+  "bm83": {
+    "page": 85,
+    "title": "Melons"
+  },
+  "bm84": {
+    "page": 86,
+    "title": "Morning Glory"
+  },
+  "bm85": {
+    "page": 87,
+    "title": "Muscari"
+  },
+  "bm86": {
+    "page": 88,
+    "title": "Nasturtium"
+  },
+  "bm87": {
+    "page": 89,
+    "title": "Nicotiana"
+  },
+  "bm88": {
+    "page": 90,
+    "title": "Nigella"
+  },
+  "bm89": {
+    "page": 91,
+    "title": "Okra"
+  },
+  "bm9": {
+    "page": 11,
+    "title": "Asters"
+  },
+  "bm90": {
+    "page": 92,
+    "title": "Oregano"
+  },
+  "bm91": {
+    "page": 93,
+    "title": "Orlaya"
+  },
+  "bm92": {
+    "page": 94,
+    "title": "Ornamental Grasses"
+  },
+  "bm93": {
+    "page": 95,
+    "title": "Osoberry"
+  },
+  "bm94": {
+    "page": 96,
+    "title": "Pansy"
+  },
+  "bm95": {
+    "page": 97,
+    "title": "Parsley"
+  },
+  "bm96": {
+    "page": 98,
+    "title": "Parsnips"
+  },
+  "bm97": {
+    "page": 99,
+    "title": "Pear"
+  },
+  "bm98": {
+    "page": 100,
+    "title": "Peas"
+  },
+  "bm99": {
+    "page": 101,
+    "title": "Peony"
+  }
+}

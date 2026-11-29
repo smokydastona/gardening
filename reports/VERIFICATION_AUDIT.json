@@ -756,12 +756,12 @@
     }
   ],
   "inputs_sha256": {
-    "Errington_Botanical_Illustration_Collection.pdf": "7aa670517aa8c62030210297d987fbc959cce9477a67ffcd282a24035ae486c5",
-    "Errington_Complete_Gardening_Handbook.pdf": "cbc2cb29b97cf0f52a4500efd08f6510c7e336ae049d5ea680c30c7f080acb0c",
-    "Errington_Educational_Figure_Collection.pdf": "5e482124ee73d362fc3644e090e4722e50cfade30df98b77b124dfba6f421e14",
-    "Errington_Gardening_Encyclopedia.pdf": "118996b47360d0cc2425c85746c8db0c78e8a6f2e0a8aef38e7c2d185725938c",
-    "Errington_Illustrated_Plant_Directory.pdf": "21f02b386a356ee1cc9ef2e86a00719ca5b065e784d0bea845856563de74145f",
-    "Errington_Monthly_Gardening_Guide.pdf": "029dac51a2a14f3ebdfb675178e97a7eb6ae6044af41866da7a5a3a1fd1a9949",
+    "Errington_Botanical_Illustration_Collection.pdf": "75f7e1005cc9446550db9ef3b1381cb86bf62bc658172bf7f4b2efbad191da2e",
+    "Errington_Complete_Gardening_Handbook.pdf": "dacebbc4255a3b90f6de70111e83d1d090fec5fdc7f86acf7b1d140953b53d79",
+    "Errington_Educational_Figure_Collection.pdf": "5f6c203a8226884787e5f86264b6cd3381f780b2816c337f958de0e94046533b",
+    "Errington_Gardening_Encyclopedia.pdf": "f1dbe671f8fe415ecf50648578227dd9c8581929150ea3f55a51ac9ee2fc54db",
+    "Errington_Illustrated_Plant_Directory.pdf": "74fbcc4b05d55061b6e5054424da1757347d61a92201108077343e07cb44e6df",
+    "Errington_Monthly_Gardening_Guide.pdf": "88173cac54b9777d673e88e72e06d4c4113723bee6ed1bab28c4127d467d5df2",
     "SOURCE_SHA256SUMS.txt": "dae2566ddc34e5868c4b2345e32f243717bf91736ba38c4b20ce4befeb03082d",
     "calendar_actions.csv": "dcbda05d8f36a382638bee5cd3fc1bbeea5d1864cea2e36c834ed4bdf6321789",
     "claims/CLAIM_SOURCES.csv": "5f6e43b63a06f1d6ad1ff94ca1c8772ae21aa6f9bf4ccd6fd2f54b9243a3b43b",
@@ -3361,34 +3361,58 @@
     },
     "publications": {
       "Errington_Botanical_Illustration_Collection.pdf": {
+        "bookmark_count": 139,
+        "broken_link_count": 0,
+        "internal_link_count": 0,
         "metadata_author": "Errington Gardening Encyclopedia Editorial Project",
-        "pdf_bytes": 177400,
-        "pdf_pages": 138
+        "page_dimensions": "441.0x666.0",
+        "pdf_bytes": 179806,
+        "pdf_pages": 140
       },
       "Errington_Complete_Gardening_Handbook.pdf": {
+        "bookmark_count": 380,
+        "broken_link_count": 0,
+        "internal_link_count": 459,
         "metadata_author": "Errington Gardening Encyclopedia Editorial Project",
-        "pdf_bytes": 4624358,
-        "pdf_pages": 479
+        "page_dimensions": "441.0x666.0",
+        "pdf_bytes": 4765981,
+        "pdf_pages": 520
       },
       "Errington_Educational_Figure_Collection.pdf": {
+        "bookmark_count": 38,
+        "broken_link_count": 0,
+        "internal_link_count": 0,
         "metadata_author": "Errington Gardening Encyclopedia Editorial Project",
-        "pdf_bytes": 70341,
-        "pdf_pages": 37
+        "page_dimensions": "441.0x666.0",
+        "pdf_bytes": 72744,
+        "pdf_pages": 39
       },
       "Errington_Gardening_Encyclopedia.pdf": {
+        "bookmark_count": 18,
+        "broken_link_count": 0,
+        "internal_link_count": 36,
         "metadata_author": "Errington Gardening Encyclopedia Editorial Project",
-        "pdf_bytes": 4130385,
-        "pdf_pages": 228
+        "page_dimensions": "441.0x666.0",
+        "pdf_bytes": 4155441,
+        "pdf_pages": 243
       },
       "Errington_Illustrated_Plant_Directory.pdf": {
+        "bookmark_count": 164,
+        "broken_link_count": 0,
+        "internal_link_count": 412,
         "metadata_author": "Errington Gardening Encyclopedia Editorial Project",
-        "pdf_bytes": 91688,
-        "pdf_pages": 35
+        "page_dimensions": "441.0x666.0",
+        "pdf_bytes": 196685,
+        "pdf_pages": 54
       },
       "Errington_Monthly_Gardening_Guide.pdf": {
+        "bookmark_count": 16,
+        "broken_link_count": 0,
+        "internal_link_count": 0,
         "metadata_author": "Errington Gardening Encyclopedia Editorial Project",
-        "pdf_bytes": 115452,
-        "pdf_pages": 40
+        "page_dimensions": "441.0x666.0",
+        "pdf_bytes": 117689,
+        "pdf_pages": 42
       }
     },
     "registry": {

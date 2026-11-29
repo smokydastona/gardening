@@ -33,6 +33,7 @@ from reportlab.platypus.tableofcontents import TableOfContents
 
 from gardening.config import find_repository_root
 from gardening.illustrations.publication_gate import approved_assets, keyify
+from gardening.publishing import design
 
 
 TITLE = "Errington Gardening Encyclopedia"
@@ -60,11 +61,11 @@ MONTH_NAMES = frozenset(
         "December",
     )
 )
-BOOK_PAGE_SIZE = (6.125 * inch, 9.25 * inch)
-PAPER_COLOR = colors.HexColor("#f6f0e2")
-INK_COLOR = colors.HexColor("#2d2a26")
-ACCENT_COLOR = colors.HexColor("#51664e")
-MUTED_COLOR = colors.HexColor("#7b756c")
+BOOK_PAGE_SIZE = design.BOOK_PAGE_SIZE
+PAPER_COLOR = design.PAPER_COLOR
+INK_COLOR = design.INK_COLOR
+ACCENT_COLOR = design.ACCENT_COLOR
+MUTED_COLOR = design.MUTED_COLOR
 
 NOTE_STYLES = (
     ("IndieFlower", colors.HexColor("#304e6c"), 11.5, -1.0),
@@ -189,7 +190,7 @@ def register_fonts() -> dict[str, str]:
 def sanitize(text: str) -> str:
     for old, new in REPLACEMENTS.items():
         text = text.replace(old, new)
-    text = re.sub(r"\n{3,}", "\n\n", text)
+    text = design.normalize_layout_text(text)
     return text.strip()
 
 
@@ -359,8 +360,8 @@ def build_styles(fonts: dict[str, str]) -> dict[str, ParagraphStyle]:
             "Body",
             parent=styles["BodyText"],
             fontName=fonts["body"],
-            fontSize=9.2,
-            leading=13.2,
+            fontSize=design.BODY_SIZE,
+            leading=design.BODY_SIZE * 1.28,
             alignment=TA_JUSTIFY,
             textColor=INK_COLOR,
             spaceAfter=4,
@@ -371,8 +372,8 @@ def build_styles(fonts: dict[str, str]) -> dict[str, ParagraphStyle]:
             "BulletItem",
             parent=styles["BodyText"],
             fontName=fonts["body"],
-            fontSize=9.1,
-            leading=12.7,
+            fontSize=design.BODY_SIZE,
+            leading=design.BODY_SIZE * 1.22,
             leftIndent=14,
             firstLineIndent=-8,
             spaceAfter=2,
@@ -384,8 +385,8 @@ def build_styles(fonts: dict[str, str]) -> dict[str, ParagraphStyle]:
             "Caption",
             parent=styles["BodyText"],
             fontName=fonts["body"],
-            fontSize=8,
-            leading=10,
+            fontSize=design.CAPTION_SIZE,
+            leading=design.CAPTION_SIZE * 1.2,
             alignment=TA_CENTER,
             textColor=MUTED_COLOR,
             spaceAfter=8,
@@ -396,8 +397,8 @@ def build_styles(fonts: dict[str, str]) -> dict[str, ParagraphStyle]:
             "TocEntry",
             parent=styles["BodyText"],
             fontName=fonts["body"],
-            fontSize=8.5,
-            leading=10,
+            fontSize=design.CAPTION_SIZE,
+            leading=design.CAPTION_SIZE * 1.2,
             textColor=INK_COLOR,
             spaceAfter=1,
         )
@@ -407,8 +408,8 @@ def build_styles(fonts: dict[str, str]) -> dict[str, ParagraphStyle]:
             "TocSubEntry",
             parent=styles["BodyText"],
             fontName=fonts["body"],
-            fontSize=7.8,
-            leading=9,
+            fontSize=design.CAPTION_SIZE,
+            leading=design.CAPTION_SIZE * 1.15,
             leftIndent=16,
             textColor=MUTED_COLOR,
             spaceAfter=0,
@@ -419,8 +420,8 @@ def build_styles(fonts: dict[str, str]) -> dict[str, ParagraphStyle]:
             "TableHeader",
             parent=styles["BodyText"],
             fontName=fonts["body_bold"],
-            fontSize=7.8,
-            leading=9.6,
+            fontSize=design.TABLE_SIZE,
+            leading=design.TABLE_SIZE * 1.2,
             textColor=ACCENT_COLOR,
         )
     )
@@ -429,8 +430,8 @@ def build_styles(fonts: dict[str, str]) -> dict[str, ParagraphStyle]:
             "TableCell",
             parent=styles["BodyText"],
             fontName=fonts["body"],
-            fontSize=7.7,
-            leading=9.5,
+            fontSize=design.TABLE_SIZE,
+            leading=design.TABLE_SIZE * 1.2,
             textColor=INK_COLOR,
         )
     )
@@ -895,10 +896,10 @@ def build_pdf(base_dir: Path) -> Path:
     doc = EncyclopediaDocument(
         str(output_path),
         pagesize=BOOK_PAGE_SIZE,
-        rightMargin=0.62 * inch,
-        leftMargin=0.62 * inch,
-        topMargin=0.72 * inch,
-        bottomMargin=0.72 * inch,
+        rightMargin=design.MARGIN_X,
+        leftMargin=design.MARGIN_X,
+        topMargin=design.MARGIN_TOP,
+        bottomMargin=design.MARGIN_BOTTOM,
         title=TITLE,
         author="Errington Gardening Encyclopedia Editorial Project",
         subject="Working gardening reference for Errington, British Columbia",

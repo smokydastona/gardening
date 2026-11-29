@@ -31,12 +31,12 @@ def test_combined_reader_preserves_all_sections_and_navigation(tmp_path: Path) -
 
     assert output.name == PRIMARY_DELIVERABLE_PDF
     assert reader.metadata["/Title"] == READER_EDITION_TITLE
-    assert len(reader.pages) == 1 + (2 * len(COMPONENT_PDFS))
+    assert len(reader.pages) == 2 + (2 * len(COMPONENT_PDFS))
     assert validate_complete_reader_pdf(tmp_path, reader)["pdf_pages"] == len(reader.pages)
 
     text = [page.extract_text() or "" for page in reader.pages]
     for index, (title, _) in enumerate(COMPONENT_PDFS):
-        component_start = 1 + index * 2
+        component_start = 2 + index * 2
         assert title in text[0]
         assert f"{title}: opening page" in text[component_start]
         assert f"{title}: continued content" in text[component_start + 1]
@@ -45,8 +45,10 @@ def test_combined_reader_preserves_all_sections_and_navigation(tmp_path: Path) -
         annotation.get_object()
         for annotation in reader.pages[0].get("/Annots", [])
     ]
-    assert len(links) == len(COMPONENT_PDFS)
+    assert len(links) == len(COMPONENT_PDFS) + 1
     assert all(link["/Subtype"] == "/Link" for link in links)
+    assert "Quick reference" in text[0]
+    assert len(reader.pages[1].get("/Annots", [])) == len(COMPONENT_PDFS)
 
 
 def test_committed_handbook_matches_committed_components() -> None:
@@ -54,7 +56,7 @@ def test_committed_handbook_matches_committed_components() -> None:
     from gardening.publishing.combined_pdf import BASE_DIR
 
     handbook = PdfReader(str(BASE_DIR / PRIMARY_DELIVERABLE_PDF), strict=True)
-    pages = iter(handbook.pages[1:])
+    pages = iter(handbook.pages[2:])
     for title, filename in COMPONENT_PDFS:
         component = PdfReader(str(BASE_DIR / filename), strict=True)
         for number, expected in enumerate(component.pages, start=1):

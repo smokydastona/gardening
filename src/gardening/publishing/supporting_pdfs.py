@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import json
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -43,19 +44,29 @@ class VolumeDocument(SimpleDocTemplate):
         self._chrome = design.page_chrome(volume_label)
         self._bookmark_count = 0
         self._last_level = -1
+        self.page_map: dict[str, dict[str, int | str]] = {}
 
     def build_volume(self, story: list) -> None:
         self.build(story, onFirstPage=self._chrome, onLaterPages=self._chrome)
+        map_dir = Path(self.filename).parent / "reports" / "publication_page_maps"
+        map_dir.mkdir(parents=True, exist_ok=True)
+        map_name = Path(self.filename).stem.lower().replace("errington_", "")
+        (map_dir / f"{map_name}.json").write_text(
+            json.dumps(self.page_map, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
 
     def afterFlowable(self, flowable) -> None:
         level = {"VolH1": 0, "VolH2": 1}.get(getattr(flowable, "style", None) and flowable.style.name)
         if level is not None:
             level = min(level, self._last_level + 1)
             self._last_level = level
-            key = f"bm{self._bookmark_count}"
+            title = flowable.getPlainText()
+            key = getattr(flowable, "_bookmark_key", None) or f"bm{self._bookmark_count}"
             self._bookmark_count += 1
             self.canv.bookmarkPage(key)
-            self.canv.addOutlineEntry(flowable.getPlainText(), key, level=level, closed=level > 0)
+            self.canv.addOutlineEntry(title, key, level=level, closed=level > 0)
+            self.page_map[key] = {"title": title, "page": self.page}
 
 
 def publication_styles():
@@ -65,6 +76,37 @@ def publication_styles():
 def read_csv(path: Path) -> list[dict[str, str]]:
     with path.open(encoding="utf-8-sig", newline="") as handle:
         return list(csv.DictReader(handle))
+
+
+def _front_matter(story: list, volume: str, title: str, description: str, styles: dict) -> None:
+    design.add_volume_front_matter(story, volume, title, description, styles)
+
+
+def _linked_index_table(
+    title: str, rows: list[tuple[str, str, str]], styles: dict, widths: list[float]
+) -> list:
+    story = [Paragraph(title, styles["h1"])]
+    data = [[Paragraph("Entry", styles["cell_head"]), Paragraph("Record", styles["cell_head"])]]
+    for label, record_id, anchor in rows:
+        data.append(
+            [
+                Paragraph(f'<link href="#{escape(anchor)}">{escape(label)}</link>', styles["cell"]),
+                Paragraph(escape(record_id), styles["cell"]),
+            ]
+        )
+    table = Table(data, colWidths=widths, repeatRows=1, hAlign="LEFT")
+    table.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, 0), design.ACCENT_COLOR),
+        ("GRID", (0, 0), (-1, -1), 0.25, design.GRID_COLOR),
+        ("VALIGN", (0, 0), (-1, -1), "TOP"),
+        ("LEFTPADDING", (0, 0), (-1, -1), 4),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 4),
+        ("TOPPADDING", (0, 0), (-1, -1), 3),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
+    ]))
+    story.append(table)
+    story.append(PageBreak())
+    return story
 
 
 def clean_source_pictograms(text: str) -> str:
@@ -115,8 +157,13 @@ def build_monthly_pdf(base_dir: Path) -> Path:
         ("BACKGROUND", (0, 0), (-1, 0), design.ACCENT_COLOR), ("GRID", (0, 0), (-1, -1), 0.25, design.GRID_COLOR),
         ("VALIGN", (0, 0), (-1, -1), "TOP"), ("TOPPADDING", (0, 0), (-1, -1), 3), ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
     ]))
-    story = [Paragraph("Volume II", styles["small"]),
-             Paragraph("Monthly Gardening Calendar", styles["title"]),
+    story: list = []
+    _front_matter(
+        story, "II", "Monthly Gardening Calendar",
+        "Source transcription and editorial classifications; not a verified planting calendar.",
+        styles,
+    )
+    story.extend([Paragraph("Monthly Gardening Calendar", styles["title"]),
              Paragraph("Working source transcription — not a reviewed planting recommendation. Every row below is "
                        "transcribed from the supplied Errington calendar and is <b>unverified</b>; the action label is "
                        "an editorial classification, not part of the source.", styles["body"]),
@@ -129,7 +176,7 @@ def build_monthly_pdf(base_dir: Path) -> Path:
              Paragraph("The source rows carry pictograms whose meaning comes from the source's own icon legend. "
                        "They are printed here as bracketed labels, for example [Bloom].", styles["body"]),
              legend,
-             PageBreak()]
+             PageBreak()])
     for month_index, month in enumerate(MONTHS):
         if month_index:
             story.append(PageBreak())
@@ -178,14 +225,57 @@ def build_directory_pdf(base_dir: Path) -> Path:
     doc = VolumeDocument(output, "Volume III — Illustrated Plant Directory", title,
                          f"Plant directory — {len(illustrations)} approved illustrations; "
                          "botanical identities and profiles remain under review")
-    story = [Paragraph("Volume III", styles["small"]), Paragraph(title, styles["title"]),
-             Paragraph(
-                 f"{len(illustrations)} of {len(registry)} records have approved illustrations. "
-                 "Unapproved concept art is withheld. Botanical names and profiles remain "
-                 "unverified unless noted.",
-                 styles["body"],
-             ),
-             Spacer(1, 12)]
+    story: list = []
+    _front_matter(
+        story, "III", "Illustrated Plant Directory",
+        "Stable plant records and their current verification and illustration status.",
+        styles,
+    )
+    story.extend([
+        Paragraph(title, styles["title"]),
+        Paragraph(
+            f"{len(illustrations)} of {len(registry)} records have approved illustrations. "
+            "Unapproved concept art is withheld. Botanical names and profiles remain "
+            "unverified unless noted.",
+            styles["body"],
+        ),
+        Spacer(1, 12),
+    ])
+    story.append(Paragraph("Plant indexes", styles["h1"]))
+    story.append(Paragraph(
+        "Index labels use registry values as recorded; they do not imply that pending taxonomy is accepted.",
+        styles["small"],
+    ))
+    anchors = {row["plant_id"]: f"profile-{row['plant_id']}" for row in registry}
+    common_rows = [
+        (row["display_name"], row["plant_id"], anchors[row["plant_id"]])
+        for row in sorted(registry, key=lambda item: (item["display_name"].casefold(), item["plant_id"]))
+    ]
+    scientific_rows = [
+        (
+            f"{row.get('latin_name', '').strip() or 'Scientific name unresolved'} "
+            f"({verifications.get(row['plant_id'], {}).get('taxonomy_status', 'unreviewed')})",
+            row["plant_id"],
+            anchors[row["plant_id"]],
+        )
+        for row in sorted(registry, key=lambda item: (item.get("latin_name", "").casefold(), item["plant_id"]))
+    ]
+    subject_rows = [
+        (
+            row.get("category", "").strip() or "Unclassified",
+            row["plant_id"],
+            anchors[row["plant_id"]],
+        )
+        for row in sorted(registry, key=lambda item: (item.get("category", "").casefold(), item["display_name"].casefold()))
+    ]
+    story.extend(_linked_index_table("Common-name index", common_rows, styles, [3.15 * inch, 1.75 * inch]))
+    story.extend(_linked_index_table("Recorded scientific-name index", scientific_rows, styles, [3.15 * inch, 1.75 * inch]))
+    story.append(Paragraph("Subject index — registry categories", styles["h1"]))
+    story.append(Paragraph(
+        "These categories describe the registry's actual grouping; they are not claims of complete topical coverage.",
+        styles["small"],
+    ))
+    story.extend(_linked_index_table("Registry categories", subject_rows, styles, [3.15 * inch, 1.75 * inch]))
     current_letter = ""
     for row in sorted(registry, key=lambda item: item["display_name"].casefold()):
         plant_id = row["plant_id"]
@@ -194,7 +284,9 @@ def build_directory_pdf(base_dir: Path) -> Path:
         if letter_group != current_letter:
             current_letter = letter_group
             story.append(Paragraph(f"{letter_group}", styles["h1"]))
-        story.append(Paragraph(escape(row["display_name"]), styles["h2"]))
+        profile_heading = Paragraph(escape(row["display_name"]), styles["h2"])
+        profile_heading._bookmark_key = anchors[plant_id]
+        story.append(profile_heading)
         story.append(Paragraph(
             f"Recorded botanical name: {row.get('latin_name','unknown')}<br/>"
             f"Family as recorded: {row.get('family','unknown')}<br/>"
@@ -232,15 +324,20 @@ def build_botanical_collection_pdf(base_dir: Path) -> Path:
     doc = VolumeDocument(output, "Volume IV — Botanical Illustration Atlas",
                          "Errington Botanical Illustration Review Register",
                          f"{len(illustrations)} approved illustrations; unapproved artwork is withheld")
-    story = [
-        Paragraph("Volume IV", styles["small"]),
+    story = []
+    _front_matter(
+        story, "IV", "Botanical Illustration Atlas",
+        "Illustration records remain candidates unless a valid human approval record exists.",
+        styles,
+    )
+    story.extend([
         Paragraph("Errington Botanical Illustration Review Register", styles["title"]),
         Paragraph(
             f"{len(illustrations)} approved illustrations for {len(registry)} registry records. "
             "Unapproved generated or branch artwork is withheld from this publication.",
             styles["body"],
         ),
-    ]
+    ])
     for row in sorted(registry, key=lambda item: item["display_name"].casefold()):
         story.extend([
             PageBreak(),
@@ -278,15 +375,20 @@ def build_figure_collection_pdf(base_dir: Path) -> Path:
     doc = VolumeDocument(output, "Volume V — Educational Figures and Diagrams",
                          "Errington Educational Figure Collection",
                          "36 educational concept figures pending source and human review")
-    story = [
-        Paragraph("Volume V", styles["small"]),
+    story = []
+    _front_matter(
+        story, "V", "Educational Figures and Diagrams",
+        "Educational figure concepts, with artwork withheld pending source verification and review.",
+        styles,
+    )
+    story.extend([
         Paragraph("Errington Educational Figure Collection", styles["title"]),
         Paragraph(
             f"{len(figures)} stable educational figures. Captions and accessibility text are "
             "included; source references and final human review remain pending.",
             styles["body"],
         ),
-    ]
+    ])
     for row in figures:
         story.extend([
             PageBreak(),

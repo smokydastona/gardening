@@ -1,0 +1,66 @@
+{
+  "bm0": {
+    "page": 2,
+    "title": "Monthly Gardening Calendar"
+  },
+  "bm1": {
+    "page": 2,
+    "title": "Publication information"
+  },
+  "bm10": {
+    "page": 24,
+    "title": "July"
+  },
+  "bm11": {
+    "page": 27,
+    "title": "August"
+  },
+  "bm12": {
+    "page": 30,
+    "title": "September"
+  },
+  "bm13": {
+    "page": 33,
+    "title": "October"
+  },
+  "bm14": {
+    "page": 36,
+    "title": "November"
+  },
+  "bm15": {
+    "page": 40,
+    "title": "December"
+  },
+  "bm2": {
+    "page": 3,
+    "title": "Climate qualification"
+  },
+  "bm3": {
+    "page": 3,
+    "title": "Source pictograms"
+  },
+  "bm4": {
+    "page": 4,
+    "title": "January"
+  },
+  "bm5": {
+    "page": 7,
+    "title": "February"
+  },
+  "bm6": {
+    "page": 10,
+    "title": "March"
+  },
+  "bm7": {
+    "page": 14,
+    "title": "April"
+  },
+  "bm8": {
+    "page": 17,
+    "title": "May"
+  },
+  "bm9": {
+    "page": 21,
+    "title": "June"
+  }
+}

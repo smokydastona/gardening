@@ -1,6 +1,6 @@
 # Publication design system
 
-Status: first slice implemented. Release status remains `NOT_READY`.
+Status: shared design tokens, supporting-volume front matter, plant indexes, post-pagination profile page maps, and reader-edition quick navigation are implemented. The publication remains `NOT_READY`.
 
 ## Page standard
 All five volumes and the combined handbook use one portrait book page, 6.125 × 9.25 in (the existing encyclopedia
@@ -11,10 +11,37 @@ landscape exception and its content fits portrait. Tokens live in `src/gardening
 Body 10.5 pt, table and caption text 9 pt minimum. Parchment background, ink/green palette and Times body with the
 ReenieBeanie display face are retained.
 
+`design.normalize_layout_text` normalizes presentation whitespace and line endings while preserving word order,
+punctuation, paragraph breaks, and Markdown list indentation. Source CSVs and manuscripts are not rewritten by the
+PDF layout layer. ReportLab paragraphs and table-cell paragraphs wrap within their assigned content widths.
+
+## Templates and Volume I
+Volumes II–V use the shared cover, title, and publication-information flowables from `design.add_volume_front_matter`.
+These pages identify the documents as working review editions and do not invent copyright ownership, publication dates,
+or asset permissions. Volume I now consumes the shared page size, margins, colours, body/table/caption sizes, and
+whitespace normalizer; its existing cover treatment and pre-owned-book notes remain in place.
+
 ## Navigation (implemented)
-Each supporting volume has a running header, page numbers and PDF bookmarks (months, plant letter groups and plants,
-illustration entries, figures). The combined handbook has a linked contents page and imports every volume's outline.
-Pagination is independent per volume; the combined handbook is paginated as one document.
+Each supporting volume has running headers, page numbers, and PDF bookmarks. The plant directory includes clickable
+common-name and recorded scientific-name indexes for all registry rows, plus a category index labelled as registry
+grouping rather than topical coverage. Every index points to a stable plant-record bookmark. Taxonomy status remains
+visible and names are not silently corrected.
+
+Each supporting-volume build writes a post-pagination JSON page map to
+`reports/publication_page_maps/`. The map records bookmark titles and final one-based page numbers. The combined
+handbook has a linked contents page, a task-oriented quick-reference page, and imports the component outlines.
+Navigation links target the actual volume starts; component pagination remains independent and the reader edition
+retains all component pages.
+
+## Quality reporting
+`validate_pipeline.py --publication` validates PDF structure, required navigation, bookmark destinations, and internal
+link destinations, then writes `reports/PUBLICATION_QA.json` and `reports/PUBLICATION_QA.md`. The report explicitly
+does not claim botanical approval, print quality, or a human page-by-page visual review. Every generated volume and the
+combined handbook must still receive expert editorial and visual review before publication.
+
+For the current build, all six PDFs (1,038 pages total) were rasterized, and the combined handbook's contact sheets
+were visually scanned through page 520. This overview-scale triage is not a print-size review and does not establish
+expert approval, contrast/accessibility, or the absence of every collision or clipping defect.
 
 ## Calendar (implemented)
 Source rows are untouched (359). Each printed row shows source category and source page, source wording, and the
@@ -22,7 +49,9 @@ editorial action label, labelled as editorial. Source pictograms are printed as 
 legend (`calendar_symbols.py`) because no emoji font is bundled; a legend is printed. Both Snowdrop rows remain with
 their distinct categories. Climate wording: Zone 8a is a provisional baseline; dates are approximate anchors.
 
-## Not yet implemented
-Common-name, scientific-name and subject indexes with a post-pagination page map; cross-volume references; the
-quick-reference section; the Volume I (encyclopedia) migration onto the shared tokens module; link/bookmark
-validators and a PDF QA report; cover/title/copyright templates for Volumes II–V.
+## Remaining limitations
+The category index reflects the registry's categories and is not a comprehensive subject index of all handbook
+chapters. Cross-volume links currently provide navigation to volumes, not every plant-specific calendar occurrence.
+Automated validation checks structural link destinations but does not detect every visual collision or clipping case.
+The current reports do not constitute human inspection of every rendered page. Publication readiness stays
+`NOT_READY` while botanical, calendar, illustration, educational-figure, and editorial approvals remain open.

@@ -78,7 +78,31 @@ def test_three_publication_pdf_set(tmp_path: Path) -> None:
     reader = PdfReader(str(directory))
     assert reader.pages
     assert reader.metadata["/Title"] == "Errington Plant Directory — Verified Illustrations Pending"
-    assert "Unapproved concept art is withheld" in " ".join(reader.pages[0].extract_text().split())
+    directory_text = " ".join(
+        " ".join((page.extract_text() or "").split()) for page in reader.pages
+    )
+    assert "Unapproved concept art is withheld" in directory_text
+    assert "Common-name index" in directory_text
+    assert "Recorded scientific-name index" in directory_text
+    assert "Subject index — registry categories" in directory_text
+    assert (tmp_path / "reports/publication_page_maps/illustrated_plant_directory.json").is_file()
+    page_map = json.loads(
+        (tmp_path / "reports/publication_page_maps/illustrated_plant_directory.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert sum(key.startswith("profile-plant-") for key in page_map) == 137
+    assert all(
+        isinstance(entry["page"], int) and entry["page"] > 0
+        for key, entry in page_map.items()
+        if key.startswith("profile-plant-")
+    )
+    assert len([
+        annotation
+        for page in reader.pages
+        for annotation in page.get("/Annots", [])
+        if annotation.get_object().get("/Subtype") == "/Link"
+    ]) >= 137
     assert sum(len(page.images) for page in reader.pages) == 0
 
 
@@ -147,7 +171,7 @@ def test_generated_collection_pdfs_exist(tmp_path: Path) -> None:
     botanical = build_botanical_collection_pdf(tmp_path)
     figures = build_figure_collection_pdf(tmp_path)
     assert len(PdfReader(str(botanical)).pages) >= 138
-    assert len(PdfReader(str(figures)).pages) == 37
+    assert len(PdfReader(str(figures)).pages) == 39
     assert sum(len(page.images) for page in PdfReader(str(botanical)).pages) == 0
     assert sum(len(page.images) for page in PdfReader(str(figures)).pages) == 0
 
@@ -181,3 +205,10 @@ def test_volumes_share_one_portrait_page_and_calendar_is_complete(tmp_path: Path
     assert "Hardy Perennials" in text and "Bulbs & Corms" in text
     assert "Late Feb if ground" in text
     assert "[Bloom]" in text and "Source pictograms" in text
+
+
+def test_shared_layout_whitespace_normalization_preserves_meaning_and_markdown_indent() -> None:
+    from gardening.publishing.design import normalize_layout_text
+
+    text = "- Parent\r\n  - Child  \r\n\r\n\r\nA  wrapped\tparagraph."
+    assert normalize_layout_text(text) == "- Parent\n  - Child\n\nA wrapped paragraph."

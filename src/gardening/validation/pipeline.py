@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import json
 import math
 import re
 from collections import Counter
@@ -376,11 +377,101 @@ def validate_publication(base_dir: Path) -> dict[str, int | str]:
     if not embedded_font:
         raise ValueError("Publication PDF has no embedded fonts.")
     validate_annotation_theme(reader)
-    return {
+    result: dict[str, int | str] = {
         "pdf_pages": len(reader.pages),
         "pdf_bytes": pdf_path.stat().st_size,
         "metadata_author": author,
     }
+    result.update(_pdf_metrics(reader))
+    return result
+
+
+def _pdf_metrics(reader: PdfReader) -> dict[str, int | str]:
+    bookmark_count = 0
+
+    def count_bookmarks(items: list) -> None:
+        nonlocal bookmark_count
+        for item in items:
+            if isinstance(item, list):
+                count_bookmarks(item)
+            else:
+                bookmark_count += 1
+                if reader.get_destination_page_number(item) < 0:
+                    raise ValueError(f"Invalid bookmark destination: {item.title}")
+
+    count_bookmarks(reader.outline)
+    internal_links = 0
+    broken_links = 0
+    for page in reader.pages:
+        for reference in page.get("/Annots", []):
+            annotation = reference.get_object()
+            if annotation.get("/Subtype") != "/Link":
+                continue
+            action = annotation.get("/A")
+            destination = annotation.get("/Dest")
+            if action and action.get("/S") == "/GoTo":
+                destination = action.get("/D")
+            if destination is None:
+                continue
+            internal_links += 1
+            try:
+                target = destination[0] if isinstance(destination, (list, tuple)) else destination
+                if reader.get_page_number(target) < 0:
+                    broken_links += 1
+            except (IndexError, TypeError, ValueError):
+                broken_links += 1
+    dimensions = {
+        f"{float(page.mediabox.width):.1f}x{float(page.mediabox.height):.1f}"
+        for page in reader.pages
+    }
+    return {
+        "page_dimensions": ", ".join(sorted(dimensions)),
+        "bookmark_count": bookmark_count,
+        "internal_link_count": internal_links,
+        "broken_link_count": broken_links,
+    }
+
+
+def write_publication_qa_reports(
+    base_dir: Path, results: dict[str, dict[str, int | str]]
+) -> tuple[Path, Path]:
+    output_dir = base_dir / "reports"
+    output_dir.mkdir(parents=True, exist_ok=True)
+    json_path = output_dir / "PUBLICATION_QA.json"
+    markdown_path = output_dir / "PUBLICATION_QA.md"
+    report = {
+        "status": "PASS" if all(int(item.get("broken_link_count", 0)) == 0 for item in results.values()) else "FAIL",
+        "publications": results,
+    }
+    json_path.write_text(
+        json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    rows = [
+        "# Publication QA",
+        "",
+        f"Overall navigation status: **{report['status']}**.",
+        "",
+        "| PDF | Pages | Dimensions (pt) | Bookmarks | Internal links | Broken links | Bytes |",
+        "|---|---:|---|---:|---:|---:|---:|",
+    ]
+    for filename, result in results.items():
+        rows.append(
+            f"| `{filename}` | {result['pdf_pages']} | {result.get('page_dimensions', 'not recorded')} "
+            f"| {result.get('bookmark_count', 0)} | {result.get('internal_link_count', 0)} "
+            f"| {result.get('broken_link_count', 0)} | {result['pdf_bytes']} |"
+        )
+    rows.extend(
+        [
+            "",
+            "This automated report checks PDF readability, metadata, bookmarks, internal-link destinations, "
+            "and page dimensions. It does not certify botanical accuracy, approval status, print quality, "
+            "or a human visual review of every rendered page.",
+            "",
+        ]
+    )
+    markdown_path.write_text("\n".join(rows), encoding="utf-8")
+    return json_path, markdown_path
 
 
 def validate_publication_set(base_dir: Path) -> dict[str, dict[str, int | str]]:
@@ -396,7 +487,9 @@ def validate_publication_set(base_dir: Path) -> dict[str, dict[str, int | str]]:
         if not reader.pages:
             raise ValueError(f"Publication PDF has no pages: {filename}")
         if filename == PRIMARY_DELIVERABLE_PDF:
-            results[filename] = validate_complete_reader_pdf(base_dir, reader)
+            result = validate_complete_reader_pdf(base_dir, reader)
+            result.update(_pdf_metrics(reader))
+            results[filename] = result
             continue
         if any(not (page.extract_text() or "").strip() for page in reader.pages[1:]):
             raise ValueError(f"Publication PDF contains an empty page: {filename}")
@@ -404,11 +497,13 @@ def validate_publication_set(base_dir: Path) -> dict[str, dict[str, int | str]]:
         author = str(metadata.get("/Author", ""))
         if not author or "copilot" in author.casefold():
             raise ValueError(f"Publication PDF has invalid author metadata: {filename}")
-        results[filename] = {
+        result: dict[str, int | str] = {
             "pdf_pages": len(reader.pages),
             "pdf_bytes": path.stat().st_size,
             "metadata_author": author,
         }
+        result.update(_pdf_metrics(reader))
+        results[filename] = result
     return results
 
 
@@ -428,7 +523,7 @@ def validate_complete_reader_pdf(
         if not component_path.is_file():
             raise ValueError(f"Missing component needed to validate reader PDF: {filename}")
         component_pages.append((title, len(PdfReader(str(component_path), strict=True).pages)))
-    expected_pages = 1 + sum(page_count for _, page_count in component_pages)
+    expected_pages = 2 + sum(page_count for _, page_count in component_pages)
     if len(reader.pages) != expected_pages:
         raise ValueError(
             "Complete reader PDF page count does not preserve all five components: "
@@ -439,17 +534,12 @@ def validate_complete_reader_pdf(
     if "Contents" not in cover_text:
         raise ValueError("Complete reader PDF is missing its master contents page.")
 
-    destinations: dict[str, int] = {}
-
-    def collect_outline(items: list) -> None:
-        for item in items:
-            if isinstance(item, list):
-                collect_outline(item)
-                continue
-            destinations[str(item.title)] = reader.get_destination_page_number(item)
-
-    collect_outline(reader.outline)
-    page_number = 1
+    destinations = {
+        str(item.title): reader.get_destination_page_number(item)
+        for item in reader.outline
+        if not isinstance(item, list)
+    }
+    page_number = 2
     for title, page_count in component_pages:
         destination = destinations.get(title)
         if destination != page_number:
@@ -465,8 +555,8 @@ def validate_complete_reader_pdf(
         for annotation in reader.pages[0].get("/Annots", [])
         if annotation.get_object().get("/Subtype") == "/Link"
     ]
-    if len(annotations) != len(COMPONENT_PDFS):
-        raise ValueError("Complete reader PDF contents must link to all five components.")
+    if len(annotations) != len(COMPONENT_PDFS) + 1:
+        raise ValueError("Complete reader PDF contents must link to the quick reference and all five components.")
     linked_pages = set()
     for annotation in annotations:
         action = annotation.get("/A")
@@ -474,11 +564,24 @@ def validate_complete_reader_pdf(
         if destination and len(destination):
             linked_pages.add(reader.get_page_number(destination[0]))
     expected_targets = {
-        1 + sum(count for _, count in component_pages[:index])
+        2 + sum(count for _, count in component_pages[:index])
         for index in range(len(COMPONENT_PDFS))
     }
-    if linked_pages != expected_targets:
-        raise ValueError("Complete reader PDF contents links do not target all five sections.")
+    if linked_pages != expected_targets | {1}:
+        raise ValueError("Complete reader PDF navigation links do not target all volumes and quick reference.")
+
+    quick_links = [
+        annotation.get_object()
+        for annotation in reader.pages[1].get("/Annots", [])
+        if annotation.get_object().get("/Subtype") == "/Link"
+    ]
+    quick_link_pages = {
+        reader.get_page_number(annotation["/A"]["/D"][0])
+        for annotation in quick_links
+        if annotation.get("/A") and annotation["/A"].get("/S") == "/GoTo"
+    }
+    if quick_link_pages != expected_targets:
+        raise ValueError("Quick-reference links do not target the first page of every volume.")
 
     return {
         "pdf_pages": len(reader.pages),
@@ -505,11 +608,15 @@ def main() -> None:
     )
     if args.publication:
         results = validate_publication_set(base_dir)
+        json_report, markdown_report = write_publication_qa_reports(base_dir, results)
         for filename, result in results.items():
             print(
                 f"{filename}: {result['pdf_pages']} pages, "
-                f"{result['pdf_bytes']} bytes; author={result['metadata_author']}."
+                f"{result['pdf_bytes']} bytes; {result.get('bookmark_count', 0)} bookmarks; "
+                f"{result.get('internal_link_count', 0)} internal links; "
+                f"{result.get('broken_link_count', 0)} broken; author={result['metadata_author']}."
             )
+        print(f"Wrote {json_report.relative_to(base_dir)} and {markdown_report.relative_to(base_dir)}.")
 
 
 if __name__ == "__main__":

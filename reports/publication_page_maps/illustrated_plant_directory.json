@@ -1,0 +1,658 @@
+{
+  "bm0": {
+    "page": 2,
+    "title": "Illustrated Plant Directory"
+  },
+  "bm1": {
+    "page": 2,
+    "title": "Publication information"
+  },
+  "bm103": {
+    "page": 41,
+    "title": "N"
+  },
+  "bm107": {
+    "page": 41,
+    "title": "O"
+  },
+  "bm113": {
+    "page": 43,
+    "title": "P"
+  },
+  "bm127": {
+    "page": 46,
+    "title": "R"
+  },
+  "bm135": {
+    "page": 48,
+    "title": "S"
+  },
+  "bm153": {
+    "page": 52,
+    "title": "T"
+  },
+  "bm158": {
+    "page": 53,
+    "title": "W"
+  },
+  "bm162": {
+    "page": 54,
+    "title": "Z"
+  },
+  "bm19": {
+    "page": 22,
+    "title": "B"
+  },
+  "bm2": {
+    "page": 3,
+    "title": "Plant indexes"
+  },
+  "bm3": {
+    "page": 4,
+    "title": "Common-name index"
+  },
+  "bm30": {
+    "page": 25,
+    "title": "C"
+  },
+  "bm4": {
+    "page": 9,
+    "title": "Recorded scientific-name index"
+  },
+  "bm5": {
+    "page": 14,
+    "title": "Subject index — registry categories"
+  },
+  "bm54": {
+    "page": 31,
+    "title": "D"
+  },
+  "bm6": {
+    "page": 15,
+    "title": "Registry categories"
+  },
+  "bm61": {
+    "page": 32,
+    "title": "E"
+  },
+  "bm64": {
+    "page": 33,
+    "title": "F"
+  },
+  "bm68": {
+    "page": 33,
+    "title": "G"
+  },
+  "bm7": {
+    "page": 20,
+    "title": "A"
+  },
+  "bm76": {
+    "page": 35,
+    "title": "H"
+  },
+  "bm84": {
+    "page": 37,
+    "title": "I"
+  },
+  "bm88": {
+    "page": 38,
+    "title": "K"
+  },
+  "bm91": {
+    "page": 38,
+    "title": "L"
+  },
+  "bm97": {
+    "page": 39,
+    "title": "M"
+  },
+  "profile-plant-allium": {
+    "page": 20,
+    "title": "Allium"
+  },
+  "profile-plant-ammi-majus": {
+    "page": 20,
+    "title": "Ammi majus"
+  },
+  "profile-plant-anemone": {
+    "page": 20,
+    "title": "Anemone"
+  },
+  "profile-plant-antirrhinum": {
+    "page": 20,
+    "title": "Antirrhinum"
+  },
+  "profile-plant-apple": {
+    "page": 21,
+    "title": "Apple"
+  },
+  "profile-plant-arugula": {
+    "page": 21,
+    "title": "Arugula"
+  },
+  "profile-plant-asparagus": {
+    "page": 21,
+    "title": "Asparagus"
+  },
+  "profile-plant-asters": {
+    "page": 21,
+    "title": "Asters"
+  },
+  "profile-plant-astilbe": {
+    "page": 22,
+    "title": "Astilbe"
+  },
+  "profile-plant-aubretia": {
+    "page": 22,
+    "title": "Aubretia"
+  },
+  "profile-plant-azalea": {
+    "page": 22,
+    "title": "Azalea"
+  },
+  "profile-plant-basil": {
+    "page": 22,
+    "title": "Basil"
+  },
+  "profile-plant-beans": {
+    "page": 23,
+    "title": "Beans"
+  },
+  "profile-plant-beets": {
+    "page": 23,
+    "title": "Beets"
+  },
+  "profile-plant-bell-pepper": {
+    "page": 23,
+    "title": "Bell Pepper"
+  },
+  "profile-plant-bleeding-heart": {
+    "page": 23,
+    "title": "Bleeding Heart"
+  },
+  "profile-plant-blueberries": {
+    "page": 24,
+    "title": "Blueberries"
+  },
+  "profile-plant-borage": {
+    "page": 24,
+    "title": "Borage"
+  },
+  "profile-plant-broccoli": {
+    "page": 24,
+    "title": "Broccoli"
+  },
+  "profile-plant-brussels-sprouts": {
+    "page": 24,
+    "title": "Brussels Sprouts"
+  },
+  "profile-plant-buddleja": {
+    "page": 25,
+    "title": "Buddleja"
+  },
+  "profile-plant-cabbage": {
+    "page": 25,
+    "title": "Cabbage"
+  },
+  "profile-plant-calendula": {
+    "page": 25,
+    "title": "Calendula"
+  },
+  "profile-plant-camas": {
+    "page": 25,
+    "title": "Camas"
+  },
+  "profile-plant-camassia": {
+    "page": 26,
+    "title": "Camassia"
+  },
+  "profile-plant-camellia": {
+    "page": 26,
+    "title": "Camellia"
+  },
+  "profile-plant-cantaloupe": {
+    "page": 26,
+    "title": "Cantaloupe"
+  },
+  "profile-plant-carrots": {
+    "page": 26,
+    "title": "Carrots"
+  },
+  "profile-plant-cauliflower": {
+    "page": 27,
+    "title": "Cauliflower"
+  },
+  "profile-plant-celery": {
+    "page": 27,
+    "title": "Celery"
+  },
+  "profile-plant-celosia": {
+    "page": 27,
+    "title": "Celosia"
+  },
+  "profile-plant-cherry": {
+    "page": 27,
+    "title": "Cherry"
+  },
+  "profile-plant-chervil": {
+    "page": 28,
+    "title": "Chervil"
+  },
+  "profile-plant-chives": {
+    "page": 28,
+    "title": "Chives"
+  },
+  "profile-plant-cilantro": {
+    "page": 28,
+    "title": "Cilantro"
+  },
+  "profile-plant-clematis-group-3": {
+    "page": 28,
+    "title": "Clematis Group 3"
+  },
+  "profile-plant-clematis-montana": {
+    "page": 29,
+    "title": "Clematis montana"
+  },
+  "profile-plant-cleome": {
+    "page": 29,
+    "title": "Cleome"
+  },
+  "profile-plant-corn": {
+    "page": 29,
+    "title": "Corn"
+  },
+  "profile-plant-cornflower": {
+    "page": 29,
+    "title": "Cornflower"
+  },
+  "profile-plant-cosmos": {
+    "page": 30,
+    "title": "Cosmos"
+  },
+  "profile-plant-crocus": {
+    "page": 30,
+    "title": "Crocus"
+  },
+  "profile-plant-cucumber": {
+    "page": 30,
+    "title": "Cucumber"
+  },
+  "profile-plant-currants": {
+    "page": 30,
+    "title": "Currants"
+  },
+  "profile-plant-daffodil": {
+    "page": 31,
+    "title": "Daffodil"
+  },
+  "profile-plant-dahlia": {
+    "page": 31,
+    "title": "Dahlia"
+  },
+  "profile-plant-daylily": {
+    "page": 31,
+    "title": "Daylily"
+  },
+  "profile-plant-delphinium": {
+    "page": 31,
+    "title": "Delphinium"
+  },
+  "profile-plant-deutzia": {
+    "page": 32,
+    "title": "Deutzia"
+  },
+  "profile-plant-dill": {
+    "page": 32,
+    "title": "Dill"
+  },
+  "profile-plant-echinacea": {
+    "page": 32,
+    "title": "Echinacea"
+  },
+  "profile-plant-eggplant": {
+    "page": 32,
+    "title": "Eggplant"
+  },
+  "profile-plant-fennel": {
+    "page": 33,
+    "title": "Fennel"
+  },
+  "profile-plant-ferns": {
+    "page": 33,
+    "title": "Ferns"
+  },
+  "profile-plant-forsythia": {
+    "page": 33,
+    "title": "Forsythia"
+  },
+  "profile-plant-gaillardia": {
+    "page": 33,
+    "title": "Gaillardia"
+  },
+  "profile-plant-garlic": {
+    "page": 34,
+    "title": "Garlic"
+  },
+  "profile-plant-garry-oak": {
+    "page": 34,
+    "title": "Garry Oak"
+  },
+  "profile-plant-gladiolus": {
+    "page": 34,
+    "title": "Gladiolus"
+  },
+  "profile-plant-globe-artichoke": {
+    "page": 34,
+    "title": "Globe Artichoke"
+  },
+  "profile-plant-gooseberries": {
+    "page": 35,
+    "title": "Gooseberries"
+  },
+  "profile-plant-grapes": {
+    "page": 35,
+    "title": "Grapes"
+  },
+  "profile-plant-hellebores": {
+    "page": 35,
+    "title": "Hellebores"
+  },
+  "profile-plant-heuchera": {
+    "page": 35,
+    "title": "Heuchera"
+  },
+  "profile-plant-honeysuckle": {
+    "page": 36,
+    "title": "Honeysuckle"
+  },
+  "profile-plant-hostas": {
+    "page": 36,
+    "title": "Hostas"
+  },
+  "profile-plant-hyacinth": {
+    "page": 36,
+    "title": "Hyacinth"
+  },
+  "profile-plant-hyacinths": {
+    "page": 36,
+    "title": "Hyacinths"
+  },
+  "profile-plant-hydrangea-paniculata": {
+    "page": 37,
+    "title": "Hydrangea paniculata"
+  },
+  "profile-plant-iberis": {
+    "page": 37,
+    "title": "Iberis"
+  },
+  "profile-plant-impatiens": {
+    "page": 37,
+    "title": "Impatiens"
+  },
+  "profile-plant-iris": {
+    "page": 37,
+    "title": "Iris"
+  },
+  "profile-plant-kerria": {
+    "page": 38,
+    "title": "Kerria"
+  },
+  "profile-plant-kohlrabi": {
+    "page": 38,
+    "title": "Kohlrabi"
+  },
+  "profile-plant-larkspur": {
+    "page": 38,
+    "title": "Larkspur"
+  },
+  "profile-plant-lavender": {
+    "page": 38,
+    "title": "Lavender"
+  },
+  "profile-plant-leeks": {
+    "page": 39,
+    "title": "Leeks"
+  },
+  "profile-plant-lettuce": {
+    "page": 39,
+    "title": "Lettuce"
+  },
+  "profile-plant-lobelia": {
+    "page": 39,
+    "title": "Lobelia"
+  },
+  "profile-plant-magnolia": {
+    "page": 39,
+    "title": "Magnolia"
+  },
+  "profile-plant-marigold": {
+    "page": 40,
+    "title": "Marigold"
+  },
+  "profile-plant-melons": {
+    "page": 40,
+    "title": "Melons"
+  },
+  "profile-plant-morning-glory": {
+    "page": 40,
+    "title": "Morning Glory"
+  },
+  "profile-plant-muscari": {
+    "page": 40,
+    "title": "Muscari"
+  },
+  "profile-plant-nasturtium": {
+    "page": 41,
+    "title": "Nasturtium"
+  },
+  "profile-plant-nicotiana": {
+    "page": 41,
+    "title": "Nicotiana"
+  },
+  "profile-plant-nigella": {
+    "page": 41,
+    "title": "Nigella"
+  },
+  "profile-plant-okra": {
+    "page": 41,
+    "title": "Okra"
+  },
+  "profile-plant-oregano": {
+    "page": 42,
+    "title": "Oregano"
+  },
+  "profile-plant-orlaya": {
+    "page": 42,
+    "title": "Orlaya"
+  },
+  "profile-plant-ornamental-grasses": {
+    "page": 42,
+    "title": "Ornamental Grasses"
+  },
+  "profile-plant-osoberry": {
+    "page": 42,
+    "title": "Osoberry"
+  },
+  "profile-plant-pansy": {
+    "page": 43,
+    "title": "Pansy"
+  },
+  "profile-plant-parsley": {
+    "page": 43,
+    "title": "Parsley"
+  },
+  "profile-plant-parsnips": {
+    "page": 43,
+    "title": "Parsnips"
+  },
+  "profile-plant-pear": {
+    "page": 43,
+    "title": "Pear"
+  },
+  "profile-plant-peas": {
+    "page": 44,
+    "title": "Peas"
+  },
+  "profile-plant-peony": {
+    "page": 44,
+    "title": "Peony"
+  },
+  "profile-plant-petunias": {
+    "page": 44,
+    "title": "Petunias"
+  },
+  "profile-plant-philadelphus": {
+    "page": 44,
+    "title": "Philadelphus"
+  },
+  "profile-plant-pieris": {
+    "page": 45,
+    "title": "Pieris"
+  },
+  "profile-plant-plum": {
+    "page": 45,
+    "title": "Plum"
+  },
+  "profile-plant-poppy": {
+    "page": 45,
+    "title": "Poppy"
+  },
+  "profile-plant-potatoes": {
+    "page": 45,
+    "title": "Potatoes"
+  },
+  "profile-plant-primula": {
+    "page": 46,
+    "title": "Primula"
+  },
+  "profile-plant-raspberries": {
+    "page": 46,
+    "title": "Raspberries"
+  },
+  "profile-plant-red-flowering-currant": {
+    "page": 46,
+    "title": "Red-flowering Currant"
+  },
+  "profile-plant-rhododendron": {
+    "page": 46,
+    "title": "Rhododendron"
+  },
+  "profile-plant-rhubarb": {
+    "page": 47,
+    "title": "Rhubarb"
+  },
+  "profile-plant-rosemary": {
+    "page": 47,
+    "title": "Rosemary"
+  },
+  "profile-plant-roses": {
+    "page": 47,
+    "title": "Roses"
+  },
+  "profile-plant-rudbeckia": {
+    "page": 47,
+    "title": "Rudbeckia"
+  },
+  "profile-plant-salvia-nemorosa": {
+    "page": 48,
+    "title": "Salvia nemorosa"
+  },
+  "profile-plant-scabiosa": {
+    "page": 48,
+    "title": "Scabiosa"
+  },
+  "profile-plant-sedum": {
+    "page": 48,
+    "title": "Sedum"
+  },
+  "profile-plant-snapdragons": {
+    "page": 48,
+    "title": "Snapdragons"
+  },
+  "profile-plant-snowdrops": {
+    "page": 49,
+    "title": "Snowdrops"
+  },
+  "profile-plant-spinach": {
+    "page": 49,
+    "title": "Spinach"
+  },
+  "profile-plant-spiraea": {
+    "page": 49,
+    "title": "Spiraea"
+  },
+  "profile-plant-statice": {
+    "page": 49,
+    "title": "Statice"
+  },
+  "profile-plant-stocks": {
+    "page": 50,
+    "title": "Stocks"
+  },
+  "profile-plant-strawberries": {
+    "page": 50,
+    "title": "Strawberries"
+  },
+  "profile-plant-strawflower": {
+    "page": 50,
+    "title": "Strawflower"
+  },
+  "profile-plant-summer-squash": {
+    "page": 50,
+    "title": "Summer Squash"
+  },
+  "profile-plant-sunflower": {
+    "page": 51,
+    "title": "Sunflower"
+  },
+  "profile-plant-sweet-pea": {
+    "page": 51,
+    "title": "Sweet Pea"
+  },
+  "profile-plant-sweet-potato": {
+    "page": 51,
+    "title": "Sweet Potato"
+  },
+  "profile-plant-swiss-chard": {
+    "page": 51,
+    "title": "Swiss Chard"
+  },
+  "profile-plant-sword-fern": {
+    "page": 52,
+    "title": "Sword Fern"
+  },
+  "profile-plant-thyme": {
+    "page": 52,
+    "title": "Thyme"
+  },
+  "profile-plant-tomatoes": {
+    "page": 52,
+    "title": "Tomatoes"
+  },
+  "profile-plant-trillium": {
+    "page": 52,
+    "title": "Trillium"
+  },
+  "profile-plant-tulip": {
+    "page": 53,
+    "title": "Tulip"
+  },
+  "profile-plant-wallflower": {
+    "page": 53,
+    "title": "Wallflower"
+  },
+  "profile-plant-wisteria": {
+    "page": 53,
+    "title": "Wisteria"
+  },
+  "profile-plant-witch-hazel": {
+    "page": 53,
+    "title": "Witch Hazel"
+  },
+  "profile-plant-zinnia": {
+    "page": 54,
+    "title": "Zinnia"
+  }
+}

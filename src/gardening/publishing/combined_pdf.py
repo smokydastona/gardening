@@ -7,6 +7,7 @@ from pathlib import Path
 
 from pypdf import PdfReader, PdfWriter
 from reportlab.lib import colors
+from reportlab.lib.utils import simpleSplit
 from gardening.publishing.design import BOOK_PAGE_SIZE
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
@@ -63,7 +64,11 @@ def _build_contents_page(
     pdf.line(45, page_height - 158, page_width - 45, page_height - 158)
 
     links: list[tuple[float, float, int]] = []
-    y = page_height - 194
+    pdf.setFillColor(colors.HexColor("#31557b"))
+    pdf.setFont("Times-Italic", 9)
+    pdf.drawString(50, page_height - 184, "Quick reference — page 2")
+    links.append((40, page_height - 189, 1))
+    y = page_height - 216
     for title, start_page, end_page in section_rows:
         pdf.setFillColor(colors.HexColor("#222222"))
         pdf.setFont("Times-Roman", 12)
@@ -85,6 +90,61 @@ def _build_contents_page(
     return PdfReader(buffer, strict=True), links
 
 
+def _build_quick_reference_page() -> tuple[PdfReader, list[tuple[float, float, int]]]:
+    buffer = BytesIO()
+    width, height = BOOK_PAGE_SIZE
+    pdf = canvas.Canvas(buffer, pagesize=BOOK_PAGE_SIZE, pageCompression=1)
+    pdf.setFillColor(colors.HexColor("#f4efe2"))
+    pdf.rect(0, 0, width, height, stroke=0, fill=1)
+    pdf.setStrokeColor(colors.HexColor("#a58a65"))
+    pdf.rect(24, 24, width - 48, height - 48, stroke=1, fill=0)
+    pdf.setFillColor(colors.HexColor("#344b36"))
+    pdf.setFont("Times-Bold", 17)
+    pdf.drawString(45, height - 70, "Quick reference — find it fast")
+    pdf.setFillColor(colors.HexColor("#333333"))
+    pdf.setFont("Times-Roman", 9.5)
+    pdf.drawString(45, height - 88, "Navigation to existing material; this page adds no new gardening recommendations.")
+
+    items = (
+        ("Find a month’s source entries", "Volume II — Monthly Gardening Calendar",
+         "The source rows and editorial action labels are not independently verified recommendations."),
+        ("Look up a plant by common or recorded scientific name", "Volume III — Illustrated Plant Directory",
+         "The index preserves recorded names and their verification state."),
+        ("Check botanical illustration review status", "Volume IV — Botanical Illustration Atlas",
+         "Unapproved artwork is withheld from the publication."),
+        ("Browse educational figure concepts", "Volume V — Educational Figures and Diagrams",
+         "Captions and concepts do not imply that diagrams are complete or approved."),
+        ("Climate qualification", "Volume I — Errington Gardening Encyclopedia",
+         "Canadian Zone 8a is a provisional regional planning baseline. Frost anchors are approximate, not guarantees."),
+    )
+    page_starts: list[int] = []
+    y = height - 130
+    links: list[tuple[float, float, int]] = []
+    for heading, target, detail in items:
+        pdf.setFillColor(colors.HexColor("#51664e"))
+        pdf.setFont("Times-Bold", 11)
+        pdf.drawString(48, y, heading)
+        y -= 15
+        pdf.setFillColor(colors.HexColor("#31557b"))
+        pdf.setFont("Times-Roman", 9.5)
+        pdf.drawString(58, y, target)
+        page_starts.append(round(y))
+        y -= 13
+        pdf.setFillColor(colors.HexColor("#333333"))
+        pdf.setFont("Times-Roman", 8.5)
+        detail_lines = simpleSplit(detail, "Times-Roman", 8.5, width - 104)
+        for line in detail_lines:
+            pdf.drawString(58, y, line)
+            y -= 11
+        y -= 13
+    pdf.setFillColor(colors.HexColor("#7b756c"))
+    pdf.setFont("Times-Italic", 8)
+    pdf.drawString(45, 50, "Use the bookmarks and volume links to continue to the source records.")
+    pdf.save()
+    buffer.seek(0)
+    return PdfReader(buffer, strict=True), [(48, y - 1, index) for y, index in zip(page_starts, range(5))]
+
+
 def build_combined_pdf(base_dir: Path) -> Path:
     components: list[tuple[str, Path, int]] = []
     for title, filename in COMPONENT_PDFS:
@@ -96,15 +156,17 @@ def build_combined_pdf(base_dir: Path) -> Path:
             raise ValueError(f"Publication component has no pages: {filename}")
         components.append((title, path, len(reader.pages)))
 
-    page_cursor = 2
+    page_cursor = 3
     contents_rows = []
     for title, _, page_count in components:
         contents_rows.append((title, page_cursor, page_cursor + page_count - 1))
         page_cursor += page_count
 
     contents_reader, link_rows = _build_contents_page(contents_rows)
+    quick_reader, quick_links = _build_quick_reference_page()
     writer = PdfWriter()
     writer.append(contents_reader, import_outline=False)
+    writer.append(quick_reader, import_outline=False)
     for title, path, _ in components:
         writer.append(path, outline_item=title, import_outline=True)
 
@@ -123,6 +185,26 @@ def build_combined_pdf(base_dir: Path) -> Path:
                         writer.pages[page_index].indirect_reference,
                         "/Fit",
                     ],
+                },
+            },
+        )
+    component_start_indexes = []
+    cursor = 2
+    for _, _, page_count in components:
+        component_start_indexes.append(cursor)
+        cursor += page_count
+    for x1, y1, component_index in quick_links:
+        target_page = component_start_indexes[component_index]
+        writer.add_annotation(
+            1,
+            {
+                "/Type": "/Annot",
+                "/Subtype": "/Link",
+                "/Rect": [x1, y1, BOOK_PAGE_SIZE[0] - 40, y1 + 16],
+                "/Border": [0, 0, 0],
+                "/A": {
+                    "/S": "/GoTo",
+                    "/D": [writer.pages[target_page].indirect_reference, "/Fit"],
                 },
             },
         )

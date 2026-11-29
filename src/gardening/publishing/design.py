@@ -5,6 +5,8 @@ Every volume uses one portrait book page so the combined edition has a single ge
 
 from __future__ import annotations
 
+import re
+
 from reportlab.lib import colors
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import inch
@@ -53,6 +55,51 @@ def volume_styles() -> dict[str, ParagraphStyle]:
         "cell_head": ParagraphStyle("VolCellHead", parent=body, fontName=BODY_BOLD_FONT, fontSize=TABLE_SIZE,
                                     leading=TABLE_SIZE * 1.25, textColor=colors.white, spaceAfter=0),
     }
+
+
+def normalize_layout_text(value: str) -> str:
+    """Normalize presentation whitespace without changing punctuation or word order."""
+    value = value.replace("\r\n", "\n").replace("\r", "\n")
+    lines = []
+    for line in value.split("\n"):
+        indentation = re.match(r"[ \t]*", line).group(0).replace("\t", "    ")
+        content = line[len(re.match(r"[ \t]*", line).group(0)) :]
+        content = re.sub(r"[ \t\f\v]+", " ", content).rstrip()
+        lines.append(indentation + content)
+    normalized = "\n".join(lines)
+    normalized = re.sub(r"\n{3,}", "\n\n", normalized)
+    return normalized.strip()
+
+
+def add_volume_front_matter(story: list, volume_number: str, title: str, description: str, styles: dict) -> None:
+    """Add consistent cover, title, and publication-status pages to a supporting volume."""
+    from reportlab.platypus import PageBreak, Paragraph, Spacer
+
+    story.extend(
+        [
+            Spacer(1, 1.05 * inch),
+            Paragraph(f"Volume {volume_number}", styles["small"]),
+            Paragraph(title, styles["title"]),
+            Paragraph(SERIES_TITLE, styles["body"]),
+            Spacer(1, 0.25 * inch),
+            Paragraph(description, styles["small"]),
+            PageBreak(),
+            Spacer(1, 0.75 * inch),
+            Paragraph(title, styles["h1"]),
+            Paragraph("Publication information", styles["h2"]),
+            Paragraph(
+                "Working review edition. Verification and approval states remain attached to "
+                "the underlying records; this volume does not imply scientific or publication approval.",
+                styles["body"],
+            ),
+            Paragraph(
+                "Source attribution and reuse rights are recorded per asset where known. "
+                "Unknown or unresolved rights remain explicitly unresolved.",
+                styles["body"],
+            ),
+            PageBreak(),
+        ]
+    )
 
 
 def page_chrome(volume_label: str):
