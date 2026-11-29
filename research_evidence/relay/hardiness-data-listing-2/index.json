@@ -1,0 +1,48 @@
+{
+  "generated_at_utc": "2026-11-29T04:53:55+00:00",
+  "note": "Retrieval records only; a successful fetch is not verification of content.",
+  "results": [
+    {
+      "url": "https://ftp.maps.canada.ca/pub/nrcan_rncan/Climate-archives_Archives-climatologiques/plant_hardiness/",
+      "retrieved_at_utc": "2026-11-29T04:50:23+00:00",
+      "fetch_status": "OK",
+      "http_status": 200,
+      "final_url": "https://ftp.maps.canada.ca/pub/nrcan_rncan/Climate-archives_Archives-climatologiques/plant_hardiness/",
+      "redirects": [],
+      "content_type": "text/html;charset=ISO-8859-1",
+      "bytes": 1545,
+      "sha256": "6d1a418a5c47b4107c2ccc40df905e00a9488ea87528b6104f0d61bb56f3db33",
+      "body_file": "001_6d1a418a5c47.body",
+      "error": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://ftp.maps.canada.ca/pub/nrcan_rncan/Climate-archives_Archives-climatologiques/growing_season/",
+      "retrieved_at_utc": "2026-11-29T04:50:42+00:00",
+      "fetch_status": "ERROR",
+      "http_status": null,
+      "final_url": "",
+      "redirects": [],
+      "content_type": "",
+      "bytes": 0,
+      "sha256": "",
+      "body_file": "",
+      "error": "TimeoutError: The read operation timed out",
+      "attempts": 3
+    },
+    {
+      "url": "https://ftp.maps.canada.ca/pub/nrcan_rncan/Climate-archives_Archives-climatologiques/exmint/",
+      "retrieved_at_utc": "2026-11-29T04:52:18+00:00",
+      "fetch_status": "OK",
+      "http_status": 200,
+      "final_url": "https://ftp.maps.canada.ca/pub/nrcan_rncan/Climate-archives_Archives-climatologiques/exmint/",
+      "redirects": [],
+      "content_type": "text/html;charset=ISO-8859-1",
+      "bytes": 1072,
+      "sha256": "60c1cf8c0a6487047a2cec3ee4992f68558f3b4b53ac183e0a685dd2339ecc0b",
+      "body_file": "003_60c1cf8c0a64.body",
+      "error": "TimeoutError: The read operation timed out",
+      "attempts": 3
+    }
+  ]
+}
