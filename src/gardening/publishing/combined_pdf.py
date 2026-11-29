@@ -25,7 +25,7 @@ COMPONENT_PDFS = (
     ("Educational Figure Collection", "Errington_Educational_Figure_Collection.pdf"),
 )
 PRIMARY_DELIVERABLE_PDF = "Errington_Complete_Gardening_Handbook.pdf"
-READER_EDITION_TITLE = "Errington Complete Gardening Handbook"
+READER_EDITION_TITLE = "Errington Complete Gardening Encyclopedia"
 AUTHOR = "Errington Gardening Encyclopedia Editorial Project"
 
 
@@ -56,7 +56,11 @@ def _build_contents_page(
     pdf.drawString(45, page_height - 72, READER_EDITION_TITLE)
     pdf.setFillColor(colors.HexColor("#333333"))
     pdf.setFont("Times-Roman", 10.5)
-    pdf.drawString(45, page_height - 98, "A single, navigable edition of all five publication volumes")
+    pdf.drawString(
+        45,
+        page_height - 98,
+        "A gardening handbook organized as a navigable encyclopedia of five volumes",
+    )
 
     pdf.setFont("Times-Bold", 16)
     pdf.drawString(45, page_height - 150, "Contents")

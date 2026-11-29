@@ -59,6 +59,8 @@ def test_combined_reader_preserves_all_sections_and_navigation(tmp_path: Path) -
     assert all(link["/Subtype"] == "/Link" for link in links)
     assert "Contents" not in text[0]
     assert "Quick reference" in text[1]
+    assert READER_EDITION_TITLE in text[1]
+    assert "gardening handbook" in text[1].casefold()
     quick_links = [annotation.get_object() for annotation in reader.pages[2].get("/Annots", [])]
     assert [reader.get_page_number(link["/A"]["/D"][0]) for link in quick_links] == [
         4, 6, 8, 10, 3,
