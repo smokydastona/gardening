@@ -7,22 +7,22 @@ Regenerate with `python generate_release_status.py`.
 ## Source and scope
 
 - Source checksum and authoritative registry validation: **PASS**.
-- Registry validator: `{'plant_records': 137, 'calendar_entries': 359, 'claim_records': 18}`.
+- Registry validator: `{'plant_records': 137, 'calendar_entries': 359, 'claim_records': 21}`.
 - Historical plan: 125 category entries map to 123 distinct registry records; 2 repeated category entries are retained.
 - 4 explicit plural-form name matches are used; these are common-name inventory matches, not taxonomic conclusions.
 - 137 registry records are retained; 14 are additional to the distinct historical-plan names. See `reports/PLANT_SCOPE_RECONCILIATION.csv`.
 - Calendar source entries retained: 359; grouped entries still marked for review: 158.
 - Profiles not explicitly verified: 137; taxonomy records explicitly marked `requires-resolution`: 15.
-- Plants without any claim-source row: 132; claim rows not marked verified: 18.
+- Plants without any claim-source row: 132; claim rows not marked verified: 21.
 
 ## Research and human verification
 
 - Plant verification records: 137; profile states: `{'pending-verification': 137}`; taxonomy states: `{'pending-verification': 122, 'requires-resolution': 15}`; timing states: `{'pending-verification': 94, 'source-record-exists-not-reviewed': 43}`.
 - Records explicitly marked verified in the plant register: 0 profiles, 0 taxonomies, and 0 local timings.
-- Claim-source rows: 18; evidence states: `{'conflicting-evidence': 6, 'source-transcribed': 12}`. A source row is not a verified profile.
+- Claim-source rows: 21; evidence states: `{'conflicting-evidence': 6, 'source-transcribed': 15}`. A source row is not a verified profile.
 - Climate zone and frost anchors remain disputed/unverified; external sources require direct review and local measurements/proxy limitations remain unresolved.
 - Deterministic verification snapshot: **CURRENT**; decision **NOT_READY** for 137 plants and 359 calendar entries.
-- Claim evidence extracts or source locations recorded: 16 of 18; current claim statuses: `{'CONFLICTING_EVIDENCE': 6, 'REQUIRES_HUMAN_REVIEW': 12}`.
+- Claim evidence extracts or source locations recorded: 19 of 21; current claim statuses: `{'CONFLICTING_EVIDENCE': 6, 'REQUIRES_HUMAN_REVIEW': 15}`.
 - Verification audit blockers: 27; structural errors: 0. See `reports/VERIFICATION_AUDIT.json`.
 
 ## Assets and publications
@@ -38,12 +38,12 @@ PDF publication-set structural validation: **PASS** (The complete reader edition
 
 | PDF role | Current file check |
 |---|---|
-| Validated component / build input | `Errington_Gardening_Encyclopedia.pdf` — Present; 226 pages |
+| Validated component / build input | `Errington_Gardening_Encyclopedia.pdf` — Present; 228 pages |
 | Validated component / build input | `Errington_Monthly_Gardening_Guide.pdf` — Present; 25 pages |
 | Validated component / build input | `Errington_Illustrated_Plant_Directory.pdf` — Present; 25 pages |
 | Validated component / build input | `Errington_Botanical_Illustration_Collection.pdf` — Present; 138 pages |
 | Validated component / build input | `Errington_Educational_Figure_Collection.pdf` — Present; 37 pages |
-| Primary reader-facing edition | `Errington_Complete_Gardening_Handbook.pdf` — Present; 452 pages |
+| Primary reader-facing edition | `Errington_Complete_Gardening_Handbook.pdf` — Present; 454 pages |
 
 ## Outstanding release gates
 

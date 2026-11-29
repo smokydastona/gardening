@@ -93,7 +93,7 @@ def test_retrieved_evidence_hashes_match_preserved_relay_bodies():
     import re
 
     claims = {r["claim_id"]: r for r in csv.DictReader((REPO / "claims/CLAIM_SOURCES.csv").open(encoding="utf-8"))}
-    checked = 0
+    checked = quoted = 0
     for claim in claims.values():
         match = re.search(r"relay (\S+)/(\d{3})", claim["source_version"])
         if not match:
@@ -101,9 +101,17 @@ def test_retrieved_evidence_hashes_match_preserved_relay_bodies():
         folder = REPO / "research_evidence/relay" / match.group(1)
         body = next(folder.glob(f"{match.group(2)}_*.body"))
         assert hashlib.sha256(body.read_bytes()).hexdigest() == claim["source_sha256"], claim["claim_id"]
-        assert claim["supporting_passage"].strip()
+        passage = claim["supporting_passage"].strip()
+        assert passage
+        if passage.startswith('"'):
+            import html
+
+            text = re.sub(r"<(script|style).*?</\\1>", "", body.read_text(errors="ignore"), flags=re.S | re.I)
+            text = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", text)).split())
+            assert passage.strip('"') in text, f"{claim['claim_id']}: quoted passage not found in preserved source"
+            quoted += 1
         checked += 1
-    assert checked == 5
+    assert checked == 8 and quoted == 3
 
 
 def test_adjudication_records_positions_without_deciding():
@@ -117,3 +125,15 @@ def test_adjudication_records_positions_without_deciding():
         assert row["why_it_differs"].strip() and row["authority"].strip() and row["name_as_treated"].strip()
         # automated retrieval can never record a human decision
         assert row["decision_status"] == "pending-human-review" and not row["decided_by"] and not row["decision_date"]
+
+
+def test_reviewer_packets_cover_every_plant_and_never_pre_fill_sign_off():
+    packets = cm.build_packets(REPO)
+    assert len(packets) == 137
+    arugula = packets["plant-arugula.md"]
+    assert "arugula-identity-gbif" in arugula and "unreviewed" in arugula
+    for text in packets.values():
+        assert text.count("|  |  |  |  |  |  |") == len(cm.CATEGORIES)
+    folder = REPO / cm.PACKET_DIR
+    assert {p.name for p in folder.glob("*.md")} == set(packets)
+    assert all((folder / name).read_text(encoding="utf-8") == text for name, text in packets.items())

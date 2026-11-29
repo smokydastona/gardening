@@ -104,3 +104,19 @@ decoded legend and the three rasters differ in grid and nodata handling, so the 
 Short station records (QBA temperature from 2006), distance and elevation differences, gazetteer
 points rather than garden plots, missing official 1991–2020 normals, an unreachable NRCan page,
 an unconfirmed BEC "13.1" and the lack of any ClimateBC or PCIC output.
+
+## 9. ECCC 1991–2020 normals retrieval status (2026-11-29)
+
+Retrieval was attempted and did **not** produce usable 1991–2020 normals; nothing was substituted.
+
+- The ECCC OGC API `climate-normals` collection holds only 1981–2010 normals (`PERIOD_BEGIN` 1981, `PERIOD_END` 2010):
+  Coombs (1021850) and Nanaimo A (1025370) have records; Qualicum Beach Airport (1026562) and 1024638 return none
+  (`research_evidence/relay/climate-normals-errington/`). These are a superseded period and must not be presented as 1991–2020.
+- The API collection list (`research_evidence/relay/pilot-regional-1/001`) has no 1991–2020 normals collection.
+- The 1991–2020 HTML result pages (`climate-sources-2/`, `pilot-regional-1/002`) return a page shell with no station data table.
+- In the retrieved 1991–2020 station inventory (`climate-sources-3/`, 118 BC rows; completeness not established) the nearest
+  station to the Errington gazetteer point is Comox A (1021830), about 61 km away; Coombs, Qualicum Beach and Nanaimo A do not appear.
+  Comox A is too far to stand in for Errington.
+
+Next options: the ECCC bulk-download service or the published 1991–2020 normals data files; otherwise publish only named
+station observations as decided in `docs/CLIMATE_PUBLICATION_DECISIONS.md`.

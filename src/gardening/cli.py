@@ -102,6 +102,7 @@ def _run_claim_matrix(repository: Path) -> int:
 
     try:
         output = claim_matrix.write_matrix(repository)
+        claim_matrix.write_packets(repository)
         summary = claim_matrix.summarize(claim_matrix.build_matrix(repository))
     except (OSError, KeyError, claim_matrix.ClaimMatrixError) as error:
         LOGGER.error("Claim matrix failed: %s", error)

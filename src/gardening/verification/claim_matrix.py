@@ -25,6 +25,7 @@ OUTCOMES = ("VERIFIED", "DISPUTED", "UNRESOLVED")
 CATEGORY_FILE = "claims/CLAIM_CATEGORIES.csv"
 MATRIX_FILE = "reports/PLANT_CLAIM_MATRIX.csv"
 CATEGORY_REPORT_FILE = "reports/CLAIM_CATEGORY_REPORT.csv"
+PACKET_DIR = "reports/reviewer_packets"
 
 _VERIFIED_STATUSES = {"verified", "approved"}
 _DISPUTED_STATUSES = {"conflicting-evidence", "requires-resolution", "rejected"}
@@ -176,3 +177,94 @@ def write_matrix(repository: Path, output: Path | None = None) -> Path:
             render_category_report(category_report(repository)), encoding="utf-8", newline=""
         )
     return target
+
+
+_PACKET_FIELDS = (
+    ("latin_name", "Latin name as recorded"),
+    ("family", "Family as recorded"),
+    ("life_cycle", "Life cycle as recorded"),
+    ("light_notes", "Light notes as recorded"),
+    ("soil_notes", "Soil notes as recorded"),
+    ("water_notes", "Water notes as recorded"),
+    ("frost_notes", "Frost notes as recorded"),
+    ("pests_diseases", "Pests/diseases as recorded"),
+)
+
+
+def _cell(value: str) -> str:
+    return " ".join(value.split()).replace("|", "/") or "-"
+
+
+def render_packet(
+    plant: dict[str, str],
+    matrix_row: dict[str, str],
+    claims: list[dict[str, str]],
+    calendar: list[dict[str, str]],
+) -> str:
+    lines = [
+        f"# Reviewer packet: {plant['display_name']} (`{plant['plant_id']}`)",
+        "",
+        "Generated; do not edit. Fields below are **as recorded and unreviewed**; recording a value here is not verification.",
+        f"Current overall outcome: **{matrix_row['overall_outcome']}**.",
+        "",
+        "## Recorded values (unreviewed)",
+        "",
+    ]
+    lines += [f"- {label}: {_cell(plant.get(field, ''))}" for field, label in _PACKET_FIELDS]
+    lines += ["", "## Calendar references (exact normalized-name match only)", ""]
+    lines += (
+        [f"- {_cell(r['section'])} / {_cell(r['months'])}: {_cell(r['plant_text'])} ({r['entry_count']} entries)" for r in calendar]
+        or ["- none matched; the calendar may name this plant differently."]
+    )
+    lines += ["", "## Claims by category", "", "| Category | Outcome | Claims |", "|---|---|---|"]
+    lines += [
+        f"| {category} | {matrix_row[category]} | {matrix_row[category + '_claims']} |" for category in CATEGORIES
+    ]
+    lines += ["", "## Existing claims", ""]
+    lines += (
+        [f"- `{c['claim_id']}` [{claim_outcome(c)}]: {_cell(c['claim_text'])} (source: {_cell(c['source_title'])}; {_cell(c['url'])})" for c in claims]
+        or ["- none"]
+    )
+    lines += [
+        "",
+        "## Reviewer sign-off",
+        "",
+        "A claim counts only with its own source, exact supporting passage, publication and access dates, reviewer and review date.",
+        "A source that merely mentions the plant does not support a claim. Add claims to `claims/CLAIM_SOURCES.csv`",
+        "and `claims/CLAIM_CATEGORIES.csv`; never bulk-mark.",
+        "",
+        "| Category | Source | Exact supporting passage | Access date | Outcome | Reviewer | Date |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    lines += [f"| {category} |  |  |  |  |  |  |" for category in CATEGORIES]
+    return "\n".join(lines) + "\n"
+
+
+def build_packets(repository: Path) -> dict[str, str]:
+    registry = _read(repository / "plant_registry.csv")
+    matrix = {row["plant_id"]: row for row in build_matrix(repository)}
+    claims = _read(repository / "claims" / "CLAIM_SOURCES.csv")
+    calendar_path = repository / "errington_calendar_plant_summary.csv"
+    calendar = _read(calendar_path) if calendar_path.is_file() else []
+    packets = {}
+    for plant in registry:
+        key = plant["normalized_name"].strip().casefold()
+        packets[f"{plant['plant_id']}.md"] = render_packet(
+            plant,
+            matrix[plant["plant_id"]],
+            [c for c in claims if c["plant_id"] == plant["plant_id"]],
+            [r for r in calendar if key and r["plant_normalized"].strip().casefold() == key],
+        )
+    return packets
+
+
+def write_packets(repository: Path) -> int:
+    target = repository / PACKET_DIR
+    target.mkdir(parents=True, exist_ok=True)
+    packets = build_packets(repository)
+    for stale in target.glob("*.md"):
+        if stale.name not in packets:
+            stale.unlink()
+    for name, text in packets.items():
+        (target / name).write_text(text, encoding="utf-8", newline="")
+    return len(packets)

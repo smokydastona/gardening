@@ -88,6 +88,32 @@
       {
         "access_date": "2026-11-29",
         "author": "",
+        "claim_id": "buddleja-bc-status-eflora",
+        "claim_scope": "plant",
+        "contradicts_claim_ids": "",
+        "evidence_quality": "source-transcribed",
+        "evidence_type": "bc-regional-flora",
+        "has_evidence_extract": true,
+        "has_source_location": true,
+        "independent_source_group": "eflora-bc",
+        "notes": "Secondary regional atlas; page notes are dated 2009 by the note author. Cites the BC Species and Ecosystems Explorer as the authoritative status source, which has not been consulted directly.",
+        "organization": "UBC Biodiversity Research (E-Flora BC)",
+        "page_or_section": "Introduction; Status Information",
+        "plant_id": "plant-buddleja",
+        "publication_date": "",
+        "review_date": "",
+        "reviewer": "",
+        "source_id": "eflora-bc-buddleja-davidii",
+        "source_sha256": "3caff1eaae02728f3c8de886a915c9c7d29520ec4cd8f98bb4db422ad527bf23",
+        "source_title": "E-Flora BC: Electronic Atlas of the Flora of British Columbia, Buddleja davidii",
+        "source_version": "E-Flora BC page as retrieved 2026-11-29T06:20:47Z; relay pilot-regional-1/003",
+        "status": "REQUIRES_HUMAN_REVIEW",
+        "supporting_passage": "\"Butterflybush is an introduced garden shrub from northwestern China and Japan that is now escaped and naturalized\"",
+        "url": "https://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Buddleja%20davidii"
+      },
+      {
+        "access_date": "2026-11-29",
+        "author": "",
         "claim_id": "buddleja-identity-gbif",
         "claim_scope": "plant",
         "contradicts_claim_ids": "",
@@ -110,6 +136,58 @@
         "status": "REQUIRES_HUMAN_REVIEW",
         "supporting_passage": "scientificName: Buddleja davidii Franch.; status: ACCEPTED; matchType: EXACT",
         "url": "https://api.gbif.org/v1/species/match?name=Buddleja%20davidii&verbose=true"
+      },
+      {
+        "access_date": "2026-11-29",
+        "author": "",
+        "claim_id": "buddleja-invasiveness-iscbc",
+        "claim_scope": "plant",
+        "contradicts_claim_ids": "",
+        "evidence_quality": "source-transcribed",
+        "evidence_type": "invasive-species-listing",
+        "has_evidence_extract": true,
+        "has_source_location": true,
+        "independent_source_group": "iscbc",
+        "notes": "Non-governmental provincial council; regulatory status under the BC Weed Control Act was not checked. Local Errington conditions and any property-level rules are unassessed.",
+        "organization": "Invasive Species Council of British Columbia",
+        "page_or_section": "About This Species",
+        "plant_id": "plant-buddleja",
+        "publication_date": "",
+        "review_date": "",
+        "reviewer": "",
+        "source_id": "iscbc-butterfly-bush",
+        "source_sha256": "64cf8652027bf6f4b42a1d9767003fbc0c6e1d3b3fd6207c723124331cea29cb",
+        "source_title": "Butterfly bush (Buddleja davidii), Invasive Plant",
+        "source_version": "ISCBC page as retrieved 2026-11-29T06:20:48Z; relay pilot-regional-1/005",
+        "status": "REQUIRES_HUMAN_REVIEW",
+        "supporting_passage": "\"This attractive, fast-growing plant has escaped gardens and now rapidly spreads into disturbed, open areas and along coastal forest edges, roadsides, and especially on sunny stream edges and riverbanks where it replaces native plants.\"",
+        "url": "https://bcinvasives.ca/invasives/butterfly-bush/"
+      },
+      {
+        "access_date": "2026-11-29",
+        "author": "",
+        "claim_id": "camas-bc-status-eflora",
+        "claim_scope": "plant",
+        "contradicts_claim_ids": "",
+        "evidence_quality": "source-transcribed",
+        "evidence_type": "bc-regional-flora",
+        "has_evidence_extract": true,
+        "has_source_location": true,
+        "independent_source_group": "eflora-bc",
+        "notes": "Secondary regional atlas that defers to the BC Species and Ecosystems Explorer. Native status applies to the subspecies listed; the registry records the species only, and which subspecies occurs at Errington is unassessed.",
+        "organization": "UBC Biodiversity Research (E-Flora BC)",
+        "page_or_section": "Status Information",
+        "plant_id": "plant-camas",
+        "publication_date": "",
+        "review_date": "",
+        "reviewer": "",
+        "source_id": "eflora-bc-camassia-quamash",
+        "source_sha256": "13abadafd5456243a235d8d18df70bf732fb4adf92b824194082d0e2b7109d8f",
+        "source_title": "E-Flora BC: Electronic Atlas of the Flora of British Columbia, Camassia quamash",
+        "source_version": "E-Flora BC page as retrieved 2026-11-29T06:20:48Z; relay pilot-regional-1/004",
+        "status": "REQUIRES_HUMAN_REVIEW",
+        "supporting_passage": "\"Camassia quamash ssp. maxima Native S4 (2020) Yellow Not Listed Camassia quamash ssp. quamash Native S4 (2020) Yellow Not Listed\"",
+        "url": "https://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Camassia%20quamash"
       },
       {
         "access_date": "2026-11-29",
@@ -476,14 +554,14 @@
         "url": "https://api.gbif.org/v1/species/match?name=Solanum%20lycopersicum&verbose=true"
       }
     ],
-    "records_with_supporting_location_or_extract": 16,
+    "records_with_supporting_location_or_extract": 19,
     "scope_counts": {
-      "plant": 7,
+      "plant": 10,
       "project": 11
     },
     "status_counts": {
       "CONFLICTING_EVIDENCE": 6,
-      "REQUIRES_HUMAN_REVIEW": 12
+      "REQUIRES_HUMAN_REVIEW": 15
     }
   },
   "findings": [
@@ -679,14 +757,14 @@
   ],
   "inputs_sha256": {
     "Errington_Botanical_Illustration_Collection.pdf": "36fe000ca943ff7f2ac99aa9af74769f1c7c54d05c5914d01c751d7501590949",
-    "Errington_Complete_Gardening_Handbook.pdf": "bcc6a2dadcaee30ad687a83be18591717e5572caae16f3c2e9cd226da9dfafeb",
+    "Errington_Complete_Gardening_Handbook.pdf": "b342b3fedd3203036a8bfcc91fb36ba3de2a4bea5ecad4fedf3b60fb5a3ca9fd",
     "Errington_Educational_Figure_Collection.pdf": "10653aaba21addcd2de7d97814cd4fe30691016de228defc8b52a3ec713ec011",
-    "Errington_Gardening_Encyclopedia.pdf": "aab7593376345fc806265dbef2527b6d163f005243b21e5c591115d08d941b71",
+    "Errington_Gardening_Encyclopedia.pdf": "118996b47360d0cc2425c85746c8db0c78e8a6f2e0a8aef38e7c2d185725938c",
     "Errington_Illustrated_Plant_Directory.pdf": "32aab4d82a6f1884897e31650fc443363236455ccfc63033ff08255b4191c041",
     "Errington_Monthly_Gardening_Guide.pdf": "054fc9912f965af5137c8f2fd8ddf62d07a3c2ea4e6b2ab2dee431a3f2156101",
-    "SOURCE_SHA256SUMS.txt": "a2a94017ae1b8a1261dcb952929edae78a1a6fdce97047b3916179062745cf09",
+    "SOURCE_SHA256SUMS.txt": "dae2566ddc34e5868c4b2345e32f243717bf91736ba38c4b20ce4befeb03082d",
     "calendar_actions.csv": "dcbda05d8f36a382638bee5cd3fc1bbeea5d1864cea2e36c834ed4bdf6321789",
-    "claims/CLAIM_SOURCES.csv": "adca34454c43deb7e7850139ac7846ca53be4d5fc02b333fae475cf169bd48d3",
+    "claims/CLAIM_SOURCES.csv": "5f6e43b63a06f1d6ad1ff94ca1c8772ae21aa6f9bf4ccd6fd2f54b9243a3b43b",
     "educational_figures/figure_manifest.csv": "fe8937120b7baeb64c28d29afede1a1f327cf370de41ceae67124363c95c91f2",
     "errington_calendar_entries.csv": "27088264f5f16905a164fdb14495bfe37134d57ce139b0f3bf09eadf6a5aa8aa",
     "plant_illustrations/concept_candidates/candidate_manifest.csv": "fa9acfaba13b8ce0a4cadc34e6ef26709b8661e1fc199bdb12905bf60830df7e",
@@ -3263,7 +3341,7 @@
   "schema_version": "1.0",
   "scope": {
     "calendar_entries": 359,
-    "claim_source_records": 18,
+    "claim_source_records": 21,
     "educational_figures": 36,
     "grouped_calendar_entries": 158,
     "plant_verification_records": 137,
@@ -3289,8 +3367,8 @@
       },
       "Errington_Complete_Gardening_Handbook.pdf": {
         "metadata_author": "Errington Gardening Encyclopedia Editorial Project",
-        "pdf_bytes": 4463757,
-        "pdf_pages": 452
+        "pdf_bytes": 4469616,
+        "pdf_pages": 454
       },
       "Errington_Educational_Figure_Collection.pdf": {
         "metadata_author": "Errington Gardening Encyclopedia Editorial Project",
@@ -3299,8 +3377,8 @@
       },
       "Errington_Gardening_Encyclopedia.pdf": {
         "metadata_author": "Errington Gardening Encyclopedia Editorial Project",
-        "pdf_bytes": 4124768,
-        "pdf_pages": 226
+        "pdf_bytes": 4130385,
+        "pdf_pages": 228
       },
       "Errington_Illustrated_Plant_Directory.pdf": {
         "metadata_author": "Errington Gardening Encyclopedia Editorial Project",
@@ -3315,7 +3393,7 @@
     },
     "registry": {
       "calendar_entries": 359,
-      "claim_records": 18,
+      "claim_records": 21,
       "plant_records": 137
     },
     "source_hashes": "PASS"
