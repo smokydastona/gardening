@@ -920,3 +920,29 @@ def test_plan_normalisation_handles_plurals_without_merging_distinct_plants():
     from gardening.validation.plan_reconciliation import normalise
     assert normalise("Strawberries") == normalise("Strawberry") and normalise("Tomatoes") == normalise("Tomato")
     assert normalise("Camas") != normalise("Camassia") and normalise("Snapdragons") != normalise("Antirrhinum")
+
+
+def test_historical_review_manifest_is_complete_and_unapproved():
+    import csv as _csv
+    from gardening.illustrations import historical_review as hr
+    root = Path(__file__).resolve().parents[2]
+    rows = list(_csv.DictReader((root / hr.OUT_DIR / "REVIEW_MANIFEST.csv").open(newline="", encoding="utf-8")))
+    assert len(rows) == 70 and len({r["sha256"] for r in rows}) == 68
+    assert len({r["exact_duplicate_group"] for r in rows if r["exact_duplicate_group"]}) == 2
+    assert len(hr._pairs(rows)) == 7
+    assert hr.validate_manifest(rows) == []
+    assert all(r["publication_suitability"] == "UNRESOLVED" and r["licence"] == "UNKNOWN" for r in rows)
+    assert len(list((root / hr.OUT_DIR / "records").glob("IMG-HIST-*.json"))) == 70
+    assert (root / hr.OUT_DIR / "CONTACT_SHEET.pdf").read_bytes().startswith(b"%PDF")
+
+
+def test_historical_review_decisions_need_named_human_and_full_provenance():
+    from gardening.illustrations import historical_review as hr
+    base = {"image_id": "X", "creator": "A. Artist", "source": "S", "licence": "CC0",
+            "identity_decision": "ACCEPTED", "provenance_decision": "ACCEPTED", "licence_decision": "ACCEPTED",
+            "publication_suitability": "APPROVED", "reviewer": "Jane Botanist", "review_date": "2026-11-29"}
+    assert hr.validate_manifest([base]) == []
+    assert hr.validate_manifest([{**base, "reviewer": "github-actions[bot]"}])
+    assert hr.validate_manifest([{**base, "review_date": ""}])
+    assert hr.validate_manifest([{**base, "licence": "UNKNOWN"}])
+    assert hr.validate_manifest([{**base, "licence_decision": "UNRESOLVED"}])

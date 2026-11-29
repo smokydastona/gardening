@@ -8,7 +8,7 @@ import logging
 import os
 from pathlib import Path
 
-from gardening.illustrations import pilot, acquisition, artifact_guard, audit, benchmark, historical_acquisition, manager, reference_catalogue, providers, reference_library
+from gardening.illustrations import pilot, acquisition, artifact_guard, audit, benchmark, historical_acquisition, historical_review, manager, reference_catalogue, providers, reference_library
 from gardening.illustrations.annotate import AnnotationError, annotate_file
 from gardening.illustrations.evidence import load_evidence, read_registry
 from gardening.illustrations.prompts import build_prompt
@@ -251,6 +251,16 @@ def _references_validate(args: argparse.Namespace) -> int:
         print(f"PROBLEM {problem}")
     print(f"Historical reference library: {len(problems)} problem(s)")
     return 1 if problems else 0
+
+
+def _historical_review(args: argparse.Namespace) -> int:
+    summary = historical_review.build(args.repo, write=not args.check)
+    for problem in summary["problems"]:
+        print(f"PROBLEM {problem}")
+    print(f"Historical review package: {summary['images']} images, {summary['unique_sha256']} unique, "
+          f"{summary['exact_duplicate_groups']} exact-duplicate groups, {summary['near_duplicate_pairs']} near-duplicate pairs, "
+          f"{summary['approved']} approved")
+    return 1 if summary["problems"] else 0
 
 
 def _references_acquire(args: argparse.Namespace) -> int:
@@ -564,6 +574,9 @@ def register(commands: argparse._SubParsersAction) -> None:
     promote.add_argument("id")
     promote.add_argument("--verified-by", required=True, help="Person who checked rights and subject")
     promote.set_defaults(handler=_historical_promote)
+    hr = refs_sub.add_parser("historical-review", help="Build the 70-image recovered-branch visual review package (nothing is approved)")
+    hr.add_argument("--check", action="store_true", help="Validate only; write nothing")
+    hr.set_defaults(handler=_historical_review)
     refs_sub.add_parser("catalogue", help="Build the searchable reference catalogue (HTML, JSON, CSV)").set_defaults(handler=_catalogue_build)
     find = refs_sub.add_parser("search", help="Search the reference catalogue")
     find.add_argument("text", nargs="?", default="")
