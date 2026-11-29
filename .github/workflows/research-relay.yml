@@ -1,0 +1,118 @@
+name: Research Relay
+
+# Runs network retrieval on a GitHub-hosted runner and stores raw results on the
+# research-evidence branch, so restricted environments can pull them via the GitHub API
+# (`gardening research relay ...`). Results are retrieval records, not verification.
+
+on:
+  workflow_dispatch:
+    inputs:
+      job:
+        description: Retrieval job to run
+        type: choice
+        options:
+          - fetch-urls
+          - gbif-taxonomy
+          - research-validate
+        default: fetch-urls
+      urls:
+        description: One http(s) URL per line (fetch-urls only)
+        type: string
+        default: ''
+      request_id:
+        description: Identifier used for the output folder
+        type: string
+        required: true
+  schedule:
+    - cron: '17 5 1 * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: research-relay-${{ github.event.inputs.request_id || 'scheduled' }}
+  cancel-in-progress: false
+
+jobs:
+  retrieve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      RELAY_JOB: ${{ github.event.inputs.job || 'gbif-taxonomy' }}
+      RELAY_URLS: ${{ github.event.inputs.urls }}
+      RELAY_REQUEST_ID: ${{ github.event.inputs.request_id || format('scheduled-{0}', github.run_id) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install local CLI
+        run: |
+          python -m pip install pypdf==6.14.2
+          python -m pip install --no-deps -e .
+
+      - name: Run retrieval job
+        run: |
+          out="relay-out/$RELAY_REQUEST_ID"
+          mkdir -p "$out"
+          case "$RELAY_JOB" in
+            fetch-urls)
+              printf '%s\n' "$RELAY_URLS" > "$out/urls.txt"
+              gardening research relay-fetch --urls-file "$out/urls.txt" --output-dir "$out"
+              ;;
+            gbif-taxonomy)
+              gardening research taxonomy --provider gbif --output "$out/gbif_taxonomy_candidates.json" --cache-directory build/research/gbif-cache || true
+              printf '{"job":"gbif-taxonomy","note":"see gbif_taxonomy_candidates.json"}\n' > "$out/index.json"
+              ;;
+            research-validate)
+              gardening research validate || true
+              cp build/research-link-check.json "$out/" 2>/dev/null || true
+              printf '{"job":"research-validate"}\n' > "$out/index.json"
+              ;;
+          esac
+
+      - name: Upload relay output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: research-relay-${{ env.RELAY_REQUEST_ID }}
+          if-no-files-found: warn
+          path: relay-out/
+
+  publish:
+    needs: retrieve
+    if: always() && needs.retrieve.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      RELAY_REQUEST_ID: ${{ github.event.inputs.request_id || format('scheduled-{0}', github.run_id) }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: research-relay-${{ env.RELAY_REQUEST_ID }}
+          path: relay-out
+      - name: Commit results to research-evidence branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git clone --quiet "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" repo
+          cd repo
+          if git ls-remote --exit-code --heads origin research-evidence >/dev/null; then
+            git fetch --quiet origin research-evidence
+            git checkout --quiet research-evidence
+          else
+            git checkout --quiet --orphan research-evidence
+            git rm -rf --quiet . || true
+          fi
+          mkdir -p "relay/$RELAY_REQUEST_ID"
+          cp -r "../relay-out/$RELAY_REQUEST_ID/." "relay/$RELAY_REQUEST_ID/"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add relay
+          git commit --quiet -m "Research relay results: $RELAY_REQUEST_ID" || exit 0
+          git push --quiet origin research-evidence
