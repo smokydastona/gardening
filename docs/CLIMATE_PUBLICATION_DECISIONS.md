@@ -4,6 +4,11 @@ Editorial decisions recorded 2026-11-29 on the project owner's instruction. They
 climate. They are **owner editorial decisions, not independent botanical or climatological verification**, and they do
 not mark any plant claim, calendar entry or illustration as verified or approved.
 
+**Date provenance.** The decision was given in a project session on 2026-11-29 (UTC) and first committed in `f0a253a`
+(2026-11-29 06:17 UTC). The PDFs carry no build date, so an editorial review that dates the handbook 2026-11-28 was
+reading an earlier build or assumed the date; the decision is not future-dated relative to its commit. The original
+instruction exists only in the session record, not as a signed document, so the date rests on the commit history.
+
 ## 1. Hardiness
 
 - Use **Canadian Plant Hardiness Zone 8a (1991–2020)** as the conservative regional planning baseline.
