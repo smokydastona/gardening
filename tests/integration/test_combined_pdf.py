@@ -47,3 +47,20 @@ def test_combined_reader_preserves_all_sections_and_navigation(tmp_path: Path) -
     ]
     assert len(links) == len(COMPONENT_PDFS)
     assert all(link["/Subtype"] == "/Link" for link in links)
+
+
+def test_committed_handbook_matches_committed_components() -> None:
+    """The primary deliverable must contain exactly the current component PDFs after its contents page."""
+    from gardening.publishing.combined_pdf import BASE_DIR
+
+    handbook = PdfReader(str(BASE_DIR / PRIMARY_DELIVERABLE_PDF), strict=True)
+    pages = iter(handbook.pages[1:])
+    for title, filename in COMPONENT_PDFS:
+        component = PdfReader(str(BASE_DIR / filename), strict=True)
+        for number, expected in enumerate(component.pages, start=1):
+            actual = next(pages, None)
+            assert actual is not None, f"Handbook is shorter than its components ({title} p{number})"
+            assert (actual.extract_text() or "") == (expected.extract_text() or ""), (
+                f"Handbook is stale: {title} page {number} differs. Run 'gardening build all' and commit the PDFs."
+            )
+    assert next(pages, None) is None, "Handbook has pages beyond its components"

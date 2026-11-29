@@ -78,3 +78,16 @@ Before any release, a human must review the complete PDF at print size and confi
 pre-owned visual theme, varied handwriting and inks, contrast, readability, and absence of
 overlaps or clipping. Failed or incomplete automated or human review blocks release; do not
 silently disable or weaken this gate in future versions.
+
+## Keeping the primary deliverable current
+
+`Errington_Complete_Gardening_Handbook.pdf` is the main deliverable and must be rebuilt and committed whenever any
+manuscript, data, figure or illustration input changes: run `gardening build all`, then commit the handbook and the
+component PDFs. Two independent checks enforce this:
+
+* `build-encyclopedia.yml` rebuilds on every push and pull request to `main` and fails if the committed handbook differs.
+* `tests/integration/test_combined_pdf.py::test_committed_handbook_matches_committed_components` fails when the handbook's
+  pages differ from the committed component PDFs. Component PDFs carry build timestamps, so only the handbook is
+  byte-reproducible; do not commit timestamp-only changes to the components.
+
+Being current is not the same as being publication-ready: the release decision is separate (`reports/CURRENT_RELEASE_STATUS.md`).
