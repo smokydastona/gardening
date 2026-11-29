@@ -1,0 +1,193 @@
+{
+  "generated_at_utc": "2026-11-29T04:33:44+00:00",
+  "note": "Retrieval records only; a successful fetch is not verification of content.",
+  "results": [
+    {
+      "url": "https://planthardiness.gc.ca/",
+      "retrieved_at_utc": "2026-11-29T04:33:21+00:00",
+      "fetch_status": "ERROR",
+      "http_status": null,
+      "final_url": "",
+      "redirects": [],
+      "content_type": "",
+      "bytes": 0,
+      "sha256": "",
+      "body_file": "",
+      "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)>",
+      "attempts": 3
+    },
+    {
+      "url": "https://planthardiness.gc.ca/?m=1&lang=en",
+      "retrieved_at_utc": "2026-11-29T04:33:27+00:00",
+      "fetch_status": "ERROR",
+      "http_status": null,
+      "final_url": "",
+      "redirects": [],
+      "content_type": "",
+      "bytes": 0,
+      "sha256": "",
+      "body_file": "",
+      "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)>",
+      "attempts": 3
+    },
+    {
+      "url": "https://www.nrcan.gc.ca/",
+      "retrieved_at_utc": "2026-11-29T04:33:34+00:00",
+      "fetch_status": "OK",
+      "http_status": 202,
+      "final_url": "https://www.nrcan.gc.ca/",
+      "redirects": [],
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "body_file": "003_e3b0c44298fc.body",
+      "error": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://catalogue.data.gov.bc.ca/dataset/bec-map",
+      "retrieved_at_utc": "2026-11-29T04:33:34+00:00",
+      "fetch_status": "OK",
+      "http_status": 200,
+      "final_url": "https://catalogue.data.gov.bc.ca/dataset/bec-map",
+      "redirects": [],
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 37599,
+      "sha256": "3f55fcc6d0fe131bfafd50f021896f3f4655779462cffbdc44753c48f58df331",
+      "body_file": "004_3f55fcc6d0fe.body",
+      "error": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://www.for.gov.bc.ca/hre/becweb/resources/maps/",
+      "retrieved_at_utc": "2026-11-29T04:33:34+00:00",
+      "fetch_status": "OK",
+      "http_status": 200,
+      "final_url": "https://www.for.gov.bc.ca/hre/becweb/resources/maps/",
+      "redirects": [],
+      "content_type": "text/html",
+      "bytes": 6491,
+      "sha256": "4229c9008dc7a1e69bbb2a4930fbc3763ecfbd1e9ca7d41da1f2dde047c70ed1",
+      "body_file": "005_4229c9008dc7.body",
+      "error": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://services.pacificclimate.org/",
+      "retrieved_at_utc": "2026-11-29T04:33:34+00:00",
+      "fetch_status": "HTTP_ERROR",
+      "http_status": 503,
+      "final_url": "https://services.pacificclimate.org/",
+      "redirects": [],
+      "content_type": "text/html",
+      "bytes": 107,
+      "sha256": "839488ebc08446a096a893996ed23eac321ac166724cd8c5d9092057834d2d79",
+      "body_file": "006_839488ebc084.body",
+      "error": "HTTP 503: Service Unavailable",
+      "attempts": 3
+    },
+    {
+      "url": "https://www.pacificclimate.org/",
+      "retrieved_at_utc": "2026-11-29T04:33:41+00:00",
+      "fetch_status": "OK",
+      "http_status": 200,
+      "final_url": "https://www.uvic.ca/pcic/",
+      "redirects": [
+        {
+          "from": "https://www.pacificclimate.org/",
+          "status": 301,
+          "to": "https://www.uvic.ca/pcic/"
+        }
+      ],
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 52516,
+      "sha256": "360076c16d67be2f29a9b8bff777b4d6e536ab667b0bfa802e8f7036df4fc850",
+      "body_file": "007_360076c16d67.body",
+      "error": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://climatebc.ca/",
+      "retrieved_at_utc": "2026-11-29T04:33:42+00:00",
+      "fetch_status": "OK",
+      "http_status": 200,
+      "final_url": "https://climatebc.ca/",
+      "redirects": [],
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 17150,
+      "sha256": "724e905ea66a4fa94b28661897b6974566b98e734c8294957157e9e333c53407",
+      "body_file": "008_724e905ea66a.body",
+      "error": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://www.nature.com/srep/",
+      "retrieved_at_utc": "2026-11-29T04:33:42+00:00",
+      "fetch_status": "OK",
+      "http_status": 200,
+      "final_url": "https://www.nature.com/srep/?error=cookies_not_supported&code=cb265746-5f5d-416c-8cd6-b649ebe4a00f",
+      "redirects": [
+        {
+          "from": "https://www.nature.com/srep/",
+          "status": 303,
+          "to": "https://idp.nature.com/authorize?response_type=cookie&client_id=grover&redirect_uri=https%3A%2F%2Fwww.nature.com%2Fsrep%2F"
+        },
+        {
+          "from": "https://idp.nature.com/authorize?response_type=cookie&client_id=grover&redirect_uri=https%3A%2F%2Fwww.nature.com%2Fsrep%2F",
+          "status": 302,
+          "to": "https://idp.nature.com/transit?redirect_uri=https%3A%2F%2Fwww.nature.com%2Fsrep%2F&code=cb265746-5f5d-416c-8cd6-b649ebe4a00f"
+        },
+        {
+          "from": "https://idp.nature.com/transit?redirect_uri=https%3A%2F%2Fwww.nature.com%2Fsrep%2F&code=cb265746-5f5d-416c-8cd6-b649ebe4a00f",
+          "status": 302,
+          "to": "https://www.nature.com/srep/?error=cookies_not_supported&code=cb265746-5f5d-416c-8cd6-b649ebe4a00f"
+        }
+      ],
+      "content_type": "text/html; charset=\"UTF-8\"",
+      "bytes": 247638,
+      "sha256": "ae926c2c0d2bd8d871d251512d787bbebfa4a0221ab89666f7cf98ad84adaa03",
+      "body_file": "009_ae926c2c0d2b.body",
+      "error": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://climate.weather.gc.ca/climate_normals/index_e.html",
+      "retrieved_at_utc": "2026-11-29T04:33:43+00:00",
+      "fetch_status": "OK",
+      "http_status": 200,
+      "final_url": "https://climate.weather.gc.ca/climate_normals/index_e.html",
+      "redirects": [],
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 106578,
+      "sha256": "08780aae9806876354f8986017ff67c2286a9ba335840d1e06fad73811b74cff",
+      "body_file": "010_08780aae9806.body",
+      "error": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://open.canada.ca/data/en/dataset?q=plant+hardiness",
+      "retrieved_at_utc": "2026-11-29T04:33:43+00:00",
+      "fetch_status": "HTTP_ERROR",
+      "http_status": 400,
+      "final_url": "https://search.open.canada.ca/opendata/?q=plant+hardiness",
+      "redirects": [
+        {
+          "from": "https://open.canada.ca/data/en/dataset?q=plant+hardiness",
+          "status": 302,
+          "to": "https://search.open.canada.ca/en/opendata?q=plant+hardiness"
+        },
+        {
+          "from": "https://search.open.canada.ca/en/opendata?q=plant+hardiness",
+          "status": 302,
+          "to": "https://search.open.canada.ca/opendata/?q=plant+hardiness"
+        }
+      ],
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 59528,
+      "sha256": "17caa678a12ab3cac260f0b93103d8cd3adb26058593adc93a87765a7a536480",
+      "body_file": "011_17caa678a12a.body",
+      "error": "HTTP 400: Bad Request",
+      "attempts": 1
+    }
+  ]
+}

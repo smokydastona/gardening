@@ -1,0 +1,149 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>
+	Home Page - ClimateBC 
+</title><meta name="keywords" content="climateBC, scale-free, climate data, climate variables, future climate, climate change, GCMs, annual climate variables, seasonal climate variables, monthly climate variables,
+       map-based, interactive, overlay maps, species map" /><meta name="description" content="ClimateBC website describing the features of ClimateBC." />
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RZV2YLLZ72"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-RZV2YLLZ72');
+    </script>
+
+    <script src="/bundles/modernizr?v=inCVuEFe6J4Q07A0AcRsbJic_UE5MwpRMNGcOtk94TE1"></script>
+  
+    <link href="/Content/css?v=nZ5ZO5DxIKF6qKJiVKTj-I2Cp8hucy-enfDuZKBR57E1" rel="stylesheet"/>
+<link href="favicon.ico" rel="shortcut icon" type="image/x-icon" /></head>
+<body>
+    <form method="post" action="./" id="ctl01">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="AMzXFiOwutIjjO+b3rWkhz2m9ogZ7YeGjpjx/9bwXO6xetkM6epRMcG8oziGitIqL1NgghV4MF/FY2fb/EFtM4RDofI=" />
+
+
+<script src="/bundles/MsAjaxJs?v=D6VN0fHlwFSIWjbVzi6mZyE9Ls-4LNrSSYVGRU46XF81" type="text/javascript"></script>
+<script src="Scripts/jquery-3.3.1.min.js" type="text/javascript"></script>
+<script src="Scripts/bootstrap.min.js" type="text/javascript"></script>
+<script src="/bundles/WebFormsJs?v=N8tymL9KraMLGAMFuPycfH3pXe6uUlRXdhtYv8A_jUU1" type="text/javascript"></script>
+<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="CA0B0334" />
+        
+
+        <div class="navbar navbar-inverse navbar-fixed-top" style="height:50px">
+            <div class="container">
+                <div class="navbar-header">
+                    <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                    </button>
+                    <a href="./" class="navbar-brand">ClimateBC</a>
+                </div>
+                <div class="navbar-collapse collapse">
+                    <ul class="nav navbar-nav">
+                         <li><a href="SpatialData.aspx">Spatial data</a></li>
+                         <li><a href="mapVersion.aspx">Map version</a></li>
+                        <li><a href="https://climatebc.ca/cataloguing/default" target="_blank">Conservation status</a></li>
+                        <li><a href="References">References</a></li>
+                        <li><a href="Versions">Version history</a></li>
+                        <li><a href="Help2.aspx">Help</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="container body-content">
+            
+  
+    <div class="row">
+        <h2 style="font-size: large"><strong>About ClimateBC</strong></h2>
+        <p class=""><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; display: inline !important; float: none;">ClimateBC is a free<span>&nbsp;</span></span><span style="box-sizing: border-box; color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">MS 
+            Windows<span>&nbsp;</span></span><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; display: inline !important; float: none;">software package that generates scale-free climate data for specific locations and for gridded climate data at any spatial resolution. It is developed and maintained by<span>&nbsp;</span></span><a href="https://cfcg.forestry.ubc.ca/projects/climate-data/climatebcwna/" style="box-sizing: border-box; background-color: rgb(255, 255, 255); color: rgb(51, 122, 183); text-decoration: none; font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal;">the 
+            Centre of Forest Genetic Conservation</a><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; display: inline !important; float: none;">,<span>&nbsp;</span></span><a href="https://forestry.ubc.ca/" style="box-sizing: border-box; background-color: rgb(255, 255, 255); color: rgb(51, 122, 183); text-decoration: none; font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal;">Faculty 
+            of Forestry</a><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; display: inline !important; float: none;">, the University of British Columbia (</span><a href="https://www.ubc.ca/" style="box-sizing: border-box; background-color: rgb(255, 255, 255); color: rgb(51, 122, 183); text-decoration: none; font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal;"><strong style="box-sizing: border-box; font-weight: 700;">UBC</strong></a><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; display: inline !important; float: none;">) 
+            and sponsored by the<span>&nbsp;</span></span><a href="https://www2.gov.bc.ca/gov/content/governments/organizational-structure/ministries-organizations/ministries/forests" style="box-sizing: border-box; background-color: rgb(255, 255, 255); color: rgb(51, 122, 183); text-decoration: none; font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal;">BC Ministry of Forests</a><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; display: inline !important; float: none;">. 
+            All data generated using ClimateBC are subject to the CC-BY license.</span></p>
+        <p class=""><span style="font-size: medium">ClimateBC is a standalone MS Windows application that downscales PRISM (Daly et al. 2008) 1971-2000 gridded monthly climate 
+            normal data (800 x 800 m) to scale-free point locations. It calculates and derives many (&gt;200) monthly, seasonal and annual climate variables. ClimateBC also uses 
+            the scale-free data as a baseline to downscale historical and future climate variables for individual years and periods between 1901 and 2100. The coverage of 
+            ClimateBC is shown below. All data generated using ClimateBC are subject to the CC-BY license. To <strong>download</strong> the package, please click </span> <a href="https://register.climatena.ca/"><span style="font-size: medium"><strong>here</strong></span></a>. <span style="font-size: medium">For scale-free climate data beyond this coverage in North America, please visit </span> <strong><a href="http://climatena.ca"><span style="font-size: medium">ClimateNA</span></a></strong>.</p>
+        <p class="lead" style="text-align: center">
+            <a href="https://register.climatena.ca/">
+            <img  alt="interface_coverage" title="Click to access the download page"  src="Imgs/Fig1_coverage.png" style="width: 915px; height: 424px" /></a></p>
+          
+    </div>
+    
+
+    <div class="row">
+        
+            <h2 style="font-size: large"><strong>Main features</strong></h2>
+            <h3 style="font-size: medium"><em><span style="font-size: large">1. Scale-free climate data</span></em></h3>
+            <p>
+                ClimateBC generates scale-free climate data that facilitates users to obtain climate data for specific locations (instead of grid averages) and climate surfaces at 
+                any spatial resolutions.</p>
+            <p>
+                
+                <img alt="scale-free" src="Imgs/Fig2_scale-free.png" style="width: 1130px; height: 265px" />
+        
+                            
+                <p>
+                
+                    The scale-free climate data considerably outperform the PRISM data as shown in the following graphs. Please read the <a href="http://climatebc.ca/downloads/Evaluation_ClimateBC_V5.pdf">report</a> and <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0156720">a recent publication</a> for details.<p>
+                
+                <img alt="Evaluations" src="Imgs/Fig2a_improvement.png" style="width: 1130px; height: 423px" /><h3 style="font-size: large">
+                <em>2. All-in-one package</em></h3>
+        
+         <p>   ClimateBC integrates and downscales climate data for Paleo, historical and Future years and periods. </p>
+         <p><img alt="periods" src="Imgs/Fig3_periods.png" style="width: 1120px; height: 296px" /></p>
+        
+        <h3 style="font-size: large">
+                <em>3. Multiple-location and miltiple-GCM processing</em></h3>
+         <p>  ClimateBC can process almost unlimited number of locations in a single run (<a href="https://youtu.be/KT2-Vi215EM">Youtube video</a>). it can also generate climate data for multiple GCMs in a single run (<a href="https://youtu.be/N-7g8GiJ7kQ">Youtube video</a>).</p>
+
+         <h3 style="font-size: large">
+                <em>4. Time-series functions </em></h3>
+         <p>  ClimateBC can generate time-series climate data for historical (1901-2018) or future years (2011-2100) for multiple locations in a single run.&nbsp; A <a href="https://youtu.be/_ESvTKHFbIg">Youtube video</a> is available to show how.</p>
+        <p>   <img alt="time series" src="Imgs/Fig4_timeSeries.png" style="width: 1117px; height: 313px" /></p>
+
+         <h3 style="font-size: large">
+                <em>5. Map-in and map-out capacity</em></h3>
+         <p>  Since version 6.0, ClimateBC can read DEM raster file and generate climate variables in raster format for mapping. A tutorial video is available on <a href="https://youtu.be/9IkcmnzlNqg">Youtube</a>.&nbsp; </p>
+        <p>   
+            <a href="https://youtu.be/9IkcmnzlNqg">   
+            <img alt="raster" title="Click to watch the video tutorial on Youtube" src="Imgs/Fig5_raster.png" style="width: 1089px; height: 512px" /></a></p>
+    
+    <h3 style="font-size: large">
+                <em>6. Command-line operations support</em></h3>
+            <p style="margin-left: 0in; text-indent: -.25in; mso-list: l0 level1 lfo1; font-size: 11.0pt; font-family: Calibri, sans-serif; margin-right: 0in; margin-top: 0in; margin-bottom: .0001pt;">
+                <![if !supportLists]><span>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><![endif]>The proegram (since v7.20) supports command-line operations and can be called in other programs, such R or Python. Thus, it can be integrated into your programming workflow. <b><o:p></o:p></b>
+            </p>
+            <p style="font-size: large">
+                &nbsp;</p>
+            <p style="font-size: large">
+                7<em>. Map-based version for easy access and spatial visualization </em></p>
+         <p>  ClimateBC version allows users to: 1) get climate data for a location by clicking on the map; 2) visualize the spatial distribution of main climate variables; 3) visualize BEC zones and their shift in future climates; and 4) Visualize forest tree species distributions. Please click on the map to access the web version.</p>
+        <p>   
+            <a href="mapVersion.aspx">
+            <img alt="map-based ClimateBC" title="Click to access the web version" src="Imgs/Fig6_web.png" style="width: 1078px; height: 634px" /></a></p>
+               
+              8<em>. Web API version </em></p>
+         <p>  ClimateBC/NA web API version allows users to: 1) get climate data through a browser using an URL; 2) incorporate climate data into your own web or mobile applicaitons; 
+             and 3) integrate climate data into a development environment, like R or Python. Please click <a href="https://register.climatena.ca/"><strong>here</strong></a> to download the instructions.</p>
+                9<em>. ClimateBC/NA R package </em></p>
+         <p>  The ClimateBC/NA R package <em>ClimateNAr</em> allows users to: 1) download spatial climate data for specific climate variables; 2) making raster stacks for spatial predictions; 3) inquire climate variables through web API and desktop API (CMD Line access); and 4) scan for top important climate variables for a target trait. Please click <a href="https://register.climatena.ca/"><strong>here</strong></a> to download the document and the package.</p>
+
+    </div>
+
+
+            <hr />
+            <footer>
+                <p>&copy; 2026 - My ASP.NET Application - last update: April 22, 2026 </p>
+            </footer>
+        </div>
+
+    </form>
+</body>
+</html>

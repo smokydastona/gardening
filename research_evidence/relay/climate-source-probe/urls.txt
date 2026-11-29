@@ -1,0 +1,11 @@
+https://planthardiness.gc.ca/
+https://planthardiness.gc.ca/?m=1&lang=en
+https://www.nrcan.gc.ca/
+https://catalogue.data.gov.bc.ca/dataset/bec-map
+https://www.for.gov.bc.ca/hre/becweb/resources/maps/
+https://services.pacificclimate.org/
+https://www.pacificclimate.org/
+https://climatebc.ca/
+https://www.nature.com/srep/
+https://climate.weather.gc.ca/climate_normals/index_e.html
+https://open.canada.ca/data/en/dataset?q=plant+hardiness
