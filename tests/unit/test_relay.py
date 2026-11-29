@@ -64,3 +64,15 @@ def test_wait_times_out_when_no_results(tmp_path):
         raise RuntimeError("404")
 
     assert not relay.wait_for_index("o/r", "x", timeout=0, poll=0, gh=gh, sleep=lambda _: None)
+
+
+def test_openplantdb_crossref_matches_species_and_marks_leads_unverified():
+    from gardening.research import openplantdb
+
+    registry = [{"plant_id": "p1", "display_name": "Kale", "latin_name": "Brassica oleracea var. sabellica", "category": "vegetable"},
+                {"plant_id": "p2", "display_name": "X", "latin_name": "Nonexistus herba", "category": "herb"}]
+    plants = [{"slug": "kale", "scientific_name": "Brassica oleracea", "category": "vegetable",
+               "usda_zones": {"min": 2, "max": 9}, "sun": "full", "water": "moderate", "height_in": {"min": 12, "max": 24}}]
+    rows = openplantdb.crossref(registry, plants, "abc")
+    assert rows[0]["match_level"] == "species" and rows[0]["usda_zones"] == "2-9" and rows[0]["category_agrees"]
+    assert rows[1]["match_level"] == "none" and {r["status"] for r in rows} == {"secondary-lead-unverified"}

@@ -1,0 +1,138 @@
+plant_id,display_name,registry_latin_name,match_level,matched_records,species_level_slug,species_level_name,usda_zones,sun,water,height_in,category_agrees,source_commit,status
+plant-arugula,Arugula,Eruca vesicaria subsp. sativa,species,6,arugula,Eruca vesicaria subsp. sativa,2-11,partial,moderate,8-14,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-asparagus,Asparagus,Asparagus officinalis,species,29,argenteuil-purple-asparagus-sgs,Asparagus officinalis,4-8,full,moderate,48-60,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-beans,Beans,Phaseolus vulgaris,species,218,anasazi-bean,Phaseolus vulgaris,4-10,full,moderate,18-24,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-beets,Beets,Beta vulgaris,species,75,apple-blossom-swiss-chard-blend,Beta vulgaris subsp. vulgaris,3-10,full,moderate,6-18,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-bell-pepper,Bell Pepper,Capsicum annuum,species,293,anaheim-chili-pepper-sgs,Capsicum annuum,4-12,full,moderate,24-36,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-broccoli,Broccoli,Brassica oleracea var. italica,species,257,kale-cover-crop,Brassica oleracea var. acephala,6-9,full,moderate,18-48,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-brussels-sprouts,Brussels Sprouts,Brassica oleracea var. gemmifera,species,257,kale-cover-crop,Brassica oleracea var. acephala,6-9,full,moderate,18-48,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-cabbage,Cabbage,Brassica oleracea var. capitata,species,257,kale-cover-crop,Brassica oleracea var. acephala,6-9,full,moderate,18-48,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-cantaloupe,Cantaloupe,Cucumis melo,species,127,minnesota-midget-cantaloupe,Cucumis melo,3-11,full,moderate,12-18,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-carrots,Carrots,Daucus carota subsp. sativus,species,62,dara-ammi,Daucus carota,2-11,full,moderate,30-48,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-cauliflower,Cauliflower,Brassica oleracea var. botrytis,species,257,kale-cover-crop,Brassica oleracea var. acephala,6-9,full,moderate,18-48,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-celery,Celery,Apium graveolens var. dulce,species,29,cutting-celery,Apium graveolens var. secalinum,4-9,partial,high,12-24,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-corn,Corn,Zea mays,species,133,ambrosia-sweet-corn,Zea mays,3-11,full,high,60-84,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-cucumber,Cucumber,Cucumis sativus,species,95,beit-alpha-cucumber-sgs,Cucumis sativus,5-11,full,moderate,12-24,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-garlic,Garlic,Allium sativum,species,71,blossom-hardneck-garlic,Allium sativum,3-8,full,moderate,18-30,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-kohlrabi,Kohlrabi,Brassica oleracea var. gongylodes,species,257,kale-cover-crop,Brassica oleracea var. acephala,6-9,full,moderate,18-48,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-leeks,Leeks,Allium ampeloprasum,species,29,american-flag-leek-sgs,Allium ampeloprasum,3-9,full,moderate,12-24,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-lettuce,Lettuce,Lactuca sativa,species,132,all-the-year-round-lettuce-sgs,Lactuca sativa,4-9,partial,moderate,6-10,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-eggplant,Eggplant,Solanum melongena,species,107,black-beauty-eggplant-sgs,Solanum melongena,5-12,full,moderate,24-36,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-melons,Melons,Cucumis melo,species,127,minnesota-midget-cantaloupe,Cucumis melo,3-11,full,moderate,12-18,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-okra,Okra,Abelmoschus esculentus,species,88,clemson-spineless-okra,Abelmoschus esculentus,4-11,full,moderate,48-72,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-parsnips,Parsnips,Pastinaca sativa,species,19,all-american-parsnip,Pastinaca sativa,2-9,full,moderate,12-18,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-peas,Peas,Pisum sativum,species,84,austrian-winter-pea,Pisum sativum subsp. arvense,6-9,full,moderate,24-48,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-potatoes,Potatoes,Solanum tuberosum,species,96,clancy-potato-seed,Solanum tuberosum,3-10,full,moderate,18-24,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-spinach,Spinach,Spinacia oleracea,species,29,america-spinach,Spinacia oleracea,3-9,full,moderate,6-10,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-sweet-potato,Sweet Potato,Ipomoea batatas,species,108,ornamental-sweet-potato,Ipomoea batatas,9-11,full,moderate,6-12,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-summer-squash,Summer Squash,Cucurbita pepo,species,188,gourdgeous-blend-gourd,Cucurbita pepo,2-11,full,moderate,12-18,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-swiss-chard,Swiss Chard,Beta vulgaris subsp. cicla,species,75,apple-blossom-swiss-chard-blend,Beta vulgaris subsp. vulgaris,3-10,full,moderate,6-18,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-tomatoes,Tomatoes,Solanum lycopersicum,species,452,ace-55-bush-tomato,Solanum lycopersicum,3-11,full,moderate,36-48,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-marigold,Marigold,Tagetes patula,species,18,favourite-blend-french-marigold,Tagetes patula,2-11,full,moderate,10-14,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-zinnia,Zinnia,Zinnia elegans,species,90,benarys-giant-zinnia,Zinnia elegans,3-10,full,moderate,36-48,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-cosmos,Cosmos,Cosmos bipinnatus,species,26,apricotta-cosmos,Cosmos bipinnatus,2-11,full,low,36-48,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-nasturtium,Nasturtium,Tropaeolum majus,species,26,alaska-variegated-nasturtium,Tropaeolum majus,2-11,full,moderate,10-14,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-sunflower,Sunflower,Helianthus annuus,species,72,autumn-beauty-sunflower,Helianthus annuus,3-10,full,moderate,60-84,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-sweet-pea,Sweet Pea,Lathyrus odoratus,species,53,beaujolais-sweet-pea,Lathyrus odoratus,3-8,full,moderate,60-72,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-calendula,Calendula,Calendula officinalis,species,26,apricot-beauty-calendula,Calendula officinalis,3-10,full,moderate,18-24,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-dahlia,Dahlia,Dahlia pinnata,species,14,cactus-flowered-blend-dahlia,Dahlia pinnata,3-10,full,moderate,36-48,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-peony,Peony,Paeonia lactiflora,species,82,peony,Paeonia lactiflora,3-8,full,moderate,24-36,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-iris,Iris,Iris × germanica,species,270,bearded-iris,Iris germanica,3-9,full,low,24-36,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-daylily,Daylily,Hemerocallis × hybrida,species,10,daylily,Hemerocallis hybrida,3-9,full,moderate,18-48,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-lavender,Lavender,Lavandula angustifolia,species,46,lavender-english,Lavandula angustifolia,5-8,full,low,12-24,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-echinacea,Echinacea,Echinacea purpurea,species,56,alans-pride-echinacea,Echinacea purpurea,4-9,full,low,24-30,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-rudbeckia,Rudbeckia,Rudbeckia hirta,species,32,rudbeckia,Rudbeckia hirta,3-9,full,low,18-36,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-tulip,Tulip,Tulipa gesneriana,genus-only,132,,,,,,,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-daffodil,Daffodil,Narcissus pseudonarcissus,species,1,narcissus-pseudonarcissus,Narcissus pseudonarcissus,3-9,partial,moderate,8-14,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-crocus,Crocus,Crocus vernus,species,8,dutch-crocus,Crocus vernus,3-8,full,low,4-6,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-allium,Allium,Allium hollandicum,species,2,persian-allium,Allium hollandicum,4-9,full,low,24-36,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-hyacinth,Hyacinth,Hyacinthus orientalis,species,29,hyacinth,Hyacinthus orientalis,4-8,full,moderate,10-14,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-hostas,Hostas,Hosta spp.,species,1,hosta,Hosta spp.,3-9,shade,moderate,6-48,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-ferns,Ferns,Fern species / multiple genera,none,0,,,,,,,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-ornamental-grasses,Ornamental Grasses,Ornamental grass species / multiple genera,none,0,,,,,,,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-sedum,Sedum,Hylotelephium telephium,species,12,sedum-telephium,Hylotelephium telephium,4-9,partial,low,18-24,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-heuchera,Heuchera,Heuchera sanguinea,species,10,heuchera-sanguinea,Heuchera sanguinea,3-8,partial,moderate,12-24,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-astilbe,Astilbe,Astilbe × arendsii,species,46,astilbe,Astilbe x arendsii,4-9,partial,high,12-48,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-rosemary,Rosemary,Salvia rosmarinus,species,47,rosmarinus-prostratus,Salvia rosmarinus (Prostratus Group),8-11,full,low,12-24,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-thyme,Thyme,Thymus vulgaris,species,17,thyme-common,Thymus vulgaris,5-9,full,low,6-12,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-oregano,Oregano,Origanum vulgare,species,18,common-oregano,Origanum vulgare,4-9,full,low,12-24,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-parsley,Parsley,Petroselinum crispum,species,21,curly-parsley-sgs,Petroselinum crispum,3-9,full,moderate,10-15,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-chives,Chives,Allium schoenoprasum,species,14,chives,Allium schoenoprasum,3-9,full,moderate,12-18,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-basil,Basil,Ocimum basilicum,species,88,basil,Ocimum basilicum,2-11,full,moderate,12-24,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-dill,Dill,Anethum graveolens,species,20,compact-dill-sgs,Anethum graveolens,3-11,full,moderate,18-24,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-cilantro,Cilantro,Coriandrum sativum,species,18,cilantro-coriander-sgs,Coriandrum sativum,2-11,full,moderate,18-24,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-chervil,Chervil,Anthriscus cerefolium,species,6,chervil,Anthriscus cerefolium,3-11,partial,moderate,12-24,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-fennel,Fennel,Foeniculum vulgare,species,22,dragon-fennel,Foeniculum vulgare,4-9,full,moderate,24-36,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-apple,Apple,Malus domestica,species,290,apple,Malus domestica,3-9,full,moderate,60-240,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-pear,Pear,Pyrus communis,species,110,kieffer-pear,Pyrus communis,4-9,full,moderate,180-360,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-plum,Plum,Prunus domestica,species,36,mirabelle-plum,Prunus domestica subsp. syriaca,5-8,full,moderate,144-216,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-cherry,Cherry,Prunus avium,species,30,lapins-cherry,Prunus avium,5-9,full,moderate,144-300,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-grapes,Grapes,Vitis vinifera,species,108,table-grape,Vitis vinifera / Vitis labrusca,5-9,full,low,72-120,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-strawberries,Strawberries,Fragaria × ananassa,species,87,everbearing-strawberry,Fragaria x ananassa,4-8,full,moderate,6-10,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-raspberries,Raspberries,Rubus idaeus,species,77,everbearing-fall-raspberry,Rubus idaeus,3-9,full,moderate,36-60,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-blueberries,Blueberries,Vaccinium corymbosum,species,130,bluecrop-blueberry,Vaccinium corymbosum,4-7,full,moderate,48-72,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-currants,Currants,Ribes rubrum,species,33,pink-currant,Ribes rubrum (pink-fruited cultivars),3-7,partial,moderate,36-60,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-gooseberries,Gooseberries,Ribes uva-crispa,species,40,gooseberry,Ribes uva-crispa,3-8,partial,moderate,36-60,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-rhubarb,Rhubarb,Rheum × hybridum,species,2,rhubarb,Rheum x hybridum,3-8,full,moderate,24-48,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-globe-artichoke,Globe Artichoke,Cynara cardunculus var. scolymus,species,33,cynara-cardunculus,Cynara cardunculus,7-10,full,moderate,48-84,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-snapdragons,Snapdragons,Antirrhinum majus,species,23,doubleshot-appleblossom-snapdragon,Antirrhinum majus,2-11,full,moderate,18-24,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-petunias,Petunias,Petunia × atkinsiana,genus-only,73,,,,,,,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-lobelia,Lobelia,Lobelia erinus,species,16,cambridge-blue-lobelia,Lobelia erinus,2-11,partial,moderate,4-8,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-pansy,Pansy,Viola × wittrockiana,species,14,frizzle-sizzle-lemonberry-pansy,Viola x wittrockiana,2-11,partial,moderate,6-9,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-stocks,Stocks,Matthiola incana,species,8,column-blend-stock,Matthiola incana,2-11,full,moderate,18-30,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-statice,Statice,Limonium sinuatum,species,11,cotton-candy-blend-statice,Limonium sinuatum,2-11,full,moderate,18-24,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-antirrhinum,Antirrhinum,Antirrhinum majus,species,23,doubleshot-appleblossom-snapdragon,Antirrhinum majus,2-11,full,moderate,18-24,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-impatiens,Impatiens,Impatiens walleriana,species,35,impatiens-walleriana,Impatiens walleriana,9-11,shade,high,6-18,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-nicotiana,Nicotiana,Nicotiana alata,species,6,bronze-queen-nicotiana,Nicotiana alata,3-10,full,moderate,24-36,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-cleome,Cleome,Cleome hassleriana,species,13,cleome,Cleome hassleriana,3-11,full,low,36-60,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-larkspur,Larkspur,Consolida ajacis,species,10,galilee-blend-larkspur,Consolida ajacis,2-11,full,moderate,36-48,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-poppy,Poppy,Papaver rhoeas,species,11,amazing-grey-corn-poppy,Papaver rhoeas,3-9,full,low,18-30,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-nigella,Nigella,Nigella damascena,species,10,love-in-a-mist-delft-blue,Nigella damascena,2-11,full,moderate,18-24,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-borage,Borage,Borago officinalis,species,4,borage,Borago officinalis,3-11,full,low,18-36,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-cornflower,Cornflower,Centaurea cyanus,species,12,bachelor-button,Centaurea cyanus,2-11,full,low,12-36,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-ammi-majus,Ammi majus,Ammi majus,species,2,bishops-flower,Ammi majus,2-11,full,moderate,30-48,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-orlaya,Orlaya,Orlaya grandiflora,species,3,orlaya-white-lace,Orlaya grandiflora,2-11,full,low,18-24,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-celosia,Celosia,Celosia argentea,species,42,celosia,Celosia argentea,3-11,full,moderate,6-36,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-strawflower,Strawflower,Xerochrysum bracteatum,species,4,king-size-silvery-rose-strawflower,Xerochrysum bracteatum,2-11,full,moderate,30-42,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-scabiosa,Scabiosa,Scabiosa atropurpurea,species,6,black-knight-scabiosa,Scabiosa atropurpurea,3-10,full,moderate,24-36,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-hellebores,Hellebores,Helleborus orientalis,species,1,species-lenten-rose,Helleborus orientalis,4-9,shade,moderate,12-18,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-snowdrops,Snowdrops,Galanthus nivalis,species,11,galanthus-nivalis-scharlockii,Galanthus nivalis f. scharlockii,3-7,partial,moderate,4-7,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-delphinium,Delphinium,Delphinium elatum,species,17,delphinium-elatum,Delphinium elatum,3-7,full,moderate,36-72,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-salvia-nemorosa,Salvia nemorosa,Salvia nemorosa,species,31,perennial-salvia,Salvia nemorosa,4-9,full,low,18-36,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-gaillardia,Gaillardia,Gaillardia aristata,species,8,gaillardia-aristata,Gaillardia aristata,3-9,full,low,18-30,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-asters,Asters,Symphyotrichum novi-belgii,species,19,new-york-aster,Symphyotrichum novi-belgii,3-8,full,moderate,24-48,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-primula,Primula,Primula vulgaris,species,23,primula-vulgaris-sibthorpii,Primula vulgaris subsp. sibthorpii,5-8,partial,moderate,4-8,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-wallflower,Wallflower,Erysimum cheiri,species,2,wallflower,Erysimum cheiri,6-10,full,low,12-24,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-aubretia,Aubretia,Aubrieta deltoidea,species,1,aubrieta-deltoidea,Aubrieta deltoidea,4-8,full,low,3-6,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-iberis,Iberis,Iberis sempervirens,species,8,iberis-sempervirens,Iberis sempervirens,3-9,full,low,6-12,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-hyacinths,Hyacinths,Hyacinthus orientalis,species,29,hyacinth,Hyacinthus orientalis,4-8,full,moderate,10-14,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-muscari,Muscari,Muscari armeniacum,species,14,muscari-armeniacum,Muscari armeniacum,4-8,partial,low,4-6,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-gladiolus,Gladiolus,Gladiolus × hortulanus,genus-only,65,,,,,,,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-anemone,Anemone,Anemone coronaria,species,5,anemone-de-caen,Anemone coronaria,7-10,full,moderate,12-18,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-camassia,Camassia,Camassia quamash,species,2,camassia-quamash,Camassia quamash,3-8,partial,moderate,12-24,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-witch-hazel,Witch Hazel,Hamamelis virginiana,species,9,hamamelis-virginiana,Hamamelis virginiana,3-9,partial,moderate,96-192,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-buddleja,Buddleja,Buddleja davidii,species,29,buddleja-davidii,Buddleja davidii,5-9,full,low,72-120,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-deutzia,Deutzia,Deutzia gracilis,species,7,deutzia-gracilis,Deutzia gracilis,4-8,partial,moderate,24-48,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-hydrangea-paniculata,Hydrangea paniculata,Hydrangea paniculata,species,68,peegee-hydrangea,Hydrangea paniculata,3-9,partial,moderate,72-180,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-roses,Roses,Rosa spp.,genus-only,687,,,,,,,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-forsythia,Forsythia,Forsythia × intermedia,species,21,forsythia-x-intermedia,Forsythia x intermedia,5-9,full,moderate,60-120,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-philadelphus,Philadelphus,Philadelphus coronarius,species,5,philadelphus-coronarius,Philadelphus coronarius,4-8,partial,moderate,72-120,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-pieris,Pieris,Pieris japonica,species,60,pieris,Pieris japonica,5-8,partial,moderate,48-96,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-magnolia,Magnolia,Magnolia stellata,species,8,magnolia-stellata,Magnolia stellata,4-8,partial,moderate,72-180,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-camellia,Camellia,Camellia japonica,species,156,camellia-japonica,Camellia japonica,7-10,partial,moderate,72-240,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-rhododendron,Rhododendron,Rhododendron spp.,genus-only,564,,,,,,,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-spiraea,Spiraea,Spiraea japonica,species,30,spiraea-japonica-alpina,Spiraea japonica var. alpina,4-8,full,low,10-15,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-azalea,Azalea,Rhododendron spp.,genus-only,564,,,,,,,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-kerria,Kerria,Kerria japonica,species,12,kerria-japonica,Kerria japonica,4-9,partial,moderate,36-72,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-garry-oak,Garry Oak,Quercus garryana,species,1,oregon-white-oak,Quercus garryana,5-9,full,low,360-720,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-wisteria,Wisteria,Wisteria sinensis,species,4,wisteria-sinensis,Wisteria sinensis,5-8,full,moderate,120-600,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-clematis-group-3,Clematis Group 3,Clematis spp. (pruning Group 3),genus-only,415,,,,,,,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-clematis-montana,Clematis montana,Clematis montana,species,29,anemone-clematis,Clematis montana,5-8,full,moderate,240-360,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-honeysuckle,Honeysuckle,Lonicera spp.,genus-only,88,,,,,,,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-morning-glory,Morning Glory,Ipomoea purpurea,species,10,grandpa-ott-morning-glory-sgs,Ipomoea purpurea,2-11,full,moderate,96-144,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-osoberry,Osoberry,Oemleria cerasiformis,species,1,indian-plum,Oemleria cerasiformis,6-9,partial,moderate,96-180,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-red-flowering-currant,Red-flowering Currant,Ribes sanguineum,species,4,ribes-sanguineum,Ribes sanguineum,5-8,partial,low,48-96,False,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-trillium,Trillium,Trillium ovatum,species,2,trillium-ovatum-hibbersonii,Trillium ovatum f. hibbersonii,5-8,partial,moderate,2-5,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-bleeding-heart,Bleeding Heart,Dicentra formosa,species,11,dicentra-formosa-oregana,Dicentra formosa ssp. oregana,6-8,shade,moderate,10-18,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-camas,Camas,Camassia quamash,species,2,camassia-quamash,Camassia quamash,3-8,partial,moderate,12-24,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
+plant-sword-fern,Sword Fern,Polystichum munitum,species,1,western-sword-fern,Polystichum munitum,4-9,shade,low,24-60,True,3f1ec7fb8c0e6c0c2527789093670161c9f56eb9,secondary-lead-unverified
