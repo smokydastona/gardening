@@ -41,7 +41,7 @@ and permission remain unverified.
 
 * Calendar audit: 359 entries, 180 flagged, 0 reviewed, 0 verified (`reports/calendar_audit/`).
 * Climate audit (Phase C): station-level observed frost, precipitation and degree-day statistics
-  (`reports/CLIMATE_EVIDENCE_AUDIT.md`). Zone 8a/8b remains **unresolved** (raster legend not decoded,
-  NRCan site unreachable); BEC is CDFmm at the Errington gazetteer point but "v13.1" is unverified;
+  (`reports/CLIMATE_EVIDENCE_AUDIT.md`). Zone 8a is supported by the official NRCan polygon layer (point-in-polygon at the gazetteer point;
+  not human-approved; planthardiness.gc.ca unreachable, a technical limitation); BEC is CDFmm at the Errington gazetteer point but "v13.1" is unverified;
   ECCC 1991–2020 normals, PCIC and ClimateBC outputs were not retrieved. No manuscript or calendar
   text was changed because no figure is Errington-specific and verified.

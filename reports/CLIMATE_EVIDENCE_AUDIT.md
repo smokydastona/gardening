@@ -3,14 +3,14 @@
 Retrieval date: 2026-11-29. Raw evidence: `research_evidence/relay/` (climate-*, bec-*, hardiness-*).
 Computation: `gardening audit-climate` (`src/gardening/validation/climate_audit.py`).
 
-**Status: PARTIAL. All figures are station-level, not Errington-specific. Nothing here is approved
+**Status: PARTIAL (hardiness zone now resolved to 8a on the official map). All figures are station-level, not Errington-specific. Nothing here is approved
 encyclopedia content, and no manuscript text has been changed.**
 
 ## 1. Sources actually retrieved versus assigned
 
 | Assigned source | Retrieved? | Notes |
 |---|---|---|
-| NRCan 1991–2020 hardiness zones (2025 update) | Raster values only | `planthardiness.gc.ca` failed SSL verification from the runner. The GeoTIFFs in NRCan's open-data directory were sampled; they hold a continuous index with no embedded legend, so **zones are not decoded** (see reconciliation report). |
+| NRCan 1991–2020 hardiness zones (2025 update) | Yes, via official alternatives | `planthardiness.gc.ca` failed SSL verification (technical limitation). Open Government dataset `adda404d-…` polygon layer queried point-in-polygon: Errington = 8a. Rasters sampled (index 83). The "2025 update" label is not confirmed; the Atlas page says 4th edition, 1991–2020, modified 2026-08-11. |
 | BEC Map "v13.1 (July 2026)" | Layer queried; **"13.1" unverified** | BEC Web states "Version 13, published May 2026". The catalogue record was modified 2026-07-09. The layer carries no version attribute. |
 | ECCC 1991–2020 normals | **Not retrieved** | The API's `climate-normals` collection only holds 1981–2010, and the 1991–2020 web pages are form/session based. Daily observations were used instead. |
 | PCIC (Plan2Adapt, Climate Explorer) | **Not retrieved** | JS applications; the services endpoint returned 503. Assessed from documentation only (§6). |
@@ -69,8 +69,8 @@ for totals/GDD, ≥95% for extremes).
 
 | Prior assumption | Verdict | Evidence and limits |
 |---|---|---|
-| Errington is Zone 8a | **Unresolved** | Raster index sampled but legend not decoded; see reconciliation report. |
-| Charts say Zone 8b | **Unresolved** | Same. Both statements are preserved. |
+| Errington is Zone 8a | **Supported (mapped, not human-approved)** | Official NRCan 1991–2020 polygon layer returns 8a at the gazetteer point; raster index 83 agrees. See reconciliation report. |
+| Charts say Zone 8b | **Contradicted at the gazetteer point** | The source images are preserved unchanged. |
 | Last frost about 15 Apr | **Supported as a median at QBA Airport only** | Half of years still frost after that date; Hatchery median is 23 Apr and Port Alberni 28 Apr. Not a safe-planting date. |
 | First frost about 15 Oct | **Mixed** | Median 27 Oct at QBA Airport, 10 Oct at the Hatchery. |
 | About 183 frost-free days | **Unresolved, location-dependent** | Station medians 165–197. |

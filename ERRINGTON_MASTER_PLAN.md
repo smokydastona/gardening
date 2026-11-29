@@ -28,7 +28,7 @@ Errington calendar evidence currently disagrees on the hardiness-zone label:
 3. Both text and images show approximate last and first frost dates of April 15 and October 15.
 4. The supplied 89-page calendar PDF is checked into the repository. Its text extraction and chart transcriptions can be compared with the source pages, but that page-by-page editorial comparison has not yet been completed.
 
-Keep each claim attributed to its source. Use frost dates as approximate planning anchors, not guarantees, and do not resolve the 8a/8b discrepancy without stronger evidence.
+Keep each claim attributed to its source. Use frost dates as approximate planning anchors, not guarantees, and do not resolve the 8a/8b discrepancy without stronger evidence. (Update: the official NRCan 1991–2020 polygon layer gives 8a at Errington; see `reports/ERRINGTON_HARDINESS_ZONE_RECONCILIATION.md`. Source files are unchanged and human review is pending.)
 
 ## 3. Data Sources
 
