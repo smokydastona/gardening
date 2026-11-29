@@ -1,0 +1,13 @@
+# Camas lookalike and toxicity — retrieval status
+
+Relay `pilot-camas-bec` items 001–004. **Toxicity and lookalike risk remain UNRESOLVED; no claim was added.**
+
+* E-Flora BC pages for *Toxicoscordion venenosum* (001, 002) give provincial status only (native, S5, Yellow list); the retrieved
+  text contains no toxicity or lookalike statement.
+* The E-Flora page for *Camassia leichtlinii* (003) contains no toxicity or lookalike statement.
+* GBIF match (004) is taxonomic only.
+* bcinvasives.ca/invasives/ returned 404.
+
+An authoritative source stating that death-camas (*Toxicoscordion*) is poisonous and can be mistaken for edible *Camassia* at
+non-flowering stages is still needed (e.g. a poison-plant or ethnobotanical reference). Until it is retrieved and human-reviewed,
+the encyclopedia must not make a safety claim from memory, and camas entries keep the toxicity category UNRESOLVED.
