@@ -10,6 +10,7 @@ import re
 from reportlab.lib import colors
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import inch
+from reportlab.lib.utils import simpleSplit
 
 SERIES_TITLE = "Errington Gardening Encyclopedia"
 BOOK_PAGE_SIZE = (6.125 * inch, 9.25 * inch)
@@ -35,6 +36,54 @@ BODY_SIZE = 10.5
 TABLE_SIZE = 9.0
 CAPTION_SIZE = 9.0
 MIN_TEXT_SIZE = 9.0
+
+
+def draw_book_cover(canvas, title: str, subtitle: str, volume: str) -> None:
+    """Draw a separate cover page using a generic, non-identifying botanical motif."""
+    width, height = BOOK_PAGE_SIZE
+    canvas.saveState()
+    canvas.setFillColor(PAPER_COLOR)
+    canvas.rect(0, 0, width, height, fill=1, stroke=0)
+    canvas.setStrokeColor(RULE_COLOR)
+    canvas.setLineWidth(0.7)
+    canvas.rect(28, 28, width - 56, height - 56, fill=0, stroke=1)
+    canvas.setFillColor(ACCENT_COLOR)
+    canvas.setFont("Times-Bold", 11)
+    canvas.drawCentredString(width / 2, height - 90, volume)
+    canvas.setFont("Times-Bold", 25)
+    y = height - 145
+    for line in simpleSplit(title, "Times-Bold", 25, width - 120):
+        canvas.drawCentredString(width / 2, y, line)
+        y -= 31
+    canvas.setFillColor(INK_COLOR)
+    canvas.setFont("Times-Italic", 12)
+    y -= 14
+    for line in simpleSplit(subtitle, "Times-Italic", 12, width - 130):
+        canvas.drawCentredString(width / 2, y, line)
+        y -= 17
+    canvas.setStrokeColor(ACCENT_COLOR)
+    canvas.setLineWidth(0.9)
+    center = width / 2
+    bottom = 140
+    canvas.line(center, bottom, center, bottom + 120)
+    for offset in (25, 50, 75, 100):
+        for side in (-1, 1):
+            path = canvas.beginPath()
+            path.moveTo(center, bottom + offset)
+            path.curveTo(center + side * 15, bottom + offset + 22,
+                         center + side * 42, bottom + offset + 19,
+                         center + side * 45, bottom + offset + 25)
+            path.curveTo(center + side * 33, bottom + offset + 2,
+                         center + side * 15, bottom + offset - 2,
+                         center, bottom + offset)
+            canvas.drawPath(path, stroke=1, fill=0)
+    canvas.setFillColor(INK_COLOR)
+    canvas.setFont("Times-Roman", 10)
+    canvas.drawCentredString(width / 2, 94, "Errington and Central Vancouver Island")
+    canvas.drawCentredString(width / 2, 79, "British Columbia")
+    canvas.setFont("Times-Italic", 9)
+    canvas.drawCentredString(width / 2, 55, "Working review edition")
+    canvas.restoreState()
 
 
 def volume_styles() -> dict[str, ParagraphStyle]:
@@ -77,15 +126,12 @@ def add_volume_front_matter(story: list, volume_number: str, title: str, descrip
 
     story.extend(
         [
-            Spacer(1, 1.05 * inch),
-            Paragraph(f"Volume {volume_number}", styles["small"]),
-            Paragraph(title, styles["title"]),
-            Paragraph(SERIES_TITLE, styles["body"]),
-            Spacer(1, 0.25 * inch),
-            Paragraph(description, styles["small"]),
+            Spacer(1, 1),
             PageBreak(),
             Spacer(1, 0.75 * inch),
             Paragraph(title, styles["h1"]),
+            Paragraph(f"Volume {volume_number} · {SERIES_TITLE}", styles["small"]),
+            Paragraph(description, styles["body"]),
             Paragraph("Publication information", styles["h2"]),
             Paragraph(
                 "Working review edition. Verification and approval states remain attached to "

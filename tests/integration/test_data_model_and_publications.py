@@ -70,6 +70,11 @@ def test_three_publication_pdf_set(tmp_path: Path) -> None:
     monthly = build_monthly_pdf(tmp_path)
     directory = build_directory_pdf(tmp_path)
     monthly_reader = PdfReader(str(monthly))
+    for pdf, volume in ((monthly_reader, "Volume II"), (PdfReader(str(directory)), "Volume III")):
+        cover = " ".join((pdf.pages[0].extract_text() or "").split())
+        assert volume in cover
+        assert "Errington and Central Vancouver Island" in cover
+        assert "Publication information" in (pdf.pages[1].extract_text() or "")
     monthly_text = " ".join(
         " ".join((page.extract_text() or "").split()) for page in monthly_reader.pages
     )

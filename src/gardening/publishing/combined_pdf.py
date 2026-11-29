@@ -8,7 +8,7 @@ from pathlib import Path
 from pypdf import PdfReader, PdfWriter
 from reportlab.lib import colors
 from reportlab.lib.utils import simpleSplit
-from gardening.publishing.design import BOOK_PAGE_SIZE
+from gardening.publishing.design import BOOK_PAGE_SIZE, draw_book_cover
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
@@ -27,6 +27,15 @@ COMPONENT_PDFS = (
 PRIMARY_DELIVERABLE_PDF = "Errington_Complete_Gardening_Handbook.pdf"
 READER_EDITION_TITLE = "Errington Complete Gardening Handbook"
 AUTHOR = "Errington Gardening Encyclopedia Editorial Project"
+
+
+def _build_cover_page() -> PdfReader:
+    buffer = BytesIO()
+    pdf = canvas.Canvas(buffer, pagesize=BOOK_PAGE_SIZE, pageCompression=1)
+    draw_book_cover(pdf, READER_EDITION_TITLE, "A regional gardening reference", "COMPLETE EDITION")
+    pdf.save()
+    buffer.seek(0)
+    return PdfReader(buffer, strict=True)
 
 
 def _build_contents_page(
@@ -66,8 +75,8 @@ def _build_contents_page(
     links: list[tuple[float, float, int]] = []
     pdf.setFillColor(colors.HexColor("#31557b"))
     pdf.setFont("Times-Italic", 9)
-    pdf.drawString(50, page_height - 184, "Quick reference — page 2")
-    links.append((40, page_height - 189, 1))
+    pdf.drawString(50, page_height - 184, "Quick reference — page 3")
+    links.append((40, page_height - 189, 2))
     y = page_height - 216
     for title, start_page, end_page in section_rows:
         pdf.setFillColor(colors.HexColor("#222222"))
@@ -83,6 +92,7 @@ def _build_contents_page(
     pdf.drawString(45, 91, "Note: Use the bookmarks to jump between volumes.")
     pdf.setFillColor(colors.HexColor("#555555"))
     pdf.setFont("Times-Italic", 9)
+    pdf.drawString(45, 112, "Page ranges are PDF pages; printed folios restart in each volume.")
     pdf.drawString(45, 70, "Handwritten-style additions are editorial design,")
     pdf.drawString(45, 59, "not historical annotations or evidence.")
     pdf.save()
@@ -142,7 +152,9 @@ def _build_quick_reference_page() -> tuple[PdfReader, list[tuple[float, float, i
     pdf.drawString(45, 50, "Use the bookmarks and volume links to continue to the source records.")
     pdf.save()
     buffer.seek(0)
-    return PdfReader(buffer, strict=True), [(48, y - 1, index) for y, index in zip(page_starts, range(5))]
+    return PdfReader(buffer, strict=True), [
+        (48, y - 1, index) for y, index in zip(page_starts, (1, 2, 3, 4, 0))
+    ]
 
 
 def build_combined_pdf(base_dir: Path) -> Path:
@@ -156,7 +168,7 @@ def build_combined_pdf(base_dir: Path) -> Path:
             raise ValueError(f"Publication component has no pages: {filename}")
         components.append((title, path, len(reader.pages)))
 
-    page_cursor = 3
+    page_cursor = 4
     contents_rows = []
     for title, _, page_count in components:
         contents_rows.append((title, page_cursor, page_cursor + page_count - 1))
@@ -165,6 +177,7 @@ def build_combined_pdf(base_dir: Path) -> Path:
     contents_reader, link_rows = _build_contents_page(contents_rows)
     quick_reader, quick_links = _build_quick_reference_page()
     writer = PdfWriter()
+    writer.append(_build_cover_page(), import_outline=False)
     writer.append(contents_reader, import_outline=False)
     writer.append(quick_reader, import_outline=False)
     for title, path, _ in components:
@@ -173,7 +186,7 @@ def build_combined_pdf(base_dir: Path) -> Path:
     for x1, y1, page_index in link_rows:
         y2 = y1 + 20
         writer.add_annotation(
-            0,
+            1,
             {
                 "/Type": "/Annot",
                 "/Subtype": "/Link",
@@ -189,14 +202,14 @@ def build_combined_pdf(base_dir: Path) -> Path:
             },
         )
     component_start_indexes = []
-    cursor = 2
+    cursor = 3
     for _, _, page_count in components:
         component_start_indexes.append(cursor)
         cursor += page_count
     for x1, y1, component_index in quick_links:
         target_page = component_start_indexes[component_index]
         writer.add_annotation(
-            1,
+            2,
             {
                 "/Type": "/Annot",
                 "/Subtype": "/Link",

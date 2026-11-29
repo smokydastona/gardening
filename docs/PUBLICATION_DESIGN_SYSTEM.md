@@ -39,9 +39,14 @@ link destinations, then writes `reports/PUBLICATION_QA.json` and `reports/PUBLIC
 does not claim botanical approval, print quality, or a human page-by-page visual review. Every generated volume and the
 combined handbook must still receive expert editorial and visual review before publication.
 
-For the current build, all six PDFs (1,038 pages total) were rasterized, and the combined handbook's contact sheets
-were visually scanned through page 520. This overview-scale triage is not a print-size review and does not establish
-expert approval, contrast/accessibility, or the absence of every collision or clipping defect.
+For the current in-progress build, all six PDFs (1,039 pages total) were rendered at 144 dpi under
+`build/redesign_review/pages/`. `reports/PAGE_VISUAL_QA.json` records rendering and inspection separately, and does not
+mark any page as visually verified. An earlier overview scan applied to the previous build only. A complete print-size
+human review is still required.
+
+The combined edition now starts with its own unnumbered cover, then contents and quick reference. Its contents lists
+physical PDF page numbers; component folios continue to use their original local physical page numbers, restarting in
+each volume. Supporting-volume covers omit their folios, while interior folios include the cover in the count.
 
 ## Calendar (implemented)
 Source rows are untouched (359). Each printed row shows source category and source page, source wording, and the

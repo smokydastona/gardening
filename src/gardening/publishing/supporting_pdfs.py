@@ -42,12 +42,17 @@ class VolumeDocument(SimpleDocTemplate):
             author="Errington Gardening Encyclopedia Editorial Project", subject=subject,
         )
         self._chrome = design.page_chrome(volume_label)
+        self._cover_title = title
+        self._cover_label = volume_label.split(" — ", 1)[0]
         self._bookmark_count = 0
         self._last_level = -1
         self.page_map: dict[str, dict[str, int | str]] = {}
 
     def build_volume(self, story: list) -> None:
-        self.build(story, onFirstPage=self._chrome, onLaterPages=self._chrome)
+        def cover(canvas, doc):
+            design.draw_book_cover(canvas, self._cover_title, design.SERIES_TITLE, self._cover_label)
+
+        self.build(story, onFirstPage=cover, onLaterPages=self._chrome)
         map_dir = Path(self.filename).parent / "reports" / "publication_page_maps"
         map_dir.mkdir(parents=True, exist_ok=True)
         map_name = Path(self.filename).stem.lower().replace("errington_", "")

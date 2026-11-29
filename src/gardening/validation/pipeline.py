@@ -523,15 +523,18 @@ def validate_complete_reader_pdf(
         if not component_path.is_file():
             raise ValueError(f"Missing component needed to validate reader PDF: {filename}")
         component_pages.append((title, len(PdfReader(str(component_path), strict=True).pages)))
-    expected_pages = 2 + sum(page_count for _, page_count in component_pages)
+    expected_pages = 3 + sum(page_count for _, page_count in component_pages)
     if len(reader.pages) != expected_pages:
         raise ValueError(
             "Complete reader PDF page count does not preserve all five components: "
             f"expected {expected_pages}, found {len(reader.pages)}."
         )
 
-    cover_text = reader.pages[0].extract_text() or ""
-    if "Contents" not in cover_text:
+    cover_text = " ".join((reader.pages[0].extract_text() or "").split())
+    if READER_EDITION_TITLE not in cover_text or "Contents" in cover_text:
+        raise ValueError("Complete reader PDF must start with its cover.")
+    contents_text = reader.pages[1].extract_text() or ""
+    if "Contents" not in contents_text:
         raise ValueError("Complete reader PDF is missing its master contents page.")
 
     destinations = {
@@ -539,20 +542,20 @@ def validate_complete_reader_pdf(
         for item in reader.outline
         if not isinstance(item, list)
     }
-    page_number = 2
+    page_number = 3
     for title, page_count in component_pages:
         destination = destinations.get(title)
         if destination != page_number:
             raise ValueError(
                 f"Complete reader PDF bookmark for {title!r} has an invalid destination."
             )
-        if title not in cover_text:
+        if title not in contents_text:
             raise ValueError(f"Complete reader PDF contents page is missing {title!r}.")
         page_number += page_count
 
     annotations = [
         annotation.get_object()
-        for annotation in reader.pages[0].get("/Annots", [])
+        for annotation in reader.pages[1].get("/Annots", [])
         if annotation.get_object().get("/Subtype") == "/Link"
     ]
     if len(annotations) != len(COMPONENT_PDFS) + 1:
@@ -564,24 +567,28 @@ def validate_complete_reader_pdf(
         if destination and len(destination):
             linked_pages.add(reader.get_page_number(destination[0]))
     expected_targets = {
-        2 + sum(count for _, count in component_pages[:index])
+        3 + sum(count for _, count in component_pages[:index])
         for index in range(len(COMPONENT_PDFS))
     }
-    if linked_pages != expected_targets | {1}:
+    if linked_pages != expected_targets | {2}:
         raise ValueError("Complete reader PDF navigation links do not target all volumes and quick reference.")
 
     quick_links = [
         annotation.get_object()
-        for annotation in reader.pages[1].get("/Annots", [])
+        for annotation in reader.pages[2].get("/Annots", [])
         if annotation.get_object().get("/Subtype") == "/Link"
     ]
-    quick_link_pages = {
+    quick_link_pages = [
         reader.get_page_number(annotation["/A"]["/D"][0])
         for annotation in quick_links
         if annotation.get("/A") and annotation["/A"].get("/S") == "/GoTo"
-    }
-    if quick_link_pages != expected_targets:
-        raise ValueError("Quick-reference links do not target the first page of every volume.")
+    ]
+    ordered_targets = [
+        3 + sum(count for _, count in component_pages[:index])
+        for index in (1, 2, 3, 4, 0)
+    ]
+    if quick_link_pages != ordered_targets:
+        raise ValueError("Quick-reference links do not target their corresponding volumes.")
 
     return {
         "pdf_pages": len(reader.pages),

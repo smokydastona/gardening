@@ -43,7 +43,7 @@ PDF publication-set structural validation: **PASS** (The complete reader edition
 | Validated component / build input | `Errington_Illustrated_Plant_Directory.pdf` — Present; 54 pages |
 | Validated component / build input | `Errington_Botanical_Illustration_Collection.pdf` — Present; 140 pages |
 | Validated component / build input | `Errington_Educational_Figure_Collection.pdf` — Present; 39 pages |
-| Primary reader-facing edition | `Errington_Complete_Gardening_Handbook.pdf` — Present; 520 pages |
+| Primary reader-facing edition | `Errington_Complete_Gardening_Handbook.pdf` — Present; 521 pages |
 
 ## Outstanding release gates
 
