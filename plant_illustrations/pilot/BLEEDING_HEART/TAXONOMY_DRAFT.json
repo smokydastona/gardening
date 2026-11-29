@@ -1,0 +1,29 @@
+{
+  "plant_id": "plant-bleeding-heart",
+  "registry_latin_name_candidate": "Dicentra formosa",
+  "registry_family": "Papaveraceae",
+  "verified": false,
+  "notice": "UNVERIFIED machine lookup. A named person must confirm identity against independent sources before any evidence dossier is completed.",
+  "gbif_match": {
+    "usageKey": 2888553,
+    "scientificName": "Dicentra formosa (Andrews) Walp.",
+    "canonicalName": "Dicentra formosa",
+    "rank": "SPECIES",
+    "status": "ACCEPTED",
+    "matchType": "EXACT",
+    "confidence": 100,
+    "family": "Papaveraceae",
+    "acceptedUsageKey": null,
+    "synonym": null
+  },
+  "reconciliation_needed": false,
+  "reconciliation_reasons": [],
+  "suggested_sources": [
+    {
+      "title": "GBIF backbone taxon 2888553",
+      "url": "https://www.gbif.org/species/2888553",
+      "supports": "UNVERIFIED suggestion: name status only; carries no morphology"
+    }
+  ],
+  "retrieved_at_utc": "2026-11-29T03:37:43+00:00"
+}

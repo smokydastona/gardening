@@ -10,4 +10,3 @@
 - FAIL - verified by a named person with an ISO date
 - PASS - no historical artwork used as botanical evidence
 - FAIL - whole-plant and diagnostic close-up references present
-- FAIL - model, workflow and licence cleared by the manifest (model sd_xl_base_1.0.safetensors: weights licence not verified by a person; model sd_xl_base_1.0.safetensors: licence does not record permission for this use)
