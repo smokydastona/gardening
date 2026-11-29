@@ -1,0 +1,170 @@
+{
+ "type": "FeatureCollection",
+ "properties": {
+  "service": "apps.gov.bc.ca/pub/bcgnws/names/search",
+  "totalResults": 4,
+  "startIndex": 1,
+  "itemsPerPage": 5},
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "EPSG:4326"}},
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "uri": "apps.gov.bc.ca/pub/bcgnws/names/30438",
+    "name": "Parksville",
+    "languageVariant": {
+     "languageVariantId": 10,
+     "languageVariantType": "LANGUAGE",
+     "primaryLanguageVariantName": {
+      "languageVariantName": "English"}},
+    "status": "adopted",
+    "isOfficial": 1,
+    "nameAuthority": {
+     "resourceUrl": "apps.gov.bc.ca/pub/bcgnws/nameAuthorities/1",
+     "id": "1",
+     "nameAuthority": "BC Geographical Names Office",
+     "webSiteUrl": "http://www2.gov.bc.ca/gov/content/governments/celebrating-british-columbia/historic-places/geographical-names"},
+    "tags": [
+],
+    "score": 148.61288,
+    "feature": {
+     "id": "6938",
+     "uuid": "1558c06fc6ce11d892e2080020a0f4c9",
+     "uri": "apps.gov.bc.ca/pub/bcgnws/features/6938",
+     "mapsheets": "apps.gov.bc.ca/pub/bcgnws/features/6938/mapsheets",
+     "names": "apps.gov.bc.ca/pub/bcgnws/features/6938/names"},
+    "changeDate": "2012-10-30",
+    "decisionDate": "1986-05-01",
+    "featureCategory": 1,
+    "featureCategoryDescription": "Incorporated",
+    "featureCategoryURI": "apps.gov.bc.ca/pub/bcgnws/featureCategories/1",
+    "featureType": "City",
+    "lonAsRecorded": 1241841,
+    "latAsRecorded": 491904,
+    "datumAsRecorded": "WGS84",
+    "position": "MUNICIPAL HALL",
+    "ntsMap": "92F/8"},
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -124.3113888891,
+     49.3180555511]}},
+  {
+   "type": "Feature",
+   "properties": {
+    "uri": "apps.gov.bc.ca/pub/bcgnws/names/16035",
+    "name": "Parksville Bay",
+    "status": "adopted",
+    "isOfficial": 1,
+    "nameAuthority": {
+     "resourceUrl": "apps.gov.bc.ca/pub/bcgnws/nameAuthorities/1",
+     "id": "1",
+     "nameAuthority": "BC Geographical Names Office",
+     "webSiteUrl": "http://www2.gov.bc.ca/gov/content/governments/celebrating-british-columbia/historic-places/geographical-names"},
+    "tags": [
+],
+    "score": 105.085175,
+    "feature": {
+     "id": "22621",
+     "uuid": "0c995f04849c20c3562b20b41cf78aff",
+     "uri": "apps.gov.bc.ca/pub/bcgnws/features/22621",
+     "mapsheets": "apps.gov.bc.ca/pub/bcgnws/features/22621/mapsheets",
+     "names": "apps.gov.bc.ca/pub/bcgnws/features/22621/names"},
+    "changeDate": "2012-04-27",
+    "decisionDate": "1952-12-11",
+    "featureCategory": 13,
+    "featureCategoryDescription": "Shoreline Water Features",
+    "featureCategoryURI": "apps.gov.bc.ca/pub/bcgnws/featureCategories/13",
+    "featureType": "Bay",
+    "lonAsRecorded": 1241859,
+    "latAsRecorded": 491941,
+    "datumAsRecorded": "WGS84",
+    "position": "CENTRE",
+    "ntsMap": "92F/8"},
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -124.3166666666,
+     49.3283333290]}},
+  {
+   "type": "Feature",
+   "properties": {
+    "uri": "apps.gov.bc.ca/pub/bcgnws/names/6439",
+    "name": "Marysville",
+    "status": "adopted",
+    "isOfficial": 1,
+    "nameAuthority": {
+     "resourceUrl": "apps.gov.bc.ca/pub/bcgnws/nameAuthorities/1",
+     "id": "1",
+     "nameAuthority": "BC Geographical Names Office",
+     "webSiteUrl": "http://www2.gov.bc.ca/gov/content/governments/celebrating-british-columbia/historic-places/geographical-names"},
+    "tags": [
+],
+    "score": 33.96866,
+    "feature": {
+     "id": "5723",
+     "uuid": "10fa47e6c6ce11d892e2080020a0f4c9",
+     "uri": "apps.gov.bc.ca/pub/bcgnws/features/5723",
+     "mapsheets": "apps.gov.bc.ca/pub/bcgnws/features/5723/mapsheets",
+     "names": "apps.gov.bc.ca/pub/bcgnws/features/5723/names"},
+    "changeDate": "2013-09-26",
+    "decisionDate": "1983-01-31",
+    "featureCategory": 2,
+    "featureCategoryDescription": "Unincorporated Rural",
+    "featureCategoryURI": "apps.gov.bc.ca/pub/bcgnws/featureCategories/2",
+    "featureType": "Community",
+    "lonAsRecorded": 1155723,
+    "latAsRecorded": 493810,
+    "datumAsRecorded": "WGS84",
+    "position": "POPULATION CENTRE",
+    "ntsMap": "82G/12"},
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -115.9566099005,
+     49.6363323664]}},
+  {
+   "type": "Feature",
+   "properties": {
+    "uri": "apps.gov.bc.ca/pub/bcgnws/names/52599",
+    "name": "Marysville Station",
+    "languageVariant": {
+     "languageVariantId": 10,
+     "languageVariantType": "LANGUAGE",
+     "primaryLanguageVariantName": {
+      "languageVariantName": "English"}},
+    "status": "rescinded",
+    "isOfficial": 0,
+    "tags": [
+],
+    "score": 24.019468,
+    "feature": {
+     "id": "42504",
+     "uuid": "7ac9d0914e4044b79e0408040afaa86c",
+     "uri": "apps.gov.bc.ca/pub/bcgnws/features/42504",
+     "mapsheets": "apps.gov.bc.ca/pub/bcgnws/features/42504/mapsheets",
+     "names": "apps.gov.bc.ca/pub/bcgnws/features/42504/names"},
+    "changeDate": "2013-09-26",
+    "decisionDate": "1968-11-01",
+    "featureCategory": 2,
+    "featureCategoryDescription": "Unincorporated Rural",
+    "featureCategoryURI": "apps.gov.bc.ca/pub/bcgnws/featureCategories/2",
+    "featureType": "Railway Point",
+    "lonAsRecorded": 1155732,
+    "latAsRecorded": 493801,
+    "datumAsRecorded": "WGS84",
+    "position": "POPULATION CENTRE",
+    "ntsMap": "82G/12"},
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -115.9591666663,
+     49.6338888847]}}],
+ "legal": {
+  "disclaimerURI": "http://www.gov.bc.ca/com/disclaimer.html",
+  "privacyURI": "http://www.gov.bc.ca/com/privacy.html",
+  "copyrightNotice": "Copyright (c) 2026, Province of British Columbia",
+  "copyrightLicenseURI": "http://www.gov.bc.ca/com/copyright.html"}}

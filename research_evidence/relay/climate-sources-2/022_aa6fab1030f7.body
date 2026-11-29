@@ -1,0 +1,537 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<!-- 
+========================================================================================
+=   DESIGN, XHTML & CSS BY: TERRY EVANS - BC DESIGN WORKS  |  WWW.BCDESIGNWORKS.COM    =
+========================================================================================
+ -->
+<head>
+<title>BEC WEB</title>
+
+<meta name="description" content />
+<meta name="keywords" content />
+
+<meta name="robots" content="index, follow" />
+<meta name="distribution" content="global" />
+<meta name="MSSmartTagsPreventParsing" content="true" />
+
+<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<meta http-equiv="content-language" content="en-us" />
+<meta http-equiv="imagetoolbar" content="false">
+<style type="text/css">
+.style1 {
+				font-weight: normal;
+}
+.style2 {
+				font-size: small;
+}
+</style>
+</head>
+</html>
+
+<!-- JavaScripts: Behavioural Layer -->
+<meta http-equiv="content-script-type" content="text/javascript" />
+
+<!-- Stylesheets: Presentational Layer -->
+<link rel="stylesheet" href="../../css/screen.css" type="text/css" media="screen, projection" />
+
+
+
+<body id="default">
+<div id="container">
+
+<hr />
+
+  <div id="header"> 
+    <a name="top"></a><h1><a href="http://www.for.gov.bc.ca/hre/" title="BEC Home">Forest Service 
+      British Columbia - Research Branch</a></h1>
+    <h2><em>Biogeoclimatic Ecosystem Classification Program (BEC)</em></h2>
+    <!-- #header -->
+  </div>
+
+<hr />
+
+<div id="skipNav">
+<ul title="Accessibility options">
+  <li><a href="#content" accesskey="S">Jump to Content</a></li>
+  <li><a href="#sidebar">Jump to Navigation Menu</a></li>
+  <li><a href="#quicklinks">Jump to Quick Links</a></li>
+</ul> 
+<!-- #skipNav --></div>
+
+<hr />
+
+<div id="wrapper" class="clearfix">
+
+<div id="menu">
+
+<dl id="navmenu">
+<dt class="home"><a href="../../index.html">Home</a></dt>
+<dt class="program"><a href="../../program/index.html">Program</a></dt>
+	<dd class="history"><a href="../../program/history/index.html">History</a></dd>
+	<dd class="current-projects"><a href="../../program/current/index.html">Current Projects</a></dd>
+					<dd class="current-projects"><a href="../../program/whatsnew/index.html">What's New</a></dd>
+					<dd class="current-projects"><a href="../../program/climate%20change/index.html">BEC &amp; Climate Change</a></dd>
+					<dd class="staff"><a href="../../program/staff/index.html">Staff</a></dd>
+	<dd class="photos"><a href="../../program/photos/index.html">Photos</a></dd>
+<dt class="system"><a href="../../system/index.html">System</a></dt>
+	<dd class="how"><a href="../../system/how/index.html">How BEC Works</a></dd>
+	<dd class="methods"><a href="../../system/methods/index.html">Methods</a></dd>
+	<dd class="use"><a href="../../system/applications/index.html">Applications</a></dd>
+<dt class="products-resources"><a href="../index.html">Products &amp; Resources</a></dt>
+	<dd class="codes-standards"><a href="../codes-standards/index.html">Codes &amp; Standards</a></dd>
+	<dd class="maps"><a href="index.html">Maps</a></dd>
+	<dd class="classificationreports"><a href="../classificationreports/index.html">Ecosystem Classifications</a></dd>
+	<dd class="ecology-research"><a href="../ecology-research/index.html">Other Ecology Research</a></dd>
+					<dd class="ecology-research"><a href="../training/index.html">Training</a></dd>
+					<dd class="software"><a href="../software/index.html">Software</a></dd>
+	<dd class="information-requests"><a href="../information-requests/index.html">Information Requests</a></dd>
+<dt class="sitemap"><a href="../../sitemap/index.html">Site Map</a></dt>
+</dl>
+
+<!-- #menu --></div>
+
+<div id="contentarea" class="clearfix">
+					<div id="content">
+						<hr />
+						<div id="breadcrumbs">
+							<p><strong>You are here:</strong> <a href="http://www.for.gov.bc.ca/hre/">Research Branch</a>  &gt;  <a href="http://www.for.gov.bc.ca/hre/ecoearth/">Sections</a>  &gt;  <a href="../../index.html">BEC</a> &gt; <a href="../index.html">Products & Resources</a> &gt; Maps</p>
+							<!-- #breadcrumbs --></div>
+						<hr />
+						<h2 class="style1"><a href="./index.html">Biogeoclimatic Maps</a>&nbsp;<span class="style2">(zone or subzone/variant)</span></h2>
+						<ul>
+					       <li><a href="./Background.html"> Background</a></li>
+					       <li><a href="./CurrentVersion.html">Current Version</a></li>
+					       <ul>
+					          <li><a href="./ScaleOfMapping.html">Scale of Mapping</a></li>
+					          <li><a href="./GISdataDownload.html">GIS Data Download</a></li>
+					          <li><a href="./CartographicProducts.html">Cartographic Products</a></li>
+					          <ul>
+					             <li><a href="./ProvinceWideMaps.html">Province-wide Maps</a></li>
+					             <li><a href="./DistrictScaleMaps.html">District-scale Maps</a></li>
+					             <ul>
+									<li><a href="./FieldMaps.html">Field Maps</a></li>
+									<li><a href="./WallMaps.html">Wall Maps</a></li>
+					          </ul>
+				           </ul>
+					       <li><a href="./PastVersions.html">Past Versions</a></li>
+					       <li><strong>Version History</strong></li>
+						</ul>   
+						<h4>Version History</h4>
+						<ul>
+							<li><a href="#version13">Version 13 (current version)</a></li>
+							<li><a href="#version12">Version 12</a></li>
+                            <li><a href="#version11">Version 11</a></li>
+							<li><a href="#version10">Version 10</a></li>
+							<li><a href="#version9">Version 9</a></li>
+							<li><a href="#version8">Version 8</a></li>							
+							<li><a href="#version7">Version 7</a></li>
+							<li><a href="#version6">Version 6</a></li>
+        					<li><a href="#version5">Version 5</a></li>
+        					<li><a href="#version4">Version 4</a></li> 
+        					<li><a href="#version3">Version 3</a></li>
+        					<li><a href="#version2">Version 2</a></li>
+        					<li><a href="#version1">Version 1</a></li>				
+						</ul>
+
+        <h4>Revision History Map</h4>
+        
+        The <a href="https://www.for.gov.bc.ca/hre/BECWeb/Downloads/Downloads_BGC_Maps/BGC_VersionsByAssessmentWatershed.pdf">Revision History Map</a> 
+		shows when the BEC subzone/variant mapping last changed within an assessment watersheds.<br />
+
+<h4>Version 13 (released 2026/05/22) (<a href="#top">top</a>)<a name="version13"></a></h4>
+
+Major updates to mapping in the Coast Region and Kalum TSA for the new Coast Field Guide (LMH77). A number of minor changes/fixes in the Cariboo, Kootenay-Boundary and Thompson-Okanagan.<br /><br />
+
+<p><strong>Changes in BECv13 include:</strong></p>
+<ul>
+<li>Remapping of the entire Coast Area (excluding Haida Gwaii) as well as coastal portions of Skeena Region and areas at the western edges of Cariboo, Thompson Okanagan, and Omineca Regions.</li>
+<li>Classification and mapping of two new SBS subzone/variants in the Cassiar TSA (LMH26 Supplement 3).</li>
+<li>New classification and mapping of ESSFwc7 in north eastern Cariboo Region and adjacent Omineca (LMH 39 Supplement 4) that separates areas from ESSFwc3 in the northern Omineca.</li>
+<li>Okanagan-Shuswap District: Update of subzone/variant designation for several misattributed polygons along the NW border near Chase several MSdm2 and ESSFdc2 were misattributed as MSdm3 and ESSFdc3.</li>
+<li>Thompson Rivers District: Near Wells Gray Park a single polygon of ESSFwc2 was misattributed as ESSFwk1.</li>
+<li>Selkirk District: a polygon of ESSFvcw in the Incomappleux River in Glacier National Park was misattributed as ESSFmmw.</li>
+</ul>
+
+<p><i>BECv13 includes the introduction of new subzones/variants, including:</i></p>
+<ul>
+<li>Coastal ecosystems:</li>
+<li>Cassiar TSA: SBSvc, SBSmz, SBSun1 are split from the SBSun.</li>
+<li>ESSFwc7 replacing the ESSFwc3 in Thompson-Okanagan, Cariboo, and southern Omenica Regions</li>
+</ul>
+
+<p><i>One new Field Guide and two field guide supplements are associated with BECv13:
+<ul>
+<li>LMH 77 Field Guide to Site Identification and Interpretation for Coastal British Columbia (excluding Haida Gwaii) (Klassen et al. 2026)</li>
+<li>LMH 26 Supplement 3 to Field Guide to Site Identification and Interpretation Within the Sub-Boreal Spruce Subzones of Northwestern British Columbia Across the Territories of the Taku River Tlingit First Nation, the Tahltan Nation, and the Carcross/Tagish First Nation (Lilles et al. 2026)</li>
+<li>LMH 39 Supplement 4 – ESSFwc7 (6.8) and IDFdw (6.21) to A Field Guide to Forest Site Identification and Interpretation for the Cariboo Forest Region (Iverson 2026)</li>
+</ul>
+
+<p>Mapping and site classification changes are based on the collection of extensive new data through plots, aerial overview flights, and ground-based assessments. All mapping is tied to the 1:20 000 TRIM base.</p>
+
+<p>While climate change is known to be in progress, this is not the basis for updated mapping, and older versions reflect less precise data rather than a different climate.</p>
+
+
+<h4>Version 12 (released 2021/08/31) (<a href="#top">top</a>)<a name="version12"></a></h4>
+        Major updates to mapping in the Merritt, Thompson, and Okanagan TSAs to align mapping with the 1:20,000 TRIM base.<br /><br /> 
+
+        <p><strong>Changes in BECv12 include:</strong></p>
+							<ul>
+<li>mapping extends into the Lillooet TSA at the southern extent</li>
+<li>mapping extends into the Coast Area at the eastern edge of the Fraser TSA</li>
+<li>minor updates to mapping in the Boundary, including small adjustments of linework between ICHmk1, MSdm1, and IDFdm1, between IDFxx1 and IDFdh, and with the addition of ESSFdcp at uppermost elevations</li>
+<li>addition of woodland mapping in the Skeena mapping that extends into a small area of the Omineca Region (Prince George TSA)</li> </ul>
+							
+<p><i>BECv12 includes the introduction of 7 new subzones/variants, including:</i></p>
+							<ul>
+<li>Boundary TSA: IDFxx1 (formerly PPxh3) and IDFdh (formerly IDFxh4) </li>
+<li>Okanagan TSA: ICHxm1 (formerly IDFmw1)</li>
+<li>Merritt, Fraser, and Lillooet TSAs: ESSFdh1 (formerly MSmw1), ESSFdh2 (formerly MSmw2)</li>
+<li>Skeena/Omineca Regions: ESSFmcw, ESSFmkw, ESSFwvw (newly mapped)</li>
+<li>Morice, Cassiar, Lakes, Nass, Kispiox, Bulkley, and Prince George TSAs</li></ul>
+							
+							<p><i>Three new Field Guides are associated with BECv12:</i></p>
+							<ul>
+<li>MacKillop, D.J., A.J. Ehman, K.E. Iverson, E.B. McKenzie, M. Ryan, and M.Machmer. 2021. A field guide to ecosystem classification and identification: Boundary–eastern Okanagan–Shuswap–southern Arrow. Prov. B.C., Victoria, B.C. Land Manag. Handb. 75.</li>
+<li>Ryan, M., D. Lloyd, and K. Iverson. 2021. A field guide to ecosystem classification and identification: Southern Thompson-Okanagan. Prov. B.C., Victoria, B.C. Land Manag. Handb. 76. (Interim version).</li>
+<li>Lilles, E.B., R. Trowbridge, and W.H. MacKenzie. 2021. Supplement 2 to Land Management Handbook 26: A field guide to site identification and interpretation for the Prince Rupert Forest Region. Prov. B.C., Victoria, B.C.</li></ul>
+
+
+				
+		<h4>Version 11 (released 2018/08/10) (<a href="#top">top</a>)<a name="version11"></a></h4>
+        New mapping has been released. Most changes apply to the Rocky Mountain District and the southern portion of the Golden TSA in the Selkirk District.<br /><br /> 
+
+        All new mapping is tied to the 1:20:000 TRIM base. All newly identified biogeoclimatic units are described in Land Management Handbook 70 (MacKillop 
+        and Ehman 2016) or the Temporary Supplement to LMH 70 for portions of the Boundary-Okanagan (MacKillop et al. 2016).<br />
+                    
+        <p>Changes include:</p>
+        <p><i/>Kootenay-Boundary Region</i></p>
+        <ul>
+			<li>New BGC linework is introduced across much of the Rocky Mountain District and in the southern portion of the Golden TSA (including Yoho, Kootenay, and Glacier National Parks); all map changes are tied to the 1:20:000 TRIM base.</li>
+            <li>The following new BGC subzones/variants are introduced:</li>
+            <ul>
+                <li>IDFxx2 replaces areas formerly mapped as PPdh2</li>
+                <li>MSdw replaces areas formerly mapped as MSdk1 (and managed as MSdk)</li>
+                <li>MSdk replaces areas formerly mapped as MSdk2 (and managed as MSdk)</li>
+                <li>ICHmk5 replaces areas formerly mapped as ICHmk4 in the Invermere and Golden; ICHmk4 remains in the Cranbrook TSA</li>
+                <li>ESSFmm3 replaces areas mapped as ESSFwm in BECv10 (2016) in Golden and Invermere (note that the remainder of the original ESSFwm was remapped in BECv10 in 2016)</li>
+                <li>ESSFmmw is mapped above the ESSFmm3</li>
+            </ul>
+            <li>New descriptions for all biogeoclimatic units in these areas are introduced in Land Management Handbook 71 (MacKillop et al. 2018) or the Temporary Supplement to LMH 71 (MacKillop 2018).</li>
+		</ul>
+
+        <p><i/>Thompson-Okanagan Region</i></p>
+		<ul>
+            <li>MSdm3a is renamed MSdm3</li>
+            <li>ESSFwc2w was renamed ESSFwc2</li>
+		</ul>	
+
+        <p><i/>Coast Region and Cariboo Region</i></p>
+		<ul>
+            <li>Minor changes in linework to correct small, cartographic errors</li>
+            <li>ESSFmw1 and ESSFmw2 were differentiated from ESSFmw in the central and southern coast-interior transition area</li>
+		</ul>	
+
+        <p><i/>Skeena Region</i></p>
+		<ul>
+            <li>In the area north of Iskut:</li>
+            <ul>   
+                <li>SBSmc2 was renamed SBSun</li>
+                <li>ESSFmc and ESSFwv were renamed ESSFun</li>
+                <li>ESSFmcp and ESSFwvp were renamed ESSFunp</li>           
+            </ul>
+            </li>
+		</ul>	
+        
+		<h4>Version 10 (released 2016/08/31) (<a href="#top">top</a>)<a name="version10"></a></h4>
+		New biogeoclimatic ecosystem mapping has been released for the Kootenay-Boundary Region, 
+        and for the eastern portion of the Okanagan-Shuswap District and minor areas in the Merritt TSA
+        in the Thompson-Okanagan Region. All new mapping is tied to the 1:20:000 TRIM base. All newly 
+        identified biogeoclimatic units are described in Land Management Handbook 70 (MacKillop and Ehman 2016) 
+        or the Temporary Supplement to LMH 70 for portions of the Boundary-Okanagan (MacKillop et al. 2016).<br />
+                    
+        <p>Changes include:</p>
+        <p><i/>Kootenay Lake</i></p>
+
+        <ul>
+			<li>Introduction of 6 new and/or newly named BGC units:</li>
+            <ul>
+                <li>Renaming and minor adjustments to mapping of ESSFwh1 (previously ESSFwc1);</li>
+                <li>Separation of the ESSFwm in the Purcells into ESSFwh2 and ESSFwm2; and</li>
+                <li>ESSFwh3 (previously ESSFwc5), ESSFwm3 (previously ESSFwc6), ESSFwm4 (previously ESSFdm) in the southern portion of the district.</li>
+            </ul>
+            <li>Expansion of the ICHxw.</li>
+            <li>Adjustments to mapping for other, previously mapped and described BGC units.</li>
+		</ul>
+
+        <p><i/>Arrow-Boundary</i></p>
+
+		<ul>
+			<li>Woodland is now mapped throughout the Arrow TSA and associated TFLs.</li>
+            <li>6 new BGC units are introduced and mapped: ICHxwa (previously IDFun and ICHxw), ICHmw4 and ICHmw5 (previously part of ICHmw2), ESSFwh3 (previously part of ESSFwc1), ESSFwm3 (previously part of ESSFwc4), and ESSFmh.</li>
+            <li>ESSFdc1 and ICHxw are both expanded in range, including introduction of ICHxw in Boundary.</li>
+            <li>Removal of the ICHdw2 (previously mapped in the Granby Valley in Boundary).</li>
+            <li>Minor changes to other, previously mapped and described BGC units.</li>
+            <li>Future name changes to BGC units in Boundary are anticipated in 2017.</li>
+		</ul>	
+
+        <p><i/>Rocky Mountain</i></p>
+
+		<ul>
+            <li>IDFdk5 is expanded south to Canal Flats.
+            <li>ICHmk4 is reduced in size, with previously mapped areas remapped as MS.</li>
+            <li>Name change from ESSFdm to ESSFwm4.</li>
+            <li>Separation of the ESSFwm into ESSFwh2 and ESSFwm2 in the central Purcells (including expansion into upper valleys in the Invermere TSA) and ESSFwm1 in the Elk/Bull Valleys; ESSFwm remains mapped in the northern Purcell and Rocky Mountains, pending final correlated naming in 2017.</li>
+            <li>Boundaries are adjusted between the ESSFdk1, ESSFdk2, and ESSFwm1.</li>
+            <li>Woodland mapping is updated and adjusted.</li>
+            <li>Future name changes to BGC units are anticipated in 2017.</li>
+		</ul>	
+
+        <p><i/>Columbia</i></p>
+
+		<ul>
+            <li>Woodland is now mapped throughout the Revelstoke TSA and associated TFLs, and in areas above the ESSFvc and ESSFmm in the Golden TSA.</li>
+            <li>Minor adjustments are made to ICH boundaries in Revelstoke and to ICHmw1, ICHmk4, and MSdk2 linework in Golden.</li>
+		</ul>	
+
+        <p><i/>Okanagan Shuswap</i></p>
+
+		<ul>
+            <li>Mapping changes are extensive throughout the eastern portion of the District.</li>
+            <li>ESSFwh1 (previously ESSFwc1) is greatly expanded in all areas below the ESSFwc4.</li>
+            <li>Areas previously mapped as ESSFdc1 in the Okanagan Highland are largely changed to ESSFdc2.</li>
+            <li>Woodland boundaries are adjusted.</li>
+            <li>3 new BGC units are introduced: ESSFmh, ICHmw5, and ICHdw4.</li>
+            <li>Significant changes to IDFdm1, MSdm1, ESSFdc1, ESSFxc2 boundaries are mapped.</li>
+            <li>Minor changes to BG, PP, and IDFxh1 boundaries are introduced.</li>
+		</ul>	
+
+        <p><i/>Merritt</i></p>
+
+		<ul>
+            <li>Minor changes to linework are introduced.</li>
+		</ul>	
+
+
+		<h4>Version 9 (released 2014/05) (<a href="#top">top</a>)<a name="version9"></a></h4>
+		Specific Subzone/Variant Spatial Changes:
+		<ul>
+			<li>Some polygons were remapped in and bordering the Merritt Timber Supply Area.&nbsp; 
+			One of the outcomes of these changes is that IDFdk2a is no longer 
+			mapped anywhere.</li>
+		</ul>	
+		Subzone/Variant Non-spatial Changes:
+		<ul>
+			<li>CWHvh3 is a new subzone/variant unit in the province and it replaces the CWHvh2 in the Haida Gwaii District.</li>
+			<li>MHwh2, which occurred only in the in the Haida Gwaii District, and MHwh1were merged together into the new unit MHwh.&nbsp; MHwh2 is no longer mapped anywhere.</li>
+			<li>CMAwh is a new subzone/variant unit in the province and it replaces the CMA in the Haida Gwaii District.</li>
+		</ul>	
+						
+		<h4>Version 8 (released 2011/10/31) (<a href="#top">top</a>)<a name="version8"></a></h4>
+						Large-scale biogeoclimatic mapping (tied to the 1:20,000 
+						TRIM base) has been incorporated within the following 
+						management units of the Ministry of Forests, Lands and Natural Resource Operations:
+		<ul>
+			<li>Haida Gwaii District</li>
+			<li>Kalum District</li>
+			<li>Cassiar Timber Supply Area</li>
+		</ul>
+		Additional Specific Subzone/Variant Spatial Changes:
+		<ul>
+			<li>ESSFun and ESSFunp are now mapped in the northern Kalum District and adjacent Cassiar Timber Supply Area and represent 
+			a “snow belt” ESSF subzone not previously described or mapped.</li>
+			<li>ICHmc1a is described in <a href="http://www.for.gov.bc.ca/hfd/pubs/docs/Lmh/Lmh26.htm">LMH26</a> and mostly occurs as small inclusions within the mapped ICHmc1. Some larger areas are now mapped.</li>
+			<li>MHun and MHunp are now mapped in the northern Kalum District. These 
+			area were previously mapped as ESSFwv or MHmm2 but are characterized by a strong intergradations between the two and reflect a submaritime variant that has not yet been classified.</li>
+			<li>SWBun and SWBuns are now mapped throughout most of the western Cassiar Timber 
+			Supply Area. Historically, the SWBuns was included with the adjacent alpine 
+			when originally mapped at the 1:600k scale.</li>
+			<li>SWBvks is now mapped separately.&nbsp; The SWBvks was historically 
+			included with the alpine when originally mapped at the scale of 1:600,000 in the Tatshenshini–Alsek area of Northwest British Columbia.&nbsp; </li>
+			<li>Some small spatial changes were made in an area west of Penticton (at 
+			approximately 120°7'56"W  49°36'57"N) and south of Coldstream (at 
+			approximately 119°12'28"W  50°10'55"N)</li>
+		</ul>
+		Subzone/Variant Non-spatial Changes:
+		<ul>
+			<li>CWHvm2 replaces <strong>all</strong> of the CWHvm3, which was 
+			mapped in the Mid-Coast Timber Supply Area (TSA) (North Island - Central Coast 
+			District).</li>
+			<li>BWBSdk replaces <strong>all</strong> of the BWBSdk1, which was 
+			mapped in the Cassiar TSA (Skeena-Stikine District), Mackenzie TSA 
+			(Mackenzie District), and Prince George TSA (Fort St James District).</li>
+			<li>BWBSmk replaces <strong>all</strong> of the BWBSdk2, which was 
+			mapped in the Cassiar TSA (Skeena-Stikine District) and Fort Nelson 
+			TSA (Fort Nelson District).</li>
+			<li>BWBSmk also replaces <strong>all</strong> of the BWBSmw2, which 
+			was mapped in the Fort Nelson TSA (Fort Nelson District) and Fort St 
+			John TSA (Peace District).</li>
+			<li>BWBSmw replaces <strong>all</strong> of the BWBSmw1, which was 
+			mapped in the Fort St John and Dawson Creek TSAs (Peace District).</li>
+		</ul>
+		<h4>Version 7 (released 2008/03/31) (<a href="#top">top</a>)<a name="version7"></a></h4>
+	    Large-scale biogeoclimatic mapping (tied to the 1:20 000 TRIM base) has been 
+		incorporated for the following MFR Forest Districts:
+			<ul>
+				<li>Quesnel (east of the Fraser River only) </li>
+                <li>Central Cariboo (west and central portion only) </li>
+                <li>Chilcotin </li>
+                <li>100 Mile House</li>
+                <li>Rocky Mountain Forest District has received extensive updates</li>
+            </ul>
+		Other spatial changes:
+			<ul>
+				<li>Some small changes along the boundary between Quesnel Forest District and both Vanderhoof and Prince George Forest Districts.</li>
+				<li>Updated all the mapping inside the IDFxh1/IDFdk1 boundary in south Okanagan Shuswap Forest District.</li>
+				<li>Some changes along the boundary between 100 Mile House Forest District and Kamloops Forest District</li>
+				<li>Fixed a small polygon near Cache Creek (in Kamploops Forest District) mislabelled as IDFxh1a.  Changed to IDFxh2a.</li>
+				<li>Fixed the PPxh2 and PPxh2a mapping east of Kamloops (in Kamloops and Okanagan Shuswap Forest Districts)</li>
+			</ul>
+		Subzone/Variant Changes:
+			<ul>
+				<li>MSdc1d	changed to	MSdc3    in Cascades Forest District</li>
+				<li>ESSFdv	changed to 	ESSFdv1  in Cascades Forest District</li>
+				<li>ESSFdv d changed to  ESSFdv2  in Cascades Forest District</li>
+				<li>IDFdm2n  changed to  IDFdk5   in Rocky Mountain Forest District and Columbia Forest District</li>
+				<li>PPdh1    changed to  PPxh3    in Arrow Boundary Forest District</li>
+				<li>ICHmk1 	changed to 	ICHmk4 	in East Kootenays only (Columbia, Rocky Mountain, and Kootenay Lake Forest Districts)</li>
+				<li>MSdk     changed to  MSdk2    in Columbia Forest District</li>
+				<li>ICHmk1   changed to  ICHmk4   in Columbia Forest District</li>
+				<li>MSxk 		changed to 	MSxk3 	in Central Cariboo Forest District</li>
+				<li>ESSFdk1  changed to  ESSFdk2  in Columbia Forest District</li>
+			</ul>
+
+		Variant Name Changes:
+			<ul>
+				<li>ESSFdc2  variant changed from 'South Thompson'     to 'Cascade'   in Okanagan Shuswap and Cascades Forest Districts</li>
+				<li>ESSFdk1  variant changed from 'Kootenay'           to 'Elk'       in Rocky Mountain Forest District</li>
+				<li>ESSFdk2  variant changed from 'Spillimacheen'      to 'Columbia'  in Columbia and Rocky Mountain Forest Districts</li>
+				<li>ESSFwc2  variant changed from 'Northern Monashee'  to 'Monashee'  in Headwaters, Columbia, Kamloops and Okanagan Shuswap Forest Districts</li>
+				<li>ESSFwc2w variant changed from 'Northern Monashee'  to 'Monashee'  in Headwaters Forest District</li>
+				<li>ICHmk1   variant changed from 'Kootenay'           to 'Okanagan'  in Arrow Boundary and Okanagan Shuswap Forest Districts</li>
+				<li>ICHmw1   variant changed from 'Golden'             to 'Kinbasket' in Columbia and Rock Mountain Forest Districts</li>
+				<li>ICHvk1   variant changed from 'Mica'               to 'Columbia'  in Arrow Boundary, Headwaters, Columbia, and Okangan Shuswap Forest Districts</li>
+				<li>ICHvk1c  variant changed from 'Mica'               to 'Columbia'  in Headwaters Forest District</li>
+				<li>ICHwk1   variant changed from 'Wells Gray'         to 'Shuswap'   in Arrow Boundary, Headwaters, Okanagan Shuswap, Kootenay Lake, Kamloops, and Columbia Forest Districts</li>
+				<li>ICHwk1c  variant changed from 'Wells Gray'         to 'Shuswap'   in Headwaters and Okanagan Shuswap Forest Districts</li>
+				<li>MSdc1    variant changed from 'Bridge'             to 'Cayoosh'   in Cascades Forest District</li>
+				<li>MSdm2    variant changed from 'South Thompson'     to 'Cascade'   in Kamloops, Cascades and Okanagan Shuswap Forest Districts</li>			
+			</ul>
+
+		<h4>Version 6 (released 2006/01/17) (<a href="#top">top</a>)<a name="version6"></a></h4>
+		New Biogeoclimatic Zones have been added to differentiate the 
+		Alpine Tundra based on its ecology and location in the province:
+        	<ul>
+				<li>BAFA - Boreal Altai Fescue Alpine</li>
+				<li>CMA - Coastal Mountain-heather Alpine</li>
+				<li>IMA - Interior Mountain-heather Alpine</li>
+			</ul>
+	    Large scale biogeoclimatic mapping (tied to the 1:20 000 TRIM base) has been 
+		incorporated for the following MFR Forest Districts:
+			<ul>
+				<li>Quesnel (west of the Fraser River only) </li>
+				<li>Central Cariboo (eastern portion only - ex Horsefly) </li>
+				<li>Nadina (Eastern portion only - ex Lakes) </li>
+				<li>Okanagan Shuswap</li>
+				<li>Cascades</li>
+				<li>Kamloops</li>
+				<li>Headwaters (Southern portion only - ex Clearwater) </li>
+				<li>Rocky Mountain (Northern portion only - ex Invermere) </li>
+		    </ul>
+			
+		<h5>Version 5 (released 2003/04/17) (<a href="#top">top</a>)<a name="version5"></a></h5>
+		Label Changes:
+			<ul>
+         		<li>Variant designations have been removed from all parkland, woodland 
+            	and upper subzones.</li> 
+          		<li>All upper subzones in previously available tbec coverages have 
+          		been changed to woodland subzones.</li> 
+         		<li>Change all "MH wh" to "MH wh 1 " or "MH wh 2 ". Delineates the variant.</li> 
+          		<li>Change much of the "SWB un " to "SWB mk " throughout the northern 
+          		portion of the MOF Skeena-Stikine Forest District (ex Cassiar).</li>
+			</ul> 
+        Large scale biogeoclimatic mapping (tied to the 1:20 000 TRIM base) 
+			was incorporated for the following MOFR Forest Districts:
+      		<ul>    
+          		<li>North Coast</li> 
+          		<li>Fort Nelson</li> 
+          		<li>Fort St. James</li> 
+          		<li>Mackenzie</li> 
+          		<li>Nadina (western portion only - ex Morice)</li> 
+          		<li>Peace</li> 
+          		<li>Prince George</li> 
+          		<li>Skeen Stikine (southern portion only - ex Bulkely)</li> 
+          		<li>Vanderhoof</li> 
+          		<li>Arrow Boundary (eastern portion only - ex Boundary)</li> 
+          		<li>Headwaters (northern portion only - ex Robson Valley)</li> 
+          		<li>Kootenay Lake</li> 
+          		<li>Rocky Mountain (southern portion only - ex Cranbrook) </li>
+		  	</ul>
+        Changes to data structure:
+        	<ul>
+          		<li>Arc attributes are no longer used to designate scale of mapping. </li> 
+          		<li>The field BECLABEL is now explicitly broken into its constituents 
+          		part (Zone, Subzone, Variant and Phase) rather than being redefined.</li> 
+          		<li>The field FCN (Feature Code Number) has been dropped.</li>
+		  	</ul> 
+ 
+      	<h5>Version 4 (released 2001/06/13) (<a href="#top">top</a>)<a name="version4"></a></h5>
+			<p>Deleted the coast line and extended the polygons beyond the 
+		provincial boundary to facilitate overlay with base information at any scale.</p>
+			Label changes:
+				<ul>
+					<li>Change all &quot;MH&nbsp; wh 1 &quot; and &quot;MH&nbsp; wh 2 &quot; to &quot;MH&nbsp; wh&nbsp;&nbsp; &quot;.&nbsp; Eliminates the variants.</li>
+					<li>Change all &quot;ESSFmw h&quot; to &quot;MH&nbsp; mm 2 &quot;.&nbsp; Eliminates the phase.</li>
+					<li>Change all &quot;MH&nbsp; mm 2e&quot; to &quot;ESSFmw&nbsp;&nbsp; &quot;.&nbsp; Eliminates the phase.</li>
+				</ul>
+			Large scale biogeoclimatic mapping (tied to the 1:20 000 TRIM base) 
+			was incorporated for the following MOFR Forest Districts: 
+				<ul>
+					<li>Columbia</li>
+					<li>Arrow Boundary (Western portion only - ex Arrow)</li>
+				</ul>
+				
+		<h4>Version 3 (released 1998/07/02) (<a href="#top">top</a>)<a name="version3"></a></h4>
+			<ul><li>Minor label errors and linework changes in the ex-Cariboo Forest Region</li></ul>
+		<h4>Version 2 (released 1998/06/17) (<a href="#top">top</a>)<a name="version2"></a></h4>
+			<ul><li>Fixed label errors in the ex-Cariboo Forest Region</li></ul>
+		<h4>Version 1 (released 1995/03/31) (<a href="#top">top</a>)<a name="version1"></a></h4>
+			<ul><li>Original version of the provincial digital Biogeoclimatic 
+			Subzone variant map based on compilation of digital mapping provided 
+			by Ministry of Forests, Forest Science Program Regional Ecologists 
+			at the time.  The original subzone/variant boundaries were drawn by hand on maps ranging in
+						scale from 1:100,000 to 1:600,000.</li></ul>
+						<br />
+						<!--  <p><a href="http://srmwww.gov.bc.ca/ecology/tem/index.html">What about TEM and PEM mapping?</a></p>-->
+						<!-- #content --></div>
+					<hr />
+					<div id="sidebar">
+<dl id="quicklinks">
+<dt>Quick Links</dt>
+	<dd> <a href="CartographicProducts.html">Cartographic Products</a></dd>	
+	<dd> <a href="GISdataDownload.html">GIS Products</a></dd>
+</dl>
+<!-- #sidebar --></div>
+					<!-- #contentarea --></div>
+				<!-- #wrapper --></div>
+
+<hr />
+
+  
+  <div id="footer"> 
+    <ul class="left">
+      <li class="top"><a href="#header">Top</a></li>
+      <li class="copyright"><a href="http://www.gov.bc.ca/bvprd/bc/content.do?brwId=@20IJ6|0YQtuW&navId=NAV_ID_province">Copyright</a></li>
+      <li class="disclaimer"><a href="http://www.gov.bc.ca/bvprd/bc/content.do?brwId=@20IJ9|0YQtuW&navId=NAV_ID_province">Disclaimer</a></li>
+      <li class="sitemap"><a href="../../sitemap/index.htm">Site Map</a></li>
+    </ul>
+    <hr />
+    <ul class="right">
+      <li><a href="mailto:will.mackenzie@gov.bc.ca">Feedback</a></li>
+    </ul>
+    <!-- #footer -->
+  </div>
+
+<!-- #container --></div>
+</body>

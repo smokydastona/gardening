@@ -1,0 +1,233 @@
+{
+ "type": "FeatureCollection",
+ "properties": {
+  "service": "apps.gov.bc.ca/pub/bcgnws/names/search",
+  "totalResults": 134,
+  "startIndex": 1,
+  "itemsPerPage": 5},
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "EPSG:4326"}},
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "uri": "apps.gov.bc.ca/pub/bcgnws/names/22222",
+    "name": "Qualicum Beach",
+    "languageVariant": {
+     "languageVariantId": 64,
+     "languageVariantType": "LANGUAGE",
+     "primaryLanguageVariantName": {
+      "languageVariantName": "pentl’ach"},
+     "parentLanguageVariant": {
+      "languageVariant": {
+       "languageVariantId": 101,
+       "languageVariantType": "LANGUAGE FAMILY",
+       "primaryLanguageVariantName": {
+        "languageVariantName": "Salishan"}}}},
+    "status": "adopted",
+    "isOfficial": 1,
+    "nameAuthority": {
+     "resourceUrl": "apps.gov.bc.ca/pub/bcgnws/nameAuthorities/1",
+     "id": "1",
+     "nameAuthority": "BC Geographical Names Office",
+     "webSiteUrl": "http://www2.gov.bc.ca/gov/content/governments/celebrating-british-columbia/historic-places/geographical-names"},
+    "tags": [
+     {
+      "tag_id": 3,
+      "tag_name": "Indigenous"}],
+    "score": 154.80405,
+    "feature": {
+     "id": "2971",
+     "uuid": "bff22f9bd05411d892e2080020a0f4c9",
+     "uri": "apps.gov.bc.ca/pub/bcgnws/features/2971",
+     "mapsheets": "apps.gov.bc.ca/pub/bcgnws/features/2971/mapsheets",
+     "names": "apps.gov.bc.ca/pub/bcgnws/features/2971/names"},
+    "changeDate": "2024-11-06",
+    "decisionDate": "1994-07-13",
+    "featureCategory": 1,
+    "featureCategoryDescription": "Incorporated",
+    "featureCategoryURI": "apps.gov.bc.ca/pub/bcgnws/featureCategories/1",
+    "featureType": "Town",
+    "lonAsRecorded": 1242637,
+    "latAsRecorded": 492052,
+    "datumAsRecorded": "WGS84",
+    "position": "MUNICIPAL HALL",
+    "ntsMap": "92F/8"},
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -124.4438888886,
+     49.3480555511]}},
+  {
+   "type": "Feature",
+   "properties": {
+    "uri": "apps.gov.bc.ca/pub/bcgnws/names/22221",
+    "name": "Qualicum Beach",
+    "languageVariant": {
+     "languageVariantId": 64,
+     "languageVariantType": "LANGUAGE",
+     "primaryLanguageVariantName": {
+      "languageVariantName": "pentl’ach"},
+     "parentLanguageVariant": {
+      "languageVariant": {
+       "languageVariantId": 101,
+       "languageVariantType": "LANGUAGE FAMILY",
+       "primaryLanguageVariantName": {
+        "languageVariantName": "Salishan"}}}},
+    "status": "adopted",
+    "isOfficial": 1,
+    "nameAuthority": {
+     "resourceUrl": "apps.gov.bc.ca/pub/bcgnws/nameAuthorities/1",
+     "id": "1",
+     "nameAuthority": "BC Geographical Names Office",
+     "webSiteUrl": "http://www2.gov.bc.ca/gov/content/governments/celebrating-british-columbia/historic-places/geographical-names"},
+    "tags": [
+     {
+      "tag_id": 3,
+      "tag_name": "Indigenous"}],
+    "score": 154.80405,
+    "feature": {
+     "id": "27803",
+     "uuid": "0cfb6b13849c20c3c0c1a1b0c5437f47",
+     "uri": "apps.gov.bc.ca/pub/bcgnws/features/27803",
+     "mapsheets": "apps.gov.bc.ca/pub/bcgnws/features/27803/mapsheets",
+     "names": "apps.gov.bc.ca/pub/bcgnws/features/27803/names"},
+    "changeDate": "2024-11-06",
+    "decisionDate": "1952-12-11",
+    "featureCategory": 17,
+    "featureCategoryDescription": "Low Lying Shoreline Features",
+    "featureCategoryURI": "apps.gov.bc.ca/pub/bcgnws/featureCategories/17",
+    "featureType": "Beach",
+    "lonAsRecorded": 1242705,
+    "latAsRecorded": 492119,
+    "datumAsRecorded": "WGS84",
+    "position": "CENTRE",
+    "ntsMap": "92F/8"},
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -124.4513888890,
+     49.3555555517]}},
+  {
+   "type": "Feature",
+   "properties": {
+    "uri": "apps.gov.bc.ca/pub/bcgnws/names/65769",
+    "name": "Qualicum",
+    "languageVariant": {
+     "languageVariantId": 57,
+     "languageVariantType": "LANGUAGE DESCRIPTOR",
+     "primaryLanguageVariantName": {
+      "languageVariantName": "bilingual"}},
+    "status": "adopted",
+    "isOfficial": 1,
+    "nameAuthority": {
+     "resourceUrl": "apps.gov.bc.ca/pub/bcgnws/nameAuthorities/1",
+     "id": "1",
+     "nameAuthority": "BC Geographical Names Office",
+     "webSiteUrl": "http://www2.gov.bc.ca/gov/content/governments/celebrating-british-columbia/historic-places/geographical-names"},
+    "tags": [
+],
+    "score": 36.915646,
+    "feature": {
+     "id": "1608",
+     "uuid": "f94b8a31ba3511d892e2080020a0f4c9",
+     "uri": "apps.gov.bc.ca/pub/bcgnws/features/1608",
+     "mapsheets": "apps.gov.bc.ca/pub/bcgnws/features/1608/mapsheets",
+     "names": "apps.gov.bc.ca/pub/bcgnws/features/1608/names"},
+    "changeDate": "2012-02-13",
+    "decisionDate": "1998-09-18",
+    "featureCategory": 6,
+    "featureCategoryDescription": "Geographic",
+    "featureCategoryURI": "apps.gov.bc.ca/pub/bcgnws/featureCategories/6",
+    "featureType": "Indian Reserve-Réserve indienne",
+    "lonAsRecorded": 1243704,
+    "latAsRecorded": 492359,
+    "datumAsRecorded": "WGS84",
+    "position": "CENTRE",
+    "ntsMap": "92F/7"},
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -124.6180096193,
+     49.3997826555]}},
+  {
+   "type": "Feature",
+   "properties": {
+    "uri": "apps.gov.bc.ca/pub/bcgnws/names/31000",
+    "name": "Qualicum Bay",
+    "status": "adopted",
+    "isOfficial": 1,
+    "nameAuthority": {
+     "resourceUrl": "apps.gov.bc.ca/pub/bcgnws/nameAuthorities/1",
+     "id": "1",
+     "nameAuthority": "BC Geographical Names Office",
+     "webSiteUrl": "http://www2.gov.bc.ca/gov/content/governments/celebrating-british-columbia/historic-places/geographical-names"},
+    "tags": [
+],
+    "score": 26.103302,
+    "feature": {
+     "id": "35250",
+     "uuid": "0ca71c18849c20c3155190c2d0929c59",
+     "uri": "apps.gov.bc.ca/pub/bcgnws/features/35250",
+     "mapsheets": "apps.gov.bc.ca/pub/bcgnws/features/35250/mapsheets",
+     "names": "apps.gov.bc.ca/pub/bcgnws/features/35250/names"},
+    "changeDate": "1996-07-12",
+    "decisionDate": "1982-01-15",
+    "featureCategory": 2,
+    "featureCategoryDescription": "Unincorporated Rural",
+    "featureCategoryURI": "apps.gov.bc.ca/pub/bcgnws/featureCategories/2",
+    "featureType": "Community",
+    "lonAsRecorded": 1243752,
+    "latAsRecorded": 492414,
+    "datumAsRecorded": "WGS84",
+    "position": "POPULATION CENTRE",
+    "ntsMap": "92F/7"},
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -124.6312202000,
+     49.4041609772]}},
+  {
+   "type": "Feature",
+   "properties": {
+    "uri": "apps.gov.bc.ca/pub/bcgnws/names/22219",
+    "name": "Qualicum Bay",
+    "status": "adopted",
+    "isOfficial": 1,
+    "nameAuthority": {
+     "resourceUrl": "apps.gov.bc.ca/pub/bcgnws/nameAuthorities/1",
+     "id": "1",
+     "nameAuthority": "BC Geographical Names Office",
+     "webSiteUrl": "http://www2.gov.bc.ca/gov/content/governments/celebrating-british-columbia/historic-places/geographical-names"},
+    "tags": [
+],
+    "score": 26.103302,
+    "feature": {
+     "id": "27801",
+     "uuid": "0c9f05a2849c20c3c95125cdf0d167aa",
+     "uri": "apps.gov.bc.ca/pub/bcgnws/features/27801",
+     "mapsheets": "apps.gov.bc.ca/pub/bcgnws/features/27801/mapsheets",
+     "names": "apps.gov.bc.ca/pub/bcgnws/features/27801/names"},
+    "changeDate": "2012-04-27",
+    "decisionDate": "1949-06-02",
+    "featureCategory": 13,
+    "featureCategoryDescription": "Shoreline Water Features",
+    "featureCategoryURI": "apps.gov.bc.ca/pub/bcgnws/featureCategories/13",
+    "featureType": "Bay",
+    "lonAsRecorded": 1243742,
+    "latAsRecorded": 492432,
+    "datumAsRecorded": "WGS84",
+    "position": "CENTRE",
+    "ntsMap": "92F/7"},
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -124.6283333333,
+     49.4091666624]}}],
+ "legal": {
+  "disclaimerURI": "http://www.gov.bc.ca/com/disclaimer.html",
+  "privacyURI": "http://www.gov.bc.ca/com/privacy.html",
+  "copyrightNotice": "Copyright (c) 2026, Province of British Columbia",
+  "copyrightLicenseURI": "http://www.gov.bc.ca/com/copyright.html"}}

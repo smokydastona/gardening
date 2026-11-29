@@ -1,0 +1,165 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<!-- 
+========================================================================================
+=   DESIGN, XHTML & CSS BY: TERRY EVANS - BC DESIGN WORKS  |  WWW.BCDESIGNWORKS.COM    =
+========================================================================================
+ -->
+<head>
+<title>BEC WEB</title>
+
+<meta name="description" content />
+<meta name="keywords" content />
+
+<meta name="robots" content="index, follow" />
+<meta name="distribution" content="global" />
+<meta name="MSSmartTagsPreventParsing" content="true" />
+
+<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<meta http-equiv="content-language" content="en-us" />
+<meta http-equiv="imagetoolbar" content="false">
+<style type="text/css">
+.style1 {
+				font-weight: normal;
+}
+.style2 {
+				font-size: small;
+}
+</style>
+</head>
+</html>
+
+<!-- JavaScripts: Behavioural Layer -->
+<meta http-equiv="content-script-type" content="text/javascript" />
+
+<!-- Stylesheets: Presentational Layer -->
+<link rel="stylesheet" href="../../css/screen.css" type="text/css" media="screen, projection" />
+
+
+
+<body id="default">
+<div id="container">
+
+<hr />
+
+  <div id="header"> 
+    <a name="top"></a><h1><a href="http://www.for.gov.bc.ca/hre/" title="BEC Home">Forest Service 
+      British Columbia - Research Branch</a></h1>
+    <h2><em>Biogeoclimatic Ecosystem Classification Program (BEC)</em></h2>
+    <!-- #header -->
+  </div>
+
+<hr />
+
+<div id="skipNav">
+<ul title="Accessibility options">
+  <li><a href="#content" accesskey="S">Jump to Content</a></li>
+  <li><a href="#sidebar">Jump to Navigation Menu</a></li>
+  <li><a href="#quicklinks">Jump to Quick Links</a></li>
+</ul> 
+<!-- #skipNav --></div>
+
+<hr />
+
+<div id="wrapper" class="clearfix">
+
+<div id="menu">
+
+<dl id="navmenu">
+<dt class="home"><a href="../../index.html">Home</a></dt>
+<dt class="program"><a href="../../program/index.html">Program</a></dt>
+	<dd class="history"><a href="../../program/history/index.html">History</a></dd>
+	<dd class="current-projects"><a href="../../program/current/index.html">Current Projects</a></dd>
+					<dd class="current-projects"><a href="../../program/whatsnew/index.html">What's New</a></dd>
+					<dd class="current-projects"><a href="../../program/climate%20change/index.html">BEC &amp; Climate Change</a></dd>
+					<dd class="staff"><a href="../../program/staff/index.html">Staff</a></dd>
+	<dd class="photos"><a href="../../program/photos/index.html">Photos</a></dd>
+<dt class="system"><a href="../../system/index.html">System</a></dt>
+	<dd class="how"><a href="../../system/how/index.html">How BEC Works</a></dd>
+	<dd class="methods"><a href="../../system/methods/index.html">Methods</a></dd>
+	<dd class="use"><a href="../../system/applications/index.html">Applications</a></dd>
+<dt class="products-resources"><a href="../index.html">Products &amp; Resources</a></dt>
+	<dd class="codes-standards"><a href="../codes-standards/index.html">Codes &amp; Standards</a></dd>
+	<dd class="maps"><a href="index.html">Maps</a></dd>
+	<dd class="classificationreports"><a href="../classificationreports/index.html">Ecosystem Classifications</a></dd>
+	<dd class="ecology-research"><a href="../ecology-research/index.html">Other Ecology Research</a></dd>
+					<dd class="ecology-research"><a href="../training/index.html">Training</a></dd>
+					<dd class="software"><a href="../software/index.html">Software</a></dd>
+	<dd class="information-requests"><a href="../information-requests/index.html">Information Requests</a></dd>
+<dt class="sitemap"><a href="../../sitemap/index.html">Site Map</a></dt>
+</dl>
+
+<!-- #menu --></div>
+
+<div id="contentarea" class="clearfix">
+					<div id="content">
+						<hr />
+						<div id="breadcrumbs">
+							<p><strong>You are here:</strong> <a href="http://www.for.gov.bc.ca/hre/">Research Branch</a>  &gt;  <a href="http://www.for.gov.bc.ca/hre/ecoearth/">Sections</a>  &gt;  <a href="../../index.html">BEC</a> &gt; <a href="../index.html">Products & Resources</a> &gt; Maps</p>
+							<!-- #breadcrumbs --></div>
+						<hr />
+						<h2 class="style1"><a href="./index.html">Biogeoclimatic Maps</a>&nbsp;<span class="style2">(zone or subzone/variant)</span></h2>
+						<ul>
+					       <li><a href="./Background.html"> Background</a></li>
+					       <li><strong>Current Version</strong></li>
+					       <ul>
+					          <li><a href="./ScaleOfMapping.html">Scale of Mapping</a></li>
+					          <li><a href="./GISdataDownload.html">GIS Data Download</a></li>
+					          <li><a href="./CartographicProducts.html">Cartographic Products</a></li>
+					          <ul>
+					             <li><a href="./ProvinceWideMaps.html">Province-wide Maps</a></li>
+					             <li><a href="./DistrictScaleMaps.html">District-scale Maps</a></li>
+					             <ul>
+									<li><a href="./FieldMaps.html">Field Maps</a></li>
+									<li><a href="./WallMaps.html">Wall Maps</a></li>
+					          </ul>
+				           </ul>
+					       <li><a href="./PastVersions.html">Past Versions</a></li>
+					       <li><a href="./VersionHistory.html">Version History</a></li>
+						</ul>   
+						<h4>Current Version</h4>
+						<p>The current version of the Provincial Biogeoclimatic Subzone/Variant Mapping is 
+						<strong>Version 13</strong>, which was published May, 2026.
+						This version is meant to replace all other versions of the BEC subzone/variant mapping, both regionally and provincially.&nbsp; 
+						    On the <a href="./VersionHistory.html">Version History</a> page there is a detailed description of the changes from version 
+						to version, as well as a link to the <a href="https://www.for.gov.bc.ca/hre/BECWeb/Downloads/Downloads_BGC_Maps/BGC_VersionsByAssessmentWatershed.pdf">Revision History Map</a> which shows when the BGC mapping last changed within an assessment watersheds.
+						<ul><ul>
+							<li><p><a href="./ScaleOfMapping.html">Scale of Mapping</a></p></li>
+					        <li><p><a href="./GISdataDownload.html">GIS Data Download</a></p></li>
+					        <li><p><a href="./CartographicProducts.html">Cartographic Products</a></p></li>
+						</ul></ul>
+						</p>
+						<br />
+						<!--  <p><a href="http://srmwww.gov.bc.ca/ecology/tem/index.html">What about TEM and PEM mapping?</a></p>-->
+						<!-- #content --></div>
+					<hr />
+					<div id="sidebar">
+<dl id="quicklinks">
+<dt>Quick Links</dt>
+	<dd> <a href="CartographicProducts.html">Cartographic Products</a></dd>	
+	<dd> <a href="GISdataDownload.html">GIS Products</a></dd>
+</dl>
+<!-- #sidebar --></div>
+					<!-- #contentarea --></div>
+				<!-- #wrapper --></div>
+
+<hr />
+
+  
+  <div id="footer"> 
+    <ul class="left">
+      <li class="top"><a href="#header">Top</a></li>
+      <li class="copyright"><a href="http://www.gov.bc.ca/bvprd/bc/content.do?brwId=@20IJ6|0YQtuW&navId=NAV_ID_province">Copyright</a></li>
+      <li class="disclaimer"><a href="http://www.gov.bc.ca/bvprd/bc/content.do?brwId=@20IJ9|0YQtuW&navId=NAV_ID_province">Disclaimer</a></li>
+      <li class="sitemap"><a href="../../sitemap/index.htm">Site Map</a></li>
+    </ul>
+    <hr />
+    <ul class="right">
+      <li><a href="mailto:will.mackenzie@gov.bc.ca">Feedback</a></li>
+    </ul>
+    <!-- #footer -->
+  </div>
+
+<!-- #container --></div>
+</body>

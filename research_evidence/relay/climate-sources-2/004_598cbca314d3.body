@@ -1,0 +1,197 @@
+{
+ "type": "FeatureCollection",
+ "properties": {
+  "service": "apps.gov.bc.ca/pub/bcgnws/names/search",
+  "totalResults": 95,
+  "startIndex": 1,
+  "itemsPerPage": 5},
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "EPSG:4326"}},
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "uri": "apps.gov.bc.ca/pub/bcgnws/names/19255",
+    "name": "Port Alberni",
+    "languageVariant": {
+     "languageVariantId": 44,
+     "languageVariantType": "LANGUAGE",
+     "primaryLanguageVariantName": {
+      "languageVariantName": "Spanish"}},
+    "status": "adopted",
+    "isOfficial": 1,
+    "nameAuthority": {
+     "resourceUrl": "apps.gov.bc.ca/pub/bcgnws/nameAuthorities/1",
+     "id": "1",
+     "nameAuthority": "BC Geographical Names Office",
+     "webSiteUrl": "http://www2.gov.bc.ca/gov/content/governments/celebrating-british-columbia/historic-places/geographical-names"},
+    "tags": [
+],
+    "score": 161.56165,
+    "feature": {
+     "id": "2853",
+     "uuid": "4efe84d6d05511d892e2080020a0f4c9",
+     "uri": "apps.gov.bc.ca/pub/bcgnws/features/2853",
+     "mapsheets": "apps.gov.bc.ca/pub/bcgnws/features/2853/mapsheets",
+     "names": "apps.gov.bc.ca/pub/bcgnws/features/2853/names"},
+    "changeDate": "2012-10-30",
+    "decisionDate": "1994-07-13",
+    "featureCategory": 1,
+    "featureCategoryDescription": "Incorporated",
+    "featureCategoryURI": "apps.gov.bc.ca/pub/bcgnws/featureCategories/1",
+    "featureType": "City",
+    "lonAsRecorded": 1244820,
+    "latAsRecorded": 491403,
+    "datumAsRecorded": "WGS84",
+    "position": "MUNICIPAL HALL",
+    "ntsMap": "92F/2"},
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -124.8058333332,
+     49.2344444400]}},
+  {
+   "type": "Feature",
+   "properties": {
+    "uri": "apps.gov.bc.ca/pub/bcgnws/names/53248",
+    "name": "Port Alberni Harbour",
+    "status": "rescinded",
+    "isOfficial": 0,
+    "tags": [
+],
+    "score": 131.91454,
+    "feature": {
+     "id": "40729",
+     "uuid": "09984cfca285450195b20182840f74ab",
+     "uri": "apps.gov.bc.ca/pub/bcgnws/features/40729",
+     "mapsheets": "apps.gov.bc.ca/pub/bcgnws/features/40729/mapsheets",
+     "names": "apps.gov.bc.ca/pub/bcgnws/features/40729/names"},
+    "changeDate": "1996-07-12",
+    "decisionDate": "1982-03-15",
+    "featureCategory": 13,
+    "featureCategoryDescription": "Shoreline Water Features",
+    "featureCategoryURI": "apps.gov.bc.ca/pub/bcgnws/featureCategories/13",
+    "featureType": "Harbour (1)",
+    "lonAsRecorded": 1244904,
+    "latAsRecorded": 490559,
+    "datumAsRecorded": "WGS84",
+    "position": "CENTRE",
+    "ntsMap": "92F/2"},
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -124.8180075744,
+     49.0997794573]}},
+  {
+   "type": "Feature",
+   "properties": {
+    "uri": "apps.gov.bc.ca/pub/bcgnws/names/24315",
+    "name": "Port Alberni",
+    "status": "reinstated",
+    "isOfficial": 1,
+    "nameAuthority": {
+     "resourceUrl": "apps.gov.bc.ca/pub/bcgnws/nameAuthorities/1",
+     "id": "1",
+     "nameAuthority": "BC Geographical Names Office",
+     "webSiteUrl": "http://www2.gov.bc.ca/gov/content/governments/celebrating-british-columbia/historic-places/geographical-names"},
+    "tags": [
+],
+    "score": 110.24775,
+    "feature": {
+     "id": "5375",
+     "uuid": "76056aefc5f711d892e2080020a0f4c9",
+     "uri": "apps.gov.bc.ca/pub/bcgnws/features/5375",
+     "mapsheets": "apps.gov.bc.ca/pub/bcgnws/features/5375/mapsheets",
+     "names": "apps.gov.bc.ca/pub/bcgnws/features/5375/names"},
+    "changeDate": "2009-01-15",
+    "decisionDate": "1982-03-15",
+    "featureCategory": 13,
+    "featureCategoryDescription": "Shoreline Water Features",
+    "featureCategoryURI": "apps.gov.bc.ca/pub/bcgnws/featureCategories/13",
+    "featureType": "Harbour (1)",
+    "lonAsRecorded": 1244935,
+    "latAsRecorded": 491400,
+    "datumAsRecorded": "WGS84",
+    "position": "CENTRE",
+    "ntsMap": "92F/2"},
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -124.8263888889,
+     49.2336111072]}},
+  {
+   "type": "Feature",
+   "properties": {
+    "uri": "apps.gov.bc.ca/pub/bcgnws/names/541",
+    "name": "Alberni",
+    "status": "adopted",
+    "isOfficial": 1,
+    "nameAuthority": {
+     "resourceUrl": "apps.gov.bc.ca/pub/bcgnws/nameAuthorities/1",
+     "id": "1",
+     "nameAuthority": "BC Geographical Names Office",
+     "webSiteUrl": "http://www2.gov.bc.ca/gov/content/governments/celebrating-british-columbia/historic-places/geographical-names"},
+    "tags": [
+],
+    "score": 33.822884,
+    "feature": {
+     "id": "5427",
+     "uuid": "c2bcad80c6cd11d892e2080020a0f4c9",
+     "uri": "apps.gov.bc.ca/pub/bcgnws/features/5427",
+     "mapsheets": "apps.gov.bc.ca/pub/bcgnws/features/5427/mapsheets",
+     "names": "apps.gov.bc.ca/pub/bcgnws/features/5427/names"},
+    "changeDate": "1996-07-12",
+    "decisionDate": "1980-11-03",
+    "featureCategory": 2,
+    "featureCategoryDescription": "Unincorporated Rural",
+    "featureCategoryURI": "apps.gov.bc.ca/pub/bcgnws/featureCategories/2",
+    "featureType": "Community",
+    "lonAsRecorded": 1244804,
+    "latAsRecorded": 491459,
+    "datumAsRecorded": "WGS84",
+    "position": "POPULATION CENTRE",
+    "ntsMap": "92F/7"},
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -124.8013444588,
+     49.2497800638]}},
+  {
+   "type": "Feature",
+   "properties": {
+    "uri": "apps.gov.bc.ca/pub/bcgnws/names/52292",
+    "name": "Alberta",
+    "status": "rescinded",
+    "isOfficial": 0,
+    "tags": [
+],
+    "score": 24.159203,
+    "feature": {
+     "id": "42198",
+     "uuid": "80209a3258a3439d90200802c9b6a586",
+     "uri": "apps.gov.bc.ca/pub/bcgnws/features/42198",
+     "mapsheets": "apps.gov.bc.ca/pub/bcgnws/features/42198/mapsheets",
+     "names": "apps.gov.bc.ca/pub/bcgnws/features/42198/names"},
+    "changeDate": "1996-07-12",
+    "decisionDate": "1983-03-15",
+    "featureCategory": 2,
+    "featureCategoryDescription": "Unincorporated Rural",
+    "featureCategoryURI": "apps.gov.bc.ca/pub/bcgnws/featureCategories/2",
+    "featureType": "Railway Point",
+    "lonAsRecorded": 1230104,
+    "latAsRecorded": 491159,
+    "datumAsRecorded": "WGS84",
+    "position": "POPULATION CENTRE",
+    "ntsMap": "92G/3"},
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -123.0179549671,
+     49.1998002383]}}],
+ "legal": {
+  "disclaimerURI": "http://www.gov.bc.ca/com/disclaimer.html",
+  "privacyURI": "http://www.gov.bc.ca/com/privacy.html",
+  "copyrightNotice": "Copyright (c) 2026, Province of British Columbia",
+  "copyrightLicenseURI": "http://www.gov.bc.ca/com/copyright.html"}}

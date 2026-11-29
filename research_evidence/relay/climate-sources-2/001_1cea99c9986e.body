@@ -1,0 +1,387 @@
+{
+ "type": "FeatureCollection",
+ "properties": {
+  "service": "apps.gov.bc.ca/pub/bcgnws/names/search",
+  "totalResults": 23,
+  "startIndex": 1,
+  "itemsPerPage": 10},
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "EPSG:4326"}},
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "uri": "apps.gov.bc.ca/pub/bcgnws/names/10606",
+    "name": "Errington",
+    "status": "adopted",
+    "isOfficial": 1,
+    "nameAuthority": {
+     "resourceUrl": "apps.gov.bc.ca/pub/bcgnws/nameAuthorities/1",
+     "id": "1",
+     "nameAuthority": "BC Geographical Names Office",
+     "webSiteUrl": "http://www2.gov.bc.ca/gov/content/governments/celebrating-british-columbia/historic-places/geographical-names"},
+    "tags": [
+],
+    "score": 150.6242,
+    "feature": {
+     "id": "5894",
+     "uuid": "1c492db6c6ce11d892e2080020a0f4c9",
+     "uri": "apps.gov.bc.ca/pub/bcgnws/features/5894",
+     "mapsheets": "apps.gov.bc.ca/pub/bcgnws/features/5894/mapsheets",
+     "names": "apps.gov.bc.ca/pub/bcgnws/features/5894/names"},
+    "changeDate": "2012-04-19",
+    "decisionDate": "1982-12-31",
+    "featureCategory": 2,
+    "featureCategoryDescription": "Unincorporated Rural",
+    "featureCategoryURI": "apps.gov.bc.ca/pub/bcgnws/featureCategories/2",
+    "featureType": "Community",
+    "lonAsRecorded": 1242210,
+    "latAsRecorded": 491719,
+    "datumAsRecorded": "WGS84",
+    "position": "POPULATION CENTRE",
+    "ntsMap": "92F/8"},
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -124.3694444448,
+     49.2888888851]}},
+  {
+   "type": "Feature",
+   "properties": {
+    "uri": "apps.gov.bc.ca/pub/bcgnws/names/47461",
+    "name": "Essington",
+    "status": "rescinded",
+    "isOfficial": 0,
+    "tags": [
+],
+    "score": 31.435848,
+    "feature": {
+     "id": "6791",
+     "uuid": "ec5c800dc6cd11d892e2080020a0f4c9",
+     "uri": "apps.gov.bc.ca/pub/bcgnws/features/6791",
+     "mapsheets": "apps.gov.bc.ca/pub/bcgnws/features/6791/mapsheets",
+     "names": "apps.gov.bc.ca/pub/bcgnws/features/6791/names"},
+    "changeDate": "2012-05-09",
+    "decisionDate": "1948-11-04",
+    "featureCategory": 2,
+    "featureCategoryDescription": "Unincorporated Rural",
+    "featureCategoryURI": "apps.gov.bc.ca/pub/bcgnws/featureCategories/2",
+    "featureType": "Community",
+    "lonAsRecorded": 1295751,
+    "latAsRecorded": 540932,
+    "datumAsRecorded": "WGS84",
+    "position": "POPULATION CENTRE",
+    "ntsMap": "103I/4"},
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -129.9641666670,
+     54.1591666635]}},
+  {
+   "type": "Feature",
+   "properties": {
+    "uri": "apps.gov.bc.ca/pub/bcgnws/names/9202",
+    "name": "Arlington Peak",
+    "status": "adopted",
+    "isOfficial": 1,
+    "nameAuthority": {
+     "resourceUrl": "apps.gov.bc.ca/pub/bcgnws/nameAuthorities/1",
+     "id": "1",
+     "nameAuthority": "BC Geographical Names Office",
+     "webSiteUrl": "http://www2.gov.bc.ca/gov/content/governments/celebrating-british-columbia/historic-places/geographical-names"},
+    "tags": [
+],
+    "score": 22.2285,
+    "feature": {
+     "id": "2486",
+     "uuid": "ae06c908d05411d892e2080020a0f4c9",
+     "uri": "apps.gov.bc.ca/pub/bcgnws/features/2486",
+     "mapsheets": "apps.gov.bc.ca/pub/bcgnws/features/2486/mapsheets",
+     "names": "apps.gov.bc.ca/pub/bcgnws/features/2486/names"},
+    "changeDate": "2006-01-24",
+    "decisionDate": "1926-04-06",
+    "featureCategory": 15,
+    "featureCategoryDescription": "Elevated",
+    "featureCategoryURI": "apps.gov.bc.ca/pub/bcgnws/featureCategories/15",
+    "featureType": "Peak (2)",
+    "lonAsRecorded": 1171818,
+    "latAsRecorded": 494606,
+    "datumAsRecorded": "WGS84",
+    "position": "CENTRE",
+    "ntsMap": "82F/14"},
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -117.3052777772,
+     49.7686111070]}},
+  {
+   "type": "Feature",
+   "properties": {
+    "uri": "apps.gov.bc.ca/pub/bcgnws/names/11255",
+    "name": "Carrington Bay",
+    "status": "adopted",
+    "isOfficial": 1,
+    "nameAuthority": {
+     "resourceUrl": "apps.gov.bc.ca/pub/bcgnws/nameAuthorities/1",
+     "id": "1",
+     "nameAuthority": "BC Geographical Names Office",
+     "webSiteUrl": "http://www2.gov.bc.ca/gov/content/governments/celebrating-british-columbia/historic-places/geographical-names"},
+    "tags": [
+],
+    "score": 22.2285,
+    "feature": {
+     "id": "18433",
+     "uuid": "0c94e1e4849c20c39d1c49cd12c6def7",
+     "uri": "apps.gov.bc.ca/pub/bcgnws/features/18433",
+     "mapsheets": "apps.gov.bc.ca/pub/bcgnws/features/18433/mapsheets",
+     "names": "apps.gov.bc.ca/pub/bcgnws/features/18433/names"},
+    "changeDate": "2012-04-27",
+    "decisionDate": "1952-11-06",
+    "featureCategory": 13,
+    "featureCategoryDescription": "Shoreline Water Features",
+    "featureCategoryURI": "apps.gov.bc.ca/pub/bcgnws/featureCategories/13",
+    "featureType": "Bay",
+    "lonAsRecorded": 1250032,
+    "latAsRecorded": 500835,
+    "datumAsRecorded": "WGS84",
+    "position": "CENTRE",
+    "ntsMap": "92K/3"},
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -125.0088888889,
+     50.1433333294]}},
+  {
+   "type": "Feature",
+   "properties": {
+    "uri": "apps.gov.bc.ca/pub/bcgnws/names/9455",
+    "name": "Elkington Lake",
+    "status": "adopted",
+    "isOfficial": 1,
+    "nameAuthority": {
+     "resourceUrl": "apps.gov.bc.ca/pub/bcgnws/nameAuthorities/1",
+     "id": "1",
+     "nameAuthority": "BC Geographical Names Office",
+     "webSiteUrl": "http://www2.gov.bc.ca/gov/content/governments/celebrating-british-columbia/historic-places/geographical-names"},
+    "tags": [
+],
+    "score": 22.2285,
+    "feature": {
+     "id": "16869",
+     "uuid": "0c934227849c20c33a6861836c966fe2",
+     "uri": "apps.gov.bc.ca/pub/bcgnws/features/16869",
+     "mapsheets": "apps.gov.bc.ca/pub/bcgnws/features/16869/mapsheets",
+     "names": "apps.gov.bc.ca/pub/bcgnws/features/16869/names"},
+    "changeDate": "2011-10-20",
+    "decisionDate": "1960-10-05",
+    "featureCategory": 10,
+    "featureCategoryDescription": "Standing Water Surrounded by Land",
+    "featureCategoryURI": "apps.gov.bc.ca/pub/bcgnws/featureCategories/10",
+    "featureType": "Lake",
+    "lonAsRecorded": 1221418,
+    "latAsRecorded": 532120,
+    "datumAsRecorded": "WGS84",
+    "position": "CENTRE",
+    "ntsMap": "93G/8"},
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.2383333336,
+     53.3558333301]}},
+  {
+   "type": "Feature",
+   "properties": {
+    "uri": "apps.gov.bc.ca/pub/bcgnws/names/65325",
+    "name": "Port Essington",
+    "languageVariant": {
+     "languageVariantId": 57,
+     "languageVariantType": "LANGUAGE DESCRIPTOR",
+     "primaryLanguageVariantName": {
+      "languageVariantName": "bilingual"}},
+    "status": "adopted",
+    "isOfficial": 1,
+    "nameAuthority": {
+     "resourceUrl": "apps.gov.bc.ca/pub/bcgnws/nameAuthorities/1",
+     "id": "1",
+     "nameAuthority": "BC Geographical Names Office",
+     "webSiteUrl": "http://www2.gov.bc.ca/gov/content/governments/celebrating-british-columbia/historic-places/geographical-names"},
+    "tags": [
+],
+    "score": 22.2285,
+    "feature": {
+     "id": "1101",
+     "uuid": "07bff342ba3611d892e2080020a0f4c9",
+     "uri": "apps.gov.bc.ca/pub/bcgnws/features/1101",
+     "mapsheets": "apps.gov.bc.ca/pub/bcgnws/features/1101/mapsheets",
+     "names": "apps.gov.bc.ca/pub/bcgnws/features/1101/names"},
+    "changeDate": "2012-05-09",
+    "decisionDate": "1998-09-18",
+    "featureCategory": 6,
+    "featureCategoryDescription": "Geographic",
+    "featureCategoryURI": "apps.gov.bc.ca/pub/bcgnws/featureCategories/6",
+    "featureType": "Indian Reserve-Réserve indienne",
+    "lonAsRecorded": 1295808,
+    "latAsRecorded": 540924,
+    "datumAsRecorded": "WGS84",
+    "position": "CENTRE",
+    "ntsMap": "103I/4"},
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -129.9691666662,
+     54.1569444416]}},
+  {
+   "type": "Feature",
+   "properties": {
+    "uri": "apps.gov.bc.ca/pub/bcgnws/names/27590",
+    "name": "Port Essington",
+    "status": "adopted",
+    "isOfficial": 1,
+    "nameAuthority": {
+     "resourceUrl": "apps.gov.bc.ca/pub/bcgnws/nameAuthorities/1",
+     "id": "1",
+     "nameAuthority": "BC Geographical Names Office",
+     "webSiteUrl": "http://www2.gov.bc.ca/gov/content/governments/celebrating-british-columbia/historic-places/geographical-names"},
+    "tags": [
+],
+    "score": 22.2285,
+    "feature": {
+     "id": "6791",
+     "uuid": "ec5c800dc6cd11d892e2080020a0f4c9",
+     "uri": "apps.gov.bc.ca/pub/bcgnws/features/6791",
+     "mapsheets": "apps.gov.bc.ca/pub/bcgnws/features/6791/mapsheets",
+     "names": "apps.gov.bc.ca/pub/bcgnws/features/6791/names"},
+    "changeDate": "2012-05-09",
+    "decisionDate": "1984-11-29",
+    "featureCategory": 2,
+    "featureCategoryDescription": "Unincorporated Rural",
+    "featureCategoryURI": "apps.gov.bc.ca/pub/bcgnws/featureCategories/2",
+    "featureType": "Community",
+    "lonAsRecorded": 1295751,
+    "latAsRecorded": 540932,
+    "datumAsRecorded": "WGS84",
+    "position": "POPULATION CENTRE",
+    "ntsMap": "103I/4"},
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -129.9641666670,
+     54.1591666635]}},
+  {
+   "type": "Feature",
+   "properties": {
+    "uri": "apps.gov.bc.ca/pub/bcgnws/names/38847",
+    "name": "Arlington Basin",
+    "status": "adopted",
+    "isOfficial": 1,
+    "nameAuthority": {
+     "resourceUrl": "apps.gov.bc.ca/pub/bcgnws/nameAuthorities/1",
+     "id": "1",
+     "nameAuthority": "BC Geographical Names Office",
+     "webSiteUrl": "http://www2.gov.bc.ca/gov/content/governments/celebrating-british-columbia/historic-places/geographical-names"},
+    "tags": [
+],
+    "score": 22.2285,
+    "feature": {
+     "id": "37976",
+     "uuid": "0caa0d30849c20c362c04d9908ad759c",
+     "uri": "apps.gov.bc.ca/pub/bcgnws/features/37976",
+     "mapsheets": "apps.gov.bc.ca/pub/bcgnws/features/37976/mapsheets",
+     "names": "apps.gov.bc.ca/pub/bcgnws/features/37976/names"},
+    "changeDate": "1996-07-12",
+    "decisionDate": "1926-04-06",
+    "featureCategory": 19,
+    "featureCategoryDescription": "Depressed",
+    "featureCategoryURI": "apps.gov.bc.ca/pub/bcgnws/featureCategories/19",
+    "featureType": "Basin (5)",
+    "lonAsRecorded": 1172004,
+    "latAsRecorded": 494759,
+    "datumAsRecorded": "WGS84",
+    "position": "CENTRE",
+    "ntsMap": "82F/14"},
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -117.3344525228,
+     49.7998619297]}},
+  {
+   "type": "Feature",
+   "properties": {
+    "uri": "apps.gov.bc.ca/pub/bcgnws/names/9201",
+    "name": "Arlington Lakes",
+    "status": "adopted",
+    "isOfficial": 1,
+    "nameAuthority": {
+     "resourceUrl": "apps.gov.bc.ca/pub/bcgnws/nameAuthorities/1",
+     "id": "1",
+     "nameAuthority": "BC Geographical Names Office",
+     "webSiteUrl": "http://www2.gov.bc.ca/gov/content/governments/celebrating-british-columbia/historic-places/geographical-names"},
+    "tags": [
+],
+    "score": 22.2285,
+    "feature": {
+     "id": "16647",
+     "uuid": "0c92f747849c20c3ab20a1a5462463bd",
+     "uri": "apps.gov.bc.ca/pub/bcgnws/features/16647",
+     "mapsheets": "apps.gov.bc.ca/pub/bcgnws/features/16647/mapsheets",
+     "names": "apps.gov.bc.ca/pub/bcgnws/features/16647/names"},
+    "changeDate": "2012-03-05",
+    "decisionDate": "1924-03-31",
+    "featureCategory": 10,
+    "featureCategoryDescription": "Standing Water Surrounded by Land",
+    "featureCategoryURI": "apps.gov.bc.ca/pub/bcgnws/featureCategories/10",
+    "featureType": "Lakes",
+    "lonAsRecorded": 1190455,
+    "latAsRecorded": 493657,
+    "datumAsRecorded": "WGS84",
+    "position": "CENTRE",
+    "ntsMap": "82E/11"},
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -119.0822222220,
+     49.6161111068]}},
+  {
+   "type": "Feature",
+   "properties": {
+    "uri": "apps.gov.bc.ca/pub/bcgnws/names/29216",
+    "name": "Carrington Reef",
+    "status": "adopted",
+    "isOfficial": 1,
+    "nameAuthority": {
+     "resourceUrl": "apps.gov.bc.ca/pub/bcgnws/nameAuthorities/1",
+     "id": "1",
+     "nameAuthority": "BC Geographical Names Office",
+     "webSiteUrl": "http://www2.gov.bc.ca/gov/content/governments/celebrating-british-columbia/historic-places/geographical-names"},
+    "tags": [
+],
+    "score": 22.2285,
+    "feature": {
+     "id": "33719",
+     "uuid": "0cfc777a849c20c379c1763f05a640dc",
+     "uri": "apps.gov.bc.ca/pub/bcgnws/features/33719",
+     "mapsheets": "apps.gov.bc.ca/pub/bcgnws/features/33719/mapsheets",
+     "names": "apps.gov.bc.ca/pub/bcgnws/features/33719/names"},
+    "changeDate": "1996-07-12",
+    "decisionDate": "1947-06-03",
+    "featureCategory": 18,
+    "featureCategoryDescription": "Underwater Features",
+    "featureCategoryURI": "apps.gov.bc.ca/pub/bcgnws/featureCategories/18",
+    "featureType": "Reef",
+    "lonAsRecorded": 1280605,
+    "latAsRecorded": 513059,
+    "datumAsRecorded": "WGS84",
+    "position": "CENTRE",
+    "ntsMap": "102P/9"},
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -128.1015129384,
+     51.5164173059]}}],
+ "legal": {
+  "disclaimerURI": "http://www.gov.bc.ca/com/disclaimer.html",
+  "privacyURI": "http://www.gov.bc.ca/com/privacy.html",
+  "copyrightNotice": "Copyright (c) 2026, Province of British Columbia",
+  "copyrightLicenseURI": "http://www.gov.bc.ca/com/copyright.html"}}

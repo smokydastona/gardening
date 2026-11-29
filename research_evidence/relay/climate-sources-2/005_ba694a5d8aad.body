@@ -1,0 +1,220 @@
+{
+ "type": "FeatureCollection",
+ "properties": {
+  "service": "apps.gov.bc.ca/pub/bcgnws/names/search",
+  "totalResults": 16,
+  "startIndex": 1,
+  "itemsPerPage": 5},
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "EPSG:4326"}},
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "uri": "apps.gov.bc.ca/pub/bcgnws/names/9032",
+    "name": "Nanaimo",
+    "languageVariant": {
+     "languageVariantId": 20,
+     "languageVariantType": "LANGUAGE",
+     "primaryLanguageVariantName": {
+      "languageVariantName": "Hulʼqʼumiʼnumʼ"},
+     "parentLanguageVariant": {
+      "languageVariant": {
+       "languageVariantId": 101,
+       "languageVariantType": "LANGUAGE FAMILY",
+       "primaryLanguageVariantName": {
+        "languageVariantName": "Salishan"}}}},
+    "status": "adopted",
+    "isOfficial": 1,
+    "nameAuthority": {
+     "resourceUrl": "apps.gov.bc.ca/pub/bcgnws/nameAuthorities/1",
+     "id": "1",
+     "nameAuthority": "BC Geographical Names Office",
+     "webSiteUrl": "http://www2.gov.bc.ca/gov/content/governments/celebrating-british-columbia/historic-places/geographical-names"},
+    "tags": [
+     {
+      "tag_id": 3,
+      "tag_name": "Indigenous"}],
+    "score": 124.32845,
+    "feature": {
+     "id": "16501",
+     "uuid": "0cfcee9c849c20c394f521c918782b23",
+     "uri": "apps.gov.bc.ca/pub/bcgnws/features/16501",
+     "mapsheets": "apps.gov.bc.ca/pub/bcgnws/features/16501/mapsheets",
+     "names": "apps.gov.bc.ca/pub/bcgnws/features/16501/names"},
+    "changeDate": "2024-06-17",
+    "decisionDate": "1939-12-12",
+    "featureCategory": 1,
+    "featureCategoryDescription": "Incorporated",
+    "featureCategoryURI": "apps.gov.bc.ca/pub/bcgnws/featureCategories/1",
+    "featureType": "City",
+    "lonAsRecorded": 1235616,
+    "latAsRecorded": 490949,
+    "datumAsRecorded": "WGS84",
+    "position": "MUNICIPAL HALL",
+    "ntsMap": "92G/4"},
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -123.9380555549,
+     49.1638888848]}},
+  {
+   "type": "Feature",
+   "properties": {
+    "uri": "apps.gov.bc.ca/pub/bcgnws/names/9033",
+    "name": "Nanaimo Lakes",
+    "status": "adopted",
+    "isOfficial": 1,
+    "nameAuthority": {
+     "resourceUrl": "apps.gov.bc.ca/pub/bcgnws/nameAuthorities/1",
+     "id": "1",
+     "nameAuthority": "BC Geographical Names Office",
+     "webSiteUrl": "http://www2.gov.bc.ca/gov/content/governments/celebrating-british-columbia/historic-places/geographical-names"},
+    "tags": [
+],
+    "score": 87.91349,
+    "feature": {
+     "id": "16502",
+     "uuid": "0c92d5e3849c20c32d18924345c85159",
+     "uri": "apps.gov.bc.ca/pub/bcgnws/features/16502",
+     "mapsheets": "apps.gov.bc.ca/pub/bcgnws/features/16502/mapsheets",
+     "names": "apps.gov.bc.ca/pub/bcgnws/features/16502/names"},
+    "changeDate": "2013-10-16",
+    "decisionDate": "1949-04-07",
+    "featureCategory": 10,
+    "featureCategoryDescription": "Standing Water Surrounded by Land",
+    "featureCategoryURI": "apps.gov.bc.ca/pub/bcgnws/featureCategories/10",
+    "featureType": "Lakes",
+    "lonAsRecorded": 1241015,
+    "latAsRecorded": 490559,
+    "datumAsRecorded": "WGS84",
+    "position": "CENTRE",
+    "ntsMap": "92F/1"},
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -124.1708333334,
+     49.0999999961]}},
+  {
+   "type": "Feature",
+   "properties": {
+    "uri": "apps.gov.bc.ca/pub/bcgnws/names/63362",
+    "name": "Nanaimo Range",
+    "languageVariant": {
+     "languageVariantId": 10,
+     "languageVariantType": "LANGUAGE",
+     "primaryLanguageVariantName": {
+      "languageVariantName": "English"}},
+    "status": "adopted",
+    "isOfficial": 1,
+    "nameAuthority": {
+     "resourceUrl": "apps.gov.bc.ca/pub/bcgnws/nameAuthorities/1",
+     "id": "1",
+     "nameAuthority": "BC Geographical Names Office",
+     "webSiteUrl": "http://www2.gov.bc.ca/gov/content/governments/celebrating-british-columbia/historic-places/geographical-names"},
+    "tags": [
+],
+    "score": 87.91349,
+    "feature": {
+     "id": "35854",
+     "uuid": "55dc4a06ba3611d892e2080020a0f4c9",
+     "uri": "apps.gov.bc.ca/pub/bcgnws/features/35854",
+     "mapsheets": "apps.gov.bc.ca/pub/bcgnws/features/35854/mapsheets",
+     "names": "apps.gov.bc.ca/pub/bcgnws/features/35854/names"},
+    "changeDate": "2011-03-21",
+    "decisionDate": "1985-04-01",
+    "featureCategory": 28,
+    "featureCategoryDescription": "Other Constructed Features",
+    "featureCategoryURI": "apps.gov.bc.ca/pub/bcgnws/featureCategories/28",
+    "featureType": "Canadian Forces Range / Training Ar",
+    "lonAsRecorded": 1235957,
+    "latAsRecorded": 490841,
+    "datumAsRecorded": "WGS84",
+    "position": "CENTRE",
+    "ntsMap": "92G/4"},
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -123.9991666669,
+     49.1449999958]}},
+  {
+   "type": "Feature",
+   "properties": {
+    "uri": "apps.gov.bc.ca/pub/bcgnws/names/9036",
+    "name": "Nanaimo River",
+    "status": "adopted",
+    "isOfficial": 1,
+    "nameAuthority": {
+     "resourceUrl": "apps.gov.bc.ca/pub/bcgnws/nameAuthorities/1",
+     "id": "1",
+     "nameAuthority": "BC Geographical Names Office",
+     "webSiteUrl": "http://www2.gov.bc.ca/gov/content/governments/celebrating-british-columbia/historic-places/geographical-names"},
+    "tags": [
+],
+    "score": 87.91349,
+    "feature": {
+     "id": "16505",
+     "uuid": "0c92d6a6849c20c38a146a2321e35068",
+     "uri": "apps.gov.bc.ca/pub/bcgnws/features/16505",
+     "mapsheets": "apps.gov.bc.ca/pub/bcgnws/features/16505/mapsheets",
+     "names": "apps.gov.bc.ca/pub/bcgnws/features/16505/names"},
+    "changeDate": "2012-06-07",
+    "decisionDate": "1949-04-07",
+    "featureCategory": 8,
+    "featureCategoryDescription": "Flowing Freshwater",
+    "featureCategoryURI": "apps.gov.bc.ca/pub/bcgnws/featureCategories/8",
+    "featureType": "River",
+    "lonAsRecorded": 1235343,
+    "latAsRecorded": 490817,
+    "datumAsRecorded": "WGS84",
+    "position": "MOUTH",
+    "ntsMap": "92G/4"},
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -123.8955555554,
+     49.1383333290]}},
+  {
+   "type": "Feature",
+   "properties": {
+    "uri": "apps.gov.bc.ca/pub/bcgnws/names/9034",
+    "name": "Nanaimo Harbour",
+    "status": "adopted",
+    "isOfficial": 1,
+    "nameAuthority": {
+     "resourceUrl": "apps.gov.bc.ca/pub/bcgnws/nameAuthorities/1",
+     "id": "1",
+     "nameAuthority": "BC Geographical Names Office",
+     "webSiteUrl": "http://www2.gov.bc.ca/gov/content/governments/celebrating-british-columbia/historic-places/geographical-names"},
+    "tags": [
+],
+    "score": 87.91349,
+    "feature": {
+     "id": "16503",
+     "uuid": "0c92d624849c20c343e433ab502ef3a5",
+     "uri": "apps.gov.bc.ca/pub/bcgnws/features/16503",
+     "mapsheets": "apps.gov.bc.ca/pub/bcgnws/features/16503/mapsheets",
+     "names": "apps.gov.bc.ca/pub/bcgnws/features/16503/names"},
+    "changeDate": "2012-09-06",
+    "decisionDate": "1911-06-30",
+    "featureCategory": 13,
+    "featureCategoryDescription": "Shoreline Water Features",
+    "featureCategoryURI": "apps.gov.bc.ca/pub/bcgnws/featureCategories/13",
+    "featureType": "Harbour (1)",
+    "lonAsRecorded": 1235535,
+    "latAsRecorded": 490954,
+    "datumAsRecorded": "WGS84",
+    "position": "CENTRE",
+    "ntsMap": "92G/4"},
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -123.9263888893,
+     49.1652777732]}}],
+ "legal": {
+  "disclaimerURI": "http://www.gov.bc.ca/com/disclaimer.html",
+  "privacyURI": "http://www.gov.bc.ca/com/privacy.html",
+  "copyrightNotice": "Copyright (c) 2026, Province of British Columbia",
+  "copyrightLicenseURI": "http://www.gov.bc.ca/com/copyright.html"}}
