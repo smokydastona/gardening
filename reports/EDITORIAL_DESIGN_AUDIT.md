@@ -6,7 +6,7 @@ edition has been rendered at 144 dpi but only selected covers and front matter h
 
 | Finding | Current action or outstanding work |
 |---|---|
-| The combined handbook opened with contents instead of a cover. | A separate cover now precedes contents and quick reference; pagination, links, and tests were adjusted. |
+| The combined handbook opened with contents instead of a cover. | The illustrated encyclopedia cover now leads the handbook; its duplicate is omitted from the volume body, with pagination and navigation adjusted. |
 | Quick-reference links targeted the wrong volumes. | Links now target their labelled volumes; validation checks the ordered destinations rather than only the set. |
 | Supporting-volume covers resembled interior title pages. | A shared cover treatment separates them from publication information and omits the cover folio. Volume I retains its existing cover treatment. |
 | Atlas and figure registers have many sparsely populated pages because unapproved artwork is withheld. | A substantive editorial redesign of pending-review layouts remains open. Do not infer approval or invent replacement artwork. |

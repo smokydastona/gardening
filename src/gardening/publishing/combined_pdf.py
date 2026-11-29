@@ -8,7 +8,7 @@ from pathlib import Path
 from pypdf import PdfReader, PdfWriter
 from reportlab.lib import colors
 from reportlab.lib.utils import simpleSplit
-from gardening.publishing.design import BOOK_PAGE_SIZE, draw_book_cover
+from gardening.publishing.design import BOOK_PAGE_SIZE
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
@@ -27,15 +27,6 @@ COMPONENT_PDFS = (
 PRIMARY_DELIVERABLE_PDF = "Errington_Complete_Gardening_Handbook.pdf"
 READER_EDITION_TITLE = "Errington Complete Gardening Handbook"
 AUTHOR = "Errington Gardening Encyclopedia Editorial Project"
-
-
-def _build_cover_page() -> PdfReader:
-    buffer = BytesIO()
-    pdf = canvas.Canvas(buffer, pagesize=BOOK_PAGE_SIZE, pageCompression=1)
-    draw_book_cover(pdf, READER_EDITION_TITLE, "A regional gardening reference", "COMPLETE EDITION")
-    pdf.save()
-    buffer.seek(0)
-    return PdfReader(buffer, strict=True)
 
 
 def _build_contents_page(
@@ -168,20 +159,32 @@ def build_combined_pdf(base_dir: Path) -> Path:
             raise ValueError(f"Publication component has no pages: {filename}")
         components.append((title, path, len(reader.pages)))
 
+    if components[0][2] < 2:
+        raise ValueError("The encyclopedia component must contain a cover and content pages.")
+
     page_cursor = 4
     contents_rows = []
-    for title, _, page_count in components:
-        contents_rows.append((title, page_cursor, page_cursor + page_count - 1))
-        page_cursor += page_count
+    for index, (title, _, page_count) in enumerate(components):
+        included_page_count = page_count - 1 if index == 0 else page_count
+        contents_rows.append((title, page_cursor, page_cursor + included_page_count - 1))
+        page_cursor += included_page_count
 
     contents_reader, link_rows = _build_contents_page(contents_rows)
     quick_reader, quick_links = _build_quick_reference_page()
     writer = PdfWriter()
-    writer.append(_build_cover_page(), import_outline=False)
+    writer.append(components[0][1], pages=(0, 1), import_outline=False)
     writer.append(contents_reader, import_outline=False)
     writer.append(quick_reader, import_outline=False)
-    for title, path, _ in components:
-        writer.append(path, outline_item=title, import_outline=True)
+    for index, (title, path, page_count) in enumerate(components):
+        if index == 0:
+            writer.append(
+                path,
+                pages=(1, page_count),
+                outline_item=title,
+                import_outline=True,
+            )
+        else:
+            writer.append(path, outline_item=title, import_outline=True)
 
     for x1, y1, page_index in link_rows:
         y2 = y1 + 20
@@ -203,9 +206,9 @@ def build_combined_pdf(base_dir: Path) -> Path:
         )
     component_start_indexes = []
     cursor = 3
-    for _, _, page_count in components:
+    for index, (_, _, page_count) in enumerate(components):
         component_start_indexes.append(cursor)
-        cursor += page_count
+        cursor += page_count - 1 if index == 0 else page_count
     for x1, y1, component_index in quick_links:
         target_page = component_start_indexes[component_index]
         writer.add_annotation(

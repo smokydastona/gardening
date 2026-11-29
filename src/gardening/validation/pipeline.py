@@ -523,16 +523,20 @@ def validate_complete_reader_pdf(
         if not component_path.is_file():
             raise ValueError(f"Missing component needed to validate reader PDF: {filename}")
         component_pages.append((title, len(PdfReader(str(component_path), strict=True).pages)))
-    expected_pages = 3 + sum(page_count for _, page_count in component_pages)
+    if component_pages[0][1] < 2:
+        raise ValueError("Complete reader PDF needs a cover and content page in the encyclopedia component.")
+    expected_pages = 2 + sum(page_count for _, page_count in component_pages)
     if len(reader.pages) != expected_pages:
         raise ValueError(
             "Complete reader PDF page count does not preserve all five components: "
             f"expected {expected_pages}, found {len(reader.pages)}."
         )
 
-    cover_text = " ".join((reader.pages[0].extract_text() or "").split())
-    if READER_EDITION_TITLE not in cover_text or "Contents" in cover_text:
-        raise ValueError("Complete reader PDF must start with its cover.")
+    source_cover = PdfReader(str(base_dir / COMPONENT_PDFS[0][1]), strict=True).pages[0]
+    source_cover_images = {image.data for image in source_cover.images}
+    reader_cover_images = {image.data for image in reader.pages[0].images}
+    if not source_cover_images or not (source_cover_images & reader_cover_images):
+        raise ValueError("Complete reader PDF must start with the source encyclopedia cover image.")
     contents_text = reader.pages[1].extract_text() or ""
     if "Contents" not in contents_text:
         raise ValueError("Complete reader PDF is missing its master contents page.")
@@ -543,7 +547,7 @@ def validate_complete_reader_pdf(
         if not isinstance(item, list)
     }
     page_number = 3
-    for title, page_count in component_pages:
+    for index, (title, page_count) in enumerate(component_pages):
         destination = destinations.get(title)
         if destination != page_number:
             raise ValueError(
@@ -551,7 +555,7 @@ def validate_complete_reader_pdf(
             )
         if title not in contents_text:
             raise ValueError(f"Complete reader PDF contents page is missing {title!r}.")
-        page_number += page_count
+        page_number += page_count - 1 if index == 0 else page_count
 
     annotations = [
         annotation.get_object()
@@ -567,7 +571,10 @@ def validate_complete_reader_pdf(
         if destination and len(destination):
             linked_pages.add(reader.get_page_number(destination[0]))
     expected_targets = {
-        3 + sum(count for _, count in component_pages[:index])
+        3 + sum(
+            count - 1 if prior_index == 0 else count
+            for prior_index, (_, count) in enumerate(component_pages[:index])
+        )
         for index in range(len(COMPONENT_PDFS))
     }
     if linked_pages != expected_targets | {2}:
@@ -584,7 +591,10 @@ def validate_complete_reader_pdf(
         if annotation.get("/A") and annotation["/A"].get("/S") == "/GoTo"
     ]
     ordered_targets = [
-        3 + sum(count for _, count in component_pages[:index])
+        3 + sum(
+            count - 1 if prior_index == 0 else count
+            for prior_index, (_, count) in enumerate(component_pages[:index])
+        )
         for index in (1, 2, 3, 4, 0)
     ]
     if quick_link_pages != ordered_targets:
