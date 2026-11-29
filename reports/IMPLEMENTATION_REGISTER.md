@@ -26,3 +26,13 @@ Passing a software test does not establish botanical accuracy or publication rea
 does not yet satisfy the botanical research, local calendar review, illustration, educational
 figure, complete content, or print-approval requirements. No human review or approval is
 claimed by this register.
+
+## Historical illustration-assets recovery
+
+The original `illustration-assets` branch is no longer on the remote. Its last known commit,
+`c7bdbde9e5fc81c514a40decc7b9bfcdb1f00da5`, is preserved unchanged at
+`recovered/illustration-assets-c7bdbde` (historical recovery only; never merged into `main`).
+It shares no common ancestor with `main`. 70 audited PNGs (68 unique SHA-256 values, two
+exact-duplicate groups, seven near-duplicate pairs) are listed in
+`reports/ILLUSTRATION_SIMILARITY_AUDIT.csv`. No image is approved; identity, creator, licence,
+and permission remain unverified.
