@@ -1,0 +1,499 @@
+
+<!DOCTYPE HTML>
+<html>
+<head id="header"><meta http-equiv="Window-target" content="_top"><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>
+	E-Flora BC Atlas Page
+</title>
+    <!--This is AtlasAccordian code-->
+<meta content="Microsoft Visual Studio .NET 7.1" name="GENERATOR"><meta content="C#" name="CODE_LANGUAGE"><meta content="JavaScript" name="vs_defaultClientScript"><meta content="https://schemas.microsoft.com/intellisense/ie5" name="vs_targetSchema"><meta name="viewport" content="width=device-width, initial-scale=1"><link href="https://ibis.geog.ubc.ca/biodiversity/eflora/atlascss/p7csspbm/p7csspbm_01.css" rel="stylesheet" type="text/css" /><link href="https://ibis.geog.ubc.ca/biodiversity/eflora/atlascss/p7csspbm/p7csspbm_print.css" rel="stylesheet" type="text/css" media="print" /><link href="https://ibis.geog.ubc.ca/biodiversity/eflora/atlascss/atlas_accordion.css" type="text/css" rel="stylesheet" /><link href="https://ibis.geog.ubc.ca/biodiversity/eflora/atlascss/p7PM3-07.css" rel="stylesheet" type="text/css" media="all" />
+<!--[if lte IE 7]>
+<style>
+.menutop li {display: inline;}
+div, .menuside a {zoom: 1;}
+.masthead .banner {width: 100%;}
+</style>
+<![endif]-->
+<!-- added by BK  Note the change of all of the CSS files to load from /atlascss on the main server -->
+<script type="text/javascript" src="p7csspbm/p7mobile.js"></script>
+<script type="text/javascript" src="https://code.jquery.com/jquery-1.6.4.min.js"></script>
+<script type="text/javascript" src="jquery.cookie.js"></script>
+<script type="text/javascript" src="jquery.collapsible.min.js"></script>
+<!-- <revision date='2012-07-01' author='walter bruce sinclair'>Set expires to null to make it a session cookie</revision> -->
+<script type="text/javascript">
+   $(document).ready(function () {
+        //collapsible management
+        $('.collapsible').collapsible({
+            cookieName: 'eflatcollapse',
+            cookieOptions: {
+                path: '/',
+                expires: '',
+                domain: '',
+                secure: ''
+            },
+            defaultOpen: ''
+        });
+    });
+    // Function called by Open All Headings button
+    function open_all_headers() {
+        $('.collapsible').collapsible('open');
+    }
+    // Function called by Close All Headings button
+    function close_all_headers() {
+        $('.collapsible').collapsible('close');
+    }
+     </script>
+ <script type="text/javascript"> 
+		    function gup(name) {
+		        name = name.replace(/[\[]/, "\\\[").replace(/[\]]/, "\\\]");
+		        var regexS = "[\\?&]" + name + "=([^&#]*)";
+		        var regex = new RegExp(regexS);
+		        var results = regex.exec(window.location.href);
+		        if (results == null)
+		            return "";
+		        else
+		            return results[1];
+		    }	
+ </script>
+<!-- This is an old js library, so seeing if we can just exclude for now.
+<script type="text/javascript">
+    // 2012-12-11: script for google to recognize atlas pages	
+    var _gaq = _gaq || [];
+    _gaq.push(['_setAccount', 'UA-2896352-5']);
+    _gaq.push(['_trackPageview']);
+
+    (function () {
+        var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+        ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+        var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+    })();
+
+</script>
+-->
+ <script type="text/javascript">
+     document.domain = "geog.ubc.ca";
+ </script>
+<script type="text/javascript" src="https://ibis.geog.ubc.ca/biodiversity/eflora/atlascss/p7PM3scripts.js"></script>
+</head>
+<body style="background-color:White;">
+<div class="content-wrapper">
+<!--<div class="columns-wrapper"> -->
+<div class="content">
+<div id="atlas_container">
+  <div style="text-align:center">
+    <table id="Container" style="border:10px">
+      <tr>
+        <td style="background-color:#A6C4CC" colspan="2">
+        <div id="BackgroundPanel">
+	
+            <div style="text-align:center">
+<h1 class="newheader">E-Flora BC: Electronic Atlas of the Flora of British Columbia
+ </h1>
+              <div id="HeaderContent">
+                  <!-- lblScientific = Scientific name, Authority and Common Name -->
+                    
+                    <div class="scinameac">
+                      <span id="lblScientific"><em>Toxicoscordion venenosum</em>  var. <em>gramineum</em> (Rydberg) Brasher <br />grass-leaved death-camas<br />Liliaceae<br /><br /><a href="https://ibis.geog.ubc.ca/biodiversity/eflora/vasculars.html" target='_blank'>Introduction to Vascular Plants</a></span>
+                    </div>
+                    
+                    <!-- Report-A-Weed Button begin --> 
+                    
+                    <!--  --> 
+                     <!-- Report-A-Weed Button end -->
+                <div>
+                        <span id="MenuT_Label"><div id="p7PM3_1" class="p7PM3-07 p7PM3 p7PM3noscript horiz responsive menu-centered rounded auto-subs sub-left"><div id="p7PM3tb_1" class="pmm3-toolbar closed"><a href="#" title="Hide/Show Menu">&equiv;</a></div><ul><li><a href="https://ibis.geog.ubc.ca/biodiversity/eflora/">Home</a></li><li><a href="https://linnet.geog.ubc.ca/DB_Query/QueryForm.aspx">New Search</a></li><li><a href="https://linnet.geog.ubc.ca/comments/comments.aspx?page=Atlas.aspx&amp;sciname='Toxicoscordion venenosum var. gramineum'">Comment</a></li><li><a href="https://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Toxicoscordion venenosum var. gramineum&noTransfer=1">Mobile Page</a></li><li><a href="https://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Toxicoscordion venenosum var. gramineum&noTransfer=0">Desktop Page</a></li></ul><script type="text/javascript">P7_PM3op('p7PM3_1',1,2,-5,-5,0,1,0,1,0,1,1,1,0,900,1,0)</script></div></span> 
+                </div>
+              </div>
+            </div>
+            <!--End of Title Section-->
+            <table style="width:100%;">
+              <tr>
+                <td><!--Photo Section-->
+                  
+                  <table id="mainContent" style="background-color:#ffffff; width:100%; border:1px double Black; border-color:Black;" class="mainContent">
+                    <colgroup >
+                    <col style="width:50%" />
+                    <col style="width:50%" />
+                    </colgroup>
+                    <tbody>
+                      <tr>
+                        <td style="padding-bottom:10px;padding-top:15px;text-align:center;background-color:#ffffff; border:1px double Black;"><span id="lblPhoto"><a href="../ShowDBImage/gallery.aspx?page=0&specrep=0&latinName=Toxicoscordion venenosum var. gramineum"><img class="image" style="border:1px solid #021a40;" src="../ShowDBImage/ShowImage.aspx?index=29826&size=StandardPhoto" height="320" align="top" /></a><p style='margin-top:0'>&copy; Gillian Danby&nbsp;&nbsp;<a href="https://linnet.geog.ubc.ca/ShowDBImage/PhotoComments.aspx?index=29826&id=732&sciname=Toxicoscordion venenosum var. gramineum&filename=death camas 2.jpg"><img src="images/email_icon.gif" height="16px" width="16px" style="border:0" alt="Email the photographer"/></a>&nbsp;&nbsp; (Photo ID #29826)</p><button TYPE=BUTTON class="photobutton" onClick="window.location='../ShowDBImage/ShowStandard.aspx?index=29826'">Click to enlarge and view the photo details</button><div style="padding-bottom:0.5em;"></div><button name='showall' TYPE=BUTTON class="photobutton" onClick="window.location='../ShowDBImage/gallery.aspx?page=0&specrep=0&latinName=Toxicoscordion venenosum var. gramineum'">View all photos for this taxon</button></span></td>
+                        <!--End of Photo Section--> 
+                        <!--Map Section-->
+                        <td style="padding-bottom:10px;padding-top:15px;text-align:center;background-color:#ffffff;vertical-align:middle; border:1px double Black;">
+                        
+                            
+                      <span id="newmap2" class="mapbox2"><object data="https://linnet.geog.ubc.ca/eflora_SMaps/indexStatic.html?sciname=Toxicoscordion venenosum var. gramineum&synonyms='Zigadenus venenosus'&mapservice=Vascular" type="text/html" width="300px" height="325px" style="width:300px;height:325px;">E-Flora BC Static Map</object></span>
+                        <!--    <IFRAME id="newmap" class="mapbox" height="325px" width="300px" style="z-index:1;" src="https://linnet.geog.ubc.ca/eflora_SMaps/indexStatic.html?sciname=Toxicoscordion venenosum var. gramineum&amp;synonyms=&#39;Zigadenus venenosus&#39;&amp;mapservice=Vascular"></IFRAME>  -->
+                          
+                          
+                          <!--lblMapText = Text under map -->
+                          
+                          <span id="lblMapText"><br />Distribution of Toxicoscordion venenosum var. gramineum<br/></span>
+                          
+                          <!--lblMap = map IMG tag and link to mapping server -->
+                          
+                          <span id="lblMap"><a target='_blank' href="https://linnet.geog.ubc.ca/eflora_NewFullMap/index.html?sciname=Toxicoscordion venenosum var. gramineum&BCStatus=yellow&synonyms='Zigadenus venenosus'&commonname=grass-leaved death-camas&PhotoID=29826&mapservice=Vascular">Click here to view our interactive map and legend</a></span>
+                          
+                          <!--lblMapLegend = Legend for the map 
+											    <span id="lblMapLegend"></span>--> 
+                          <!--	<div id="panInteractiveMaps">
+		 -->
+                          
+                          
+                          
+                          <!-- 	<span id="btnInterractiveMap"></span>--> 
+                          <!--	
+	</div> -->
+                          
+                          <div class="source_text">
+                            <span id="map_source_label">Details about map content are available <a href='https://ibis.geog.ubc.ca/biodiversity/eflora/data.html'>here</a><br><strong>Click on the map dots to view record details.</strong></span>
+                          </div>
+                          <br />
+                          
+                          
+                          
+                          </td>
+                        <!--End of Map Section--> 
+                      </tr>
+                      <!--End of Map Text Section-->
+                    </tbody>
+                  </table>
+                  <div style="text-align:center">
+                    <table id="Table6" style="border:0; border-spacing:1px; width:98%">
+                      <colgroup>
+                      <col style="width:15%" />
+                      <col style="width:15%" />
+                      <col style="width:70%" />
+                      </colgroup>
+                      <tr>
+                        <td style="text-align:left; vertical-align:bottom;padding-top:8px;padding-bottom:8px;"><button style="width:13em; FONT-SIZE: 8pt;font-weight:bold; BACKGROUND-COLOR:#A6C4CC;" onClick="open_all_headers()"
+												type="button">Open All Headings</button></td>
+                        <td style="text-align:right; vertical-align:bottom;padding-top:8px;padding-bottom:8px;"><button style="width:13em; FONT-SIZE: 8pt;font-weight:bold; BACKGROUND-COLOR:#A6C4CC;" onClick="close_all_headers()"
+												type="button">Close All Headings</button></td>
+                        <td style="text-align:center; vertical-align:bottom;"></td>
+                      </tr>
+                    </table>
+                  </div>
+                    
+                  
+                  <!--Beginning of optional Introductory notes section --> 
+                  
+                  <!--End of optional section -->
+                  
+                  
+                  
+                  <!--Species Description Section-->
+                  
+                  <div id="IllandSpecPanel">
+		
+                    <h3 class="collapsible" id="IllustrationHeading"><span></span>Species Information</h3>
+                    <div class="CContainer">
+                      <div class="CContent">
+                        <table id="Table1" style="background-color:#ffffff; width:100%; border:1px double Black; border-color:Black; border-width:1px;" class="mainContent">
+                          <colgroup >
+                          <col style="width:50%" />
+                          <col style="width:50%" />
+                          </colgroup>
+                          <tbody>
+                            <tr style="vertical-align:top;"> 
+                         <!--   <div id="panIllustration">
+			 -->
+                              <td style="padding-bottom:10px; padding-top:10px; text-align:center; width:50%; border:1px double Black;"><!--Illustration(Image) Section style="HEIGHT: 281px"-->
+                                <div style="text-align:center">
+                                 <!-- <div id="illustrationText">
+				 -->
+                                    <p>Click on the image below to view an 
+                                      expanded illustration for this species.</p>
+                                 <!--   
+			</div> -->
+                                    <!--If more than one illustration is 
+                                      available for a species (e.g., separate illustrations were provided for two 
+                                      subspecies) then links to the separate images will be provided below. 
+                                      Note that individual subspecies or varietal illustrations are not always available. -->
+                                  <!-- lblImage = Image and/or link for image(s) if available -->
+                                  <span id="lblImage"><a href="../Images/Drawings/big/PMLIL280D1.jpg"><img  height="500" src="../Images/Drawings/PMLIL280D1.jpg" style="border:0; " /></a></span>
+                                  <br />
+                                  <br />
+                                  <div id="panIllustrationSource">
+				
+                                    <span id="lblSource1"><p class='source_text'>Illustration Source:&nbsp;<a href="https://ibis.geog.ubc.ca/biodiversity/eflora/IllustratedFloraofBritishColumbia.html" target='_blank'>The Illustrated Flora of British Columbia</a></p></span>
+                                   
+			</div>
+                                </div>
+                                
+                                <!--End of Illustration(Image) Section--></td>
+                            <!--  
+		</div> -->
+                              
+                          <!--    -->
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                    
+	</div>
+
+			
+
+                       
+                  <!--End of Identification Keys section --> 
+
+                      <!--Habitat Range Section-->
+                  
+                     <!--Beginning of Optional Notes Section--> 
+                  <!--  -->
+
+                  
+                  
+                  
+
+
+
+
+                  
+                  <!--End of Species Description Section--> 
+                  <!-- end of first panSummaryPage block --> 
+                  <!--Beginning of optional Identification Keys section --> 
+                  <!-- Remove both similar species and the key details, since they contain data related to other species -->
+                  <!-- This and the next panel used to be commented out.  I have removed the comments to see if it fixes the extra spacing in this block -->
+                  
+                  
+                  <!--Ecology Section-->
+                  
+                  
+                  
+                  <!--End of Ecology Section--> 
+                  
+                  <!--Indicator plants Section-->
+                  
+                  
+                  
+                  
+              
+                  
+                  <!--Conservation Information Section-->
+                  <div id="ConservationPanel">
+		
+                  <div class="nocontent">
+                    <h3 class="collapsible" id="ConservationHeading"><span></span>Status Information</h3>
+                    <div class="CContainer">
+                      <div class="CContent">
+                        <table id="ConservationTable" style="background-color:#ffffff;border:1;width:100%" class="mainContent">
+                          <tr>
+                            <td>
+                            <td>
+				                <div id="panStatusInformation">
+			
+				                <span id="MultiTaxaTable"><table id="status" width="95%" ><tr><th width="25%" style="font-color:black; text-align:left;">Scientific Name</th><th width="15%" style="font-color:black;">Origin Status</th><th width="15%" style="font-color:black;">Provincial Status</th><th width="20%" style="font-color:black;">BC List<br />(Red Blue List)</th><th width="25%" style="font-color:black; font-weight:bold;"><a href="http://www.cosewic.gc.ca/eng/sct6/index_e.cfm" target="_blank">COSEWIC</a></th></tr><tr  ><td style="text-align:left;vertical-align:center;">Toxicoscordion venenosum var. gramineum</td><td style="vertical-align:center;" >Native</td><td style="vertical-align:center;" ><a href="http://www.env.gov.bc.ca/atrisk/help/srank.htm" target = "_blank">S5 (2000)</a></td><td style="vertical-align:center;" ><a href="http://www.env.gov.bc.ca/atrisk/help/list.htm" target = "_blank">Yellow</a></td><td style="vertical-align:center;" >Not Listed</td></tr><tr  ><td style="text-align:left;vertical-align:center;">Toxicoscordion venenosum var. venenosum</td><td style="vertical-align:center;" >Native</td><td style="vertical-align:center;" ><a href="http://www.env.gov.bc.ca/atrisk/help/srank.htm" target = "_blank">S5 (2000)</a></td><td style="vertical-align:center;" ><a href="http://www.env.gov.bc.ca/atrisk/help/list.htm" target = "_blank">Yellow</a></td><td style="vertical-align:center;" >Not Listed</td></tr></table><br/><br/></span>
+		</div>
+                                
+                              <br />
+                              <br />
+                              <b>BC Ministry of Environment:</b>
+                              <a id="lnkBccdc" href="https://a100.gov.bc.ca/pub/eswp/search_process.do?searchType=PLANT&amp;nameSpec=Toxicoscordion+venenosum+var.+gramineum" target="_blank">BC Species and Ecosystems Explorer</a>, 
+                              the authoritative source for conservation information in British Columbia. <br /></td>
+                          </tr>
+                        </table>
+                      </div>
+                    </div>
+                    </div>
+                    
+	</div>
+                  <!--End of Conservation Information Section--> 
+                  
+                 
+                  
+                  <div id="panSynonymy">
+		
+                    <h3 class="collapsible" id="SynonymyHeading"><span></span>Synonyms and Alternate Names</h3>
+                    <div class="CContainer">
+                      <div class="CContent">
+                        <table id="SynonymyTable" style="background-color:#ffffff;border:1;width:100%" class="mainContent">
+                          <tr style="vertical-align:top">
+                            <td style="text-align:left;"><!--lblSynonymy = label containing synonymy information-->
+                              
+                              <span id="lblSynonymy"><cite>Zigadenus venenosus</cite> S. Watson<br /></span></td>
+                          </tr>
+                        </table>
+                      </div>
+                    </div>
+                    
+	</div>
+                  
+                  <!--Taxonomic and Nomenclatural Information Section-->
+                  
+                  <h3 class="collapsible" id="NomenclaturalHeading"><span></span>Taxonomic and Nomenclatural Links</h3>
+                  <div class="CContainer">
+                    <div class="CContent">
+                      <table id="NomeclaturalTable" style="background-color:#ffffff;border:1;width:100%" class="mainContent">
+                        <tr style="vertical-align:top">
+                          <td style="text-align:left;"><!--lblHarvard = a link to the Harvard Herbarium database if available-->
+                            
+                            <span id="lblHarvard">Flora North America treatment for <a href="http://beta.floranorthamerica.org/Liliaceae" target=_blank>Liliaceae</a></span>
+                            
+                            <a id="lnkncbi" href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?name=Toxicoscordion venenosum" target="_blank"><br />Genetic information (NCBI Taxonomy Database)<br />
+                            </a>
+                            <a id="lnkIpni" href="https://www.ipni.org/?q=Toxicoscordion venenosum" target="_blank">International Plant Names Index<br />
+                            </a>
+                            <a id="lnkmbg" href="https://www.worldfloraonline.org/search?query=Toxicoscordion venenosum" target="_blank">Taxonomic Information from the World Flora Online<br />
+                            </a>
+                            <a id="lnkITIS" href="https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&amp;search_value=810372" target="_blank">Integrated Taxonomic Information System<br />
+                            </a>
+                            
+                            </td>
+                        </tr>
+                      </table>
+                    </div>
+                  </div>
+                  <div id="additional_range_panel">
+		
+                  <h3 class="collapsible" id="H1"><span></span>Additional Range and Status Information Links</h3>
+                  <div class="CContainer">
+                    <div class="CContent">
+                      <table id="AdditionalRangeTable" style="background-color:#ffffff;border:1;width:100%" class="mainContent">
+                        <tr style="vertical-align:top"> 
+                          <!--End of Taxonomic and Nomenclatural Information Section--> 
+                          <!--Additional Range and Status Information Section-->
+                          <td><div style="text-align:left">
+                              <a id="lnkBurke" href="https://biology.burke.washington.edu/herbarium/collections/results.php?SourcePage=search.php&amp;submit=+Search+&amp;TaxonomicGroup=&amp;Family=&amp;Genus=Toxicoscordion&amp;Species=venenosum" target="_blank">Burke Museum of Natural History (Washington State records)<br />
+                              </a>
+                             <!-- <a id="lnkBurkeimage" target="_blank">Burke Museum of Natural History: Range and Status<br />
+                              </a> -->
+                              <a id="lnkCalflora" href="https://www.calflora.org/cgi-bin/specieslist.cgi?namesoup=Toxicoscordion venenosum&amp;countylist=any&amp;plantcomm=any&amp;format=photos&amp;orderby=taxon&amp;below_elev=&amp;above_elv=&amp;bloom=0" target="_blank">CalFlora<br />
+                              </a>
+                              <a id="lnkPNWC" href="https://www.pnwherbaria.org/data/results.php?DisplayAs=WebPage&amp;ExcludeCultivated=Y&amp;GroupBy=ungrouped&amp;SortBy=ScientificName&amp;SearchAllHerbaria=Y&amp;QueryCount=1&amp;Genus1=Toxicoscordion&amp;Species1=venenosum&amp;Zoom=4&amp;Lat=55&amp;Lng=-135&amp;PolygonCount=0" target="_blank">Consortium of Pacific Northwest Herbaria records<br />
+                              </a>
+                              <a id="lnkJepson" href="https:////ucjeps.berkeley.edu/cgi-bin/get_cpn.pl?Toxicoscordion venenosum" target="_blank">Jepson Interchange<br />
+                              </a>
+                              <a id="lnkNatServ" href="https://www.natureserve.org/explorer/servlet/NatureServe?searchName=Toxicoscordion+venenosum+var.+gramineum" target="_blank">NatureServe Explorer<br />
+                              </a>
+                              
+                              
+                            </div></td>
+                        </tr>
+                      </table>
+                    </div>
+                  </div>
+                    
+	</div>
+                  
+                  <!--End of Additional Range and Status Information Section-->
+                  
+                  
+                  <h3 class="collapsible" id="ImageLinksHeading"><span></span>Additional Photo Sources</h3>
+                  <div class="CContainer">
+                    <div class="CContent">
+                      <table id="ImageLinksTable" style="background-color:#ffffff;border:1;width:100%" class="mainContent">
+                        <tr style="vertical-align:top">
+                          <td style="background-color:#ffffff; text-align:left;">
+                            <!--  <a id="lnkBurkeimage2" target="_blank">Burke Museum of Natural History's Image Collection<br />
+                              </a> -->
+                              
+                              <a id="lnkCalPhoto" href="calphotos.berkeley.edu/cgi/img_query?query_src=photos_index&amp;rel-taxon=contains&amp;where-taxon=Toxicoscordion+venenosum" target="_blank"> Images From CalPhoto</a>
+                              <br />
+                              <!--	<a id="lnkWashington" target="_blank">Plants of Western Washington Collection<br /></a> -->
+                              <a id="lnkTvpil" href="https://www.wildflower.org/plants/" target="_blank"> UT Austin's Native Plant Database<br />
+                              </a>
+                              <a id="lnkGoogle" href="https://images.google.com/images?as_q=Toxicoscordion+venenosum+var.+gramineum&amp;num=20&amp;btnG=Google+Search&amp;as_epq=&amp;hl=&amp;as_oq=&amp;as_eq=&amp;imgsz=&amp;as_filetype=&amp;imgc=&amp;as_sitesearch=&amp;imgsafe=active" target="_blank">Google Image Search<br />
+                              </a>
+                              <a id="lnkFlickr" href="https://www.flickr.com/search/?q=Toxicoscordion+venenosum&amp;m=text" target="_blank">Flickr Image Search<br />
+                              </a>
+                              
+                              
+                            </td>
+                        </tr>
+                      </table>
+                    </div>
+                  </div>
+                  
+                  
+                  <!--Propagation/Restoration Information Section--> 
+                  <!--	 --> 
+                  
+                  <!--  <div id="pan_key">
+		 --> 
+                  <!--End of Related Database Section -->
+                  
+                  
+                  <h3 class="collapsible" id="H2"><span></span>General References</h3>
+                  <div class="CContainer">
+                    <div class="CContent">
+                      <table id="KeyTable" style="background-color:#ffffff;border:1;width:100%" class="mainContent">
+                        <tr style="vertical-align:top"> 
+                          <!--Key References Section-->
+                          <td style="background-color:#ffffff; text-align:left;">
+                              <a id="lnkGSS" href="https://scholar.google.com/scholar?q=Toxicoscordion venenosum var. gramineum" target="_blank">Google Scholar Search</a>
+                              
+                              
+                              
+                              <a id="lnkFamRef" href="./References.aspx?family=Liliaceae&amp;sciname=Toxicoscordion venenosum var. gramineum" target="_blank"><br />Family References<br />
+                              </a>
+                              <a id="lnkRef" href="./References.aspx?family=General&amp;sciname=Toxicoscordion venenosum var. gramineum" target="_blank">General Botanical References for BC
+                              </a>
+                           </td>
+                        </tr>
+                      </table>
+                    </div>
+                  </div>
+                  
+                  <!--	
+	</div> --> 
+                  
+                  <!--End of Key References Section--> 
+                  <!--Eflora Info Section--> 
+                  <!--End of Eflora Info Section--></td>
+              </tr>
+            </table>
+            <hr style="width:97%; color:#000;">
+            <div class="atlas_footer">
+		<!--	<table style="width:100%; border:0px; padding:1px; text-align:center;">
+			<tr style="height:50px; vertical-align:middle;" >
+				<td style="text-align:left;width:25%"><button style="BACKGROUND-COLOR: #A6C4CC; font-size:8pt;" onClick="window.location='https://ibis.geog.ubc.ca/biodiversity/eflora/'"
+											type="button">E-Flora Home Page</button></td>
+				<td style="text-align:center;width:50%"><button id="btnComment" style="BACKGROUND-COLOR: #A6C4CC; font-size:8pt;" onClick="window.location=&#39;../comments/comments.aspx?page=Atlas.aspx&amp;sciname=&#39;+gup(&#39;sciname&#39;)" type="button">Send a Comment</button></td>
+				<td style="text-align:right;width:25%"><button style="BACKGROUND-COLOR: #A6C4CC; font-size:8pt;" onClick="window.location='https://linnet.geog.ubc.ca/DB_Query/QueryForm.aspx'"
+											type="button">New Search</button></td>
+			</tr>
+			</table>
+            -->
+            <table style="border:1px;width:100%; border-spacing:1px; padding-left:10px; padding-right:10px; background-color:#A6C4CC;" id="TableCitation" >
+              <tbody>
+                <tr>
+                  <td style="padding-bottom:5px;padding-top:5px;text-align:left;background-color:#A6C4CC;vertical-align:middle;">Recommended citation: Author, Date. Page title.  In Klinkenberg, Brian. (Editor) 2020. <em>E-Flora BC: 
+                    Electronic Atlas of the Plants of British Columbia</em> [eflora.bc.ca]. Lab for 
+                    Advanced Spatial Analysis, Department of Geography, University of British 
+                    Columbia, Vancouver. [Accessed:
+                    <span id="lblServerTime">2026-11-28 10:30:39 PM</span>
+                    ] </td>
+                </tr>
+                <tr>
+                  <td style="padding-bottom:5px;padding-top:5px;text-align:left;background-color:#A6C4CC;vertical-align:middle; font-style:italic"> Disclaimer:
+                    The information contained in the E-Flora atlas pages is derived from expert 
+                    sources as cited in each section. This information is scientifically based. 
+                    E-Flora also acts as a portal to other sites via deep links. As 
+                    always, users should refer to the original sources for complete information. 
+                    E-Flora BC is not responsible for the accuracy or completeness of the 
+                    original information.<br />
+                    <br />
+                    <hr style="width:100%; color:White;"></td>
+                </tr>
+                <tr>
+                  <td style="padding-bottom:10px;padding-top:0px;text-align:center;background-color:#A6C4CC;vertical-align:middle"><cite>&copy E-Flora BC: An initiative of the <a href="https://ibis.geog.ubc.ca/~brian/lasa.html">Spatial 
+                    Data Lab</a>, Department of Geography UBC,
+                    and the <a href="https://www.botany.ubc.ca/herbarium/" target="_blank">UBC Herbarium</a>.</cite></td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+            
+</div></td>
+      </tr>
+    </table>
+  </div>
+</div>
+</div>
+</div>
+<!-- </div> -->
+</body>
+</html>

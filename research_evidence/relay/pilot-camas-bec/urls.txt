@@ -1,0 +1,8 @@
+https://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Toxicoscordion%20venenosum
+https://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Zigadenus%20venenosus
+https://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Camassia%20leichtlinii
+https://api.gbif.org/v1/species/match?name=Toxicoscordion%20venenosum&verbose=true
+https://catalogue.data.gov.bc.ca/api/3/action/package_show?id=bec-map
+https://catalogue.data.gov.bc.ca/api/3/action/package_search?q=biogeoclimatic+ecosystem+classification+version&rows=10
+https://www.for.gov.bc.ca/hre/becweb/resources/maps/MapDownloads.html
+https://bcinvasives.ca/invasives/
