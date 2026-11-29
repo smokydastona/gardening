@@ -16,8 +16,13 @@ Bounding-box queries were unusable (they return envelope-matched multipolygons).
 
 * BEC Web: "Current version is Version 13, published May 2026". The catalogue record was modified 2026-07-09.
 * The version history says v13 remapped the whole Coast Area, so older printed units may differ.
-* **"Version 13.1 (July 2026)" is not verified.** The queried layer has no version attribute, so the result is
-  "current as served on 2026-11-29".
+* **Version 13.1 is now confirmed by the BC Data Catalogue.** Relay `pilot-camas-bec` item 005
+  (`package_show?id=bec-map`, sha256 prefix 44a02345545f, retrieved 2026-11-29) lists "Version 13.1 (released 2026/07/08)" in
+  its lineage statement and describes the map as "version 13.1, July 8 2026. Use this version when performing GIS analysis".
+  The BEC Web page still says Version 13 (May 2026); the catalogue is the newer source.
+* The queried WFS layer has no version attribute, so the point result (`bec-point-queries`, feature
+  `BEC_BIOGEOCLIMATIC_POLY.5179290`, `MAP_LABEL` CDFmm) is "as served on 2026-11-29"; it is presumed, not proven, to be 13.1.
+* The BEC Web MapDownloads URL returned 404.
 
 ## Interpretation and limits
 

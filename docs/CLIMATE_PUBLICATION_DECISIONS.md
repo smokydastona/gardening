@@ -28,8 +28,8 @@ not mark any plant claim, calendar entry or illustration as verified or approved
 
 ## 3. Biogeoclimatic (BEC) terminology
 
-- "13.1" is the **provincial BEC map edition** (as stated by the owner: approved version 13.1, dated 2026-07-08, not
-  independently re-checked here; the project previously confirmed only version 13), not an ecological classification code.
+- "13.1" is the **provincial BEC map edition** (owner-stated and now corroborated by the BC Data Catalogue lineage: "Version 13.1 (released 2026/07/08)"; see
+  `reports/BEC_CLASSIFICATION_REVIEW.md`), not an ecological classification code.
 - A classification is a unit code such as `CDFmm` or `CWHdm1`. Under BEC 13 some older names changed (for example `CWHxm1` is now `CWHdm1`).
 - Assign a unit to a specific garden only by intersecting its location with the current provincial polygon layer. Do not
   assign a unit to a community by name. The earlier point query (`CDFmm` at the Errington gazetteer point) applies only to
@@ -43,10 +43,10 @@ not mark any plant claim, calendar entry or illustration as verified or approved
 | Warmer or colder microclimates | Mention; never generalize |
 | Climate figures | Named station observations, separate from ECCC normals |
 | Frost dates | Planning estimates only |
-| BEC map edition | 13.1 (owner-stated) |
+| BEC map edition | 13.1 (catalogue-corroborated) |
 | Errington BEC unit | By polygon intersection at a stated location, never assumed |
 
 ## Still open
 
-Garden elevation and exact location, ECCC 1991–2020 normals, independent confirmation of the BEC edition date, and
+Garden elevation and exact location, ECCC 1991–2020 normals, and
 site-specific frost exposure.
