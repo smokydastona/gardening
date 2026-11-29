@@ -19,3 +19,10 @@ The human reviewer must compare the exact image bytes against the recorded evide
 confirm identity, visible structures, reference fidelity, style, rights and annotations.
 Approval remains hash-bound and separate from generation, annotation, refinement or
 workflow execution.
+
+## Review checklist (v2)
+
+Approval requires `identity`, `style` and `overall_suitability` = pass, `growth_habit` and `leaves`
+= pass, and every other organ pass or not-depicted. Any critical error rejects regardless of score.
+Approval is bound to image SHA-256 and evidence snapshot; changing either invalidates it.
+Reference photographs acquired by tooling are unverified until a human confirms identity and rights.

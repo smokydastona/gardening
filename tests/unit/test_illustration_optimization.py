@@ -1,0 +1,610 @@
+from __future__ import annotations
+
+import csv
+import hashlib
+import io
+import json
+import re
+import urllib.error
+from pathlib import Path
+
+import pytest
+import yaml
+from PIL import Image, ImageDraw
+
+from gardening.illustrations import (
+    acquisition,
+    artifact_guard,
+    audit,
+    benchmark,
+    manager,
+    model_manifest,
+    providers,
+    quality,
+    reference_library,
+)
+from gardening.illustrations.evidence import template_for
+from gardening.illustrations.prompts import build_prompt
+from gardening.illustrations.publication_gate import publication_problem, sha256_file
+
+ROOT = Path(__file__).resolve().parents[2]
+WORKFLOWS = ROOT / ".github" / "workflows"
+
+
+def sha(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def png_bytes(size=(64, 96), color=(200, 180, 150), **save) -> bytes:
+    buffer = io.BytesIO()
+    Image.new("RGB", size, color).save(buffer, "PNG", **save)
+    return buffer.getvalue()
+
+
+# ---------------------------------------------------------------- quality
+
+
+def test_inspection_flags_alpha_missing_dpi_and_reads_text(tmp_path):
+    image = Image.new("RGBA", (400, 600), (240, 230, 210, 255))
+    path = tmp_path / "a.png"
+    image.save(path)
+    checks = quality.inspect_image(path)["checks"]
+    assert checks["no_alpha_channel"] is False
+    assert checks["dpi_300"] is False
+    assert "no_text_detected" not in checks  # OCR not requested: reported as not assessed
+    assert "unwanted lettering (OCR not run)" in quality.inspect_image(path)["not_assessed"]
+    assert {"no_alpha_channel", "dpi_300"} <= set(quality.mechanical_failures(quality.inspect_image(path)))
+
+
+def test_ocr_detects_accidental_lettering_and_watermark_terms(tmp_path):
+    image = Image.new("RGB", (900, 1350), (240, 230, 210))
+    draw = ImageDraw.Draw(image)
+    try:
+        from PIL import ImageFont
+
+        font = ImageFont.load_default(size=90)
+    except TypeError:  # very old Pillow
+        font = None
+    draw.text((40, 500), "SHUTTERSTOCK", fill=(20, 20, 20), font=font)
+    path = tmp_path / "text.png"
+    image.save(path, dpi=(300, 300))
+    scan = quality.detect_text(path)
+    if not scan["ran"]:
+        pytest.skip("OCR engine unavailable")
+    assert scan["hits"], "large black lettering must be found"
+    assert "shutterstock" in scan["watermark_hits"]
+    report = quality.inspect_image(path, ocr=True)
+    assert report["checks"]["no_text_detected"] is False
+    assert report["checks"]["no_watermark_terms"] is False
+
+
+def test_jpeg_origin_blockiness_is_detected(tmp_path):
+    source = Image.effect_noise((512, 512), 60).convert("RGB")
+    buffer = io.BytesIO()
+    source.save(buffer, "JPEG", quality=5)
+    buffer.seek(0)
+    jpeg = Image.open(buffer).convert("L")
+    assert quality.blockiness(jpeg) > quality.blockiness(Image.effect_noise((512, 512), 60).convert("L"))
+
+
+def test_normalise_master_sets_300_dpi_without_changing_pixels(tmp_path):
+    path = tmp_path / "m.png"
+    Image.effect_noise((128, 192), 40).convert("RGB").save(path)
+    before = Image.open(path).convert("RGB").tobytes()
+    manager.normalise_master(path)
+    with Image.open(path) as image:
+        assert round(image.info["dpi"][0]) == 300
+        assert image.convert("RGB").tobytes() == before
+
+
+# ------------------------------------------------------ reproducibility
+
+
+def test_seed_is_deterministic_and_changes_with_inputs():
+    a = manager.derive_seed("IRIS", "abc", 1)
+    assert a == manager.derive_seed("IRIS", "abc", 1)
+    assert a != manager.derive_seed("IRIS", "abd", 1)
+    assert a != manager.derive_seed("IRIS", "abc", 2)
+    assert 0 <= a < 2**31
+
+
+def test_candidate_name_distinguishes_workflow_and_input_fingerprint(tmp_path):
+    one, two = tmp_path / "one.json", tmp_path / "two.json"
+    one.write_text('{"a": 1}')
+    two.write_text('{"a": 2}')
+    names = {
+        manager.candidate_name(providers.ComfyUIAdapter(w), "4.0", 1, "1536x2304", "high", "s", fp)
+        for w in (one, two)
+        for fp in ("aaaaaaaa", "bbbbbbbb")
+    }
+    assert len(names) == 4
+
+
+# --------------------------------------------------------------- prompts
+
+EVIDENCE = {
+    "display_name": "Test Plant",
+    "accepted_name": "Testus plantus",
+    "taxonomic_authority": "L.",
+    "cultivar_or_group": "",
+    "diagnostic_traits": {
+        "growth_habit": "small tree",
+        "leaf_arrangement": "alternate",
+        "leaf_morphology": "lobed",
+        "diagnostic_features": "fixture",
+        "known_variation_or_uncertainty": "flower colour varies white to pink",
+    },
+    "reference_images": [{"view": "whole plant"}, {"view": "leaf close-up"}],
+}
+
+
+@pytest.mark.parametrize("style", ["edwardian-watercolour", "victorian-engraving", "edwardian-field-journal"])
+def test_prompt_states_priority_uncertainty_and_reference_use_for_every_style(style):
+    prompt = build_prompt(EVIDENCE, "shrub-tree", "", style_id=style)
+    text = prompt["prompt"]
+    assert "BOTANICAL EVIDENCE > SPECIES IDENTITY > MORPHOLOGY > COMPOSITION > HISTORICAL STYLE > DECORATIVE TREATMENT" in text
+    assert "flower colour varies white to pink" in text
+    assert "leaf close-up, whole plant" in text
+    assert prompt["art_direction"]["style_id"] == style
+    assert prompt == build_prompt(EVIDENCE, "shrub-tree", "", style_id=style)
+
+
+def test_templates_are_category_specific_and_use_only_verified_evidence():
+    assert template_for("shrub-tree", "", EVIDENCE) == "tree"
+    shrub = {**EVIDENCE, "diagnostic_traits": {**EVIDENCE["diagnostic_traits"], "growth_habit": "deciduous shrub"}}
+    assert template_for("shrub-tree", "", shrub) == "shrub"
+    assert template_for("ornamental", "", {"display_name": "Ferns", "accepted_name": "", "diagnostic_traits": {}}) == "fern"
+    assert template_for("ornamental", "", {"display_name": "Ornamental Grasses", "diagnostic_traits": {}}) == "grass"
+    fern = build_prompt({**EVIDENCE, "display_name": "Ferns"}, "ornamental", "")
+    assert "draw none" in fern["sections"]["C_composition"]
+    assert template_for("vegetable", "") == "vegetable"
+
+
+# ---------------------------------------------------------- model manifest
+
+
+def good_manifest(workflow_path: Path, workflow: dict) -> dict:
+    return {
+        "schema_version": 1,
+        "allowed_node_classes": ["CheckpointLoaderSimple", "KSampler"],
+        "workflows": {workflow_path.name: {"version": "1", "sha256": sha(workflow_path.read_bytes())}},
+        "models": {
+            "m.safetensors": {
+                "kind": "checkpoint", "version": "1", "sha256": "a" * 64, "weights_licence": "OpenRAIL++-M",
+                "weights_licence_url": "https://example.org/l", "source_url": "https://example.org/m",
+                "weights_licence_verified": True, "ai_illustration_use_permitted": True,
+            }
+        },
+    }
+
+
+def test_model_manifest_accepts_verified_and_rejects_everything_else(tmp_path):
+    workflow = {"1": {"class_type": "CheckpointLoaderSimple", "inputs": {"ckpt_name": "m.safetensors"}}}
+    path = tmp_path / "w.json"
+    path.write_text(json.dumps(workflow))
+    manifest = good_manifest(path, workflow)
+    assert model_manifest.check_workflow(workflow, path, manifest) == []
+    assert model_manifest.provenance(workflow, path, manifest)["models"]["m.safetensors"]["sha256"] == "a" * 64
+
+    manifest["models"]["m.safetensors"]["weights_licence_verified"] = False
+    assert any("licence not verified" in p for p in model_manifest.check_workflow(workflow, path, manifest))
+    manifest = good_manifest(path, workflow)
+    manifest["models"]["m.safetensors"]["sha256"] = "UNRECORDED"
+    assert any("sha256" in p for p in model_manifest.check_workflow(workflow, path, manifest))
+    manifest = good_manifest(path, workflow)
+    workflow["2"] = {"class_type": "SomeCustomNode", "inputs": {}}
+    assert any("allowlist" in p for p in model_manifest.check_workflow(workflow, path, manifest))
+    del workflow["2"]
+    path.write_text(json.dumps({**workflow, "x": {"class_type": "KSampler", "inputs": {}}}))
+    assert any("checksum differs" in p for p in model_manifest.check_workflow(workflow, path, manifest))
+    manifest["models"].clear()
+    assert any("not in the manifest" in p for p in model_manifest.check_workflow(workflow, path, manifest))
+
+
+def test_model_files_are_hashed_against_the_manifest(tmp_path):
+    workflow = {"1": {"class_type": "CheckpointLoaderSimple", "inputs": {"ckpt_name": "m.safetensors"}}}
+    (tmp_path / "checkpoints").mkdir()
+    weights = tmp_path / "checkpoints" / "m.safetensors"
+    weights.write_bytes(b"weights")
+    manifest = {"models": {"m.safetensors": {"sha256": sha(b"weights")}}}
+    assert model_manifest.verify_model_files(workflow, manifest, tmp_path) == []
+    weights.write_bytes(b"tampered")
+    assert "checksum differs" in model_manifest.verify_model_files(workflow, manifest, tmp_path)[0]
+    weights.unlink()
+    assert "not found" in model_manifest.verify_model_files(workflow, manifest, tmp_path)[0]
+
+
+def test_shipped_manifest_is_consistent_but_deliberately_not_runnable():
+    manifest = model_manifest.load_manifest(ROOT / "comfyui" / "model_manifest.json")
+    workflow_path = ROOT / "comfyui" / "workflows" / "botanical_sdxl_img2img_2ref_v1.json"
+    problems = model_manifest.check_workflow(json.loads(workflow_path.read_text()), workflow_path, manifest)
+    assert problems and all(p.startswith("model ") for p in problems), problems  # only the unverified checkpoint blocks it
+    assert manifest["workflows"][workflow_path.name]["sha256"] == sha(workflow_path.read_bytes())
+
+
+def test_comfyui_adapter_refuses_unverified_manifest_before_any_network_call(tmp_path):
+    workflow = {
+        "1": {"class_type": "CheckpointLoaderSimple", "inputs": {"ckpt_name": "m.safetensors"}},
+        "2": {"class_type": "KSampler", "inputs": {"seed": "__SEED__", "w": "__WIDTH__", "h": "__HEIGHT__", "t": "__PROMPT__"}},
+    }
+    path = tmp_path / "w.json"
+    path.write_text(json.dumps(workflow))
+    manifest = good_manifest(path, workflow)
+    manifest["models"]["m.safetensors"]["weights_licence_verified"] = False
+    manifest_path = tmp_path / "manifest.json"
+    manifest_path.write_text(json.dumps(manifest))
+    adapter = providers.ComfyUIAdapter(path, manifest=manifest_path)
+    calls = []
+    adapter._request = lambda *a, **k: calls.append(a) or b"{}"  # type: ignore[method-assign]
+    with pytest.raises(providers.ProviderError, match="model manifest check failed"):
+        adapter.generate(providers.GenerationRequest("p"))
+    assert calls == []
+
+
+def test_comfyui_is_a_known_default_model():
+    assert providers.recommended("comfyui") == "workflow"
+
+
+# -------------------------------------------------------------- acquisition
+
+
+def commons_payload(license_name="CC0", artist="<a href='x'>Jane Doe</a>"):
+    return {
+        "query": {
+            "pages": {
+                "1": {
+                    "title": "File:Iris.jpg",
+                    "imageinfo": [
+                        {
+                            "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Iris.png",
+                            "descriptionurl": "https://commons.wikimedia.org/wiki/File:Iris.png",
+                            "width": 64, "height": 96, "sha1": "x",
+                            "extmetadata": {"LicenseShortName": {"value": license_name}, "Artist": {"value": artist}},
+                        }
+                    ],
+                }
+            }
+        }
+    }
+
+
+@pytest.mark.parametrize(
+    ("licence", "ai_input"),
+    [("CC0", "permitted"), ("Public domain", "permitted"), ("PD-old-100", "permitted"), ("CC BY 4.0", "unverified"),
+     ("CC BY-SA 3.0", "unverified"), ("CC BY-NC 4.0", "not-permitted"), ("CC BY-ND 2.0", "not-permitted"), ("", "unverified")],
+)
+def test_licence_classification_never_grants_ai_permission_to_cc_by(licence, ai_input):
+    assert acquisition.classify_licence(licence)["ai_input"] == ai_input
+
+
+def test_acquire_stores_original_bytes_queues_for_review_and_never_verifies(tmp_path):
+    record = acquisition.parse_imageinfo(commons_payload())[0]
+    assert record["creator"] == "Jane Doe"
+    data = png_bytes()
+    fetches = []
+    fetch = lambda url: fetches.append(url) or data  # noqa: E731
+    first = acquisition.acquire(tmp_path, "Iris", record, fetch, view="whole plant")
+    assert first["status"] == "queued" and first["verified_reference"] is False
+    assert first["review_status"].startswith("needs-")
+    assert (tmp_path / first["path"]).read_bytes() == data
+    assert first["sha256"] == sha(data)
+    assert acquisition.acquire(tmp_path, "Iris", record, fetch)["status"] == "already-queued"
+    other = {**record, "download_url": "https://upload.wikimedia.org/other.png"}
+    assert acquisition.acquire(tmp_path, "Rose", other, fetch)["status"] == "duplicate-bytes"
+    assert len(acquisition.load_queue(tmp_path)) == 1
+
+
+def test_acquire_records_cc_by_as_unverified_for_ai_input(tmp_path):
+    record = acquisition.parse_imageinfo(commons_payload("CC BY 4.0"))[0]
+    entry = acquisition.acquire(tmp_path, "Iris", record, lambda url: png_bytes())
+    assert entry["ai_input_permitted"] is False
+
+
+def test_fetching_refuses_other_hosts_retries_with_backoff_and_caches(tmp_path, monkeypatch):
+    with pytest.raises(ValueError, match="only https Wikimedia"):
+        acquisition.http_fetch("http://evil.example.org/x.png")
+    with pytest.raises(ValueError):
+        acquisition.http_fetch("https://commons.wikimedia.org.evil.example/x")
+    attempts, naps = [], []
+
+    class Response:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def read(self, n):
+            return b"ok"
+
+    def flaky(request, timeout):
+        attempts.append(1)
+        if len(attempts) < 3:
+            raise urllib.error.HTTPError(request.full_url, 429, "slow", {"Retry-After": "7"}, None)
+        return Response()
+
+    monkeypatch.setattr(acquisition.urllib.request, "urlopen", flaky)
+    assert acquisition.http_fetch("https://commons.wikimedia.org/x", sleep=naps.append) == b"ok"
+    assert naps == [7.0, 7.0]
+    calls = []
+    cached = acquisition.cached_fetch(tmp_path, lambda url: calls.append(url) or b"data")
+    assert cached("https://commons.wikimedia.org/y") == cached("https://commons.wikimedia.org/y") == b"data"
+    assert len(calls) == 1
+
+
+# ---------------------------------------------------------- reference library
+
+
+def library(tmp_path, **overrides):
+    folder = tmp_path / reference_library.DIRECTORY
+    folder.mkdir(parents=True)
+    data = png_bytes()
+    (folder / "plate.png").write_bytes(data)
+    record = {
+        "id": "h1", "file": "plate.png", "purpose": "historical-style", "source_url": "https://example.org/p",
+        "creator": "A. Artist", "publication": "Botanical Magazine", "approximate_date": "1905",
+        "copyright_status": "public domain", "licence": "Public domain", "ai_input_permitted": True,
+        "downloaded_at": "2026-01-02", "sha256": sha(data), "intended_purpose": "palette study",
+        "rights_verified_by": "Reviewer",
+    }
+    record.update(overrides)
+    manifest = tmp_path / reference_library.MANIFEST
+    manifest.parent.mkdir(parents=True, exist_ok=True)
+    manifest.write_text(json.dumps({"schema_version": 1, "records": [record]}))
+    return record
+
+
+def test_reference_library_accepts_complete_rights_record(tmp_path):
+    library(tmp_path)
+    assert reference_library.validate_library(tmp_path) == []
+
+
+@pytest.mark.parametrize(
+    ("override", "expected"),
+    [
+        ({"purpose": "botanical-anatomy"}, "never anatomy evidence"),
+        ({"ai_input_permitted": False}, "AI-input permission"),
+        ({"sha256": "0" * 64}, "sha256 differs"),
+        ({"licence": "CC BY 4.0"}, "permission_basis"),
+        ({"creator": ""}, "creator missing"),
+        ({"file": "../escape.png"}, "not found"),
+    ],
+)
+def test_reference_library_rejects_incomplete_or_misused_records(tmp_path, override, expected):
+    library(tmp_path, **override)
+    assert any(expected in p for p in reference_library.validate_library(tmp_path))
+
+
+def test_shipped_reference_library_is_valid_and_honestly_empty():
+    assert reference_library.validate_library(ROOT) == []
+    assert json.loads((ROOT / reference_library.MANIFEST).read_text())["records"] == []
+
+
+# ------------------------------------------------------------ artifact guard
+
+
+def candidate_artifact(root: Path, status="pending-human-review"):
+    folder = root / "pending_review" / "IRIS"
+    folder.mkdir(parents=True)
+    image = folder / "c.png"
+    image.write_bytes(png_bytes())
+    folder.joinpath("c.json").write_text(json.dumps({"status": status, "image_sha256": sha256_file(image)}))
+    return image
+
+
+def test_artifact_guard_accepts_pending_candidates(tmp_path):
+    candidate_artifact(tmp_path)
+    (tmp_path / "reports").mkdir()
+    (tmp_path / "reports" / "journal.jsonl").write_text("{}\n")
+    assert artifact_guard.verify_artifact(tmp_path) == []
+
+
+@pytest.mark.parametrize("attack", ["approved_status", "tampered", "foreign_dir", "script", "symlink", "review_block"])
+def test_artifact_guard_rejects_substitution_and_escape_attempts(tmp_path, attack):
+    image = candidate_artifact(tmp_path)
+    sidecar = image.with_suffix(".json")
+    if attack == "approved_status":
+        sidecar.write_text(json.dumps({"status": "human-reviewed-approved", "image_sha256": sha256_file(image)}))
+    elif attack == "tampered":
+        image.write_bytes(png_bytes(color=(1, 2, 3)))
+    elif attack == "foreign_dir":
+        (tmp_path / "approved").mkdir()
+        (tmp_path / "approved" / "IRIS.png").write_bytes(b"x")
+    elif attack == "script":
+        (tmp_path / "reports").mkdir()
+        (tmp_path / "reports" / "run.sh").write_text("curl evil")
+    elif attack == "symlink":
+        (tmp_path / "reports").mkdir()
+        (tmp_path / "reports" / "link.md").symlink_to("/etc/passwd")
+    elif attack == "review_block":
+        sidecar.write_text(json.dumps({"status": "pending-human-review", "image_sha256": sha256_file(image), "review": {}}))
+    assert artifact_guard.verify_artifact(tmp_path)
+
+
+# ------------------------------------------------------------ publication
+
+
+def approved_sidecar(tmp_path, **checklist_changes):
+    image = tmp_path / "IRIS.png"
+    image.write_bytes(png_bytes())
+    evidence = {"plant_key": "IRIS", "taxon_verified": True}
+    checklist = {k: "pass" for k in ("growth_habit", "leaves", "stems", "flowers", "fruit_and_seed", "roots", "style", "identity", "overall_suitability")}
+    checklist.update(checklist_changes)
+    from gardening.illustrations.publication_gate import sha256_json
+
+    image.with_suffix(".json").write_text(
+        json.dumps(
+            {
+                "schema_version": 1, "asset_id": "IRIS", "file": "IRIS.png", "status": "human-reviewed-approved",
+                "image_sha256": sha256_file(image), "evidence": evidence, "evidence_sha256": sha256_json(evidence),
+                "review": {"reviewer": "R", "reviewed_at_utc": "2026-01-01", "notes": "n", "checklist": checklist},
+            }
+        )
+    )
+    return image
+
+
+def test_publication_requires_identity_and_overall_suitability(tmp_path):
+    assert publication_problem(approved_sidecar(tmp_path)) is None
+    assert publication_problem(approved_sidecar(tmp_path, roots="not-depicted")) is None
+    for field in ("identity", "overall_suitability", "style"):
+        assert publication_problem(approved_sidecar(tmp_path, **{field: "fail"}))
+        assert publication_problem(approved_sidecar(tmp_path, **{field: "not-depicted"}))
+    assert publication_problem(approved_sidecar(tmp_path, flowers="fail"))  # one critical error rejects
+
+
+def test_changed_image_invalidates_approval(tmp_path):
+    image = approved_sidecar(tmp_path)
+    image.write_bytes(png_bytes(color=(9, 9, 9)))
+    assert "changed after review" in publication_problem(image)
+
+
+# ------------------------------------------------------------------ audits
+
+
+def test_evidence_report_covers_all_137_plants_and_authorises_none_without_evidence(tmp_path):
+    rows = audit.evidence_report(ROOT, write=False)
+    assert len(rows) == 137
+    assert all(r["eligible_for_generation"] == "no" for r in rows)  # no dossier has been human-verified
+
+
+def test_library_audit_reports_without_changing_assets():
+    before = sorted(p.name for p in (ROOT / "plant_illustrations").glob("*.png"))
+    rows = audit.library_audit(ROOT, write=False)
+    assert len(rows) == 137
+    assert all(r["status"] != "PUBLICATION_ELIGIBLE" for r in rows)
+    assert before == sorted(p.name for p in (ROOT / "plant_illustrations").glob("*.png"))
+
+
+def test_candidate_audit_flags_missing_sidecar_tampering_and_never_approves(tmp_path):
+    (tmp_path / "plant_registry.csv").write_text("plant_id,display_name,category,subcategory\nplant-iris,Iris,flower,perennial\n")
+    folder = tmp_path / manager.PENDING / "IRIS"
+    folder.mkdir(parents=True)
+    Image.effect_noise((200, 300), 80).convert("RGB").save(folder / "orphan.png")
+    results = audit.candidate_audit(tmp_path, sheets=False)
+    assert results[0]["requires_botanical_review"] is True and results[0]["approved"] is False
+    assert any("sidecar" in p for p in results[0]["problems"])
+    assert "meets_print_target" in results[0]["mechanical_failures"]
+    assert (tmp_path / audit.CANDIDATE_JSON).is_file()
+
+
+def test_benchmark_covers_ten_forms_and_invents_no_scores():
+    rows = benchmark.run_benchmark(ROOT)
+    assert len({r["form"] for r in rows}) == 10
+    for row in rows:
+        assert row["candidates"] == 0 and row["status"].startswith("NOT_RUN")
+        assert all(row[f] == "NOT_RUN" for f in benchmark.SCORE_FIELDS)
+
+
+def test_benchmark_reads_human_scores_only_from_the_scores_file(tmp_path):
+    import shutil
+
+    shutil.copy(ROOT / "plant_registry.csv", tmp_path / "plant_registry.csv")
+    folder = tmp_path / manager.PENDING / "IRIS"
+    folder.mkdir(parents=True)
+    (folder / "c.json").write_text(json.dumps({"backend": "comfyui", "model": "workflow", "provider_parameters": {"workflow_sha256": "ab" * 32}, "art_direction": {"style_id": "s"}, "automated_inspection": {"native_dimensions": [1536, 2304]}, "mechanical_failures": []}))
+    rows = [r for r in benchmark.run_benchmark(tmp_path) if r["display_name"] == "Iris"]
+    assert rows[0]["candidates"] == 1 and rows[0]["botanical_fidelity"] == "NOT_SCORED"
+    scores = tmp_path / benchmark.SCORES_CSV
+    scores.parent.mkdir(parents=True, exist_ok=True)
+    with scores.open("w", newline="") as handle:
+        writer = csv.DictWriter(handle, ["plant_id", "run_group", *benchmark.SCORE_FIELDS])
+        writer.writeheader()
+        writer.writerow({"plant_id": rows[0]["plant_id"], "run_group": rows[0]["run_group"], **{f: "4" for f in benchmark.SCORE_FIELDS}})
+    assert [r for r in benchmark.run_benchmark(tmp_path) if r["display_name"] == "Iris"][0]["botanical_fidelity"] == "4"
+
+
+# --------------------------------------------------------- GitHub Actions
+
+
+def load(name: str) -> dict:
+    data = yaml.safe_load((WORKFLOWS / name).read_text(encoding="utf-8"))
+    data["on"] = data.pop(True, data.get("on"))  # YAML 1.1 parses the key "on" as True
+    return data
+
+
+ALL = sorted(p.name for p in WORKFLOWS.glob("*.yml"))
+REQUIRED = [
+    "validate-botanical-evidence.yml", "generate-botanical-illustrations.yml", "generate-comfyui-illustrations.yml",
+    "audit-illustration-candidates.yml", "audit-illustration-library.yml", "build-encyclopedia.yml",
+]
+
+
+def test_required_workflows_exist():
+    assert set(REQUIRED) <= set(ALL)
+
+
+@pytest.mark.parametrize("name", ALL)
+def test_every_action_is_pinned_to_a_commit_and_pull_request_target_is_never_used(name):
+    text = (WORKFLOWS / name).read_text()
+    for match in re.finditer(r"uses:\s*(\S+)", text):
+        assert re.search(r"@[0-9a-f]{40}$", match.group(1)), f"{name}: {match.group(1)} is not pinned"
+    assert "pull_request_target" not in text
+    wf = load(name)
+    assert "permissions" in wf or all("permissions" in job for job in wf["jobs"].values())
+
+
+@pytest.mark.parametrize("name", ALL)
+def test_jobs_that_see_secrets_or_run_generation_never_hold_write_permission(name):
+    for job_name, job in load(name)["jobs"].items():
+        text = json.dumps(job)
+        runs_generation = "illustrations batch" in text
+        sees_secrets = "secrets." in text
+        if runs_generation or sees_secrets:
+            assert (job.get("permissions") or {}).get("contents") != "write", f"{name}:{job_name}"
+            checkout = [s for s in job["steps"] if str(s.get("uses", "")).startswith("actions/checkout")]
+            assert all(s.get("with", {}).get("persist-credentials") is False for s in checkout), f"{name}:{job_name}"
+        if "git push" in text:
+            assert "secrets." not in text and "illustrations batch" not in text, f"{name}:{job_name}"
+            assert name == "research-relay.yml" or "verify-artifact" in text, f"{name}:{job_name} publishes without verifying the artifact"
+
+
+def test_free_generation_defaults_to_dry_run_and_gates_on_evidence_first():
+    wf = load("generate-botanical-illustrations.yml")
+    assert wf["on"]["workflow_dispatch"]["inputs"]["dry_run"]["default"] is True
+    text = (WORKFLOWS / "generate-botanical-illustrations.yml").read_text()
+    assert text.index("validate-evidence") < text.index("illustrations batch")
+    assert "secrets." not in text and "OPENAI_API_KEY" not in text and "GEMINI_API_KEY" not in text
+    assert "--model-manifest comfyui/model_manifest.json" in text
+
+
+def test_gpu_workflow_is_protected_and_restricted():
+    wf = load("generate-comfyui-illustrations.yml")
+    job = wf["jobs"]["generate"]
+    assert job["environment"] == "illustration-gpu"
+    assert job["runs-on"]["group"] == "illustration-gpu-trusted"
+    assert "self-hosted" in job["runs-on"]["labels"]
+    assert job["permissions"] == {"contents": "read"}
+    assert "refs/heads/main" in job["if"]
+    assert wf["on"]["workflow_dispatch"]["inputs"]["dry_run"]["default"] is True
+    assert "workflow_path" not in json.dumps(wf)
+    assert "timeout-minutes" in job
+    assert "--model-manifest" in json.dumps(job)
+    assert wf["jobs"]["publish"]["runs-on"] == "ubuntu-latest"  # publishing never runs on the GPU host
+    assert "pull_request" not in wf["on"]
+
+
+def test_audit_workflows_are_read_only_and_never_approve():
+    for name in ("audit-illustration-candidates.yml", "audit-illustration-library.yml", "validate-botanical-evidence.yml"):
+        wf = load(name)
+        assert wf["permissions"] == {"contents": "read"}
+        text = (WORKFLOWS / name).read_text()
+        assert "git push" not in text and "illustrations approve" not in text and "generate_illustrations.py approve" not in text
+
+
+def test_encyclopedia_build_runs_illustration_gates():
+    text = (WORKFLOWS / "build-encyclopedia.yml").read_text()
+    for command in ("illustrations validate-evidence", "illustrations references validate", "illustrations audit-library"):
+        assert command in text
+
+
+def test_dry_run_cli_reports_manifest_blockers_without_provider_calls(capsys):
+    from gardening.cli import main
+
+    code = main(
+        ["--repo", str(ROOT), "illustrations", "batch", "--provider", "comfyui", "--workflow",
+         str(ROOT / "comfyui/workflows/botanical_sdxl_img2img_2ref_v1.json"), "--model-manifest",
+         str(ROOT / "comfyui/model_manifest.json"), "--dry-run", "--plant", "plant-iris"]
+    )
+    out = capsys.readouterr().out
+    assert code == 2 and "weights licence not verified" in out

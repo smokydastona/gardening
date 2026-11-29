@@ -8,7 +8,7 @@ import logging
 import os
 from pathlib import Path
 
-from gardening.illustrations import manager, providers
+from gardening.illustrations import acquisition, artifact_guard, audit, benchmark, manager, providers, reference_library
 from gardening.illustrations.annotate import AnnotationError, annotate_file
 from gardening.illustrations.evidence import load_evidence, read_registry
 from gardening.illustrations.prompts import build_prompt
@@ -56,7 +56,12 @@ def _adapter(args: argparse.Namespace):
     if args.provider == "comfyui":
         if not args.workflow:
             raise ValueError("--workflow is required with the ComfyUI provider")
-        options = {"workflow": args.workflow, "server": args.comfyui_server}
+        options = {
+            "workflow": args.workflow,
+            "server": args.comfyui_server,
+            "manifest": getattr(args, "model_manifest", None),
+            "models_dir": getattr(args, "models_dir", None),
+        }
     else:
         options = {}
     return providers.adapter_for(args.provider, model, **options), model
@@ -91,6 +96,17 @@ def _batch(args: argparse.Namespace) -> int:
         size = args.size or providers.default_size(args.provider, model)
         providers.check_request(adapter.spec, providers.GenerationRequest("x", size=size, quality=args.quality))
         rows = manager.select_plants(read_registry(args.repo), args.plant, args.category)
+        if args.model_manifest and args.workflow:
+            from gardening.illustrations import model_manifest
+
+            workflow = json.loads(args.workflow.read_text(encoding="utf-8"))
+            problems = model_manifest.check_workflow(workflow, args.workflow, model_manifest.load_manifest(args.model_manifest))
+            for problem in problems:
+                print(f"MANIFEST {problem}")
+            if problems:
+                print("Workflow is not cleared by the model manifest; generation would be refused.")
+                if args.dry_run:
+                    return 2
         if args.dry_run:
             for row in rows:
                 status, notes = manager.plant_status(args.repo, row)
@@ -185,6 +201,69 @@ def _reject(args: argparse.Namespace) -> int:
         return 2
 
 
+def _validate_evidence(args: argparse.Namespace) -> int:
+    rows = audit.evidence_report(args.repo)
+    eligible = sum(r["eligible_for_generation"] == "yes" for r in rows)
+    print(f"{len(rows)} plants; {eligible} eligible for candidate generation; reports in {audit.EVIDENCE_CSV}")
+    return 1 if args.require_eligible and not eligible else 0
+
+
+def _audit_candidates(args: argparse.Namespace) -> int:
+    results = audit.candidate_audit(args.repo, ocr=args.ocr)
+    bad = [r for r in results if r["problems"]]
+    print(f"{len(results)} candidates audited; {len(bad)} with integrity problems; all require botanical review. Report: {audit.CANDIDATE_JSON}")
+    return 1 if bad and args.strict else 0
+
+
+def _audit_library(args: argparse.Namespace) -> int:
+    rows = audit.library_audit(args.repo)
+    bad = [r for r in rows if r["approval_problem"] or r["approved_sidecar"] == "MISSING"]
+    print(f"{len(rows)} plants audited; {len(bad)} approved images with invalid approval. Report: {audit.LIBRARY_MD}")
+    return 1 if bad else 0
+
+
+def _verify_artifact(args: argparse.Namespace) -> int:
+    problems = artifact_guard.verify_artifact(args.directory)
+    for problem in problems:
+        print(f"REJECTED {problem}")
+    print(f"Artifact check: {len(problems)} problem(s)")
+    return 1 if problems else 0
+
+
+def _benchmark(args: argparse.Namespace) -> int:
+    try:
+        rows = benchmark.run_benchmark(args.repo)
+    except ValueError as error:
+        LOGGER.error("%s", error)
+        return 2
+    benchmark.write_benchmark(args.repo, rows)
+    print(f"Benchmark written ({sum(1 for r in rows if r['candidates'])} rows with generated candidates): {benchmark.OUT_MD}")
+    return 0
+
+
+def _references_validate(args: argparse.Namespace) -> int:
+    problems = reference_library.validate_library(args.repo)
+    for problem in problems:
+        print(f"PROBLEM {problem}")
+    print(f"Historical reference library: {len(problems)} problem(s)")
+    return 1 if problems else 0
+
+
+def _references_acquire(args: argparse.Namespace) -> int:
+    try:
+        fetch = acquisition.cached_fetch(args.repo / "build/reference-cache")
+        found = acquisition.search_commons(args.query, fetch, args.limit)
+        for record in found:
+            print(f"{record['title']}\t{record['license'] or 'NO LICENCE'}\tai_input={record['licence_ai_input']}\t{record['source_url']}")
+            if args.plant:
+                outcome = acquisition.acquire(args.repo, args.plant, record, fetch, view=args.view)
+                print(f"  -> {outcome['status']} (review queue; not a verified reference)")
+        return 0
+    except (OSError, ValueError) as error:
+        LOGGER.error("acquisition failed: %s", providers.redact(str(error)))
+        return 2
+
+
 def register(commands: argparse._SubParsersAction) -> None:
     commands.add_parser("providers", help="List image models and documented capabilities").set_defaults(handler=_providers)
     library = commands.add_parser("library", help="Show per-plant illustration status")
@@ -204,6 +283,8 @@ def register(commands: argparse._SubParsersAction) -> None:
         default=os.environ.get("COMFYUI_SERVER", "http://127.0.0.1:8188"),
         help="ComfyUI server URL (default: COMFYUI_SERVER or localhost)",
     )
+    batch.add_argument("--model-manifest", type=Path, help="Require every ComfyUI model/node/workflow to match this manifest")
+    batch.add_argument("--models-dir", type=Path, help="ComfyUI models directory whose files are hashed against the manifest")
     batch.add_argument("--plant", action="append", help="Stable plant ID (repeatable)")
     batch.add_argument("--category", action="append")
     batch.add_argument("--count", type=int, default=1, help="Candidates per plant")
@@ -266,3 +347,28 @@ def register(commands: argparse._SubParsersAction) -> None:
     upscale = commands.add_parser("upscale", help="Create a separate larger candidate from a pending image")
     add_processing_arguments(upscale)
     upscale.set_defaults(handler=lambda args: _transform(args, "upscaling"))
+
+    evidence = commands.add_parser("validate-evidence", help="Validate every evidence dossier and write eligibility reports (no generation)")
+    evidence.add_argument("--require-eligible", action="store_true", help="Exit non-zero when no plant is eligible")
+    evidence.set_defaults(handler=_validate_evidence)
+
+    candidates = commands.add_parser("audit-candidates", help="Integrity, mechanical and staleness audit of pending candidates (never approves)")
+    candidates.add_argument("--ocr", action="store_true", help="Also OCR-scan for accidental lettering/watermarks")
+    candidates.add_argument("--strict", action="store_true", help="Exit non-zero on integrity problems")
+    candidates.set_defaults(handler=_audit_candidates)
+
+    commands.add_parser("audit-library", help="Inventory, provenance and registry alignment of the illustration library").set_defaults(handler=_audit_library)
+    guard = commands.add_parser("verify-artifact", help="Validate an untrusted candidate artifact before publishing")
+    guard.add_argument("directory", type=Path)
+    guard.set_defaults(handler=_verify_artifact)
+    commands.add_parser("benchmark", help="Write the pilot benchmark reports from existing candidates").set_defaults(handler=_benchmark)
+
+    refs = commands.add_parser("references", help="Historical reference library and reference-photo acquisition")
+    refs_sub = refs.add_subparsers(dest="references_command", required=True)
+    refs_sub.add_parser("validate", help="Validate the historical reference library rights records").set_defaults(handler=_references_validate)
+    acquire = refs_sub.add_parser("acquire", help="Search Wikimedia Commons; optionally queue downloads for human review")
+    acquire.add_argument("query")
+    acquire.add_argument("--plant", help="Display name to queue downloads under (omit to only list)")
+    acquire.add_argument("--view", default="unclassified")
+    acquire.add_argument("--limit", type=int, default=10)
+    acquire.set_defaults(handler=_references_acquire)

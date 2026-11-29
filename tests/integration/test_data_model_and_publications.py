@@ -101,7 +101,7 @@ def test_approved_illustration_is_embedded_in_directory(tmp_path: Path) -> None:
     Image.new("RGB", (200, 300), "white").save(image_path)
     evidence = {"plant_key": keyify("Iris"), "taxon_verified": True}
     checklist = {field: "pass" for field in ORGANS}
-    checklist["style"] = "pass"
+    checklist["style"] = checklist["identity"] = checklist["overall_suitability"] = "pass"
     metadata = {
         "schema_version": 1,
         "asset_id": keyify("Iris"),

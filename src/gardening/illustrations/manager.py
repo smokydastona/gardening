@@ -32,8 +32,9 @@ from gardening.illustrations.publication_gate import (
     keyify,
     publication_problem,
     sha256_file,
+    sha256_json,
 )
-from gardening.illustrations.quality import dhash, inspect_image
+from gardening.illustrations.quality import dhash, inspect_image, mechanical_failures
 
 PENDING = "plant_illustrations/pending_review"
 EXPLORATORY = "plant_illustrations/exploratory"
@@ -65,10 +66,43 @@ def candidate_name(
     size: str,
     quality: str,
     style_id: str = "",
+    fingerprint: str = "",
 ) -> str:
     style = f"-{style_id}" if style_id else ""
-    base = f"{adapter.provider}-{adapter.model}-p{prompt_version}{style}-{size}-{quality}-{index:02d}"
+    workflow = getattr(adapter, "workflow", None)
+    variant = f"-w{sha256_file(workflow)[:8]}" if workflow is not None and Path(workflow).is_file() else ""
+    inputs = f"-i{fingerprint[:8]}" if fingerprint else ""
+    base = f"{adapter.provider}-{adapter.model}{variant}-p{prompt_version}{style}{inputs}-{size}-{quality}-{index:02d}"
     return "".join(c if c.isalnum() or c in "-_" else "_" for c in base)
+
+
+def derive_seed(key: str, fingerprint: str, index: int) -> int:
+    """Reproducible seed: the same plant, inputs and candidate index always give the same seed."""
+    digest = hashlib.sha256(f"{key}|{fingerprint}|{index}".encode()).digest()
+    return int.from_bytes(digest[:4], "big") % 2**31
+
+
+def input_fingerprint(spec: dict, check: EvidenceCheck, references: list[Path]) -> str:
+    """Hash of everything that should trigger regeneration when it changes."""
+    return sha256_json(
+        {
+            "prompt_sha256": spec["prompt_sha256"],
+            "evidence": evidence_snapshot(check),
+            "references": [sha256_file(p) for p in references],
+            "art_direction": spec["art_direction"],
+        }
+    )
+
+
+def normalise_master(path: Path) -> None:
+    """Re-save as a lossless PNG master with 300 DPI metadata; pixels are never altered."""
+    with Image.open(path) as image:
+        image.load()
+        icc = image.info.get("icc_profile")
+        options = {"dpi": (300, 300)}
+        if icc:
+            options["icc_profile"] = icc
+        image.save(path, format="PNG", **options)
 
 
 def journal(repo: Path, entry: dict) -> None:
@@ -173,15 +207,21 @@ def generate_candidates(
                 style_id=style_id,
             )
             references = list(check.reference_paths) + ([style_reference] if style_reference else [])
+            fingerprint = input_fingerprint(spec, check, references)
+            earlier = list((repo / PENDING / key).glob("*.json")) if (repo / PENDING / key).is_dir() else []
             for index in range(1, count + 1):
-                name = candidate_name(adapter, PROMPT_VERSION, index, size, quality, style_id)
+                name = candidate_name(adapter, PROMPT_VERSION, index, size, quality, style_id, fingerprint)
                 target = repo / PENDING / key / f"{name}.png"
                 if target.exists() or target.with_suffix(".json").exists():
                     tally["skipped_existing"] += 1
+                    log(f"SKIP {row['plant_id']} {name}: inputs and configuration unchanged")
                     continue
+                if earlier:
+                    log(f"REGENERATE {row['plant_id']} {name}: prompt, evidence, references, style or model/workflow changed since earlier candidates (kept)")
+                seed = derive_seed(key, fingerprint, index) if adapter.spec.capabilities.seed else None
                 try:
                     result = adapter.generate(
-                        GenerationRequest(spec["prompt"], references, size=size, quality=quality)
+                        GenerationRequest(spec["prompt"], references, size=size, quality=quality, seed=seed)
                     )
                 except ProviderError as error:
                     tally["failed"] += 1
@@ -200,6 +240,8 @@ def generate_candidates(
                     style_reference_record,
                     size,
                     quality,
+                    fingerprint,
+                    seed,
                 )
                 tally["generated"] += 1
                 journal(repo, {"plant_id": row["plant_id"], "candidate": name, "event": "generated"})
@@ -223,6 +265,8 @@ def _store_candidate(
     style_reference_record,
     size,
     quality,
+    fingerprint="",
+    seed=None,
 ):
     target.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=target.parent) as temp:
@@ -237,8 +281,10 @@ def _store_candidate(
                     others[other.name] = dhash(handle.convert("RGB"))
             except OSError:
                 continue
-        inspection = inspect_image(staged, others)
+        normalise_master(staged)
+        inspection = inspect_image(staged, others, ocr=True)
         shutil.copyfile(staged, target)
+    failures = mechanical_failures(inspection)
     sidecar = {
         "schema_version": 1,
         "asset_id": check.key,
@@ -255,6 +301,10 @@ def _store_candidate(
         "requested_quality": quality,
         "conditioning": "photographs",
         "generated_at_utc": _now(),
+        "seed": seed,
+        "input_fingerprint_sha256": fingerprint,
+        "mechanical_failures": failures,
+        "botanical_review_state": "pending-human",
         "prompt_version": spec["prompt_version"],
         "art_direction": spec["art_direction"],
         "prompt_sections": spec["sections"],
@@ -421,6 +471,14 @@ def transform_candidate(
         "instructions": instructions.strip() if operation == "refinement" else None,
         "requested_size": size,
         "requested_quality": quality,
+        "native_detail_dimensions": list(source_size),
+        "output_dimensions": list(result_size),
+        "detail_provenance": (
+            "model-generated resample: pixels beyond the native detail may include invented veins, petals or organs; "
+            "this is not evidence of improved botanical accuracy and requires full botanical re-review"
+            if operation == "upscaling"
+            else "model-edited: every structure must be re-reviewed against the evidence"
+        ),
     }
     metadata = dict(source_metadata)
     metadata.pop("annotation", None)
@@ -439,6 +497,7 @@ def transform_candidate(
         prompt=request_prompt,
         prompt_sha256=hashlib.sha256(request_prompt.encode("utf-8")).hexdigest(),
         image_sha256=output_digest,
+        botanical_review_state="pending-human",
         style_reference_sha256=None,
         style_reference_rights=None,
         **current_snapshot,

@@ -42,8 +42,26 @@ CATEGORY_TEMPLATES = {
 }
 
 
-def template_for(category: str, subcategory: str) -> str:
-    return CATEGORY_TEMPLATES.get((category, subcategory)) or CATEGORY_TEMPLATES.get((category, ""), "ornamental")
+def template_for(category: str, subcategory: str, evidence: dict | None = None) -> str:
+    """Registry category picks the template; documented habit refines woody/ornamental plants.
+
+    Refinement uses only the human-verified evidence text (never a guess): a woody plant whose
+    verified habit says "tree" gets the tree template, otherwise the shrub template; ferns and
+    grasses are recognised from the accepted name, display name or verified habit.
+    """
+    base = CATEGORY_TEMPLATES.get((category, subcategory)) or CATEGORY_TEMPLATES.get((category, ""), "ornamental")
+    if not isinstance(evidence, dict):
+        return base
+    traits = evidence.get("diagnostic_traits") if isinstance(evidence.get("diagnostic_traits"), dict) else {}
+    text = " ".join(str(v) for v in (evidence.get("display_name"), evidence.get("accepted_name"), traits.get("growth_habit"))).lower()
+    words = set(text.replace(",", " ").replace(";", " ").replace("-", " ").split())
+    if base in ("ornamental", "native", "perennial") and ("fern" in text or "ferns" in words):
+        return "fern"
+    if base in ("ornamental", "native", "perennial") and ("grass" in words or "grasses" in words):
+        return "grass"
+    if base == "woody":
+        return "tree" if "tree" in words else "shrub"
+    return base
 
 
 @dataclass

@@ -68,3 +68,29 @@ Provider calls are mocked in `tests/unit/test_image_generation_system.py`; CI ne
 credits. Hosted generation runs only from the manually dispatched *Generate Illustration
 Candidates* workflow (dry-run by default). ComfyUI requires a self-hosted endpoint and an
 API-format workflow; no GPU-backed run is claimed by this documentation.
+
+## Optimisation layer (v4 prompt engine)
+
+Commands (all offline-testable; see `tests/unit/test_illustration_optimization.py`):
+
+```
+gardening illustrations validate-evidence [--require-eligible]   # reports/BOTANICAL_EVIDENCE_VALIDATION.*
+gardening illustrations references validate                      # rights/hash check of the style-reference library
+gardening illustrations references acquire "QUERY" --plant KEY --view leaf   # Wikimedia Commons; needs network
+gardening illustrations batch --dry-run --provider comfyui --workflow comfyui/workflows/botanical_sdxl_img2img_2ref_v1.json --model-manifest comfyui/model_manifest.json
+gardening illustrations audit-candidates [--ocr] [--strict]      # mechanical checks, contact sheets, never approves
+gardening illustrations audit-library                            # inventory, duplicates, naming, approval hashes
+gardening illustrations benchmark                                # reports/ILLUSTRATION_GENERATION_BENCHMARK.*
+gardening illustrations verify-artifact DIR                      # publish-job guard for transferred artifacts
+```
+
+* Seeds are derived deterministically; candidate names include a workflow hash and an input
+  fingerprint (prompt, evidence, references, model, style), so changed inputs regenerate and
+  unchanged inputs are skipped with a logged reason.
+* Masters are normalised to 300-DPI PNG without changing pixels.
+* Acquired reference photographs are never auto-verified: they enter
+  `plant_illustrations/manifests/reference_review_queue.json` as `verified_reference: false`;
+  only public-domain/CC0 is marked AI-input permitted, CC-BY/SA stays `unverified`, NC/ND is refused.
+* Current status: all 137 plants fail the evidence gate (human verification missing), so no
+  candidate can be generated; the historical style-reference library is empty pending
+  rights-verified acquisition. No live generation, GPU run or network acquisition has been tested.

@@ -11,7 +11,8 @@ from typing import Any
 
 
 ORGANS = ("growth_habit", "leaves", "stems", "flowers", "fruit_and_seed", "roots")
-REVIEW_FIELDS = (*ORGANS, "style")
+ALWAYS_REQUIRED = ("identity", "growth_habit", "leaves", "style", "overall_suitability")
+REVIEW_FIELDS = (*ORGANS, "style", "identity", "overall_suitability")
 EXTENSIONS = {".png", ".jpg", ".jpeg", ".tif", ".tiff", ".webp"}
 
 
@@ -56,8 +57,8 @@ def publication_problem(image: Path) -> str | None:
             return "taxon not verified"
         if not all(isinstance(review.get(k), str) and review[k].strip() for k in ("reviewer", "reviewed_at_utc", "notes")):
             return "incomplete reviewer sign-off"
-        if checks.get("style") != "pass":
-            return "style not approved"
+        if any(checks.get(k) != "pass" for k in ("style", "identity", "overall_suitability")):
+            return "style, identity and overall suitability must each pass"
         if any(checks.get(k) not in ("pass", "not-depicted") for k in ORGANS):
             return "incomplete botanical checklist"
         if checks.get("growth_habit") != "pass" or checks.get("leaves") != "pass":

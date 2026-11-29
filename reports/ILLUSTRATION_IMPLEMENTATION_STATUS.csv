@@ -1,0 +1,21 @@
+requirement,status,verification,notes
+Baseline audit,implemented,report,reports/ILLUSTRATION_OPTIMIZATION_REPORT.md
+Evidence validation command + report,implemented,tested,validate-evidence; all 137 plants blocked
+Evidence gate (hash-bound approval),pre-existing + strengthened,tested,
+Prompt engine v4 (priority order; category templates),implemented,tested (mock),tree/shrub/fern/grass templates added
+Art-direction restyle of 3 styles,not changed,n/a,existing styles retained; library hooks only
+Historical reference library manifest,implemented (empty),tested,no assets acquired - no network
+Reference photo acquisition (Commons),implemented,tested with mocks only,live use untested
+Model manifest + workflow checksum gate,implemented,tested,placeholder checkpoint unverified
+ComfyUI reproducible seeds / provenance,implemented,tested with mocks only,no live ComfyUI run
+Reference-conditioned workflow,implemented (workflow file),not executed,needs GPU + verified checkpoint
+Mechanical quality checks + OCR,implemented,tested,heuristic
+Botanical automated comparison,not implemented,n/a,deliberately no unvalidated classifier; human review required
+Candidate/library audits,implemented,tested,
+Benchmark harness and reports,implemented,tested,all rows NOT_RUN (evidence incomplete)
+GitHub workflows A-F,implemented,YAML/security tests only,not run on GitHub
+Artifact guard for publish jobs,implemented,tested,
+Review checklist (identity/overall),implemented,tested,
+Documentation (6 docs),updated,reviewed,commands listed were run in this environment except network ones
+Live generation,blocked,none,no GPU/checkpoint/network/keys
+Plant approval,blocked,none,no plant has verified evidence

@@ -40,3 +40,19 @@ pins through normal dependency maintenance.
 
 The ComfyUI job has not been demonstrated on GPU hardware in this environment. A
 successful YAML parse is not a live workflow, generation or model-quality result.
+
+## Workflow inventory
+
+| Workflow | Runner | Secrets | Writes |
+|---|---|---|---|
+| validate-botanical-evidence | hosted | none | no |
+| generate-botanical-illustrations (dry-run default) | hosted | none | no |
+| generate-comfyui-illustrations | protected self-hosted GPU, `illustration-gpu` environment, main + dispatch only | none | generate job read-only; separate publish job runs `verify-artifact` |
+| generate-gemini-illustrations (optional, hosted, paid) | hosted | Gemini key in generate job only | separate publish job, no secrets |
+| audit-illustration-candidates / audit-illustration-library | hosted | none | no; never approve |
+| build-encyclopedia | hosted | none | runs evidence, reference and library gates |
+
+All actions are pinned to commit SHAs. `workflow_file` inputs are restricted to
+`comfyui/workflows/*.json`. Tests parse every workflow YAML (`tests/unit/test_illustration_optimization.py`).
+Required repository setup not testable here: the `illustration-gpu` environment with reviewers,
+the `illustration-gpu-trusted` runner group, and an https `COMFYUI_SERVER` variable.

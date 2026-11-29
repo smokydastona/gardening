@@ -69,7 +69,7 @@ def test_import_approve_and_publication_gate(ready, capsys):
     assert run_cli(import_args) == 0
     assert not load_plant_illustrations(repo)
     checklist = repo / "review.json"
-    checklist.write_text(json.dumps({**{k: "pass" for k in ORGANS}, "style": "pass"}))
+    checklist.write_text(json.dumps({**{k: "pass" for k in ORGANS}, "style": "pass", "identity": "pass", "overall_suitability": "pass"}))
     approval = prefix + ["approve", "--plant", "Iris", "--candidate", "legacy",
                          "--checklist", str(checklist), "--reviewer", "Reviewer",
                          "--notes", "Compared every visible part against sources."]
@@ -128,7 +128,7 @@ def test_approval_rejects_changed_evidence_and_unreviewed_style(ready):
     args = prefix + ["approve", "--plant", "Iris", "--candidate", "test", "--checklist", str(checklist),
                      "--reviewer", "Reviewer", "--notes", "Compared with references"]
     assert run_cli(args) == 1
-    checklist.write_text(json.dumps({**{k: "pass" for k in ORGANS}, "style": "pass"}))
+    checklist.write_text(json.dumps({**{k: "pass" for k in ORGANS}, "style": "pass", "identity": "pass", "overall_suitability": "pass"}))
     evidence["accepted_name"] = "Iris pallida"
     generator.write_json(repo / "botanical_evidence" / "IRIS.json", evidence)
     assert run_cli(args) == 1
@@ -146,7 +146,7 @@ def test_generation_records_pending_and_blocks_changed_reference(ready, monkeypa
     assert run_cli(prefix + ["generate", "--plant", "Iris", "--candidate", "one"]) == 0
     assert not load_plant_illustrations(repo)
     checklist = repo / "review.json"
-    checklist.write_text(json.dumps({**{k: "pass" for k in ORGANS}, "style": "pass"}))
+    checklist.write_text(json.dumps({**{k: "pass" for k in ORGANS}, "style": "pass", "identity": "pass", "overall_suitability": "pass"}))
     image(repo / "ref0.png", "blue")
     assert run_cli(prefix + ["approve", "--plant", "Iris", "--candidate", "one",
                              "--checklist", str(checklist), "--reviewer", "Reviewer",
@@ -340,7 +340,7 @@ def test_annotation_creates_a_new_reviewable_candidate(ready):
     assert metadata["annotation"]["title"] == "Iris"
     assert metadata["annotation"]["font_sha256"] == generator.sha256_file(generator.DEFAULT_FONT)
     checklist = repo / "review.json"
-    checklist.write_text(json.dumps({**{k: "pass" for k in ORGANS}, "style": "pass"}))
+    checklist.write_text(json.dumps({**{k: "pass" for k in ORGANS}, "style": "pass", "identity": "pass", "overall_suitability": "pass"}))
     assert run_cli(prefix + ["approve", "--plant", "Iris", "--candidate", "plate",
                              "--checklist", str(checklist), "--reviewer", "Reviewer",
                              "--notes", "Compared labels and image against sources"]) == 0
@@ -361,7 +361,7 @@ def test_approved_asset_is_rendered_in_pdf(ready):
     assert run_cli(prefix + ["import", "--plant", "Iris", "--candidate", "old",
                              "--image", str(repo / "old.png"), "--provenance", "Owned"]) == 0
     checklist = repo / "review.json"
-    checklist.write_text(json.dumps({**{k: "pass" for k in ORGANS}, "style": "pass"}))
+    checklist.write_text(json.dumps({**{k: "pass" for k in ORGANS}, "style": "pass", "identity": "pass", "overall_suitability": "pass"}))
     assert run_cli(prefix + ["approve", "--plant", "Iris", "--candidate", "old",
                              "--checklist", str(checklist), "--reviewer", "Reviewer",
                              "--notes", "Compared with references"]) == 0

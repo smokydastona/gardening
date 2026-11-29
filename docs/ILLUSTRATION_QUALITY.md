@@ -39,3 +39,12 @@ Upscaling verifies only that the output is larger in both dimensions. It does no
 new detail or improved quality. The implementation does not have an automated botanical
 vision model or a comparative multi-provider benchmark. Never describe a candidate as
 publication-ready based only on these tools.
+
+## Added mechanical checks
+
+`inspect_image` additionally reports alpha channel, 300-DPI metadata, JPEG blockiness, noise level
+and, with `--ocr` (RapidOCR, optional), accidental lettering and watermark terms. OCR is a heuristic:
+absence of hits is not proof of absence. Near-duplicates use perceptual hashing. These checks are
+mechanical only; botanical fidelity is never scored automatically and every candidate stays
+`botanical_review_state: pending`. Upscale/refine records state native versus interpolated
+dimensions and warn that detail is not newly evidenced.

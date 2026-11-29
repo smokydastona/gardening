@@ -141,3 +141,12 @@ gardening figures render --style edwardian-watercolour
 Its own layout remains vector-like and deterministic rather than imitating a botanical
 painting. It emits 300-DPI PNG metadata and records the selected configuration hash;
 rendering does not mark its sources complete or approve the figure.
+
+## Reference library
+
+`plant_illustrations/manifests/historical_reference_library.json` holds one rights record per
+historical style/composition/colour/paper reference (source URL, creator, publication, date, status,
+licence, AI-input permission, download date, SHA-256, purpose). It is currently empty: nothing has
+been acquired because no network was available and nothing may be added without verified rights.
+Style references never serve as anatomy evidence. All text is typeset separately; generated lettering
+is detected by OCR and rejected. The three styles and their configuration hash are unchanged.

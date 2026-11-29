@@ -42,3 +42,17 @@ Use the manually dispatched self-hosted workflow only after the runner has a wor
 ComfyUI server, the configured workflow file and a model-specific license review. No
 benchmark is claimed until comparable candidates have been generated and assessed by
 human botanical reviewers.
+
+## Model manifest and ComfyUI gate
+
+`comfyui/model_manifest.json` lists every permitted checkpoint, VAE, LoRA and custom node with
+exact version, SHA-256, weights licence, licence-verified flag and AI-illustration-use flag, plus the
+registered workflow names and hashes. Before any network call the adapter rejects a workflow that
+uses an unlisted node class, an unregistered/modified workflow, or any model that is not fully
+verified. `verify_model_files` hashes weights on disk (`--models-dir`).
+
+The supplied `botanical_sdxl_img2img_2ref_v1.json` is a core-nodes-only SDXL img2img workflow
+blending two reference latents. Its checkpoint entry is a deliberately unverified placeholder:
+a maintainer must pin a real checkpoint, record its hash and licence review, and only then set the
+verified flags. IP-Adapter, ControlNet and FLUX options need separately reviewed custom nodes and
+weights and are not enabled. No model has been evaluated; no benchmark result exists.

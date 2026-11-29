@@ -12,7 +12,13 @@ from gardening.illustrations.art_direction import (
 from gardening.illustrations.art_direction.style_validation import load_style_configuration
 from gardening.illustrations.evidence import OPTIONAL_TRAITS, REQUIRED_TRAITS, template_for
 
-PROMPT_VERSION = "3.0"
+PROMPT_VERSION = "4.0"
+
+PRIORITY = (
+    "Priority order when requirements conflict: BOTANICAL EVIDENCE > SPECIES IDENTITY > MORPHOLOGY > "
+    "COMPOSITION > HISTORICAL STYLE > DECORATIVE TREATMENT. Never trade accuracy for appearance; "
+    "if a feature is not documented below, leave it out."
+)
 
 COMPOSITION = {
     "vegetable": "one whole plant at harvest-relevant stage, with the edible part drawn at the same scale as the plant, plus only documented leaf, flower or seed details",
@@ -21,7 +27,11 @@ COMPOSITION = {
     "annual": "one whole flowering plant, upright, with a documented flower detail",
     "perennial": "one whole plant in its documented flowering habit, with a documented basal-leaf or crown detail",
     "bulb": "the whole plant above ground together with the documented bulb, corm or tuber below",
-    "woody": "a representative flowering or fruiting branch and, only if documented, a leaf or bark detail; do not draw an entire mature tree unless documented",
+    "woody": "a representative flowering or fruiting branch and, only if documented, a leaf or bark detail",
+    "tree": "a representative leafy branch with documented flowers or fruit, and a bark or bud detail only if documented; the whole mature tree only if its habit is documented",
+    "shrub": "a representative flowering or fruiting stem with documented leaf arrangement, plus the documented overall shrub habit as a small secondary silhouette only if documented",
+    "fern": "one whole frond showing the documented division of the blade (pinnate/bipinnate) and, only if documented, a rhizome or sorus detail; ferns have no flowers or seeds, so draw none",
+    "grass": "a culm with documented leaf blades, ligule or collar detail only if documented, and the documented inflorescence (panicle, raceme or spike)",
     "native": "one whole plant in its documented natural habit, with documented flower and fruit details",
     "climber": "a documented climbing stem with its attachment method visible, with leaves and flowers or fruit as documented",
     "ornamental": "one whole plant in its documented habit, with documented flower and foliage details",
@@ -49,7 +59,7 @@ def build_prompt(
     style_id: str = "edwardian-watercolour",
 ) -> dict:
     traits = evidence["diagnostic_traits"]
-    template = template_for(category, subcategory)
+    template = template_for(category, subcategory, evidence)
     morphology = [
         f"- {name.replace('_', ' ')}: {traits[name].strip()}"
         for name in (*REQUIRED_TRAITS, *OPTIONAL_TRAITS)
@@ -78,13 +88,28 @@ def build_prompt(
             "\n\nSTYLE REFERENCE POLICY: the supplied style reference controls visual "
             "treatment only; it is never botanical evidence."
         )
+    refs = [r for r in evidence.get("reference_images", []) if isinstance(r, dict)]
+    views = sorted({str(r.get("view", "")).strip() for r in refs if str(r.get("view", "")).strip()})
+    stage = str(evidence.get("depicted_stage", "")).strip() or "the documented mature condition only; do not mix seasonal stages that are not documented together"
+    uncertainty = str(traits.get("known_variation_or_uncertainty", "")).strip()
     sections = {
+        "0_priority": PRIORITY,
         "A_subject_identity": (
             f"Subject: {evidence['display_name']}, accepted name {evidence['accepted_name']} "
             f"{evidence['taxonomic_authority']}; cultivar or group: "
             f"{evidence.get('cultivar_or_group') or 'not specified'}."
         ),
         "B_morphology": "Verified morphology (draw nothing beyond this):\n" + "\n".join(morphology),
+        "B2_stage_and_uncertainty": (
+            f"Developmental stage: {stage}. "
+            + (f"Documented variation or uncertainty (do not resolve it by invention): {uncertainty}" if uncertainty else "No variation is documented; do not introduce any.")
+        ),
+        "B3_reference_interpretation": (
+            "Reference photographs supplied show: " + (", ".join(views) or "no classified views") + ". "
+            "Use them for species identity, proportions and only the structures they actually show. "
+            "Copy structure, not photographic lighting, backgrounds, colour casts or incidental objects; "
+            "do not copy any text, other plants or insects visible in them."
+        ),
         "C_composition": f"Composition ({template}): {COMPOSITION[template]}. Natural orientation and proportions as documented.",
         "D_technique": art_direction,
         "E_accuracy": RESTRICTIONS

@@ -26,6 +26,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Sequence
 
+from gardening.illustrations import model_manifest
+
 DOCS_SNAPSHOT = "research_evidence/relay/20261129T004144Z-41d8f4f1"
 DOCS_RETRIEVED = "2026-11-29"
 TARGET_PORTRAIT = (1536, 2304)
@@ -428,9 +430,18 @@ class ComfyUIAdapter(Adapter):
 
     provider = "comfyui"
 
-    def __init__(self, workflow: Path, server: str = "http://127.0.0.1:8188", timeout: float = 900) -> None:
+    def __init__(
+        self,
+        workflow: Path,
+        server: str = "http://127.0.0.1:8188",
+        timeout: float = 900,
+        manifest: Path | None = None,
+        models_dir: Path | None = None,
+    ) -> None:
         super().__init__("workflow")
         self.workflow = workflow
+        self.manifest = manifest
+        self.models_dir = models_dir
         self.server = server.rstrip("/")
         parsed = urllib.parse.urlparse(self.server)
         if (
@@ -523,6 +534,18 @@ class ComfyUIAdapter(Adapter):
             raise ProviderError(f"Cannot read ComfyUI workflow: {error}") from error
         if not isinstance(workflow, dict):
             raise ProviderError("ComfyUI workflow must be a JSON object")
+        extra: dict = {}
+        if self.manifest is not None:
+            try:
+                manifest = model_manifest.load_manifest(self.manifest)
+            except ValueError as error:
+                raise ProviderError(str(error), retryable=False) from error
+            problems = model_manifest.check_workflow(workflow, self.workflow, manifest)
+            if self.models_dir is not None and not problems:
+                problems = model_manifest.verify_model_files(workflow, manifest, self.models_dir)
+            if problems:
+                raise ProviderError("model manifest check failed: " + "; ".join(problems), retryable=False)
+            extra = model_manifest.provenance(workflow, self.workflow, manifest)
         def strings(value):
             if isinstance(value, dict):
                 for item in value.values():
@@ -599,6 +622,7 @@ class ComfyUIAdapter(Adapter):
                                 "workflow_sha256": workflow_hash,
                                 "seed": seed,
                                 "prompt_id": prompt_id,
+                                **extra,
                             },
                         )
                 raise ProviderError("ComfyUI finished without an output image")
@@ -612,13 +636,18 @@ def adapter_for(provider: str, model: str, **options: Any) -> Adapter:
     if provider == "gemini":
         return GeminiAdapter(model, options.get("client"))
     if provider == "comfyui":
-        return ComfyUIAdapter(Path(options["workflow"]), options.get("server", "http://127.0.0.1:8188"))
+        return ComfyUIAdapter(
+            Path(options["workflow"]),
+            options.get("server", "http://127.0.0.1:8188"),
+            manifest=options.get("manifest"),
+            models_dir=options.get("models_dir"),
+        )
     raise ProviderError(f"Unknown provider {provider!r}; expected openai, gemini or comfyui")
 
 
 def recommended(provider: str) -> str:
     """Documented-capability default; not a measured quality ranking (see the pilot report)."""
-    return {"openai": "gpt-image-2.5-sunburst", "gemini": "gemini-3-pro-image"}[provider]
+    return {"openai": "gpt-image-2.5-sunburst", "gemini": "gemini-3-pro-image", "comfyui": "workflow"}[provider]
 
 
 def default_size(provider: str, model: str) -> str:

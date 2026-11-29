@@ -330,7 +330,7 @@ def test_prompt_contains_only_documented_traits_and_is_reproducible(repo):
     assert first == build_prompt(evidence, "vegetable", "")
     assert "upright annual" in first["prompt"] and "flower structure" not in first["prompt"]
     assert "no lettering" in first["sections"]["F_output"]
-    assert set(first["sections"]) == {"A_subject_identity", "B_morphology", "C_composition", "D_technique", "E_accuracy", "F_output"}
+    assert set(first["sections"]) == {"0_priority", "A_subject_identity", "B_morphology", "B2_stage_and_uncertainty", "B3_reference_interpretation", "C_composition", "D_technique", "E_accuracy", "F_output"}
     assert first["art_direction"]["style_id"] == "edwardian-watercolour"
     assert first["art_direction"]["configuration_sha256"]
     assert "HISTORICAL STYLE: Edwardian botanical watercolour" in first["prompt"]
