@@ -1,0 +1,20 @@
+{
+  "generated_at_utc": "2026-11-29T00:40:14+00:00",
+  "note": "Retrieval records only; a successful fetch is not verification of content.",
+  "results": [
+    {
+      "url": "https://api.gbif.org/v1/species/match?name=Eruca%20vesicaria",
+      "retrieved_at_utc": "2026-11-29T00:40:13+00:00",
+      "fetch_status": "OK",
+      "http_status": 200,
+      "final_url": "https://api.gbif.org/v1/species/match?name=Eruca%20vesicaria",
+      "redirects": [],
+      "content_type": "application/json",
+      "bytes": 456,
+      "sha256": "dbef6953fc48bb2b3584a6d5f0327255a2114e81976158666b18c9bfb44b71da",
+      "body_file": "001_dbef6953fc48.body",
+      "error": "",
+      "attempts": 1
+    }
+  ]
+}
