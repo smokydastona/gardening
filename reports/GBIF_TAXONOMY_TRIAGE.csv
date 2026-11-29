@@ -1,0 +1,138 @@
+plant_id,display_name,recorded_name,gbif_scientific_name,gbif_match_type,gbif_status,gbif_rank,gbif_confidence,recorded_family,gbif_family,family_agrees,triage
+plant-arugula,Arugula,Eruca vesicaria subsp. sativa,Eruca vesicaria subsp. sativa (Mill.) Thell.,EXACT,SYNONYM,SUBSPECIES,97,Brassicaceae,Brassicaceae,True,GBIF_SYNONYM
+plant-asparagus,Asparagus,Asparagus officinalis,Asparagus officinalis L.,EXACT,ACCEPTED,SPECIES,98,Asparagaceae,Asparagaceae,True,GBIF_ACCEPTED_AGREES
+plant-beans,Beans,Phaseolus vulgaris,Phaseolus vulgaris L.,EXACT,ACCEPTED,SPECIES,97,Fabaceae,Fabaceae,True,GBIF_ACCEPTED_AGREES
+plant-beets,Beets,Beta vulgaris,Beta vulgaris L.,EXACT,ACCEPTED,SPECIES,99,Amaranthaceae,Amaranthaceae,True,GBIF_ACCEPTED_AGREES
+plant-bell-pepper,Bell Pepper,Capsicum annuum,Capsicum annuum L.,EXACT,ACCEPTED,SPECIES,99,Solanaceae,Solanaceae,True,GBIF_ACCEPTED_AGREES
+plant-broccoli,Broccoli,Brassica oleracea var. italica,Brassica oleracea var. italica Plenck,EXACT,SYNONYM,VARIETY,98,Brassicaceae,Brassicaceae,True,GBIF_SYNONYM
+plant-brussels-sprouts,Brussels Sprouts,Brassica oleracea var. gemmifera,Brassica oleracea var. gemmifera DC.,EXACT,SYNONYM,VARIETY,97,Brassicaceae,Brassicaceae,True,GBIF_SYNONYM
+plant-cabbage,Cabbage,Brassica oleracea var. capitata,Brassica oleracea var. capitata L.,EXACT,SYNONYM,VARIETY,97,Brassicaceae,Brassicaceae,True,GBIF_SYNONYM
+plant-cantaloupe,Cantaloupe,Cucumis melo,Cucumis melo L.,EXACT,ACCEPTED,SPECIES,97,Cucurbitaceae,Cucurbitaceae,True,GBIF_ACCEPTED_AGREES
+plant-carrots,Carrots,Daucus carota subsp. sativus,Apiaceae,HIGHERRANK,ACCEPTED,FAMILY,97,Apiaceae,Apiaceae,True,NON_EXACT_MATCH
+plant-cauliflower,Cauliflower,Brassica oleracea var. botrytis,Brassica oleracea var. botrytis L.,EXACT,SYNONYM,VARIETY,98,Brassicaceae,Brassicaceae,True,GBIF_SYNONYM
+plant-celery,Celery,Apium graveolens var. dulce,Apium graveolens var. dulce (Mill.) Poir.,EXACT,ACCEPTED,VARIETY,97,Apiaceae,Apiaceae,True,GBIF_ACCEPTED_AGREES
+plant-corn,Corn,Zea mays,Zea mays L.,EXACT,ACCEPTED,SPECIES,99,Poaceae,Poaceae,True,GBIF_ACCEPTED_AGREES
+plant-cucumber,Cucumber,Cucumis sativus,Cucumis sativus L.,EXACT,ACCEPTED,SPECIES,99,Cucurbitaceae,Cucurbitaceae,True,GBIF_ACCEPTED_AGREES
+plant-garlic,Garlic,Allium sativum,Allium sativum L.,EXACT,ACCEPTED,SPECIES,99,Amaryllidaceae,Amaryllidaceae,True,GBIF_ACCEPTED_AGREES
+plant-kohlrabi,Kohlrabi,Brassica oleracea var. gongylodes,Brassica oleracea var. gongylodes L.,EXACT,SYNONYM,VARIETY,98,Brassicaceae,Brassicaceae,True,GBIF_SYNONYM
+plant-leeks,Leeks,Allium ampeloprasum,Allium ampeloprasum L.,EXACT,ACCEPTED,SPECIES,97,Amaryllidaceae,Amaryllidaceae,True,GBIF_ACCEPTED_AGREES
+plant-lettuce,Lettuce,Lactuca sativa,Lactuca sativa L.,EXACT,ACCEPTED,SPECIES,99,Asteraceae,Asteraceae,True,GBIF_ACCEPTED_AGREES
+plant-eggplant,Eggplant,Solanum melongena,Solanum melongena L.,EXACT,ACCEPTED,SPECIES,97,Solanaceae,Solanaceae,True,GBIF_ACCEPTED_AGREES
+plant-melons,Melons,Cucumis melo,Cucumis melo L.,EXACT,ACCEPTED,SPECIES,97,Cucurbitaceae,Cucurbitaceae,True,GBIF_ACCEPTED_AGREES
+plant-okra,Okra,Abelmoschus esculentus,Abelmoschus esculentus (L.) Moench,EXACT,ACCEPTED,SPECIES,99,Malvaceae,Malvaceae,True,GBIF_ACCEPTED_AGREES
+plant-parsnips,Parsnips,Pastinaca sativa,Pastinaca sativa L.,EXACT,ACCEPTED,SPECIES,97,Apiaceae,Apiaceae,True,GBIF_ACCEPTED_AGREES
+plant-peas,Peas,Pisum sativum,Pisum sativum L.,EXACT,SYNONYM,SPECIES,98,Fabaceae,Fabaceae,True,GBIF_SYNONYM
+plant-potatoes,Potatoes,Solanum tuberosum,Solanum tuberosum L.,EXACT,ACCEPTED,SPECIES,97,Solanaceae,Solanaceae,True,GBIF_ACCEPTED_AGREES
+plant-spinach,Spinach,Spinacia oleracea,Spinacia oleracea L.,EXACT,ACCEPTED,SPECIES,99,Amaranthaceae,Amaranthaceae,True,GBIF_ACCEPTED_AGREES
+plant-sweet-potato,Sweet Potato,Ipomoea batatas,Ipomoea batatas (L.) Lam.,EXACT,ACCEPTED,SPECIES,97,Convolvulaceae,Convolvulaceae,True,GBIF_ACCEPTED_AGREES
+plant-summer-squash,Summer Squash,Cucurbita pepo,Cucurbita pepo L.,EXACT,ACCEPTED,SPECIES,97,Cucurbitaceae,Cucurbitaceae,True,GBIF_ACCEPTED_AGREES
+plant-swiss-chard,Swiss Chard,Beta vulgaris subsp. cicla,Beta vulgaris subsp. cicla (L.) W.D.J.Koch,EXACT,SYNONYM,SUBSPECIES,97,Amaranthaceae,Amaranthaceae,True,GBIF_SYNONYM
+plant-tomatoes,Tomatoes,Solanum lycopersicum,Solanum lycopersicum L.,EXACT,ACCEPTED,SPECIES,98,Solanaceae,Solanaceae,True,GBIF_ACCEPTED_AGREES
+plant-marigold,Marigold,Tagetes patula,Tagetes patula L.,EXACT,SYNONYM,SPECIES,98,Asteraceae,Asteraceae,True,GBIF_SYNONYM
+plant-zinnia,Zinnia,Zinnia elegans,Zinnia elegans Jacq.,EXACT,ACCEPTED,SPECIES,98,Asteraceae,Asteraceae,True,GBIF_ACCEPTED_AGREES
+plant-cosmos,Cosmos,Cosmos bipinnatus,Cosmos bipinnatus Cav.,EXACT,ACCEPTED,SPECIES,99,Asteraceae,Asteraceae,True,GBIF_ACCEPTED_AGREES
+plant-nasturtium,Nasturtium,Tropaeolum majus,Tropaeolum majus L.,EXACT,ACCEPTED,SPECIES,99,Tropaeolaceae,Tropaeolaceae,True,GBIF_ACCEPTED_AGREES
+plant-sunflower,Sunflower,Helianthus annuus,Helianthus annuus L.,EXACT,ACCEPTED,SPECIES,99,Asteraceae,Asteraceae,True,GBIF_ACCEPTED_AGREES
+plant-sweet-pea,Sweet Pea,Lathyrus odoratus,Lathyrus odoratus L.,EXACT,ACCEPTED,SPECIES,99,Fabaceae,Fabaceae,True,GBIF_ACCEPTED_AGREES
+plant-calendula,Calendula,Calendula officinalis,Calendula officinalis L.,EXACT,ACCEPTED,SPECIES,98,Asteraceae,Asteraceae,True,GBIF_ACCEPTED_AGREES
+plant-dahlia,Dahlia,Dahlia pinnata,Dahlia × pinnata Cav.,EXACT,ACCEPTED,SPECIES,99,Asteraceae,Asteraceae,True,GBIF_ACCEPTED_AGREES
+plant-peony,Peony,Paeonia lactiflora,Paeonia lactiflora Pall.,EXACT,ACCEPTED,SPECIES,99,Paeoniaceae,Paeoniaceae,True,GBIF_ACCEPTED_AGREES
+plant-iris,Iris,Iris × germanica,Iris × germanica L.,EXACT,ACCEPTED,SPECIES,97,Iridaceae,Iridaceae,True,GBIF_ACCEPTED_AGREES
+plant-daylily,Daylily,Hemerocallis × hybrida,Hemerocallis hybrida hort. ex Kerbs,EXACT,ACCEPTED,SPECIES,97,Asphodelaceae,Asphodelaceae,True,GBIF_ACCEPTED_AGREES
+plant-lavender,Lavender,Lavandula angustifolia,Lavandula angustifolia Mill.,EXACT,ACCEPTED,SPECIES,97,Lamiaceae,Lamiaceae,True,GBIF_ACCEPTED_AGREES
+plant-echinacea,Echinacea,Echinacea purpurea,Echinacea purpurea (L.) Moench,EXACT,ACCEPTED,SPECIES,99,Asteraceae,Asteraceae,True,GBIF_ACCEPTED_AGREES
+plant-rudbeckia,Rudbeckia,Rudbeckia hirta,Rudbeckia hirta L.,EXACT,ACCEPTED,SPECIES,99,Asteraceae,Asteraceae,True,GBIF_ACCEPTED_AGREES
+plant-tulip,Tulip,Tulipa gesneriana,Tulipa gesneriana L.,EXACT,ACCEPTED,SPECIES,98,Liliaceae,Liliaceae,True,GBIF_ACCEPTED_AGREES
+plant-daffodil,Daffodil,Narcissus pseudonarcissus,Narcissus pseudonarcissus L.,EXACT,ACCEPTED,SPECIES,99,Amaryllidaceae,Amaryllidaceae,True,GBIF_ACCEPTED_AGREES
+plant-crocus,Crocus,Crocus vernus,Crocus vernus (L.) Hill,EXACT,ACCEPTED,SPECIES,97,Iridaceae,Iridaceae,True,GBIF_ACCEPTED_AGREES
+plant-allium,Allium,Allium hollandicum,Allium hollandicum R.M.Fritsch,EXACT,ACCEPTED,SPECIES,99,Amaryllidaceae,Amaryllidaceae,True,GBIF_ACCEPTED_AGREES
+plant-hyacinth,Hyacinth,Hyacinthus orientalis,Hyacinthus orientalis L.,EXACT,ACCEPTED,SPECIES,99,Asparagaceae,Asparagaceae,True,GBIF_ACCEPTED_AGREES
+plant-hostas,Hostas,Hosta spp.,Tracheophyta,HIGHERRANK,ACCEPTED,PHYLUM,92,Asparagaceae,,False,NON_EXACT_MATCH
+plant-ferns,Ferns,Fern species / multiple genera,,NONE,,,,Multiple families,,False,NO_MATCH
+plant-ornamental-grasses,Ornamental Grasses,Ornamental grass species / multiple genera,,NONE,,,,Poaceae,,False,NO_MATCH
+plant-sedum,Sedum,Hylotelephium telephium,Hylotelephium telephium (L.) H.Ohba,EXACT,ACCEPTED,SPECIES,99,Crassulaceae,Crassulaceae,True,GBIF_ACCEPTED_AGREES
+plant-heuchera,Heuchera,Heuchera sanguinea,Heuchera sanguinea Engelm.,EXACT,ACCEPTED,SPECIES,99,Saxifragaceae,Saxifragaceae,True,GBIF_ACCEPTED_AGREES
+plant-astilbe,Astilbe,Astilbe × arendsii,Astilbe × arendsii Arends,EXACT,SYNONYM,SPECIES,98,Saxifragaceae,Saxifragaceae,True,GBIF_SYNONYM
+plant-rosemary,Rosemary,Salvia rosmarinus,Salvia rosmarinus Spenn.,EXACT,ACCEPTED,SPECIES,98,Lamiaceae,Lamiaceae,True,GBIF_ACCEPTED_AGREES
+plant-thyme,Thyme,Thymus vulgaris,Thymus vulgaris L.,EXACT,ACCEPTED,SPECIES,98,Lamiaceae,Lamiaceae,True,GBIF_ACCEPTED_AGREES
+plant-oregano,Oregano,Origanum vulgare,Origanum vulgare L.,EXACT,ACCEPTED,SPECIES,98,Lamiaceae,Lamiaceae,True,GBIF_ACCEPTED_AGREES
+plant-parsley,Parsley,Petroselinum crispum,Petroselinum crispum (Mill.) Fuss,EXACT,ACCEPTED,SPECIES,97,Apiaceae,Apiaceae,True,GBIF_ACCEPTED_AGREES
+plant-chives,Chives,Allium schoenoprasum,Allium schoenoprasum L.,EXACT,ACCEPTED,SPECIES,98,Amaryllidaceae,Amaryllidaceae,True,GBIF_ACCEPTED_AGREES
+plant-basil,Basil,Ocimum basilicum,Ocimum basilicum L.,EXACT,ACCEPTED,SPECIES,99,Lamiaceae,Lamiaceae,True,GBIF_ACCEPTED_AGREES
+plant-dill,Dill,Anethum graveolens,Anethum graveolens L.,EXACT,ACCEPTED,SPECIES,97,Apiaceae,Apiaceae,True,GBIF_ACCEPTED_AGREES
+plant-cilantro,Cilantro,Coriandrum sativum,Coriandrum sativum L.,EXACT,ACCEPTED,SPECIES,99,Apiaceae,Apiaceae,True,GBIF_ACCEPTED_AGREES
+plant-chervil,Chervil,Anthriscus cerefolium,Anthriscus cerefolium (L.) Hoffm.,EXACT,ACCEPTED,SPECIES,99,Apiaceae,Apiaceae,True,GBIF_ACCEPTED_AGREES
+plant-fennel,Fennel,Foeniculum vulgare,Foeniculum vulgare Mill.,EXACT,ACCEPTED,SPECIES,98,Apiaceae,Apiaceae,True,GBIF_ACCEPTED_AGREES
+plant-apple,Apple,Malus domestica,Malus domestica (Suckow) Borkh.,EXACT,ACCEPTED,SPECIES,98,Rosaceae,Rosaceae,True,GBIF_ACCEPTED_AGREES
+plant-pear,Pear,Pyrus communis,Pyrus communis L.,EXACT,ACCEPTED,SPECIES,97,Rosaceae,Rosaceae,True,GBIF_ACCEPTED_AGREES
+plant-plum,Plum,Prunus domestica,Prunus domestica L.,EXACT,ACCEPTED,SPECIES,98,Rosaceae,Rosaceae,True,GBIF_ACCEPTED_AGREES
+plant-cherry,Cherry,Prunus avium,Prunus avium (L.) L.,EXACT,ACCEPTED,SPECIES,98,Rosaceae,Rosaceae,True,GBIF_ACCEPTED_AGREES
+plant-grapes,Grapes,Vitis vinifera,Vitis vinifera L.,EXACT,ACCEPTED,SPECIES,97,Vitaceae,Vitaceae,True,GBIF_ACCEPTED_AGREES
+plant-strawberries,Strawberries,Fragaria × ananassa,Fragaria × ananassa (Weston) Rozier,EXACT,ACCEPTED,SPECIES,97,Rosaceae,Rosaceae,True,GBIF_ACCEPTED_AGREES
+plant-raspberries,Raspberries,Rubus idaeus,Rubus idaeus L.,EXACT,ACCEPTED,SPECIES,97,Rosaceae,Rosaceae,True,GBIF_ACCEPTED_AGREES
+plant-blueberries,Blueberries,Vaccinium corymbosum,Vaccinium corymbosum L.,EXACT,ACCEPTED,SPECIES,97,Ericaceae,Ericaceae,True,GBIF_ACCEPTED_AGREES
+plant-currants,Currants,Ribes rubrum,Ribes rubrum L.,EXACT,ACCEPTED,SPECIES,97,Grossulariaceae,Grossulariaceae,True,GBIF_ACCEPTED_AGREES
+plant-gooseberries,Gooseberries,Ribes uva-crispa,Ribes uva-crispa L.,EXACT,ACCEPTED,SPECIES,98,Grossulariaceae,Grossulariaceae,True,GBIF_ACCEPTED_AGREES
+plant-rhubarb,Rhubarb,Rheum × hybridum,Rheum × hybridum Murray,EXACT,ACCEPTED,SPECIES,99,Polygonaceae,Polygonaceae,True,GBIF_ACCEPTED_AGREES
+plant-globe-artichoke,Globe Artichoke,Cynara cardunculus var. scolymus,Cynara cardunculus var. scolymus (L.) Benth.,EXACT,SYNONYM,VARIETY,97,Asteraceae,Asteraceae,True,GBIF_SYNONYM
+plant-snapdragons,Snapdragons,Antirrhinum majus,Antirrhinum majus L.,EXACT,ACCEPTED,SPECIES,99,Plantaginaceae,Plantaginaceae,True,GBIF_ACCEPTED_AGREES
+plant-petunias,Petunias,Petunia × atkinsiana,Petunia × atkinsiana D.Don ex Loudon,EXACT,ACCEPTED,SPECIES,97,Solanaceae,Solanaceae,True,GBIF_ACCEPTED_AGREES
+plant-lobelia,Lobelia,Lobelia erinus,Lobelia erinus L.,EXACT,ACCEPTED,SPECIES,98,Campanulaceae,Campanulaceae,True,GBIF_ACCEPTED_AGREES
+plant-pansy,Pansy,Viola × wittrockiana,Viola × wittrockiana Gams,EXACT,ACCEPTED,SPECIES,97,Violaceae,Violaceae,True,GBIF_ACCEPTED_AGREES
+plant-stocks,Stocks,Matthiola incana,Matthiola incana (L.) W.T.Aiton,EXACT,ACCEPTED,SPECIES,98,Brassicaceae,Brassicaceae,True,GBIF_ACCEPTED_AGREES
+plant-statice,Statice,Limonium sinuatum,Limonium sinuatum (L.) Mill.,EXACT,ACCEPTED,SPECIES,99,Plumbaginaceae,Plumbaginaceae,True,GBIF_ACCEPTED_AGREES
+plant-antirrhinum,Antirrhinum,Antirrhinum majus,Antirrhinum majus L.,EXACT,ACCEPTED,SPECIES,99,Plantaginaceae,Plantaginaceae,True,GBIF_ACCEPTED_AGREES
+plant-impatiens,Impatiens,Impatiens walleriana,Impatiens walleriana Hook.fil.,EXACT,ACCEPTED,SPECIES,99,Balsaminaceae,Balsaminaceae,True,GBIF_ACCEPTED_AGREES
+plant-nicotiana,Nicotiana,Nicotiana alata,Nicotiana alata Link & Otto,EXACT,ACCEPTED,SPECIES,99,Solanaceae,Solanaceae,True,GBIF_ACCEPTED_AGREES
+plant-cleome,Cleome,Cleome hassleriana,Cleome hassleriana Chodat,EXACT,SYNONYM,SPECIES,98,Cleomaceae,Cleomaceae,True,GBIF_SYNONYM
+plant-larkspur,Larkspur,Consolida ajacis,Consolida ajacis (L.) Schur,EXACT,SYNONYM,SPECIES,97,Ranunculaceae,Ranunculaceae,True,GBIF_SYNONYM
+plant-poppy,Poppy,Papaver rhoeas,Papaver rhoeas L.,EXACT,ACCEPTED,SPECIES,98,Papaveraceae,Papaveraceae,True,GBIF_ACCEPTED_AGREES
+plant-nigella,Nigella,Nigella damascena,Nigella damascena L.,EXACT,ACCEPTED,SPECIES,99,Ranunculaceae,Ranunculaceae,True,GBIF_ACCEPTED_AGREES
+plant-borage,Borage,Borago officinalis,Borago officinalis L.,EXACT,ACCEPTED,SPECIES,99,Boraginaceae,Boraginaceae,True,GBIF_ACCEPTED_AGREES
+plant-cornflower,Cornflower,Centaurea cyanus,Centaurea cyanus L.,EXACT,ACCEPTED,SPECIES,99,Asteraceae,Asteraceae,True,GBIF_ACCEPTED_AGREES
+plant-ammi-majus,Ammi majus,Ammi majus,Ammi majus L.,EXACT,ACCEPTED,SPECIES,97,Apiaceae,Apiaceae,True,GBIF_ACCEPTED_AGREES
+plant-orlaya,Orlaya,Orlaya grandiflora,Orlaya grandiflora (L.) Hoffm.,EXACT,ACCEPTED,SPECIES,99,Apiaceae,Apiaceae,True,GBIF_ACCEPTED_AGREES
+plant-celosia,Celosia,Celosia argentea,Celosia argentea L.,EXACT,ACCEPTED,SPECIES,99,Amaranthaceae,Amaranthaceae,True,GBIF_ACCEPTED_AGREES
+plant-strawflower,Strawflower,Xerochrysum bracteatum,Xerochrysum bracteatum (Vent.) Tzvelev,EXACT,ACCEPTED,SPECIES,97,Asteraceae,Asteraceae,True,GBIF_ACCEPTED_AGREES
+plant-scabiosa,Scabiosa,Scabiosa atropurpurea,Scabiosa atropurpurea L.,EXACT,SYNONYM,SPECIES,98,Caprifoliaceae,Caprifoliaceae,True,GBIF_SYNONYM
+plant-hellebores,Hellebores,Helleborus orientalis,Helleborus orientalis Lam.,EXACT,ACCEPTED,SPECIES,99,Ranunculaceae,Ranunculaceae,True,GBIF_ACCEPTED_AGREES
+plant-snowdrops,Snowdrops,Galanthus nivalis,Galanthus nivalis L.,EXACT,ACCEPTED,SPECIES,98,Amaryllidaceae,Amaryllidaceae,True,GBIF_ACCEPTED_AGREES
+plant-delphinium,Delphinium,Delphinium elatum,Delphinium elatum L.,EXACT,ACCEPTED,SPECIES,97,Ranunculaceae,Ranunculaceae,True,GBIF_ACCEPTED_AGREES
+plant-salvia-nemorosa,Salvia nemorosa,Salvia nemorosa,Salvia nemorosa L.,EXACT,ACCEPTED,SPECIES,97,Lamiaceae,Lamiaceae,True,GBIF_ACCEPTED_AGREES
+plant-gaillardia,Gaillardia,Gaillardia aristata,Gaillardia aristata Pursh,EXACT,ACCEPTED,SPECIES,99,Asteraceae,Asteraceae,True,GBIF_ACCEPTED_AGREES
+plant-asters,Asters,Symphyotrichum novi-belgii,Symphyotrichum novi-belgii (L.) G.L.Nesom,EXACT,ACCEPTED,SPECIES,99,Asteraceae,Asteraceae,True,GBIF_ACCEPTED_AGREES
+plant-primula,Primula,Primula vulgaris,Primula vulgaris Huds.,EXACT,ACCEPTED,SPECIES,97,Primulaceae,Primulaceae,True,GBIF_ACCEPTED_AGREES
+plant-wallflower,Wallflower,Erysimum cheiri,Erysimum cheiri (L.) Crantz,EXACT,ACCEPTED,SPECIES,99,Brassicaceae,Brassicaceae,True,GBIF_ACCEPTED_AGREES
+plant-aubretia,Aubretia,Aubrieta deltoidea,Aubrieta deltoidea (L.) DC.,EXACT,ACCEPTED,SPECIES,97,Brassicaceae,Brassicaceae,True,GBIF_ACCEPTED_AGREES
+plant-iberis,Iberis,Iberis sempervirens,Iberis sempervirens L.,EXACT,ACCEPTED,SPECIES,97,Brassicaceae,Brassicaceae,True,GBIF_ACCEPTED_AGREES
+plant-hyacinths,Hyacinths,Hyacinthus orientalis,Hyacinthus orientalis L.,EXACT,ACCEPTED,SPECIES,99,Asparagaceae,Asparagaceae,True,GBIF_ACCEPTED_AGREES
+plant-muscari,Muscari,Muscari armeniacum,Muscari armeniacum H.J.Veitch,EXACT,ACCEPTED,SPECIES,97,Asparagaceae,Asparagaceae,True,GBIF_ACCEPTED_AGREES
+plant-gladiolus,Gladiolus,Gladiolus × hortulanus,Gladiolus × hortulanus F.M.Bailey,EXACT,ACCEPTED,SPECIES,98,Iridaceae,Iridaceae,True,GBIF_ACCEPTED_AGREES
+plant-anemone,Anemone,Anemone coronaria,Anemone coronaria L.,EXACT,ACCEPTED,SPECIES,99,Ranunculaceae,Ranunculaceae,True,GBIF_ACCEPTED_AGREES
+plant-camassia,Camassia,Camassia quamash,Camassia quamash (Pursh) Greene,EXACT,ACCEPTED,SPECIES,99,Asparagaceae,Asparagaceae,True,GBIF_ACCEPTED_AGREES
+plant-witch-hazel,Witch Hazel,Hamamelis virginiana,Hamamelis virginiana L.,EXACT,ACCEPTED,SPECIES,99,Hamamelidaceae,Hamamelidaceae,True,GBIF_ACCEPTED_AGREES
+plant-buddleja,Buddleja,Buddleja davidii,Buddleja davidii Franch.,EXACT,ACCEPTED,SPECIES,99,Scrophulariaceae,Scrophulariaceae,True,GBIF_ACCEPTED_AGREES
+plant-deutzia,Deutzia,Deutzia gracilis,Deutzia gracilis Siebold & Zucc.,EXACT,ACCEPTED,SPECIES,99,Hydrangeaceae,Hydrangeaceae,True,GBIF_ACCEPTED_AGREES
+plant-hydrangea-paniculata,Hydrangea paniculata,Hydrangea paniculata,Hydrangea paniculata Siebold,EXACT,ACCEPTED,SPECIES,97,Hydrangeaceae,Hydrangeaceae,True,GBIF_ACCEPTED_AGREES
+plant-roses,Roses,Rosa spp.,Rosa L.,HIGHERRANK,ACCEPTED,GENUS,92,Rosaceae,Rosaceae,True,NON_EXACT_MATCH
+plant-forsythia,Forsythia,Forsythia × intermedia,Forsythia × intermedia Zabel,EXACT,ACCEPTED,SPECIES,99,Oleaceae,Oleaceae,True,GBIF_ACCEPTED_AGREES
+plant-philadelphus,Philadelphus,Philadelphus coronarius,Philadelphus coronarius L.,EXACT,ACCEPTED,SPECIES,99,Hydrangeaceae,Hydrangeaceae,True,GBIF_ACCEPTED_AGREES
+plant-pieris,Pieris,Pieris japonica,Pieris japonica (Thunb.) D.Don ex G.Don,EXACT,ACCEPTED,SPECIES,97,Ericaceae,Ericaceae,True,GBIF_ACCEPTED_AGREES
+plant-magnolia,Magnolia,Magnolia stellata,Magnolia stellata (Siebold & Zucc.) Maxim.,EXACT,ACCEPTED,SPECIES,98,Magnoliaceae,Magnoliaceae,True,GBIF_ACCEPTED_AGREES
+plant-camellia,Camellia,Camellia japonica,Camellia japonica L.,EXACT,ACCEPTED,SPECIES,97,Theaceae,Theaceae,True,GBIF_ACCEPTED_AGREES
+plant-rhododendron,Rhododendron,Rhododendron spp.,Rhododendron L.,HIGHERRANK,ACCEPTED,GENUS,92,Ericaceae,Ericaceae,True,NON_EXACT_MATCH
+plant-spiraea,Spiraea,Spiraea japonica,Spiraea japonica L.fil.,EXACT,ACCEPTED,SPECIES,97,Rosaceae,Rosaceae,True,GBIF_ACCEPTED_AGREES
+plant-azalea,Azalea,Rhododendron spp.,Rhododendron L.,HIGHERRANK,ACCEPTED,GENUS,92,Ericaceae,Ericaceae,True,NON_EXACT_MATCH
+plant-kerria,Kerria,Kerria japonica,Kerria japonica (L.) DC.,EXACT,ACCEPTED,SPECIES,99,Rosaceae,Rosaceae,True,GBIF_ACCEPTED_AGREES
+plant-garry-oak,Garry Oak,Quercus garryana,Quercus garryana Douglas ex Hook.,EXACT,ACCEPTED,SPECIES,97,Fagaceae,Fagaceae,True,GBIF_ACCEPTED_AGREES
+plant-wisteria,Wisteria,Wisteria sinensis,Wisteria sinensis (Sims) DC.,EXACT,ACCEPTED,SPECIES,97,Fabaceae,Fabaceae,True,GBIF_ACCEPTED_AGREES
+plant-clematis-group-3,Clematis Group 3,Clematis spp. (pruning Group 3),Clematis L.,HIGHERRANK,ACCEPTED,GENUS,92,Ranunculaceae,Ranunculaceae,True,NON_EXACT_MATCH
+plant-clematis-montana,Clematis montana,Clematis montana,Clematis montana Buch.-Ham. ex DC.,EXACT,ACCEPTED,SPECIES,97,Ranunculaceae,Ranunculaceae,True,GBIF_ACCEPTED_AGREES
+plant-honeysuckle,Honeysuckle,Lonicera spp.,,NONE,,,,Caprifoliaceae,,False,NO_MATCH
+plant-morning-glory,Morning Glory,Ipomoea purpurea,Ipomoea purpurea (L.) Roth,EXACT,ACCEPTED,SPECIES,97,Convolvulaceae,Convolvulaceae,True,GBIF_ACCEPTED_AGREES
+plant-osoberry,Osoberry,Oemleria cerasiformis,Oemleria cerasiformis (Torr. & A.Gray ex Hook. & Arn.) J.W.Landon,EXACT,ACCEPTED,SPECIES,99,Rosaceae,Rosaceae,True,GBIF_ACCEPTED_AGREES
+plant-red-flowering-currant,Red-flowering Currant,Ribes sanguineum,Ribes sanguineum Pursh,EXACT,ACCEPTED,SPECIES,99,Grossulariaceae,Grossulariaceae,True,GBIF_ACCEPTED_AGREES
+plant-trillium,Trillium,Trillium ovatum,Trillium ovatum Pursh,EXACT,ACCEPTED,SPECIES,99,Melanthiaceae,Melanthiaceae,True,GBIF_ACCEPTED_AGREES
+plant-bleeding-heart,Bleeding Heart,Dicentra formosa,Dicentra formosa (Andrews) Walp.,EXACT,ACCEPTED,SPECIES,99,Papaveraceae,Papaveraceae,True,GBIF_ACCEPTED_AGREES
+plant-camas,Camas,Camassia quamash,Camassia quamash (Pursh) Greene,EXACT,ACCEPTED,SPECIES,99,Asparagaceae,Asparagaceae,True,GBIF_ACCEPTED_AGREES
+plant-sword-fern,Sword Fern,Polystichum munitum,Polystichum munitum (Kaulf.) C.Presl,EXACT,ACCEPTED,SPECIES,99,Dryopteridaceae,Dryopteridaceae,True,GBIF_ACCEPTED_AGREES
