@@ -1,0 +1,2 @@
+https://api.weather.gc.ca/collections/climate-daily/queryables?f=json
+https://api.weather.gc.ca/collections/climate-daily/items?f=json&limit=3&CLIMATE_IDENTIFIER=1026562&sortby=-LOCAL_DATE
