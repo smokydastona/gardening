@@ -25,7 +25,7 @@ COMPONENT_PDFS = (
     ("Educational Figure Collection", "Errington_Educational_Figure_Collection.pdf"),
 )
 PRIMARY_DELIVERABLE_PDF = "Errington_Complete_Gardening_Handbook.pdf"
-READER_EDITION_TITLE = "Errington Complete Gardening Encyclopedia"
+READER_EDITION_TITLE = "Errington Gardening Encyclopedia"
 AUTHOR = "Errington Gardening Encyclopedia Editorial Project"
 
 
