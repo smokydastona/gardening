@@ -1,0 +1,103 @@
+from __future__ import annotations
+
+import csv
+import hashlib
+import json
+from datetime import date, timedelta
+from pathlib import Path
+
+import pytest
+
+from gardening.validation import calendar_audit, climate_audit
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def _sha(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def test_calendar_audit_counts_and_never_verifies_or_edits_source(tmp_path):
+    sources = [ROOT / name for name in ("errington_calendar_entries.csv", "calendar_actions.csv", "plant_registry.csv")]
+    before = [_sha(p) for p in sources]
+    result = calendar_audit.audit(ROOT)
+    assert result["summary"]["entries"] == 359 and result["summary"]["grouped_rows"] == 158
+    assert result["summary"]["reviewed"] == 0 and result["summary"]["verified"] == 0
+    assert {r["layer3_verified_recommendation"] for r in result["layers"]} == {"NOT_VERIFIED"}
+    assert {r["layer4_errington_recommendation"] for r in result["layers"]} == {"NOT_ESTABLISHED"}
+    assert [_sha(p) for p in sources] == before
+
+
+def test_calendar_audit_splits_grouped_rows_and_rejects_misalignment(tmp_path):
+    assert calendar_audit.members("Kale, Chard & Beet (all types)") == ["Kale", "Chard", "Beet"]
+    for name in ("errington_calendar_entries.csv", "calendar_actions.csv", "plant_registry.csv"):
+        (tmp_path / name).write_text((ROOT / name).read_text(encoding="utf-8"), encoding="utf-8")
+    lines = (tmp_path / "calendar_actions.csv").read_text(encoding="utf-8").splitlines()
+    (tmp_path / "calendar_actions.csv").write_text("\n".join(lines[:-1]) + "\n", encoding="utf-8")
+    with pytest.raises(ValueError):
+        calendar_audit.audit(tmp_path)
+
+
+def _write_daily(relay: Path, request: str, climate_id: str, rows: list[dict]) -> None:
+    folder = relay / request
+    folder.mkdir(parents=True)
+    body = {"features": [{"properties": {"CLIMATE_IDENTIFIER": climate_id, **row}} for row in rows]}
+    (folder / "001.body").write_text(json.dumps(body), encoding="utf-8")
+    index = {
+        "generated_at_utc": "2026-11-29T00:00:00+00:00",
+        "results": [{"fetch_status": "OK", "url": "https://x/collections/climate-daily/items?f=json", "body_file": "001.body"}],
+    }
+    (folder / "index.json").write_text(json.dumps(index), encoding="utf-8")
+
+
+def _synthetic_year(year: int, last_spring: date, first_autumn: date, drop_spring: bool = False) -> list[dict]:
+    rows = []
+    day = date(year, 1, 1)
+    while day <= date(year, 12, 31):
+        if drop_spring and day.month <= 7 and day.day % 2:
+            tmin = None
+        elif day <= last_spring or day >= first_autumn:
+            tmin = -1.0
+        else:
+            tmin = 6.0
+        rows.append({"LOCAL_DATE": f"{day.isoformat()} 00:00:00", "MIN_TEMPERATURE": tmin})
+        day += timedelta(days=1)
+    return rows
+
+
+def test_frost_statistics_use_only_adequately_covered_years():
+    days = {}
+    for year in range(2010, 2022):
+        rows = _synthetic_year(year, date(year, 4, 10 + year % 5), date(year, 10, 20))
+        if year == 2021:
+            rows = _synthetic_year(year, date(year, 6, 1), date(year, 10, 20), drop_spring=True)
+        for row in rows:
+            days[date.fromisoformat(row["LOCAL_DATE"][:10])] = {"CLIMATE_IDENTIFIER": "T", **row}
+    per_year = climate_audit.frost_years(days, 0.0)
+    assert 2021 not in per_year or "last_spring" not in per_year[2021]
+    assert sorted(y for y, r in per_year.items() if "last_spring" in r) == list(range(2010, 2021))
+    rows = climate_audit.frost_rows("T", "SYNTH", days)
+    by = {(r["threshold_c"], r["window"], r["metric"]): r for r in rows}
+    key = (0.0, "all_available", "last_spring_frost_p50")
+    assert by[key]["n_years"] == 11 and by[key]["low_sample_warning"] == "no"
+    assert by[(0.0, "2011_onward", "last_spring_frost_p50")]["n_years"] == 10
+    assert by[(0.0, "all_available", "p_frost_on_or_after_05-01")]["value"] == 0.0
+
+
+def test_climate_loader_reads_relay_bodies_and_distance_is_geodesic(tmp_path):
+    rows = [{"LOCAL_DATE": "2020-01-01 00:00:00", "MIN_TEMPERATURE": -3.0}]
+    _write_daily(tmp_path / "relay", "req-a", "STN1", rows)
+    daily, sources = climate_audit.load_daily(tmp_path / "relay")
+    assert daily["STN1"][date(2020, 1, 1)]["MIN_TEMPERATURE"] == -3.0 and sources["STN1"] == "req-a"
+    assert climate_audit.retrieval_date(tmp_path / "relay") == date(2026, 11, 29)
+    assert climate_audit.haversine_km(climate_audit.ERRINGTON, climate_audit.ERRINGTON) == 0
+    assert 5 < climate_audit.haversine_km(climate_audit.ERRINGTON, (49.33722, -124.39389)) < 7
+
+
+def test_committed_station_inventory_flags_discontinued_stations_and_keeps_locality_caveat():
+    rows = list(csv.DictReader((ROOT / "reports/VANCOUVER_ISLAND_CLIMATE_STATIONS.csv").open(encoding="utf-8")))
+    by_name = {r["station_name"]: r for r in rows}
+    assert by_name["COOMBS"]["operating_at_retrieval"] == "no"
+    assert by_name["QUALICUM BEACH AIRPORT"]["operating_at_retrieval"] == "YES"
+    frost = list(csv.DictReader((ROOT / "reports/ERRINGTON_FROST_STATISTICS.csv").open(encoding="utf-8")))
+    assert frost and all(r["low_sample_warning"] in {"YES", "no"} for r in frost)

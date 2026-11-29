@@ -31,3 +31,5 @@ Pilot illustration,blocked,none,needs human-verified dossier and owner licence c
 
 Free-GPU job contract and runner (Kaggle/Colab/local),implemented,mocked tests only,gpu prepare/validate-result/ingest/status; no real GPU run
 Live image generation on a free GPU,not achieved,none,no session has run; blocked by dossiers and SDXL licence flags
+Calendar audit,implemented,tested,359 entries; 0 verified
+Climate evidence audit,partial,tested,station-level only; zone 8a/8b unresolved; BEC 13.1 unverified; no normals/PCIC/ClimateBC
