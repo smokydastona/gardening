@@ -91,3 +91,16 @@ component PDFs. Two independent checks enforce this:
   byte-reproducible; do not commit timestamp-only changes to the components.
 
 Being current is not the same as being publication-ready: the release decision is separate (`reports/CURRENT_RELEASE_STATUS.md`).
+
+## Claim-level plant verification
+
+Verification is tracked per claim, not per plant. `claims/CLAIM_SOURCES.csv` holds each claim with its source, access date,
+exact supporting passage, reviewer and status; `claims/CLAIM_CATEGORIES.csv` assigns each claim to one of seven categories
+(accepted name and authority, synonyms and common names, BC native/introduced status, Errington regional suitability,
+hardiness/exposure/soil/moisture, flowering/fruiting/propagation, toxicity/invasiveness/cautions).
+`gardening verify claims` writes `reports/PLANT_CLAIM_MATRIX.csv` (also run by `gardening reports generate`).
+
+- A claim is VERIFIED only with a supporting passage, source dates, a named reviewer and a review date; a source that merely mentions the plant does not qualify.
+- Conflicting or contradicted claims are DISPUTED; anything else is UNRESOLVED. A category with no claims is UNRESOLVED.
+- A plant is VERIFIED only when all seven categories are VERIFIED, so verified taxonomy never verifies regional growing advice.
+- Never bulk-mark records; the 137 plant IDs and the 359 calendar entries are not changed by this layer.

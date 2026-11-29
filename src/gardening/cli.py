@@ -97,6 +97,19 @@ def _run_verification_audit(
     return 0
 
 
+def _run_claim_matrix(repository: Path) -> int:
+    from gardening.verification import claim_matrix
+
+    try:
+        output = claim_matrix.write_matrix(repository)
+        summary = claim_matrix.summarize(claim_matrix.build_matrix(repository))
+    except (OSError, KeyError, claim_matrix.ClaimMatrixError) as error:
+        LOGGER.error("Claim matrix failed: %s", error)
+        return 2
+    print(f"Wrote {output.relative_to(repository)}; plant outcomes: {summary}")
+    return 0
+
+
 def _run_gbif_taxonomy(
     repository: Path,
     output: Path,
@@ -186,6 +199,11 @@ def build_parser() -> argparse.ArgumentParser:
             args.repo, args.output, args.require_ready
         )
     )
+
+    claims = verify_commands.add_parser(
+        "claims", help="Write the per-plant, per-category claim verification matrix"
+    )
+    claims.set_defaults(handler=lambda args: _run_claim_matrix(args.repo))
 
     research = commands.add_parser("research", help="Research evidence tools")
     research_commands = research.add_subparsers(dest="research_command", required=True)
@@ -372,6 +390,7 @@ def build_parser() -> argparse.ArgumentParser:
             "--output",
             "reports/VERIFICATION_AUDIT.json",
         ),
+        ("-m", "gardening.cli", "verify", "claims"),
         ("generate_release_status.py",),
     )
 
