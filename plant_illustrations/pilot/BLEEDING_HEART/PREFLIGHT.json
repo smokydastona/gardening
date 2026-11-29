@@ -1,0 +1,52 @@
+{
+  "plant_id": "plant-bleeding-heart",
+  "ok": false,
+  "checks": [
+    {
+      "name": "registry entry exists",
+      "ok": true,
+      "detail": "plant-bleeding-heart"
+    },
+    {
+      "name": "evidence gate (taxon, traits, sources, references, human verification)",
+      "ok": false,
+      "detail": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing"
+    },
+    {
+      "name": "pilot morphology complete (habit, leaves, flower, fruit/seed, rhizome)",
+      "ok": false,
+      "detail": "growth_habit, leaf_arrangement, leaf_morphology, diagnostic_features, flower_structure, fruit_or_seed_structure, root_or_storage_structure"
+    },
+    {
+      "name": "no registry placeholder text in traits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "identity consistent with registry (or reconciled in writing)",
+      "ok": false,
+      "detail": "registry 'Dicentra formosa', evidence ''"
+    },
+    {
+      "name": "verified by a named person with an ISO date",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "name": "no historical artwork used as botanical evidence",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "whole-plant and diagnostic close-up references present",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "name": "model, workflow and licence cleared by the manifest",
+      "ok": false,
+      "detail": "model sd_xl_base_1.0.safetensors: weights licence not verified by a person; model sd_xl_base_1.0.safetensors: licence does not record permission for this use"
+    }
+  ],
+  "generated_at_utc": "2026-11-29T03:35:50+00:00"
+}

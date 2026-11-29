@@ -25,3 +25,7 @@ Evidence audit workflow + JSON + link check,implemented,tested + ran on GitHub,0
 Validate Botanical Evidence push run,blocked,none,action_required approval gate; owner action
 SDXL checkpoint record,partial,metadata fetched,licence flags false pending owner
 IP-Adapter/ControlNet,not started,none,
+Pilot preflight/draft/prompt/review package,implemented,tested (mocked),stops for Dicentra formosa: no verified evidence and licence flags false
+Pilot workflows,implemented,draft workflow run on GitHub; GPU workflow untested,needs GPU runner
+Pilot illustration,blocked,none,needs human-verified dossier and owner licence confirmation
+

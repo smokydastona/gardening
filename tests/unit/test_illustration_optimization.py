@@ -734,3 +734,141 @@ def test_evidence_json_report_keeps_all_registry_plants_and_verifies_none():
     report = json.loads((root / "reports/BOTANICAL_EVIDENCE_VALIDATION.json").read_text())
     assert report["summary"]["plants"] == 137 == report["summary"]["unique_plant_ids"]
     assert report["summary"]["eligible_for_generation"] == 0
+
+
+# --- stop-safe single-plant pilot --------------------------------------------------------------
+def _pilot_repo(tmp_path, **changes):
+    from gardening.illustrations import pilot
+    (tmp_path / "botanical_evidence").mkdir()
+    (tmp_path / "refs").mkdir()
+    for i in (1, 2):
+        Image.new("RGB", (64, 64), (i * 40, 90, 30)).save(tmp_path / "refs" / f"r{i}.png")
+    row = {"plant_id": pilot.PILOT_PLANT_ID, "display_name": "Bleeding Heart", "category": "native", "subcategory": "",
+           "latin_name": "Dicentra formosa", "family": "Papaveraceae"}
+    with (tmp_path / "plant_registry.csv").open("w", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(row))
+        writer.writeheader()
+        writer.writerow(row)
+    evidence = {
+        "plant_key": "BLEEDING_HEART", "display_name": "Bleeding Heart", "accepted_name": "Dicentra formosa",
+        "taxon_verified": True, "taxonomic_authority": "(Haw.) Walp.", "cultivar_or_group": "",
+        "diagnostic_traits": {
+            "growth_habit": "FIXTURE habit rhizomatous perennial", "leaf_arrangement": "FIXTURE basal leaves",
+            "leaf_morphology": "FIXTURE finely divided", "diagnostic_features": "FIXTURE nodding flowers",
+            "flower_structure": "FIXTURE heart-shaped", "fruit_or_seed_structure": "FIXTURE capsule",
+            "root_or_storage_structure": "FIXTURE rhizome"},
+        "reference_images": [
+            {"path": f"refs/r{i}.png", "source_url": "https://example.org/x", "creator": "F", "license": "CC0", "view": view, "ai_input_permitted": True}
+            for i, view in ((1, "whole plant"), (2, "flower close-up"))],
+        "sources": [{"title": "A", "url": "https://a.example.org/p", "supports": "habit"}, {"title": "B", "url": "https://b.example.net/p", "supports": "leaf"}],
+        "human_verification": {"reviewer": "Jo Botanist", "date": "2026-02-01", "notes": "fixture"},
+    }
+    evidence.update(changes)
+    (tmp_path / "botanical_evidence" / "BLEEDING_HEART.json").write_text(json.dumps(evidence))
+    return tmp_path
+
+
+def _failed(report):
+    return {c["name"] for c in report["checks"] if not c["ok"]}
+
+
+def test_pilot_stops_for_the_real_repository_and_builds_no_prompts():
+    from gardening.illustrations import pilot
+    root = Path(__file__).resolve().parents[2]
+    report = pilot.preflight(root, require_model=True, write=False)
+    assert not report["ok"] and any("evidence gate" in n for n in _failed(report)) and any("manifest" in n for n in _failed(report))
+    with pytest.raises(ValueError, match="pilot stopped"):
+        pilot.locked_prompts(root, write=False)
+
+
+def test_pilot_passes_complete_evidence_and_locks_prompts_to_every_trait(tmp_path):
+    from gardening.illustrations import pilot
+    repo = _pilot_repo(tmp_path)
+    assert pilot.preflight(repo, require_model=False)["ok"]
+    record = pilot.locked_prompts(repo)
+    assert set(record["styles"]) == set(pilot.PILOT_STYLES) and len({v["prompt_sha256"] for v in record["styles"].values()}) == 2
+    assert all("FIXTURE rhizome" in v["prompt"] for v in record["styles"].values())
+    assert (repo / pilot.PILOT_DIR / "BLEEDING_HEART" / "PROMPT_PROVENANCE.json").is_file()
+
+
+@pytest.mark.parametrize("changes,expected", [
+    ({"human_verification": {"reviewer": "Copilot bot", "date": "2026-02-01", "notes": "x"}}, "named person"),
+    ({"accepted_name": "Lamprocapnos spectabilis"}, "identity"),
+    ({"reference_images": [
+        {"path": "plant_illustrations/historical_style_references/_unverified/a.png", "source_url": "https://e.org/a", "creator": "x", "license": "PD", "view": "whole plant", "ai_input_permitted": True},
+        {"path": "refs/r2.png", "source_url": "https://e.org/b", "creator": "x", "license": "CC0", "view": "flower close-up", "ai_input_permitted": True}]}, "historical"),
+])
+def test_pilot_stop_conditions(tmp_path, changes, expected):
+    from gardening.illustrations import pilot
+    report = pilot.preflight(_pilot_repo(tmp_path, **changes), require_model=False, write=False)
+    assert not report["ok"] and any(expected in n for n in _failed(report))
+
+
+def test_pilot_rejects_placeholder_traits_and_accepts_written_reconciliation(tmp_path):
+    from gardening.illustrations import pilot
+    repo = _pilot_repo(tmp_path)
+    path = repo / "botanical_evidence/BLEEDING_HEART.json"
+    data = json.loads(path.read_text())
+    data["diagnostic_traits"]["leaf_morphology"] = "Leaves require species-level verification"
+    path.write_text(json.dumps(data))
+    assert any("placeholder" in n for n in _failed(pilot.preflight(repo, require_model=False, write=False)))
+    data["diagnostic_traits"]["leaf_morphology"] = "finely divided"
+    data["accepted_name"] = "Dicentra formosa subsp. formosa"
+    path.write_text(json.dumps(data))
+    assert any("identity" in n for n in _failed(pilot.preflight(repo, require_model=False, write=False)))
+    data["name_reconciliation"] = "Subspecies recognised by the cited flora; registry will be updated."
+    path.write_text(json.dumps(data))
+    assert pilot.preflight(repo, require_model=False, write=False)["ok"]
+
+
+def test_pilot_blank_template_references_do_not_satisfy_view_check():
+    from gardening.illustrations import pilot
+    root = Path(__file__).resolve().parents[2]
+    assert any("references present" in n for n in _failed(pilot.preflight(root, require_model=False, write=False)))
+
+
+def test_taxonomy_draft_flags_synonyms_and_never_verifies(tmp_path):
+    from gardening.illustrations import pilot
+    repo = _pilot_repo(tmp_path)
+    before = (repo / "botanical_evidence/BLEEDING_HEART.json").read_text()
+    reply = {"usageKey": 9, "scientificName": "Lamprocapnos formosa", "canonicalName": "Lamprocapnos formosa", "rank": "SPECIES", "status": "SYNONYM", "matchType": "EXACT", "family": "Papaveraceae"}
+    draft = pilot.draft_taxonomy(repo, pilot.PILOT_PLANT_ID, lambda url: json.dumps(reply).encode())
+    assert draft["verified"] is False and draft["reconciliation_needed"] and len(draft["reconciliation_reasons"]) == 2
+    assert (repo / "botanical_evidence/BLEEDING_HEART.json").read_text() == before
+    report = pilot.preflight(repo, require_model=False, write=False)
+    assert report["ok"] is False and any("identity" in n for n in _failed(report))
+    with pytest.raises(ValueError):
+        pilot.gbif_fetch("https://evil.example.com/v1/species/match")
+
+
+def test_review_package_leaves_verdicts_blank_and_flags_stale_evidence(tmp_path):
+    from gardening.illustrations import pilot
+    repo = _pilot_repo(tmp_path)
+    with pytest.raises(ValueError, match="no pilot candidates"):
+        pilot.review_package(repo)
+    directory = repo / pilot.PENDING / "BLEEDING_HEART"
+    directory.mkdir(parents=True)
+    (directory / "c1.png").write_bytes(_png_bytes())
+    sidecar = {"art_direction": {"style_id": "victorian-engraving"}, "image_sha256": sha256_file(directory / "c1.png"),
+               "evidence_sha256": "0" * 64, "model": "m", "backend": "comfyui", "seed": 1, "prompt_sha256": "p", "status": "pending-human-review"}
+    (directory / "c1.json").write_text(json.dumps(sidecar))
+    text = pilot.review_package(repo).read_text()
+    assert "Nothing here is approved" in text and "stale" in text and "FIXTURE rhizome" in text
+    package = json.loads((repo / pilot.PILOT_DIR / "BLEEDING_HEART/REVIEW_PACKAGE.json").read_text())
+    assert package["approval"].startswith("none") and all(c["verdict"] == "" for c in package["candidates"][0]["checklist"])
+
+
+def test_artifact_guard_allows_pilot_records_but_not_images(tmp_path):
+    from gardening.illustrations import artifact_guard
+    (tmp_path / "pilot/x").mkdir(parents=True)
+    (tmp_path / "pilot/x/PREFLIGHT.json").write_text("{}")
+    assert artifact_guard.verify_artifact(tmp_path) == []
+    (tmp_path / "pilot/x/a.png").write_bytes(_png_bytes())
+    assert any("JSON or Markdown" in p for p in artifact_guard.verify_artifact(tmp_path))
+
+
+def test_pilot_generation_workflow_runs_preflight_before_generating():
+    root = Path(__file__).resolve().parents[2]
+    text = (root / ".github/workflows/pilot-generate-bleeding-heart.yml").read_text()
+    assert text.index("pilot preflight") < text.index("pilot run") and "dry_run" not in text
+    assert "verify-artifact" in text and "persist-credentials: false" in text

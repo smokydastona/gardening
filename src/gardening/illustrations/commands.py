@@ -8,7 +8,7 @@ import logging
 import os
 from pathlib import Path
 
-from gardening.illustrations import acquisition, artifact_guard, audit, benchmark, historical_acquisition, manager, reference_catalogue, providers, reference_library
+from gardening.illustrations import pilot, acquisition, artifact_guard, audit, benchmark, historical_acquisition, manager, reference_catalogue, providers, reference_library
 from gardening.illustrations.annotate import AnnotationError, annotate_file
 from gardening.illustrations.evidence import load_evidence, read_registry
 from gardening.illustrations.prompts import build_prompt
@@ -327,6 +327,88 @@ def _catalogue_export(args: argparse.Namespace) -> int:
     return 0
 
 
+def _pilot_preflight(args: argparse.Namespace) -> int:
+    try:
+        report = pilot.preflight(args.repo, args.plant, manifest=args.model_manifest, workflow=args.workflow, require_model=not args.skip_model)
+    except (OSError, ValueError, KeyError) as error:
+        LOGGER.error("%s", error)
+        return 2
+    for check in report["checks"]:
+        print(f"{'PASS' if check['ok'] else 'FAIL'}\t{check['name']}" + (f"\t{check['detail'][:120]}" if check["detail"] and not check["ok"] else ""))
+    print("Pilot preflight passed." if report["ok"] else "Pilot STOPPED: nothing was generated.")
+    return 0 if report["ok"] else 1
+
+
+def _pilot_draft(args: argparse.Namespace) -> int:
+    try:
+        draft = pilot.draft_taxonomy(args.repo, args.plant)
+        print(f"GBIF: {draft['gbif_match']}")
+        for reason in draft["reconciliation_reasons"]:
+            print(f"RECONCILE: {reason}")
+        print("UNVERIFIED draft written; a named person must verify identity before any dossier is completed.")
+        if args.queue_commons:
+            row = next(r for r in read_registry(args.repo) if r["plant_id"] == args.plant)
+            fetch = acquisition.cached_fetch(args.repo / "build/reference-cache")
+            for record in acquisition.search_commons(row["latin_name"], fetch, args.limit):
+                outcome = acquisition.acquire(args.repo, row["display_name"], record, fetch)
+                print(f"{record['title']}\t{record['license'] or 'NO LICENCE'}\t{outcome['status']} (review queue; not verified)")
+        return 0
+    except (OSError, ValueError, KeyError) as error:
+        LOGGER.error("%s", providers.redact(str(error)))
+        return 2
+
+
+def _pilot_prompt(args: argparse.Namespace) -> int:
+    try:
+        record = pilot.locked_prompts(args.repo, args.plant)
+    except (OSError, ValueError, KeyError) as error:
+        LOGGER.error("%s", error)
+        return 1
+    for style, entry in record["styles"].items():
+        print(f"{style}\tprompt sha256 {entry['prompt_sha256']}")
+    return 0
+
+
+def _pilot_run(args: argparse.Namespace) -> int:
+    try:
+        args.workflow = args.workflow or args.repo / pilot.DEFAULT_WORKFLOW
+        args.model_manifest = args.model_manifest or args.repo / pilot.DEFAULT_MANIFEST
+        report = pilot.preflight(args.repo, args.plant, manifest=args.model_manifest, workflow=args.workflow)
+        if not report["ok"]:
+            for check in report["checks"]:
+                if not check["ok"]:
+                    print(f"STOPPED: {check['name']} {check['detail'][:120]}")
+            print("Nothing was generated.")
+            return 1
+        pilot.locked_prompts(args.repo, args.plant)
+        row = next(r for r in read_registry(args.repo) if r["plant_id"] == args.plant)
+        provider_args = argparse.Namespace(provider="comfyui", model=None, workflow=args.workflow, comfyui_server=args.comfyui_server, model_manifest=args.model_manifest, models_dir=args.models_dir)
+        adapter, model = _adapter(provider_args)
+        size = args.size or providers.default_size("comfyui", model)
+        failed = 0
+        for style in pilot.PILOT_STYLES:
+            tally = manager.generate_candidates(args.repo, [row], adapter, count=args.count, size=size, quality="high", style_id=style)
+            failed += tally["failed"]
+        print(f"Pilot generation finished. Candidates are pending human review; none is approved.")
+        try:
+            print(f"Review package: {pilot.review_package(args.repo, args.plant)}")
+        except ValueError as error:
+            print(f"No review package: {error}")
+        return 0 if not failed else 1
+    except (providers.ProviderError, ValueError, OSError, KeyError) as error:
+        LOGGER.error("%s", providers.redact(str(error)))
+        return 2
+
+
+def _pilot_review(args: argparse.Namespace) -> int:
+    try:
+        print(f"Wrote {pilot.review_package(args.repo, args.plant)}")
+        return 0
+    except (OSError, ValueError, KeyError) as error:
+        LOGGER.error("%s", error)
+        return 2
+
+
 def register(commands: argparse._SubParsersAction) -> None:
     commands.add_parser("providers", help="List image models and documented capabilities").set_defaults(handler=_providers)
     library = commands.add_parser("library", help="Show per-plant illustration status")
@@ -426,6 +508,41 @@ def register(commands: argparse._SubParsersAction) -> None:
     guard.add_argument("directory", type=Path)
     guard.set_defaults(handler=_verify_artifact)
     commands.add_parser("benchmark", help="Write the pilot benchmark reports from existing candidates").set_defaults(handler=_benchmark)
+
+    pil = commands.add_parser("pilot", help="Stop-safe single-plant pilot (default: Pacific bleeding heart)")
+    pil_sub = pil.add_subparsers(dest="pilot_command", required=True)
+
+    def pilot_common(parser: argparse.ArgumentParser) -> None:
+        parser.add_argument("--plant", default=pilot.PILOT_PLANT_ID)
+
+    def pilot_model(parser: argparse.ArgumentParser) -> None:
+        parser.add_argument("--workflow", type=Path)
+        parser.add_argument("--model-manifest", type=Path)
+
+    pre = pil_sub.add_parser("preflight", help="Check identity, evidence and model clearance; exits non-zero when stopped")
+    pilot_common(pre)
+    pilot_model(pre)
+    pre.add_argument("--skip-model", action="store_true", help="Check evidence only")
+    pre.set_defaults(handler=_pilot_preflight)
+    dr = pil_sub.add_parser("draft", help="Write an UNVERIFIED GBIF taxonomy draft; optionally queue Commons photos for review")
+    pilot_common(dr)
+    dr.add_argument("--queue-commons", action="store_true")
+    dr.add_argument("--limit", type=int, default=10)
+    dr.set_defaults(handler=_pilot_draft)
+    pp = pil_sub.add_parser("prompt", help="Build the morphology-locked prompts for both pilot styles")
+    pilot_common(pp)
+    pp.set_defaults(handler=_pilot_prompt)
+    run = pil_sub.add_parser("run", help="Preflight, then generate both pilot styles through ComfyUI (candidates only)")
+    pilot_common(run)
+    pilot_model(run)
+    run.add_argument("--comfyui-server", default=os.environ.get("COMFYUI_SERVER", "http://127.0.0.1:8188"))
+    run.add_argument("--models-dir", type=Path)
+    run.add_argument("--size")
+    run.add_argument("--count", type=int, default=1)
+    run.set_defaults(handler=_pilot_run)
+    rv = pil_sub.add_parser("review-package", help="Write the per-feature human review checklist for pilot candidates")
+    pilot_common(rv)
+    rv.set_defaults(handler=_pilot_review)
 
     refs = commands.add_parser("references", help="Historical reference library and reference-photo acquisition")
     refs_sub = refs.add_subparsers(dest="references_command", required=True)

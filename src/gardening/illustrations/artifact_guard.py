@@ -13,7 +13,8 @@ from pathlib import Path
 
 from gardening.illustrations.publication_gate import sha256_file
 
-ALLOWED_ROOTS = ("pending_review", "exploratory", "reports")
+ALLOWED_ROOTS = ("pending_review", "exploratory", "reports", "pilot")
+PILOT_SUFFIXES = {".json", ".md"}
 ALLOWED_SUFFIXES = {".png", ".json", ".jsonl", ".csv", ".md"}
 MAX_FILE_BYTES = 200 * 1024 * 1024
 MAX_FILES = 5000
@@ -42,6 +43,8 @@ def verify_artifact(root: Path) -> list[str]:
             problems.append(f"{rel}: outside the allowed directories {ALLOWED_ROOTS}")
         elif path.suffix.lower() not in ALLOWED_SUFFIXES:
             problems.append(f"{rel}: file type not allowed")
+        elif rel.parts[0] == "pilot" and path.suffix.lower() not in PILOT_SUFFIXES:
+            problems.append(f"{rel}: pilot records may only be JSON or Markdown")
         elif path.stat().st_size > MAX_FILE_BYTES:
             problems.append(f"{rel}: file too large")
         elif rel.parts[0] == "pending_review" and path.suffix.lower() == ".png":

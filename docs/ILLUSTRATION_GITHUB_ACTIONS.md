@@ -68,3 +68,7 @@ Push-triggered runs of `validate-botanical-evidence.yml` finish `action_required
 is GitHub's run-approval gate (Settings → Actions → General → fork/approval policy), not a code
 failure; it was not bypassed. A repository admin must approve the run or adjust the policy.
 Workflow-dispatch runs of the other workflows are unaffected.
+
+## Pilot workflows
+* `pilot-evidence-draft.yml` – network, read-only: UNVERIFIED GBIF draft, Commons photographs queued for review, preflight summary; uploads an artifact, commits nothing.
+* `pilot-generate-bleeding-heart.yml` – GPU runner: `pilot preflight` must pass before `pilot run`; candidates published through `verify-artifact` as pending review. Untested on GPU (no runner or licence flags yet).
