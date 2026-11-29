@@ -1071,3 +1071,16 @@ def test_gpu_backend_detection_and_notebooks_share_one_interface():
         assert "gardening.illustrations.gpu_runner" in text and "gpu\", \"prepare" in text
         assert "pip install" not in text.lower() or "nvidia-smi" in text
         assert "token" not in text.lower() and "api_key" not in text.lower()
+
+
+def test_cpu_ci_is_cpu_only_and_secret_free():
+    text = (WORKFLOWS / "cpu-ci.yml").read_text()
+    wf = load("cpu-ci.yml")
+    assert "pull_request" in wf["on"] and "push" not in wf["on"]
+    assert wf["permissions"] == {"contents": "read"}
+    for job in wf["jobs"].values():
+        assert job["runs-on"] == "ubuntu-latest"
+    lowered = text.lower()
+    for forbidden in ("secrets.", "gpu", "huggingface", "illustrations batch", "illustrations pilot",
+                      "curl ", "wget ", "api_key", "self-hosted"):
+        assert forbidden not in lowered.replace("no gpu", "").replace("gpu generation", ""), forbidden

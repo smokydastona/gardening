@@ -15,5 +15,5 @@ TD-13,publication,No full-page human visual QA recorded,high,open,PUBLICATION_QA
 TD-14,architecture,Flat root with legacy scripts duplicating src/gardening,medium,open,reports/REPOSITORY_MIGRATION_MANIFEST.csv,Incremental migration with compatibility wrappers
 TD-15,security,No dependency vulnerability scan executed (no network),medium,open,reports/DEPENDENCY_AUDIT.md,Run pip-audit in CI
 TD-16,repo-size,research_evidence/relay ~58 MB of raw bodies,low,open,research_evidence/,Consider release artifacts or LFS
-TD-17,ci,No separate PR-validation/unit-test workflow with path filters,medium,open,.github/workflows/,Add CPU-only test workflow
+TD-17,ci,CPU-only PR test workflow with path filters,medium,implemented-not-yet-run-on-GitHub,.github/workflows/cpu-ci.yml,Confirm first hosted run passes
 TD-18,static-site,No reader-facing static site,low,open,,Optional
