@@ -1,0 +1,48 @@
+{
+  "generated_at_utc": "2026-11-29T04:36:20+00:00",
+  "note": "Retrieval records only; a successful fetch is not verification of content.",
+  "results": [
+    {
+      "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&limit=2000&sortby=LOCAL_DATE&CLIMATE_IDENTIFIER=1026562&datetime=2026-06-01/2026-12-31",
+      "retrieved_at_utc": "2026-11-29T04:36:19+00:00",
+      "fetch_status": "OK",
+      "http_status": 200,
+      "final_url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&limit=2000&sortby=LOCAL_DATE&CLIMATE_IDENTIFIER=1026562&datetime=2026-06-01/2026-12-31",
+      "redirects": [],
+      "content_type": "application/json",
+      "bytes": 176203,
+      "sha256": "eda02a8bdbfc88061e8bc9e8b6b656a69edbb4838d8e0989235e8e996879c81a",
+      "body_file": "001_eda02a8bdbfc.body",
+      "error": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&limit=2000&sortby=LOCAL_DATE&CLIMATE_IDENTIFIER=1024638&datetime=2026-06-01/2026-12-31",
+      "retrieved_at_utc": "2026-11-29T04:36:19+00:00",
+      "fetch_status": "OK",
+      "http_status": 200,
+      "final_url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&limit=2000&sortby=LOCAL_DATE&CLIMATE_IDENTIFIER=1024638&datetime=2026-06-01/2026-12-31",
+      "redirects": [],
+      "content_type": "application/json",
+      "bytes": 178408,
+      "sha256": "a362d18b83eb651530f20ab7df0938535441594989c5914159b91382b9c4683d",
+      "body_file": "002_a362d18b83eb.body",
+      "error": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&limit=2000&sortby=LOCAL_DATE&CLIMATE_IDENTIFIER=10253G0&datetime=2026-06-01/2026-12-31",
+      "retrieved_at_utc": "2026-11-29T04:36:20+00:00",
+      "fetch_status": "OK",
+      "http_status": 200,
+      "final_url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&limit=2000&sortby=LOCAL_DATE&CLIMATE_IDENTIFIER=10253G0&datetime=2026-06-01/2026-12-31",
+      "redirects": [],
+      "content_type": "application/json",
+      "bytes": 175248,
+      "sha256": "9e80bbaf729fb1cfd20057c8d2cd11b02fce9358a430983bfaf4a77ac8f035ec",
+      "body_file": "003_9e80bbaf729f.body",
+      "error": "",
+      "attempts": 1
+    }
+  ]
+}
