@@ -1,0 +1,43 @@
+# Final Repository Audit (current baseline)
+
+Date: 2026-11-29, `main` at `4af72c8` plus this commit. Earlier audits (`AUDIT_REPORT.md`,
+`reports/IMPLEMENTATION_BASELINE.md`, `reports/RESTRUCTURE_AUDIT.md`) are historical and unchanged.
+Inventory of tracked files across refs: `reports/REPOSITORY_INVENTORY.csv`. Debt: `reports/TECHNICAL_DEBT_REGISTER.csv`.
+
+## Existing and working (test-verified, 249 tests)
+
+Unified `gardening` CLI (validate, reconcile-plan, audit-calendar, audit-climate, test, verify, research, calendar,
+illustrations, figures, edition, publish, reports, build); source-checksum validation; evidence schema validation;
+three historical art styles; provider abstraction; candidate metadata and hash-bound approvals; free-GPU job
+contract (mocked); historical review package; calendar and climate audits; 17 hardened workflows.
+
+## Broken or incomplete
+
+* No plant, taxonomy, timing or claim is human-verified; release decision NOT_READY.
+* Pilot (*Dicentra formosa*) blocked by human verification, morphology and diagnostic references.
+* No live generation; only mocked provider/GPU tests have run. SDXL licence flags are unset by design.
+* 359 calendar entries unreviewed; 158 grouped entries; climate figures station-level.
+* Educational figures: 36 concepts rendered deterministically; accuracy not reviewed; FIG-037+ absent.
+* No full-page human visual QA recorded for the 452-page handbook PDF.
+
+## Redundant or legacy
+
+Root-level scripts (`build_*.py`, `validate_pipeline.py`, etc.) coexist with `src/gardening/` through compatibility
+wrappers; consolidation is planned in `reports/REPOSITORY_MIGRATION_MANIFEST.csv`. Only one branch
+(`origin/main`) exists remotely; the earlier `copilot/*` branches were not present on the remote when checked.
+The `illustration-assets` branch is recovered at `recovered/illustration-assets-c7bdbde` (local/recovery record).
+
+## Security
+
+SHA-pinned actions, scoped permissions, inputs via `env:`, no committed secrets. Not done: dependency
+vulnerability scan (no network), review of the unpinned `rasterio`/`pyproj` install in the relay workflow.
+
+## Missing
+
+Separate PR-validation workflow with path filters, performance benchmarks, reader static site,
+IP-Adapter/ControlNet, per-plant claim research, figure accuracy review.
+
+## Not changed in this pass
+
+No files were moved; the proposed target tree was not adopted because moving content before verification would
+risk source hashes and the 137/359 invariants without delivering verified content.
