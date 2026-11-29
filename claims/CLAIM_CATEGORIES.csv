@@ -1,3 +1,8 @@
 claim_id,category
 arugula-identity-kew,accepted_name_and_authority
 arugula-identity-wfo,accepted_name_and_authority
+arugula-identity-gbif,accepted_name_and_authority
+tomatoes-identity-gbif,accepted_name_and_authority
+camas-identity-gbif,accepted_name_and_authority
+buddleja-identity-gbif,accepted_name_and_authority
+sweet-pea-identity-gbif,accepted_name_and_authority

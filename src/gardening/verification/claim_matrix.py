@@ -24,6 +24,7 @@ CATEGORIES = (
 OUTCOMES = ("VERIFIED", "DISPUTED", "UNRESOLVED")
 CATEGORY_FILE = "claims/CLAIM_CATEGORIES.csv"
 MATRIX_FILE = "reports/PLANT_CLAIM_MATRIX.csv"
+CATEGORY_REPORT_FILE = "reports/CLAIM_CATEGORY_REPORT.csv"
 
 _VERIFIED_STATUSES = {"verified", "approved"}
 _DISPUTED_STATUSES = {"conflicting-evidence", "requires-resolution", "rejected"}
@@ -131,8 +132,47 @@ def summarize(rows: list[dict[str, str]]) -> dict[str, int]:
     return {outcome: counts.get(outcome, 0) for outcome in OUTCOMES}
 
 
+def category_report(repository: Path) -> list[dict[str, str]]:
+    """Claim-level counts per category (not plant totals); also shows plants with no claim at all."""
+    claims = {row["claim_id"]: row for row in _read(repository / "claims" / "CLAIM_SOURCES.csv")}
+    category_path = repository / CATEGORY_FILE
+    mapping = _read(category_path) if category_path.is_file() else []
+    counts = {c: Counter() for c in CATEGORIES}
+    for row in mapping:
+        if row["category"] in counts and row["claim_id"] in claims:
+            counts[row["category"]][claim_outcome(claims[row["claim_id"]])] += 1
+    plants = build_matrix(repository)
+    rows = []
+    for category in CATEGORIES:
+        plant_counts = Counter(plant[category] for plant in plants)
+        rows.append(
+            {
+                "category": category,
+                "claims_verified": str(counts[category]["VERIFIED"]),
+                "claims_disputed": str(counts[category]["DISPUTED"]),
+                "claims_unresolved": str(counts[category]["UNRESOLVED"]),
+                "plants_verified": str(plant_counts["VERIFIED"]),
+                "plants_disputed": str(plant_counts["DISPUTED"]),
+                "plants_unresolved": str(plant_counts["UNRESOLVED"]),
+            }
+        )
+    return rows
+
+
+def render_category_report(rows: list[dict[str, str]]) -> str:
+    buffer = io.StringIO()
+    writer = csv.DictWriter(buffer, fieldnames=list(rows[0]), lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(rows)
+    return buffer.getvalue()
+
+
 def write_matrix(repository: Path, output: Path | None = None) -> Path:
     target = output or repository / MATRIX_FILE
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(render_matrix(build_matrix(repository)), encoding="utf-8", newline="")
+    if output is None:
+        (repository / CATEGORY_REPORT_FILE).write_text(
+            render_category_report(category_report(repository)), encoding="utf-8", newline=""
+        )
     return target

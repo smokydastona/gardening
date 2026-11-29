@@ -104,3 +104,13 @@ hardiness/exposure/soil/moisture, flowering/fruiting/propagation, toxicity/invas
 - Conflicting or contradicted claims are DISPUTED; anything else is UNRESOLVED. A category with no claims is UNRESOLVED.
 - A plant is VERIFIED only when all seven categories are VERIFIED, so verified taxonomy never verifies regional growing advice.
 - Never bulk-mark records; the 137 plant IDs and the 359 calendar entries are not changed by this layer.
+
+### Pilot batch (taxonomy only)
+
+The pilot covers plant-tomatoes (established crop), plant-arugula (name adjudication), plant-camas (BC native, toxic lookalike),
+plant-buddleja (introduced, invasiveness) and plant-sweet-pea (toxic seeds, name ambiguity). Only the `accepted_name_and_authority`
+category has source-transcribed claims so far, retrieved through the research-relay workflow, which preserves each response body,
+URL, timestamp, HTTP status and SHA-256 under `research_evidence/relay/<request_id>/`. Claims cite the relay request and body number
+in `source_version`, and a test re-hashes the body against `source_sha256`. Taxonomic disagreements are recorded as positions in
+`claims/TAXON_ADJUDICATIONS.csv`; they stay `pending-human-review` and automated retrieval can never record a decision.
+`reports/CLAIM_CATEGORY_REPORT.csv` shows claim-level and plant-level outcomes by category.

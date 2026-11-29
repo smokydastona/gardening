@@ -8,6 +8,32 @@
   "claim_sources": {
     "records": [
       {
+        "access_date": "2026-11-29",
+        "author": "",
+        "claim_id": "arugula-identity-gbif",
+        "claim_scope": "plant",
+        "contradicts_claim_ids": "arugula-identity-wfo",
+        "evidence_quality": "source-transcribed",
+        "evidence_type": "taxonomic-authority",
+        "has_evidence_extract": true,
+        "has_source_location": true,
+        "independent_source_group": "gbif-backbone",
+        "notes": "Aggregator backbone that lumps the subspecies into E. vesicaria; a different concept from WFO (accepted subspecies) and POWO (E. sativa). Not wrong: a lumping versus splitting difference. See claims/TAXON_ADJUDICATIONS.csv.",
+        "organization": "GBIF Secretariat",
+        "page_or_section": "JSON fields scientificName, status, acceptedUsageKey, alternatives",
+        "plant_id": "plant-arugula",
+        "publication_date": "",
+        "review_date": "",
+        "reviewer": "",
+        "source_id": "gbif-5375925",
+        "source_sha256": "684cf4f014c0b2a8d4bd5c4dac0c6a37e890dd5eb6c01d0f218c55bb5107be65",
+        "source_title": "GBIF Backbone Taxonomy via species/match API",
+        "source_version": "GBIF Backbone via API; retrieved 2026-11-29T06:01:50Z; relay pilot-taxonomy-2/012",
+        "status": "CONFLICTING_EVIDENCE",
+        "supporting_passage": "scientificName: Eruca vesicaria subsp. sativa (Mill.) Thell.; status: SYNONYM; acceptedUsageKey: 5375920",
+        "url": "https://api.gbif.org/v1/species/match?name=Eruca%20vesicaria%20subsp.%20sativa&verbose=true"
+      },
+      {
         "access_date": "",
         "author": "",
         "claim_id": "arugula-identity-kew",
@@ -58,6 +84,58 @@
         "status": "CONFLICTING_EVIDENCE",
         "supporting_passage": "",
         "url": "https://www.worldfloraonline.org/taxon/wfo-0000677418"
+      },
+      {
+        "access_date": "2026-11-29",
+        "author": "",
+        "claim_id": "buddleja-identity-gbif",
+        "claim_scope": "plant",
+        "contradicts_claim_ids": "",
+        "evidence_quality": "source-transcribed",
+        "evidence_type": "taxonomic-authority",
+        "has_evidence_extract": true,
+        "has_source_location": true,
+        "independent_source_group": "gbif-backbone",
+        "notes": "Family placement differs between classifications (Scrophulariaceae versus Buddlejaceae or Scrophulariaceae tribe); not assessed. Invasiveness in BC is a separate unresolved category.",
+        "organization": "GBIF Secretariat",
+        "page_or_section": "JSON fields scientificName, status, family",
+        "plant_id": "plant-buddleja",
+        "publication_date": "",
+        "review_date": "",
+        "reviewer": "",
+        "source_id": "gbif-3173338",
+        "source_sha256": "430d86afc13b97d28af22164b1686ba7a8aaf8e0f0520076e6f512047178e569",
+        "source_title": "GBIF Backbone Taxonomy via species/match API",
+        "source_version": "GBIF Backbone via API; retrieved 2026-11-29T06:01:48Z; relay pilot-taxonomy-2/009",
+        "status": "REQUIRES_HUMAN_REVIEW",
+        "supporting_passage": "scientificName: Buddleja davidii Franch.; status: ACCEPTED; matchType: EXACT",
+        "url": "https://api.gbif.org/v1/species/match?name=Buddleja%20davidii&verbose=true"
+      },
+      {
+        "access_date": "2026-11-29",
+        "author": "",
+        "claim_id": "camas-identity-gbif",
+        "claim_scope": "plant",
+        "contradicts_claim_ids": "",
+        "evidence_quality": "source-transcribed",
+        "evidence_type": "taxonomic-authority",
+        "has_evidence_extract": true,
+        "has_source_location": true,
+        "independent_source_group": "gbif-backbone",
+        "notes": "Name match only. Registry also holds plant-camassia under the same latin name; the Camassia quamash versus C. leichtlinii split and the toxic death-camas lookalike (Toxicoscordion) are unassessed.",
+        "organization": "GBIF Secretariat",
+        "page_or_section": "JSON fields scientificName, status, family",
+        "plant_id": "plant-camas",
+        "publication_date": "",
+        "review_date": "",
+        "reviewer": "",
+        "source_id": "gbif-2769084",
+        "source_sha256": "7b83ab0370331bd43841948253d3d6d5754131d72a571f64bb94222eb364eff9",
+        "source_title": "GBIF Backbone Taxonomy via species/match API",
+        "source_version": "GBIF Backbone via API; retrieved 2026-11-29T06:01:48Z; relay pilot-taxonomy-2/008",
+        "status": "REQUIRES_HUMAN_REVIEW",
+        "supporting_passage": "scientificName: Camassia quamash (Pursh) Greene; status: ACCEPTED; matchType: EXACT",
+        "url": "https://api.gbif.org/v1/species/match?name=Camassia%20quamash&verbose=true"
       },
       {
         "access_date": "2026-11-28",
@@ -344,19 +422,78 @@
         "status": "CONFLICTING_EVIDENCE",
         "supporting_passage": "ERRINGTON 8b FLOWER & ORNAMENTAL CALENDAR",
         "url": "https://github.com/smokydastona/gardening/blob/2c36fb1/Planting%20Calander-Ornamentals.png"
+      },
+      {
+        "access_date": "2026-11-29",
+        "author": "",
+        "claim_id": "sweet-pea-identity-gbif",
+        "claim_scope": "plant",
+        "contradicts_claim_ids": "",
+        "evidence_quality": "source-transcribed",
+        "evidence_type": "taxonomic-authority",
+        "has_evidence_extract": true,
+        "has_source_location": true,
+        "independent_source_group": "gbif-backbone",
+        "notes": "Name match only. Seed toxicity and confusion with edible garden pea (Pisum sativum) are separate unresolved categories.",
+        "organization": "GBIF Secretariat",
+        "page_or_section": "JSON fields scientificName, status, family",
+        "plant_id": "plant-sweet-pea",
+        "publication_date": "",
+        "review_date": "",
+        "reviewer": "",
+        "source_id": "gbif-5356514",
+        "source_sha256": "2865681dc5751ad3e1ade0d88c9b4590e15ecd02a67a3ce0c005b2628359be95",
+        "source_title": "GBIF Backbone Taxonomy via species/match API",
+        "source_version": "GBIF Backbone via API; retrieved 2026-11-29T06:01:49Z; relay pilot-taxonomy-2/010",
+        "status": "REQUIRES_HUMAN_REVIEW",
+        "supporting_passage": "scientificName: Lathyrus odoratus L.; status: ACCEPTED; matchType: EXACT",
+        "url": "https://api.gbif.org/v1/species/match?name=Lathyrus%20odoratus&verbose=true"
+      },
+      {
+        "access_date": "2026-11-29",
+        "author": "",
+        "claim_id": "tomatoes-identity-gbif",
+        "claim_scope": "plant",
+        "contradicts_claim_ids": "",
+        "evidence_quality": "source-transcribed",
+        "evidence_type": "taxonomic-authority",
+        "has_evidence_extract": true,
+        "has_source_location": true,
+        "independent_source_group": "gbif-backbone",
+        "notes": "Name match only; synonyms (e.g. Lycopersicon esculentum) and regional claims are separate unresolved categories.",
+        "organization": "GBIF Secretariat",
+        "page_or_section": "JSON fields scientificName, status, family",
+        "plant_id": "plant-tomatoes",
+        "publication_date": "",
+        "review_date": "",
+        "reviewer": "",
+        "source_id": "gbif-2930137",
+        "source_sha256": "5e699de088394b5b5feeddf8f99f258b0afb423f37c07aa84556ebda510d668d",
+        "source_title": "GBIF Backbone Taxonomy via species/match API",
+        "source_version": "GBIF Backbone via API; retrieved 2026-11-29T06:01:47Z; relay pilot-taxonomy-2/007",
+        "status": "REQUIRES_HUMAN_REVIEW",
+        "supporting_passage": "scientificName: Solanum lycopersicum L.; status: ACCEPTED; matchType: EXACT",
+        "url": "https://api.gbif.org/v1/species/match?name=Solanum%20lycopersicum&verbose=true"
       }
     ],
-    "records_with_supporting_location_or_extract": 11,
+    "records_with_supporting_location_or_extract": 16,
     "scope_counts": {
-      "plant": 2,
+      "plant": 7,
       "project": 11
     },
     "status_counts": {
-      "CONFLICTING_EVIDENCE": 5,
-      "REQUIRES_HUMAN_REVIEW": 8
+      "CONFLICTING_EVIDENCE": 6,
+      "REQUIRES_HUMAN_REVIEW": 12
     }
   },
   "findings": [
+    {
+      "code": "CONFLICTING_CLAIM_EVIDENCE",
+      "dimension": "taxonomy",
+      "entity_id": "arugula-identity-gbif",
+      "message": "Conflicting evidence is retained and requires qualified review in the relevant subject area.",
+      "severity": "BLOCKER"
+    },
     {
       "code": "CONFLICTING_CLAIM_EVIDENCE",
       "dimension": "taxonomy",
@@ -542,14 +679,14 @@
   ],
   "inputs_sha256": {
     "Errington_Botanical_Illustration_Collection.pdf": "36fe000ca943ff7f2ac99aa9af74769f1c7c54d05c5914d01c751d7501590949",
-    "Errington_Complete_Gardening_Handbook.pdf": "6bd356012b08ffa96f4e94c8d7bb539b8410ee2f51c49947ceb2cd9dc3536dd5",
+    "Errington_Complete_Gardening_Handbook.pdf": "896aedfa2085a009c316d438ac379f18417593965b2fde34402fb07991de1d32",
     "Errington_Educational_Figure_Collection.pdf": "10653aaba21addcd2de7d97814cd4fe30691016de228defc8b52a3ec713ec011",
-    "Errington_Gardening_Encyclopedia.pdf": "d8a6a0320700b04b6cda8b8010264a49ee0c7bc4c7582e5128f81019a7e22215",
+    "Errington_Gardening_Encyclopedia.pdf": "b2298e68955c91df24aac35265f8151680627e7495e269e712780e7aa7157f40",
     "Errington_Illustrated_Plant_Directory.pdf": "32aab4d82a6f1884897e31650fc443363236455ccfc63033ff08255b4191c041",
     "Errington_Monthly_Gardening_Guide.pdf": "054fc9912f965af5137c8f2fd8ddf62d07a3c2ea4e6b2ab2dee431a3f2156101",
-    "SOURCE_SHA256SUMS.txt": "ca595307a39c0520fe28cdf2431a656c4dce4cbf7a11d3b09b8fb7614ab39563",
+    "SOURCE_SHA256SUMS.txt": "a2a94017ae1b8a1261dcb952929edae78a1a6fdce97047b3916179062745cf09",
     "calendar_actions.csv": "dcbda05d8f36a382638bee5cd3fc1bbeea5d1864cea2e36c834ed4bdf6321789",
-    "claims/CLAIM_SOURCES.csv": "694efa9cc6afac10ce6d88015be1e1532181598e1c7022098ad5df613a55d42d",
+    "claims/CLAIM_SOURCES.csv": "adca34454c43deb7e7850139ac7846ca53be4d5fc02b333fae475cf169bd48d3",
     "educational_figures/figure_manifest.csv": "fe8937120b7baeb64c28d29afede1a1f327cf370de41ceae67124363c95c91f2",
     "errington_calendar_entries.csv": "27088264f5f16905a164fdb14495bfe37134d57ce139b0f3bf09eadf6a5aa8aa",
     "plant_illustrations/concept_candidates/candidate_manifest.csv": "fa9acfaba13b8ce0a4cadc34e6ef26709b8661e1fc199bdb12905bf60830df7e",
@@ -3118,7 +3255,7 @@
       "source_provenance",
       "visual_quality"
     ],
-    "blocker_findings": 26,
+    "blocker_findings": 27,
     "decision": "NOT_READY",
     "errors": 0,
     "note": "A successful audit or build does not establish scientific, licensing, or human approval."
@@ -3126,7 +3263,7 @@
   "schema_version": "1.0",
   "scope": {
     "calendar_entries": 359,
-    "claim_source_records": 13,
+    "claim_source_records": 18,
     "educational_figures": 36,
     "grouped_calendar_entries": 158,
     "plant_verification_records": 137,
@@ -3152,7 +3289,7 @@
       },
       "Errington_Complete_Gardening_Handbook.pdf": {
         "metadata_author": "Errington Gardening Encyclopedia Editorial Project",
-        "pdf_bytes": 4458544,
+        "pdf_bytes": 4463511,
         "pdf_pages": 452
       },
       "Errington_Educational_Figure_Collection.pdf": {
@@ -3162,7 +3299,7 @@
       },
       "Errington_Gardening_Encyclopedia.pdf": {
         "metadata_author": "Errington Gardening Encyclopedia Editorial Project",
-        "pdf_bytes": 4119942,
+        "pdf_bytes": 4124522,
         "pdf_pages": 226
       },
       "Errington_Illustrated_Plant_Directory.pdf": {
@@ -3178,7 +3315,7 @@
     },
     "registry": {
       "calendar_entries": 359,
-      "claim_records": 13,
+      "claim_records": 18,
       "plant_records": 137
     },
     "source_hashes": "PASS"

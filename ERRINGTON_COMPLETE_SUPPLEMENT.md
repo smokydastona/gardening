@@ -37,6 +37,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 
 - **conflicting-evidence** — The name Eruca vesicaria subsp. sativa (Mill.) Thell. is a synonym of Eruca sativa in POWO. Source: [Plants of the World Online (Royal Botanic Gardens Kew)](https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:2798761-4). Page/section: not recorded. Publication date: not recorded. Access date: not recorded. Evidence type: taxonomic-authority. Confidence: partially_verified. Geographic scope: World; taxonomic authority. Review note: POWO record is external and should be reconciled against the WFO/registry name rather than silently selecting a name.
 - **conflicting-evidence** — Eruca vesicaria subsp. sativa is listed as an accepted infraspecific taxon of Eruca vesicaria. Source: [World Flora Online (World Flora Online)](https://www.worldfloraonline.org/taxon/wfo-0000677418). Page/section: not recorded. Publication date: 2025-12-17. Access date: 2026-11-22. Evidence type: taxonomic-authority. Confidence: partially_verified. Geographic scope: World; taxonomic authority. Review note: The two authorities use different taxonomic concepts. A human botanical reviewer must select the publication name.
+- **conflicting-evidence** — In the GBIF Backbone, Eruca vesicaria subsp. sativa (Mill.) Thell. is a SYNONYM of Eruca vesicaria (usageKey 5375920), while Eruca sativa Hill (usageKey 7474861) is a separate ACCEPTED species and Eruca sativa Mill. is a synonym of E. vesicaria. Source: [GBIF Backbone Taxonomy via species/match API (GBIF Secretariat)](https://api.gbif.org/v1/species/match?name=Eruca%20vesicaria%20subsp.%20sativa&verbose=true). Page/section: JSON fields scientificName, status, acceptedUsageKey, alternatives. Publication date: not recorded. Access date: 2026-11-29. Evidence type: taxonomic-authority. Confidence: unassessed. Geographic scope: World; taxonomic aggregator. Review note: Aggregator backbone that lumps the subspecies into E. vesicaria; a different concept from WFO (accepted subspecies) and POWO (E. sativa). Not wrong: a lumping versus splitting difference. See claims/TAXON_ADJUDICATIONS.csv.
 
 ### Asparagus
 
@@ -632,7 +633,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 
 **Available plant-claim research notes**
 
-- No claim-level research record is currently linked to this plant.
+- **source-transcribed** — Solanum lycopersicum L. is the ACCEPTED species name (usageKey 2930137) in the GBIF Backbone, family Solanaceae. Source: [GBIF Backbone Taxonomy via species/match API (GBIF Secretariat)](https://api.gbif.org/v1/species/match?name=Solanum%20lycopersicum&verbose=true). Page/section: JSON fields scientificName, status, family. Publication date: not recorded. Access date: 2026-11-29. Evidence type: taxonomic-authority. Confidence: unassessed. Geographic scope: World; taxonomic aggregator. Review note: Name match only; synonyms (e.g. Lycopersicon esculentum) and regional claims are separate unresolved categories.
 
 ## Herbs
 
@@ -1234,7 +1235,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 
 **Available plant-claim research notes**
 
-- No claim-level research record is currently linked to this plant.
+- **source-transcribed** — Buddleja davidii Franch. is the ACCEPTED species name (usageKey 3173338) in the GBIF Backbone; GBIF lists the family as Scrophulariaceae. Source: [GBIF Backbone Taxonomy via species/match API (GBIF Secretariat)](https://api.gbif.org/v1/species/match?name=Buddleja%20davidii&verbose=true). Page/section: JSON fields scientificName, status, family. Publication date: not recorded. Access date: 2026-11-29. Evidence type: taxonomic-authority. Confidence: unassessed. Geographic scope: World; taxonomic aggregator. Review note: Family placement differs between classifications (Scrophulariaceae versus Buddlejaceae or Scrophulariaceae tribe); not assessed. Invasiveness in BC is a separate unresolved category.
 
 ### Calendula
 
@@ -2446,7 +2447,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 
 **Available plant-claim research notes**
 
-- No claim-level research record is currently linked to this plant.
+- **source-transcribed** — Lathyrus odoratus L. is the ACCEPTED species name (usageKey 5356514) in the GBIF Backbone, family Fabaceae. Source: [GBIF Backbone Taxonomy via species/match API (GBIF Secretariat)](https://api.gbif.org/v1/species/match?name=Lathyrus%20odoratus&verbose=true). Page/section: JSON fields scientificName, status, family. Publication date: not recorded. Access date: 2026-11-29. Evidence type: taxonomic-authority. Confidence: unassessed. Geographic scope: World; taxonomic aggregator. Review note: Name match only. Seed toxicity and confusion with edible garden pea (Pisum sativum) are separate unresolved categories.
 
 ### Tulip
 
@@ -2582,7 +2583,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 
 **Available plant-claim research notes**
 
-- No claim-level research record is currently linked to this plant.
+- **source-transcribed** — Camassia quamash (Pursh) Greene is the ACCEPTED species name (usageKey 2769084) in the GBIF Backbone, family Asparagaceae. Source: [GBIF Backbone Taxonomy via species/match API (GBIF Secretariat)](https://api.gbif.org/v1/species/match?name=Camassia%20quamash&verbose=true). Page/section: JSON fields scientificName, status, family. Publication date: not recorded. Access date: 2026-11-29. Evidence type: taxonomic-authority. Confidence: unassessed. Geographic scope: World; taxonomic aggregator. Review note: Name match only. Registry also holds plant-camassia under the same latin name; the Camassia quamash versus C. leichtlinii split and the toxic death-camas lookalike (Toxicoscordion) are unassessed.
 
 ### Osoberry
 

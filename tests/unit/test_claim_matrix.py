@@ -52,3 +52,68 @@ def test_unknown_category_or_claim_is_rejected(tmp_path: Path):
     (tmp_path / cm.CATEGORY_FILE).write_text("claim_id,category\nzz,accepted_name_and_authority\n")
     with pytest.raises(cm.ClaimMatrixError):
         cm.build_matrix(tmp_path)
+
+
+def _repo(tmp_path: Path, claim: dict[str, str]) -> Path:
+    import csv
+
+    (tmp_path / "claims").mkdir()
+    (tmp_path / "plant_registry.csv").write_text("plant_id\np1\n")
+    fields = list(claim)
+    with (tmp_path / "claims/CLAIM_SOURCES.csv").open("w", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=["claim_id", "plant_id", *fields])
+        writer.writeheader()
+        writer.writerow({"claim_id": "c1", "plant_id": "p1", **claim})
+    (tmp_path / cm.CATEGORY_FILE).write_text("claim_id,category\nc1,regional_suitability_errington\n")
+    return tmp_path
+
+
+@pytest.mark.parametrize("field", ["url", "supporting_passage", "reviewer", "review_date", "organization", "source_title"])
+def test_removing_any_evidence_element_invalidates_verification(tmp_path: Path, field: str):
+    (tmp_path / "ok").mkdir()
+    (tmp_path / "bad").mkdir()
+    verified = cm.build_matrix(_repo(tmp_path / "ok", FULL))[0]
+    assert verified["regional_suitability_errington"] == "VERIFIED"
+    broken = cm.build_matrix(_repo(tmp_path / "bad", {**FULL, field: ""}))[0]
+    assert broken["regional_suitability_errington"] == "UNRESOLVED"
+    assert broken["overall_outcome"] == "UNRESOLVED"
+
+
+def test_category_report_counts_claims_not_just_plants():
+    rows = {r["category"]: r for r in cm.category_report(REPO)}
+    assert set(rows) == set(cm.CATEGORIES)
+    assert int(rows["accepted_name_and_authority"]["claims_disputed"]) >= 2
+    assert sum(int(r["claims_verified"]) for r in rows.values()) == 0
+    assert (REPO / cm.CATEGORY_REPORT_FILE).read_text(encoding="utf-8") == cm.render_category_report(list(rows.values()))
+
+
+def test_retrieved_evidence_hashes_match_preserved_relay_bodies():
+    import csv
+    import hashlib
+    import re
+
+    claims = {r["claim_id"]: r for r in csv.DictReader((REPO / "claims/CLAIM_SOURCES.csv").open(encoding="utf-8"))}
+    checked = 0
+    for claim in claims.values():
+        match = re.search(r"relay (\S+)/(\d{3})", claim["source_version"])
+        if not match:
+            continue
+        folder = REPO / "research_evidence/relay" / match.group(1)
+        body = next(folder.glob(f"{match.group(2)}_*.body"))
+        assert hashlib.sha256(body.read_bytes()).hexdigest() == claim["source_sha256"], claim["claim_id"]
+        assert claim["supporting_passage"].strip()
+        checked += 1
+    assert checked == 5
+
+
+def test_adjudication_records_positions_without_deciding():
+    import csv
+
+    claims = {r["claim_id"] for r in csv.DictReader((REPO / "claims/CLAIM_SOURCES.csv").open(encoding="utf-8"))}
+    rows = list(csv.DictReader((REPO / "claims/TAXON_ADJUDICATIONS.csv").open(encoding="utf-8")))
+    assert len(rows) >= 3 and {r["claim_id"] for r in rows} <= claims
+    assert len({r["authority"] for r in rows}) == len(rows)
+    for row in rows:
+        assert row["why_it_differs"].strip() and row["authority"].strip() and row["name_as_treated"].strip()
+        # automated retrieval can never record a human decision
+        assert row["decision_status"] == "pending-human-review" and not row["decided_by"] and not row["decision_date"]
