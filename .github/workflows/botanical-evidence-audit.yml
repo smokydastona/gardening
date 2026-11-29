@@ -1,0 +1,52 @@
+name: Botanical Evidence Audit
+
+# Read-only. Validates all plant dossiers, checks recorded source URLs (hosted runners have
+# network) and publishes CSV/JSON/Markdown reports. It never marks a plant verified.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: botanical-evidence-audit
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.lock.txt
+      - name: Install project
+        run: |
+          python -m pip install -r requirements.lock.txt
+          python -m pip install --no-deps -e .
+      - name: Audit evidence dossiers and source links
+        run: gardening illustrations validate-evidence --check-links
+        continue-on-error: true
+      - name: Summarise
+        if: ${{ !cancelled() }}
+        run: cat reports/BOTANICAL_EVIDENCE_VALIDATION.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: ${{ !cancelled() }}
+        with:
+          name: botanical-evidence-audit
+          retention-days: 30
+          path: |
+            reports/BOTANICAL_EVIDENCE_VALIDATION.csv
+            reports/BOTANICAL_EVIDENCE_VALIDATION.json
+            reports/BOTANICAL_EVIDENCE_VALIDATION.md
+            reports/BOTANICAL_SOURCE_LINK_CHECK.json

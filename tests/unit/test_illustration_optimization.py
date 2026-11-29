@@ -678,3 +678,59 @@ def test_historical_artifact_guard_rejects_tampering_and_verification_claims(tmp
     data[0]["rights_verified_by"] = "bot"
     (repo / ha.CANDIDATES).write_text(json.dumps(data))
     assert any("verification claim" in p for p in ha.verify_artifact(repo))
+
+
+# --- reference catalogue and evidence audit extras --------------------------------------------
+def _catalogue_repo(tmp_path):
+    from gardening.illustrations import historical_acquisition as ha
+    repo = _repo_with_library(tmp_path)
+    ha.acquire(repo, [{"asset_id": "a1", "full": "https://huggingface.co/a.png", "year": 1870, "title": "Flora"}], "q", lambda url: _png_bytes())
+    return repo, ha
+
+
+def test_catalogue_separates_verification_and_searches(tmp_path):
+    from gardening.illustrations import reference_catalogue as cat
+    repo, ha = _catalogue_repo(tmp_path)
+    entries = cat.write_catalogue(repo)
+    assert len(entries) == 1 and entries[0]["verification"].startswith("UNVERIFIED") and entries[0]["ai_input_permitted"] is False
+    assert (repo / cat.OUT_HTML).is_file() and (repo / cat.OUT_CSV).is_file()
+    assert cat.search(entries, verified=True) == [] and len(cat.search(entries, "flora", period="187")) == 1
+    assert cat.search(entries, min_width=1000) == []
+    page = (repo / cat.OUT_HTML).read_text()
+    assert "never</b> evidence of a plant's anatomy" in page and "innerHTML" not in page
+
+
+def test_catalogue_export_excludes_unverified_by_default_and_checks_hashes(tmp_path):
+    import zipfile
+    from gardening.illustrations import reference_catalogue as cat
+    repo, ha = _catalogue_repo(tmp_path)
+    cid = ha.load_candidates(repo)[0]["id"]
+    out = tmp_path / "x.zip"
+    assert cat.export_zip(repo, [cid], out)["skipped_unverified"] == [cid]
+    assert cat.export_zip(repo, [cid], out, include_unverified=True)["exported"] == [cid]
+    with zipfile.ZipFile(out) as z:
+        assert {"provenance.json", "provenance.csv", "README.txt"} <= set(z.namelist())
+    with pytest.raises(ValueError):
+        cat.export_zip(repo, ["nope"], out)
+    next((repo / ha.UNVERIFIED).iterdir()).write_bytes(_png_bytes((9, 9, 9)))
+    with pytest.raises(ValueError):
+        cat.export_zip(repo, [cid], out, include_unverified=True)
+
+
+def test_source_link_check_rejects_non_https_and_reports_status(tmp_path, monkeypatch):
+    from gardening.illustrations import audit
+    monkeypatch.setattr(audit, "source_links", lambda repo: [
+        {"plant_id": "A", "url": "http://x.org/a", "supports": "t"},
+        {"plant_id": "B", "url": "https://x.org/b", "supports": "t"},
+        {"plant_id": "C", "url": "https://x.org/c", "supports": "t"}])
+    (tmp_path / "reports").mkdir()
+    codes = {"https://x.org/b": 200, "https://x.org/c": 404}
+    result = audit.check_source_links(tmp_path, head=codes.__getitem__)
+    assert [r["status"] for r in result] == ["rejected", "ok", "broken"]
+
+
+def test_evidence_json_report_keeps_all_registry_plants_and_verifies_none():
+    root = Path(__file__).resolve().parents[2]
+    report = json.loads((root / "reports/BOTANICAL_EVIDENCE_VALIDATION.json").read_text())
+    assert report["summary"]["plants"] == 137 == report["summary"]["unique_plant_ids"]
+    assert report["summary"]["eligible_for_generation"] == 0

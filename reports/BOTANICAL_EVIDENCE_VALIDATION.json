@@ -1,0 +1,1257 @@
+{
+  "summary": {
+    "plants": 137,
+    "unique_plant_ids": 137,
+    "eligible_for_generation": 0,
+    "blocker_counts": {
+      "a source lacks title, supports or a valid URL": 274,
+      "a reference lacks path, creator, licence, view or source URL": 274,
+      "taxon not verified by a human": 137,
+      "accepted_name missing": 137,
+      "taxonomic_authority missing": 137,
+      "human_verification incomplete": 137,
+      "diagnostic trait growth_habit missing": 137,
+      "diagnostic trait leaf_arrangement missing": 137,
+      "diagnostic trait leaf_morphology missing": 137,
+      "diagnostic trait diagnostic_features missing": 137,
+      "fewer than two independent source hosts": 137,
+      "fewer than two distinct reference photographs": 137
+    },
+    "note": "Eligibility authorises candidate generation only. Nothing is marked verified automatically."
+  },
+  "plants": [
+    {
+      "plant_id": "plant-arugula",
+      "display_name": "Arugula",
+      "category": "vegetable",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-asparagus",
+      "display_name": "Asparagus",
+      "category": "vegetable",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-beans",
+      "display_name": "Beans",
+      "category": "vegetable",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-beets",
+      "display_name": "Beets",
+      "category": "vegetable",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-bell-pepper",
+      "display_name": "Bell Pepper",
+      "category": "vegetable",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-broccoli",
+      "display_name": "Broccoli",
+      "category": "vegetable",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-brussels-sprouts",
+      "display_name": "Brussels Sprouts",
+      "category": "vegetable",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-cabbage",
+      "display_name": "Cabbage",
+      "category": "vegetable",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-cantaloupe",
+      "display_name": "Cantaloupe",
+      "category": "vegetable",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-carrots",
+      "display_name": "Carrots",
+      "category": "vegetable",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-cauliflower",
+      "display_name": "Cauliflower",
+      "category": "vegetable",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-celery",
+      "display_name": "Celery",
+      "category": "vegetable",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-corn",
+      "display_name": "Corn",
+      "category": "vegetable",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-cucumber",
+      "display_name": "Cucumber",
+      "category": "vegetable",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-garlic",
+      "display_name": "Garlic",
+      "category": "vegetable",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-kohlrabi",
+      "display_name": "Kohlrabi",
+      "category": "vegetable",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-leeks",
+      "display_name": "Leeks",
+      "category": "vegetable",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-lettuce",
+      "display_name": "Lettuce",
+      "category": "vegetable",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-eggplant",
+      "display_name": "Eggplant",
+      "category": "vegetable",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-melons",
+      "display_name": "Melons",
+      "category": "vegetable",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-okra",
+      "display_name": "Okra",
+      "category": "vegetable",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-parsnips",
+      "display_name": "Parsnips",
+      "category": "vegetable",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-peas",
+      "display_name": "Peas",
+      "category": "vegetable",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-potatoes",
+      "display_name": "Potatoes",
+      "category": "vegetable",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-spinach",
+      "display_name": "Spinach",
+      "category": "vegetable",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-sweet-potato",
+      "display_name": "Sweet Potato",
+      "category": "vegetable",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-summer-squash",
+      "display_name": "Summer Squash",
+      "category": "vegetable",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-swiss-chard",
+      "display_name": "Swiss Chard",
+      "category": "vegetable",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-tomatoes",
+      "display_name": "Tomatoes",
+      "category": "vegetable",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-marigold",
+      "display_name": "Marigold",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-zinnia",
+      "display_name": "Zinnia",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-cosmos",
+      "display_name": "Cosmos",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-nasturtium",
+      "display_name": "Nasturtium",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-sunflower",
+      "display_name": "Sunflower",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-sweet-pea",
+      "display_name": "Sweet Pea",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-calendula",
+      "display_name": "Calendula",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-dahlia",
+      "display_name": "Dahlia",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-peony",
+      "display_name": "Peony",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-iris",
+      "display_name": "Iris",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-daylily",
+      "display_name": "Daylily",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-lavender",
+      "display_name": "Lavender",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-echinacea",
+      "display_name": "Echinacea",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-rudbeckia",
+      "display_name": "Rudbeckia",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-tulip",
+      "display_name": "Tulip",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-daffodil",
+      "display_name": "Daffodil",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-crocus",
+      "display_name": "Crocus",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-allium",
+      "display_name": "Allium",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-hyacinth",
+      "display_name": "Hyacinth",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-hostas",
+      "display_name": "Hostas",
+      "category": "ornamental",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-ferns",
+      "display_name": "Ferns",
+      "category": "ornamental",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-ornamental-grasses",
+      "display_name": "Ornamental Grasses",
+      "category": "ornamental",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-sedum",
+      "display_name": "Sedum",
+      "category": "ornamental",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-heuchera",
+      "display_name": "Heuchera",
+      "category": "ornamental",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-astilbe",
+      "display_name": "Astilbe",
+      "category": "ornamental",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-rosemary",
+      "display_name": "Rosemary",
+      "category": "herb",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-thyme",
+      "display_name": "Thyme",
+      "category": "herb",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-oregano",
+      "display_name": "Oregano",
+      "category": "herb",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-parsley",
+      "display_name": "Parsley",
+      "category": "herb",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-chives",
+      "display_name": "Chives",
+      "category": "herb",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-basil",
+      "display_name": "Basil",
+      "category": "herb",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-dill",
+      "display_name": "Dill",
+      "category": "herb",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-cilantro",
+      "display_name": "Cilantro",
+      "category": "herb",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-chervil",
+      "display_name": "Chervil",
+      "category": "herb",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-fennel",
+      "display_name": "Fennel",
+      "category": "herb",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-apple",
+      "display_name": "Apple",
+      "category": "fruit",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-pear",
+      "display_name": "Pear",
+      "category": "fruit",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-plum",
+      "display_name": "Plum",
+      "category": "fruit",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-cherry",
+      "display_name": "Cherry",
+      "category": "fruit",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-grapes",
+      "display_name": "Grapes",
+      "category": "fruit",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-strawberries",
+      "display_name": "Strawberries",
+      "category": "fruit",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-raspberries",
+      "display_name": "Raspberries",
+      "category": "fruit",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-blueberries",
+      "display_name": "Blueberries",
+      "category": "fruit",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-currants",
+      "display_name": "Currants",
+      "category": "fruit",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-gooseberries",
+      "display_name": "Gooseberries",
+      "category": "fruit",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-rhubarb",
+      "display_name": "Rhubarb",
+      "category": "perennial-edible",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-globe-artichoke",
+      "display_name": "Globe Artichoke",
+      "category": "perennial-edible",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-snapdragons",
+      "display_name": "Snapdragons",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-petunias",
+      "display_name": "Petunias",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-lobelia",
+      "display_name": "Lobelia",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-pansy",
+      "display_name": "Pansy",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-stocks",
+      "display_name": "Stocks",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-statice",
+      "display_name": "Statice",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-antirrhinum",
+      "display_name": "Antirrhinum",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-impatiens",
+      "display_name": "Impatiens",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-nicotiana",
+      "display_name": "Nicotiana",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-cleome",
+      "display_name": "Cleome",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-larkspur",
+      "display_name": "Larkspur",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-poppy",
+      "display_name": "Poppy",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-nigella",
+      "display_name": "Nigella",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-borage",
+      "display_name": "Borage",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-cornflower",
+      "display_name": "Cornflower",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-ammi-majus",
+      "display_name": "Ammi majus",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-orlaya",
+      "display_name": "Orlaya",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-celosia",
+      "display_name": "Celosia",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-strawflower",
+      "display_name": "Strawflower",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-scabiosa",
+      "display_name": "Scabiosa",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-hellebores",
+      "display_name": "Hellebores",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-snowdrops",
+      "display_name": "Snowdrops",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-delphinium",
+      "display_name": "Delphinium",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-salvia-nemorosa",
+      "display_name": "Salvia nemorosa",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-gaillardia",
+      "display_name": "Gaillardia",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-asters",
+      "display_name": "Asters",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-primula",
+      "display_name": "Primula",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-wallflower",
+      "display_name": "Wallflower",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-aubretia",
+      "display_name": "Aubretia",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-iberis",
+      "display_name": "Iberis",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-hyacinths",
+      "display_name": "Hyacinths",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-muscari",
+      "display_name": "Muscari",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-gladiolus",
+      "display_name": "Gladiolus",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-anemone",
+      "display_name": "Anemone",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-camassia",
+      "display_name": "Camassia",
+      "category": "flower",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-witch-hazel",
+      "display_name": "Witch Hazel",
+      "category": "shrub-tree",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-buddleja",
+      "display_name": "Buddleja",
+      "category": "shrub-tree",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-deutzia",
+      "display_name": "Deutzia",
+      "category": "shrub-tree",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-hydrangea-paniculata",
+      "display_name": "Hydrangea paniculata",
+      "category": "shrub-tree",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-roses",
+      "display_name": "Roses",
+      "category": "shrub-tree",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-forsythia",
+      "display_name": "Forsythia",
+      "category": "shrub-tree",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-philadelphus",
+      "display_name": "Philadelphus",
+      "category": "shrub-tree",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-pieris",
+      "display_name": "Pieris",
+      "category": "shrub-tree",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-magnolia",
+      "display_name": "Magnolia",
+      "category": "shrub-tree",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-camellia",
+      "display_name": "Camellia",
+      "category": "shrub-tree",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-rhododendron",
+      "display_name": "Rhododendron",
+      "category": "shrub-tree",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-spiraea",
+      "display_name": "Spiraea",
+      "category": "shrub-tree",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-azalea",
+      "display_name": "Azalea",
+      "category": "shrub-tree",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-kerria",
+      "display_name": "Kerria",
+      "category": "shrub-tree",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-garry-oak",
+      "display_name": "Garry Oak",
+      "category": "shrub-tree",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-wisteria",
+      "display_name": "Wisteria",
+      "category": "vine",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-clematis-group-3",
+      "display_name": "Clematis Group 3",
+      "category": "vine",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-clematis-montana",
+      "display_name": "Clematis montana",
+      "category": "vine",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-honeysuckle",
+      "display_name": "Honeysuckle",
+      "category": "vine",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-morning-glory",
+      "display_name": "Morning Glory",
+      "category": "vine",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-osoberry",
+      "display_name": "Osoberry",
+      "category": "native",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-red-flowering-currant",
+      "display_name": "Red-flowering Currant",
+      "category": "native",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-trillium",
+      "display_name": "Trillium",
+      "category": "native",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-bleeding-heart",
+      "display_name": "Bleeding Heart",
+      "category": "native",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-camas",
+      "display_name": "Camas",
+      "category": "native",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    },
+    {
+      "plant_id": "plant-sword-fern",
+      "display_name": "Sword Fern",
+      "category": "native",
+      "eligible_for_generation": "no",
+      "reference_photos": 2,
+      "views": "diagnostic close-up;whole plant",
+      "blockers": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing; diagnostic trait leaf_morphology missing; diagnostic trait diagnostic_features missing; a source lacks title, supports or a valid URL; a source lacks title, supports or a valid URL; fewer than two independent source hosts; a reference lacks path, creator, licence, view or source URL; a reference lacks path, creator, licence, view or source URL; fewer than two distinct reference photographs"
+    }
+  ]
+}

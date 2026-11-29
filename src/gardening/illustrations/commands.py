@@ -8,7 +8,7 @@ import logging
 import os
 from pathlib import Path
 
-from gardening.illustrations import acquisition, artifact_guard, audit, benchmark, historical_acquisition, manager, providers, reference_library
+from gardening.illustrations import acquisition, artifact_guard, audit, benchmark, historical_acquisition, manager, reference_catalogue, providers, reference_library
 from gardening.illustrations.annotate import AnnotationError, annotate_file
 from gardening.illustrations.evidence import load_evidence, read_registry
 from gardening.illustrations.prompts import build_prompt
@@ -205,6 +205,10 @@ def _validate_evidence(args: argparse.Namespace) -> int:
     rows = audit.evidence_report(args.repo)
     eligible = sum(r["eligible_for_generation"] == "yes" for r in rows)
     print(f"{len(rows)} plants; {eligible} eligible for candidate generation; reports in {audit.EVIDENCE_CSV}")
+    if args.check_links:
+        links = audit.check_source_links(args.repo)
+        bad = [r for r in links if r["status"] != "ok"]
+        print(f"{len(links)} source URLs checked; {len(bad)} not reachable or rejected. Report: {audit.SOURCE_LINKS_JSON}")
     return 1 if args.require_eligible and not eligible else 0
 
 
@@ -296,6 +300,33 @@ def _historical_verify(args: argparse.Namespace) -> int:
     return 1 if problems else 0
 
 
+def _catalogue_build(args: argparse.Namespace) -> int:
+    entries = reference_catalogue.write_catalogue(args.repo)
+    print(f"Reference catalogue: {len(entries)} entries; {reference_catalogue.OUT_HTML}")
+    return 0
+
+
+def _catalogue_search(args: argparse.Namespace) -> int:
+    found = reference_catalogue.search(
+        reference_catalogue.collect(args.repo), args.text, args.category or "", args.purpose or "", args.licence or "",
+        {"yes": True, "no": False}.get(args.verified), args.min_width, args.min_height, args.period or "",
+    )
+    for e in found:
+        print(f"{e['id']}\t{e['category']}\t{e['purpose']}\t{e['date']}\t{e['width']}x{e['height']}\t{e['verification'][:24]}\t{e['title'][:60]}")
+    print(f"{len(found)} match(es)")
+    return 0
+
+
+def _catalogue_export(args: argparse.Namespace) -> int:
+    try:
+        result = reference_catalogue.export_zip(args.repo, args.ids, args.out, args.include_unverified)
+    except (OSError, ValueError) as error:
+        LOGGER.error("%s", error)
+        return 2
+    print(f"Exported {len(result['exported'])} image(s) to {args.out}; skipped unverified: {len(result['skipped_unverified'])}")
+    return 0
+
+
 def register(commands: argparse._SubParsersAction) -> None:
     commands.add_parser("providers", help="List image models and documented capabilities").set_defaults(handler=_providers)
     library = commands.add_parser("library", help="Show per-plant illustration status")
@@ -382,6 +413,7 @@ def register(commands: argparse._SubParsersAction) -> None:
 
     evidence = commands.add_parser("validate-evidence", help="Validate every evidence dossier and write eligibility reports (no generation)")
     evidence.add_argument("--require-eligible", action="store_true", help="Exit non-zero when no plant is eligible")
+    evidence.add_argument("--check-links", action="store_true", help="Also HEAD-check recorded https source URLs (needs network)")
     evidence.set_defaults(handler=_validate_evidence)
 
     candidates = commands.add_parser("audit-candidates", help="Integrity, mechanical and staleness audit of pending candidates (never approves)")
@@ -415,6 +447,22 @@ def register(commands: argparse._SubParsersAction) -> None:
     promote.add_argument("id")
     promote.add_argument("--verified-by", required=True, help="Person who checked rights and subject")
     promote.set_defaults(handler=_historical_promote)
+    refs_sub.add_parser("catalogue", help="Build the searchable reference catalogue (HTML, JSON, CSV)").set_defaults(handler=_catalogue_build)
+    find = refs_sub.add_parser("search", help="Search the reference catalogue")
+    find.add_argument("text", nargs="?", default="")
+    find.add_argument("--category", choices=reference_catalogue.CATEGORIES)
+    find.add_argument("--purpose")
+    find.add_argument("--licence")
+    find.add_argument("--verified", choices=("yes", "no"))
+    find.add_argument("--min-width", type=int, default=0)
+    find.add_argument("--min-height", type=int, default=0)
+    find.add_argument("--period", help="Date prefix, e.g. 188")
+    find.set_defaults(handler=_catalogue_search)
+    export = refs_sub.add_parser("export", help="ZIP selected references with a provenance manifest")
+    export.add_argument("ids", nargs="+")
+    export.add_argument("--out", type=Path, required=True)
+    export.add_argument("--include-unverified", action="store_true")
+    export.set_defaults(handler=_catalogue_export)
     verify = refs_sub.add_parser("verify-historical", help="Guard for transferred candidate artifacts")
     verify.add_argument("directory", type=Path)
     verify.set_defaults(handler=_historical_verify)

@@ -25,6 +25,8 @@ from gardening.illustrations.quality import comparison_sheet, dhash, inspect_ima
 
 EVIDENCE_CSV = "reports/BOTANICAL_EVIDENCE_VALIDATION.csv"
 EVIDENCE_MD = "reports/BOTANICAL_EVIDENCE_VALIDATION.md"
+EVIDENCE_JSON = "reports/BOTANICAL_EVIDENCE_VALIDATION.json"
+SOURCE_LINKS_JSON = "reports/BOTANICAL_SOURCE_LINK_CHECK.json"
 CANDIDATE_JSON = "plant_illustrations/reports/candidate_audit.json"
 CANDIDATE_CSV = "plant_illustrations/reports/candidate_audit.csv"
 LIBRARY_CSV = "reports/ILLUSTRATION_LIBRARY_AUDIT.csv"
@@ -89,7 +91,61 @@ def evidence_report(repo: Path, write: bool = True) -> list[dict]:
             f"Per-plant detail: `{EVIDENCE_CSV}`.",
         ]
         (repo / EVIDENCE_MD).write_text("\n".join(lines) + "\n", encoding="utf-8")
+        keys = [r["plant_id"] for r in rows]
+        summary = {
+            "plants": len(rows),
+            "unique_plant_ids": len(set(keys)),
+            "eligible_for_generation": len(eligible),
+            "blocker_counts": dict(reasons.most_common()),
+            "note": "Eligibility authorises candidate generation only. Nothing is marked verified automatically.",
+        }
+        (repo / EVIDENCE_JSON).write_text(json.dumps({"summary": summary, "plants": rows}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return rows
+
+
+def source_links(repo: Path) -> list[dict]:
+    """Every source URL recorded in evidence dossiers, with its owning plant and claim."""
+    found = []
+    for row in read_registry(repo):
+        evidence = load_evidence(repo, row).evidence
+        for source in (evidence.get("sources") if isinstance(evidence, dict) else None) or []:
+            if isinstance(source, dict) and str(source.get("url", "")).strip():
+                found.append({"plant_id": row["plant_id"], "url": source["url"].strip(), "supports": source.get("supports", "")})
+    return found
+
+
+def check_source_links(repo: Path, head=None, write: bool = True) -> list[dict]:
+    """Reachability of recorded source URLs. ``head(url) -> status`` is injectable for tests.
+
+    A reachable link only shows the page exists; it does not show it supports the claim.
+    """
+    import urllib.error
+    import urllib.parse
+    import urllib.request
+
+    def default_head(url: str) -> int:
+        request = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "ErringtonGardening/0.1 (+https://github.com/smokydastona/gardening)"})
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                return response.status
+        except urllib.error.HTTPError as error:
+            return error.code
+
+    head = head or default_head
+    results = []
+    for link in source_links(repo):
+        parsed = urllib.parse.urlparse(link["url"])
+        if parsed.scheme != "https" or not parsed.hostname:
+            results.append({**link, "status": "rejected", "detail": "only absolute https URLs are accepted"})
+            continue
+        try:
+            code = head(link["url"])
+            results.append({**link, "status": "ok" if 200 <= int(code) < 400 else "broken", "detail": str(code)})
+        except (OSError, ValueError) as error:
+            results.append({**link, "status": "unreachable", "detail": str(error)[:120]})
+    if write:
+        (repo / SOURCE_LINKS_JSON).write_text(json.dumps({"checked": len(results), "results": results}, indent=2) + "\n", encoding="utf-8")
+    return results
 
 
 def _images(directory: Path) -> list[Path]:
