@@ -23,9 +23,9 @@ contract (mocked); historical review package; calendar and climate audits; 17 ha
 ## Redundant or legacy
 
 Root-level scripts (`build_*.py`, `validate_pipeline.py`, etc.) coexist with `src/gardening/` through compatibility
-wrappers; consolidation is planned in `reports/REPOSITORY_MIGRATION_MANIFEST.csv`. Only one branch
-(`origin/main`) exists remotely; the earlier `copilot/*` branches were not present on the remote when checked.
-The `illustration-assets` branch is recovered at `recovered/illustration-assets-c7bdbde` (local/recovery record).
+wrappers; consolidation is planned in `reports/REPOSITORY_MIGRATION_MANIFEST.csv`. Remote branches (`git ls-remote`): `main`, `recovered/illustration-assets-c7bdbde`
+(at `c7bdbde`, unchanged, never merged) and `copilot/botanical-illustration-studio` (`f687abd`; **not yet compared with `main`**,
+a to-do before any incorporation).
 
 ## Security
 
