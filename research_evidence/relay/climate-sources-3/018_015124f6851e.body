@@ -1,0 +1,955 @@
+
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head><title>
+	ClimateBC_Map
+</title><meta name="keywords" content="ClimateBC map, climatebc, climate data for british columbia, gridded climate data, climate variabls, prediction, climate change, GCMs, annual climate variables, seasonal climate variables, monthly climate variables,
+       map-based, interactive, overlay maps, species map, climate change" /><meta name="description" content="ClimateBC web version predicts anuual, seasonal and monthly climate variables for any location in Asia Pacific for historical and future periods." /><link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css" />
+    <script src="https://code.jquery.com/jquery-3.6.3.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
+    <script  type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAshhXCFtfJJ_JvzW_T0Td1iA1Qj91JrwM&sensor=false">   </script>
+
+  <script type="text/javascript">     
+      var map = null;
+      var overlay;
+      var overLay_src = "overlays/climate/mat_1961-1990.png";
+      var mapKey = "overlays/climate/mat_1961-1990_lbl.png";
+      var allowedBounds = new google.maps.LatLngBounds(new google.maps.LatLng(46.259, -139.6), new google.maps.LatLng(61.84, -113.38));
+      var mapCenter = new google.maps.LatLng(54.508742, -125.120850);
+      var sw = new google.maps.LatLng(48.3367, -139.0402);
+      var ne = new google.maps.LatLng(59.99008, -114.1095);
+      var bounds = new google.maps.LatLngBounds(sw, ne);
+      var sw2 = new google.maps.LatLng(45.2508, -139.3854);
+      var ne2 = new google.maps.LatLng(61.9945, -112.1044);
+      var bounds2 = new google.maps.LatLngBounds(sw2, ne2);
+      var periodValue = "1961-1990"
+      var spsValue = ""
+      var clmValue = "overlays/climate/mat"
+      var becValue = ""
+      var geocoder = null;
+      var id;
+      var markers = {};
+      var initialOpacity = 75;
+      myOverlay.prototype = new google.maps.OverlayView();
+      myOverlay.prototype.setOpacity = function (op) {
+          $("div.myLayer").css("opacity", op / 100);
+      }
+
+      function initializeMap() {
+          initialOpacity = 100 - document.forms[0].txt_opacity.value //use values in the opacity box as default 
+          var lat0 = document.forms[0].txt_lat.value
+          var lng0 = document.forms[0].txt_lng.value
+          if (lng0 > 0) { lng0 = lng0 * -1 }
+          var point = new google.maps.LatLng(lat0, lng0)
+          
+          var lat_c = document.forms[0].txt_mapCt_lat.value
+          var lng_c = document.forms[0].txt_mapCt_lng.value
+          if (lng_c > 0) { lng_c = lng_c * -1 }
+          var mapCenter = new google.maps.LatLng(lat_c, lng_c)
+
+          // zoom based on the last zoom value--
+          var zoom1 = parseInt(document.forms[0].txt_zoom.value);
+
+          //map--
+          var mapProp = { center: mapCenter, zoom: zoom1, minZoom: 3, mapTypeId: google.maps.MapTypeId.TERRAIN, draggableCursor: 'crosshair', draggingCursor: 'pointer' };
+          map = new google.maps.Map(document.getElementById("googleMap"), mapProp);
+
+          //marker--        
+          var marker = new google.maps.Marker({ position: point, map: map, draggable: false });
+          id = marker.__gm_id
+          markers[id] = marker;
+
+          //map key (scale lable)--
+          document.getElementById('img_key').src=mapKey;
+          
+          //elevation
+          elevator = new google.maps.ElevationService();
+          google.maps.event.addListener(map, 'click', getElevation);
+          geocoder = new google.maps.Geocoder();
+
+          //initial groundoverlay--
+          overlay = new myOverlay(bounds, overLay_src, map, initialOpacity);
+
+          //slider
+          var sliderControlDiv = document.createElement('div');
+          var sliderControlObj = new sliderControl(sliderControlDiv, map);
+          sliderControlDiv.index = 1;
+          map.controls[google.maps.ControlPosition.TOP_CENTER].push(sliderControlDiv);
+
+          // Add a move listener to restrict the bounds range
+          google.maps.event.addListener(map, "center_changed", function () {
+              checkBounds();
+          });
+
+          // Add a zoom listener to restrict the bounds range
+          google.maps.event.addListener(map, "zoom_changed", function () {
+              zooming();
+          });
+      } //end of initial function==================================================================<<<<<
+
+      //Slider control---
+      function sliderControl(controlDiv, map) {
+          controlDiv.innerHTML = "<div id='slider' style='width: 100px;'></div>";
+          // Wait until DOM initialized
+          var to = setInterval(function () {
+              if ($("#slider").length) {
+                  clearInterval(to);
+                  $("#slider").slider({
+                      min: 0,
+                      max: 100,
+                      step: 1,
+                      value: 100 - document.forms[0].txt_opacity.value,
+                      slide: function () {
+                          overlay.setOpacity(100 - $("#slider").slider("value"));
+                          document.forms[0].txt_opacity.value = $("#slider").slider("value");
+                          opacity();
+                      }
+                  });
+              }
+          }, 100);
+      }
+
+      // custom overlay --------------------------------------------------->
+      ///** @constructor */
+      function myOverlay(bounds, image, map) {
+          this.bounds_ = bounds;
+          this.image_ = image;
+          this.map_ = map;
+          this.div_ = null;
+          this.setMap(map);
+      }
+
+      myOverlay.prototype.onAdd = function () {
+          var div = document.createElement('div');
+          div.style.borderStyle = 'none';
+          div.style.borderWidth = '0px';
+          div.style.position = 'absolute';
+          var img = document.createElement('img');
+          img.src = this.image_;
+          img.style.width = '100%';
+          img.style.height = '100%';
+          img.style.position = 'absolute';
+          div.appendChild(img);
+          div.className = "myLayer";
+          this.div_ = div;
+          var panes = this.getPanes();
+          panes.overlayLayer.appendChild(div);
+      };
+
+      myOverlay.prototype.draw = function () {
+          var overlayProjection = this.getProjection();
+          var sw = overlayProjection.fromLatLngToDivPixel(this.bounds_.getSouthWest());
+          var ne = overlayProjection.fromLatLngToDivPixel(this.bounds_.getNorthEast());
+          var div = this.div_;
+          div.style.left = sw.x + 'px';
+          div.style.top = ne.y + 'px';
+          div.style.width = (ne.x - sw.x) + 'px';
+          div.style.height = (sw.y - ne.y) + 'px';
+
+          overlay.setOpacity(initialOpacity);
+      };
+
+      myOverlay.prototype.onRemove = function () {
+          this.div_.parentNode.removeChild(this.div_);
+          this.div_ = null;
+      };
+
+      // remove overlay------------>
+      function RmOverlay() {
+          overlay.setMap(null)
+          markers[id].setMap(null)
+      };
+//end of initiating the map --------------<<
+
+// Functions ==========================================================
+
+      // <!-- Overlay clm maps -->
+      map.addOverlay(BC_outline);
+      function ovl_clm_fun() {
+          //alert("clm_fun")
+          var boxClm = document.getElementById("ovl_clm");
+          clmValue = boxClm.value;
+          overLay_src = clmValue + "_" + periodValue + ".png";
+          // alert(overLay_src)
+          overlay.setMap(null)
+          overlay = new myOverlay(bounds, overLay_src, map, initialOpacity);
+          document.getElementById("ovl_sps").value = ""
+          document.getElementById("ovl_bec").value = ""
+          var mapKey = document.getElementById('img_key');
+          mapKey.src = overLay_src.replace('.png', '_lbl.png');
+          mapKey.style.opacity = "0.75";
+          var ovlTag = document.getElementById("txt_ovlTag");
+          ovlTag.value = boxClm.options[boxClm.selectedIndex].text;
+          var tag_leng = ovlTag.value.length * 8 + 10;
+          ovlTag.style.width = tag_leng + "px";
+      }
+
+      // <! Overlay bec maps >
+      function ovl_bec_fun() {
+          //alert("bec_fun")
+          becValue = document.getElementById("ovl_bec").value
+          overLay_src = becValue + "_" + periodValue + ".png";
+          //alert(overLay_src)
+          overlay.setMap(null);
+          overlay = new myOverlay(bounds, overLay_src, map, initialOpacity);
+          document.getElementById("ovl_clm").value = ""
+          document.getElementById("ovl_sps").value = ""
+          var mapKey_src = document.getElementById('img_key');
+          mapKey_src.src = "overlays/bec/BEC_zones_lbl.png";
+          var ovlTag = document.getElementById("txt_ovlTag");
+          ovlTag.value = "BEC zones";
+          var tag_leng = ovlTag.value.length * 8 + 15;
+          ovlTag.style.width = tag_leng + "px";
+      }
+
+      // <! Overlay sps maps >
+      function ovl_sps_fun() {
+          // alert("sps_fun")
+          var boxSps = document.getElementById("ovl_sps");
+          spsValue = boxSps.value;
+          //alert(spsValue)
+          overLay_src = spsValue + "_" + periodValue + ".png";
+          //alert(overLay_src)
+          overlay.setMap(null)
+          overlay = new myOverlay(bounds2, overLay_src, map, initialOpacity);
+          document.getElementById("ovl_clm").value = ""
+          document.getElementById("ovl_bec").value = ""
+          var mapKey = document.getElementById('img_key');
+          mapKey.src = "overlays/species/Legend_species.png";
+          mapKey.style.opacity = "0.75";
+          var ovlTag = document.getElementById("txt_ovlTag");
+          ovlTag.value = "Climate suitability"
+          if (spsValue == "overlays/species/richness") {
+              ovlTag.value = "Species richness";
+              mapKey.src = "overlays/species/richness_label.png";
+          };
+          var tag_leng = ovlTag.value.length * 8 + 10;
+          ovlTag.style.width = tag_leng + "px";
+          //alert(mapKey_src.src)
+      }
+
+
+      //overlay periods ----
+      function ovl_period_fun() {
+          periodValue = document.getElementById("ovl_period").value;
+          spsValue = document.getElementById("ovl_sps").value;
+          becValue = document.getElementById("ovl_bec").value;
+          if (spsValue != "") { ovl_sps_fun() } else if (becValue != "") { ovl_bec_fun() } else { ovl_clm_fun() };
+      }
+
+
+      //<!-- download overlays images (not is use) -->
+      function dl_ovl_fun() {
+          alert(overlay_src)
+          if (overLay_src != "nothing") {
+              window.open(overLay_src, 'Download');
+          }
+          else {
+              alert("No overlay selected");
+          }
+      }
+
+      //<!-- download overlays *.tif-->
+      function dl_ovl_tif_fun() {
+          if (overLay_src.search("climate") != -1) {
+              var tif_fn1 = overLay_src.replace("png", "tif");
+              var tif_fn2 = tif_fn1.replace("overlays", "rasters");
+              window.open(tif_fn2, 'Download');
+          }
+          else if (overLay_src.search("bec") != -1) {
+              var tif_src = overLay_src.replace("overlays", "rasters");
+              tif_src = tif_src.replace("png", "zip");
+              if (tif_src.includes("ssp") == true) { tif_src = tif_src.replace("BEC_zones", "BEC_8GCM") };
+             // alert(tif_src)
+              window.open(tif_src, 'Download');
+          }
+          else {
+              alert("No overlay selected or a tif file not ready")
+          }
+      }
+
+
+      //zooming
+      function zooming() {
+          document.forms[0].txt_zoom.value = (map.getZoom());
+      }
+
+
+      // If the map position is out of range, move it back
+      function checkBounds() {
+          var C1 = map.getCenter();
+          var X1 = C1.lng();
+          var Y1 = C1.lat();
+          document.forms[0].txt_mapCt_lng.value = X1;
+          document.forms[0].txt_mapCt_lat.value = Y1;
+          if (allowedBounds.contains(map.getCenter())) {
+              return;
+          }
+          // It`s not OK, so find the nearest allowed point and move there
+          var C = map.getCenter();
+          var X = C.lng();
+          var Y = C.lat();
+
+          //alert(C);
+
+          var AmaxX = allowedBounds.getNorthEast().lng();
+          var AmaxY = allowedBounds.getNorthEast().lat();
+          var AminX = allowedBounds.getSouthWest().lng();
+          var AminY = allowedBounds.getSouthWest().lat();
+
+          if (X < AminX) { X = AminX; }
+          if (X > AmaxX) { X = AmaxX; }
+          if (Y < AminY) { Y = AminY; }
+          if (Y > AmaxY) { Y = AmaxY; }
+          map.setCenter(new google.maps.LatLng(Y, X));
+      }
+
+      //opacity-------------------------------------------
+      function opacity() {
+          var mapKey = document.getElementById('img_key');
+          mapKey.style.opacity = (100 - document.forms[0].txt_opacity.value) / 100;
+      }
+      function opacity_100() {
+          var mapKey = document.getElementById('img_key');
+          mapKey.style.opacity = "1.0";
+          overlay.setOpacity(100);
+          document.forms[0].txt_opacity.value = 0;
+      }
+      function opacity_75() {
+          var mapKey = document.getElementById('img_key');
+          mapKey.style.opacity = "0.75";
+          overlay.setOpacity(75);
+          document.forms[0].txt_opacity.value = 25;
+      }
+      function opacity_50() {
+          var mapKey = document.getElementById('img_key');
+          mapKey.style.opacity = "0.50";
+          overlay.setOpacity(50);
+          document.forms[0].txt_opacity.value = 50;
+      }
+      function opacity_25() {
+          var mapKey = document.getElementById('img_key');
+          mapKey.style.opacity = "0.25";
+          overlay.setOpacity(25);
+          document.forms[0].txt_opacity.value = 75;
+      }
+      function opacity_0() {
+          var mapKey = document.getElementById('img_key');
+          mapKey.style.opacity = "0";
+          overlay.setOpacity(0);
+          document.forms[0].txt_opacity.value = 100;
+      } //end of opacity----------------------------------------------------<<<<
+
+//==================================================================================
+      //elevation------------------------------>
+      function getElevation(event) {
+          var locations = [];
+          var clickedLocation = event.latLng;
+          locations.push(clickedLocation);
+          var positionalRequest = { 'locations': locations };
+          //alert(positionalRequest)
+          elevator.getElevationForLocations(positionalRequest, function (results, status) {
+              if (status == google.maps.ElevationStatus.OK) {
+                  // Retrieve the first result
+                  if (results[0]) {
+                      var elv = results[0].elevation.toFixed(0);
+                      markers[id].setMap(null)
+                      var marker = new google.maps.Marker({ position: clickedLocation, map: map });
+                      var lat1 = clickedLocation.lat().toFixed(3);
+                      var lng1 = clickedLocation.lng().toFixed(3);
+                      var prdHis = document.forms[0].DropD_hist.value
+                      var prdGCM = document.forms[0].DropD_gcm.value
+                      //alert(prdGCM)
+                      var prd1
+                      if (prdGCM == "Select a GCM period") { prd1 = prdHis }
+                      if (prdHis == "Select a period") { prd1 = prdGCM }
+                      if (Number(lng1) > 0) { lng1 = "1000" }
+                      var url2 = 'https://api6.climatebc.ca/api/clmApi6//LatLonEl?ID1=1&ID2=test1&lat=' + lat1 + '&lon=' + lng1 + '&el=' + elv + '&prd=' + prd1 + '&varYSM=YSM';
+                      $.getJSON(url2, function (result) {
+                          //alert(url2)
+                          var out0 = JSON.stringify(result);
+                          
+                          var out1 = out0.replace("[", "");
+                          var out2 = out1.replace("]", "");
+                          //alert(out2)
+                          var obj = JSON.parse(out2);
+                          var mat = obj.MAT + '°C'
+                          var map = obj.MAP + 'mm'
+                          var elv2 = elv + 'm'
+
+                          document.forms[0].txt_lat.value = lat1;
+                          document.forms[0].txt_lng.value = lng1;
+                          document.forms[0].txt_el.value = elv;
+
+                          //var infowindow = new google.maps.InfoWindow({ content: 'Lat: ' + lat1 + '<br>Lon: ' + lng1 + '<br>Elev: ' + elv2 + '<br>MAT: ' + mat + '<br>MAP: ' + map });
+                          //infowindow.open(map, marker);
+                          id = marker.__gm_id;
+                          markers[id] = marker;
+
+                          //put values into ListBox1, help source: https://forums.asp.net/t/2098433.aspx?+java+script+to+add+list+item+in+asp+listbox
+                          $("#ListBox1").empty();
+                          $("#ListBox2").empty();
+                          $("#ListBox3").empty();
+
+                          var txtNames = ""
+                          var txtValues = ""
+                          var i = 0;
+                          for (x in obj) {
+                              i = i + 1
+                              var value = x + "=" + obj[x] + "<br>";
+                              var listBox_1 = document.getElementById("ListBox1");
+                              var listBox_2 = document.getElementById("ListBox2");
+                              var listBox_3 = document.getElementById("ListBox3");
+                              var option = document.createElement("OPTION");
+                              option.innerHTML = value;
+                              option.value = value;
+                              if (i > 7 && i < 33) { listBox_1.appendChild(option) };
+                              if (i > 32 && i < 93) { listBox_2.appendChild(option) };
+                              if (i > 92 && i < 273) { listBox_3.appendChild(option) };
+                              txtNames = txtNames + x + ",";
+                              txtValues = txtValues + obj[x] + ",";
+                          }
+                          document.forms[0].txt_listNames.value = txtNames;
+                          document.forms[0].txt_listValues.value = txtValues;
+                      }); //end of getJson
+                  }
+                  else {
+                      alert("No results found");
+                  }
+              }
+              else {
+                  alert("Elevation service failed due to: " + status);
+              }
+          });
+      } // end of elevation process ----------<
+
+      //calculateHis_fun: prd2=1 for hist; prd2=2 for GCMs --------->
+      function calculate_fun(prd2) {
+          if (prd2 != 3) {
+              if (prd2 == 1) { document.forms[0].DropD_gcm.value = "Select a GCM period" } else { document.forms[0].DropD_hist.value = "Select a period" };
+          }
+          var elv = document.forms[0].txt_el.value;
+          var lat1 = document.forms[0].txt_lat.value;
+          var lng1 = document.forms[0].txt_lng.value;
+          var point = new google.maps.LatLng(lat1, lng1);
+          markers[id].setMap(null)
+          var marker = new google.maps.Marker({ position: point, map: map });
+          id = marker.__gm_id;
+          markers[id] = marker;
+          var prdHis = document.forms[0].DropD_hist.value
+          //var prd1 = prdHis
+          var prdGCM = document.forms[0].DropD_gcm.value
+          if (prd2 == 3 && prdHis == 'Select a period') { prd1 = prdGCM } else { prd1 = prdHis }
+          if (prd2 == 1) { prd1 = prdHis };
+          if (prd2 == 2) { prd1 = prdGCM };
+          var url2 = 'https://api6.climatebc.ca/api/clmApi6//LatLonEl?ID1=1&ID2=test1&lat=' + lat1 + '&lon=' + lng1 + '&el=' + elv + '&prd=' + prd1 + '&varYSM=YSM';
+          $.getJSON(url2, function (result) {
+              var out0 = JSON.stringify(result);
+              var out1 = out0.replace("[", "");
+              var out2 = out1.replace("]", "");
+              var obj = JSON.parse(out2);
+              var mat = obj.MAT + '°C'
+              var map = obj.MAP + 'mm'
+              var elv2 = elv + 'm'
+              //put values into ListBox1, help source: https://forums.asp.net/t/2098433.aspx?+java+script+to+add+list+item+in+asp+listbox
+              $("#ListBox1").empty();
+              $("#ListBox2").empty();
+              $("#ListBox3").empty();
+              var txtNames = ""
+              var txtValues = ""
+              var i = 0;
+              for (x in obj) {
+                  i = i + 1
+                  var value = x + "=" + obj[x] + "<br>";
+                  var listBox_1 = document.getElementById("ListBox1");
+                  var listBox_2 = document.getElementById("ListBox2");
+                  var listBox_3 = document.getElementById("ListBox3");
+                  var option = document.createElement("OPTION");
+                  option.innerHTML = value;
+                  option.value = value;
+                  if (i > 7 && i < 33) { listBox_1.appendChild(option) };
+                  if (i > 32 && i < 93) { listBox_2.appendChild(option) };
+                  if (i > 92 && i < 273) { listBox_3.appendChild(option) };
+                  txtNames = txtNames + x + ",";
+                  txtValues = txtValues + obj[x] + ",";
+              }
+              document.forms[0].txt_listNames.value = txtNames;
+              document.forms[0].txt_listValues.value = txtValues;
+          }); //end of getJson
+      } //end of calculate_fun ----------------------<
+
+
+ 
+  </script>
+     
+
+    <style type="text/css">
+        #btnRmOverlay
+        {
+            height: 20px; font-size:10pt
+        }
+        .style4
+        {
+            width: 16%;
+        }
+        .style6
+        {
+            height: 15px;
+        }
+       
+        .style7
+        {
+            height: 56px;
+        }
+       
+        .auto-style1 {
+            height: 20px;
+            width: 127px;
+        }
+       
+        .auto-style2 {
+            width: 125px;
+        }
+       
+        .auto-style3 {
+            height: 20px;
+            width: 154px;
+        }
+        .auto-style4 {
+            height: 20px;
+            width: 120px;
+        }
+       
+        </style>
+</head>
+
+
+
+      
+    <body onload="initializeMap()" style="font-size: 12pt; font-family: Times New Roman;">
+    <form method="post" action="./mapVersion" id="form1">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="rqoI/mbamvhozpZYs94N+4HdEIQ/BVTwkZYGexqMvyDvKNJMJfnSILZY4cswGFJD0a3iNzShDKOLoMxFQbOTglHkfNAET2qia0zYjLB+mq5W/BTC" />
+
+<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="FEF20359" />
+<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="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" />
+    
+          
+    <!-- frames for both ClimateBC and Google map -->
+        
+       <table border="1" width="100%" height="700px" cellpadding="5%" > 
+       <!--mClimateBC interface------------->
+        <tr>
+        <td rowspan="3" width="410px" >
+                    
+        <table border="0" cellpadding="3%" >
+            <td colspan="4">
+            <img id="Img1" alt="title image" src="images/title_img_bc.png" style="border-width:0px;  width: 410px;" usemap="#planetmap" /> 
+            <map name="planetmap"> <!-- CFGC logo -->
+            <area shape ="rect" coords ="5,2,135,134" alt="CFCG Home" href ="http://cfcg.forestry.ubc.ca/" target ="_blank" alt="Sun" />
+            </td>
+            
+            <tr> <td colspan="4" class="style7">   
+                    <span style="color: #000000">
+                        <br /> &nbsp;
+                        Coordinates Input (<b>click on the map</b> or type in coordinates)<BR />
+                        <img id="Image3" src="images/line3.gif" width="410" />
+                    </span>  </td> 
+             </tr>
+           
+             <tr> 
+                <td >&nbsp; Latitude </td>  
+                <td > <input name="txt_lat" type="text" value="52.98" id="txt_lat" />   </td>  
+                <td style="width:60px"> Longitude </td>  
+                <td > <input name="txt_lng" type="text" value="-123.02" id="txt_lng" /> </td>  
+             </tr>
+             <tr>
+                <td style="width:70px">&nbsp; Elev (m) </td>  
+                <td ><input name="txt_el" type="text" value="1000" id="txt_el" /> </td>
+                <td>Historical</td>
+                <td>
+                <select name="DropD_hist" id="DropD_hist" onchange="calculate_fun(1)">
+	<option value="Normal_1961-1990">Normal_1961-1990</option>
+	<option value="Select a period">Select a period</option>
+	<option value="Normal_1901_1930.nrm">Normal_1901_1930.nrm</option>
+	<option value="Normal_1911_1940.nrm">Normal_1911_1940.nrm</option>
+	<option value="Normal_1921_1950.nrm">Normal_1921_1950.nrm</option>
+	<option value="Normal_1931_1960.nrm">Normal_1931_1960.nrm</option>
+	<option value="Normal_1941_1970.nrm">Normal_1941_1970.nrm</option>
+	<option value="Normal_1951_1980.nrm">Normal_1951_1980.nrm</option>
+	<option value="Normal_1971_2000.nrm">Normal_1971_2000.nrm</option>
+	<option value="Normal_1981_2010.nrm">Normal_1981_2010.nrm</option>
+	<option value="Normal_1991_2020.nrm">Normal_1991_2020.nrm</option>
+	<option value="Decade_1901_1910.dcd">Decade_1901_1910.dcd</option>
+	<option value="Decade_1911_1920.dcd">Decade_1911_1920.dcd</option>
+	<option value="Decade_1921_1930.dcd">Decade_1921_1930.dcd</option>
+	<option value="Decade_1931_1940.dcd">Decade_1931_1940.dcd</option>
+	<option value="Decade_1941_1950.dcd">Decade_1941_1950.dcd</option>
+	<option value="Decade_1951_1960.dcd">Decade_1951_1960.dcd</option>
+	<option value="Decade_1961_1970.dcd">Decade_1961_1970.dcd</option>
+	<option value="Decade_1971_1980.dcd">Decade_1971_1980.dcd</option>
+	<option value="Decade_1981_1990.dcd">Decade_1981_1990.dcd</option>
+	<option value="Decade_1991_2000.dcd">Decade_1991_2000.dcd</option>
+	<option value="Decade_2001_2010.dcd">Decade_2001_2010.dcd</option>
+	<option value="Decade_2011_2020.dcd">Decade_2011_2020.dcd</option>
+	<option value="Year_1901.ann">Year_1901.ann</option>
+	<option value="Year_1902.ann">Year_1902.ann</option>
+	<option value="Year_1903.ann">Year_1903.ann</option>
+	<option value="Year_1904.ann">Year_1904.ann</option>
+	<option value="Year_1905.ann">Year_1905.ann</option>
+	<option value="Year_1906.ann">Year_1906.ann</option>
+	<option value="Year_1907.ann">Year_1907.ann</option>
+	<option value="Year_1908.ann">Year_1908.ann</option>
+	<option value="Year_1909.ann">Year_1909.ann</option>
+	<option value="Year_1910.ann">Year_1910.ann</option>
+	<option value="Year_1911.ann">Year_1911.ann</option>
+	<option value="Year_1912.ann">Year_1912.ann</option>
+	<option value="Year_1913.ann">Year_1913.ann</option>
+	<option value="Year_1914.ann">Year_1914.ann</option>
+	<option value="Year_1915.ann">Year_1915.ann</option>
+	<option value="Year_1916.ann">Year_1916.ann</option>
+	<option value="Year_1917.ann">Year_1917.ann</option>
+	<option value="Year_1918.ann">Year_1918.ann</option>
+	<option value="Year_1919.ann">Year_1919.ann</option>
+	<option value="Year_1920.ann">Year_1920.ann</option>
+	<option value="Year_1921.ann">Year_1921.ann</option>
+	<option value="Year_1922.ann">Year_1922.ann</option>
+	<option value="Year_1923.ann">Year_1923.ann</option>
+	<option value="Year_1924.ann">Year_1924.ann</option>
+	<option value="Year_1925.ann">Year_1925.ann</option>
+	<option value="Year_1926.ann">Year_1926.ann</option>
+	<option value="Year_1927.ann">Year_1927.ann</option>
+	<option value="Year_1928.ann">Year_1928.ann</option>
+	<option value="Year_1929.ann">Year_1929.ann</option>
+	<option value="Year_1930.ann">Year_1930.ann</option>
+	<option value="Year_1931.ann">Year_1931.ann</option>
+	<option value="Year_1932.ann">Year_1932.ann</option>
+	<option value="Year_1933.ann">Year_1933.ann</option>
+	<option value="Year_1934.ann">Year_1934.ann</option>
+	<option value="Year_1935.ann">Year_1935.ann</option>
+	<option value="Year_1936.ann">Year_1936.ann</option>
+	<option value="Year_1937.ann">Year_1937.ann</option>
+	<option value="Year_1938.ann">Year_1938.ann</option>
+	<option value="Year_1939.ann">Year_1939.ann</option>
+	<option value="Year_1940.ann">Year_1940.ann</option>
+	<option value="Year_1941.ann">Year_1941.ann</option>
+	<option value="Year_1942.ann">Year_1942.ann</option>
+	<option value="Year_1943.ann">Year_1943.ann</option>
+	<option value="Year_1944.ann">Year_1944.ann</option>
+	<option value="Year_1945.ann">Year_1945.ann</option>
+	<option value="Year_1946.ann">Year_1946.ann</option>
+	<option value="Year_1947.ann">Year_1947.ann</option>
+	<option value="Year_1948.ann">Year_1948.ann</option>
+	<option value="Year_1949.ann">Year_1949.ann</option>
+	<option value="Year_1950.ann">Year_1950.ann</option>
+	<option value="Year_1951.ann">Year_1951.ann</option>
+	<option value="Year_1952.ann">Year_1952.ann</option>
+	<option value="Year_1953.ann">Year_1953.ann</option>
+	<option value="Year_1954.ann">Year_1954.ann</option>
+	<option value="Year_1955.ann">Year_1955.ann</option>
+	<option value="Year_1956.ann">Year_1956.ann</option>
+	<option value="Year_1957.ann">Year_1957.ann</option>
+	<option value="Year_1958.ann">Year_1958.ann</option>
+	<option value="Year_1959.ann">Year_1959.ann</option>
+	<option value="Year_1960.ann">Year_1960.ann</option>
+	<option value="Year_1961.ann">Year_1961.ann</option>
+	<option value="Year_1962.ann">Year_1962.ann</option>
+	<option value="Year_1963.ann">Year_1963.ann</option>
+	<option value="Year_1964.ann">Year_1964.ann</option>
+	<option value="Year_1965.ann">Year_1965.ann</option>
+	<option value="Year_1966.ann">Year_1966.ann</option>
+	<option value="Year_1967.ann">Year_1967.ann</option>
+	<option value="Year_1968.ann">Year_1968.ann</option>
+	<option value="Year_1969.ann">Year_1969.ann</option>
+	<option value="Year_1970.ann">Year_1970.ann</option>
+	<option value="Year_1971.ann">Year_1971.ann</option>
+	<option value="Year_1972.ann">Year_1972.ann</option>
+	<option value="Year_1973.ann">Year_1973.ann</option>
+	<option value="Year_1974.ann">Year_1974.ann</option>
+	<option value="Year_1975.ann">Year_1975.ann</option>
+	<option value="Year_1976.ann">Year_1976.ann</option>
+	<option value="Year_1977.ann">Year_1977.ann</option>
+	<option value="Year_1978.ann">Year_1978.ann</option>
+	<option value="Year_1979.ann">Year_1979.ann</option>
+	<option value="Year_1980.ann">Year_1980.ann</option>
+	<option value="Year_1981.ann">Year_1981.ann</option>
+	<option value="Year_1982.ann">Year_1982.ann</option>
+	<option value="Year_1983.ann">Year_1983.ann</option>
+	<option value="Year_1984.ann">Year_1984.ann</option>
+	<option value="Year_1985.ann">Year_1985.ann</option>
+	<option value="Year_1986.ann">Year_1986.ann</option>
+	<option value="Year_1987.ann">Year_1987.ann</option>
+	<option value="Year_1988.ann">Year_1988.ann</option>
+	<option value="Year_1989.ann">Year_1989.ann</option>
+	<option value="Year_1990.ann">Year_1990.ann</option>
+	<option value="Year_1991.ann">Year_1991.ann</option>
+	<option value="Year_1992.ann">Year_1992.ann</option>
+	<option value="Year_1993.ann">Year_1993.ann</option>
+	<option value="Year_1994.ann">Year_1994.ann</option>
+	<option value="Year_1995.ann">Year_1995.ann</option>
+	<option value="Year_1996.ann">Year_1996.ann</option>
+	<option value="Year_1997.ann">Year_1997.ann</option>
+	<option value="Year_1998.ann">Year_1998.ann</option>
+	<option value="Year_1999.ann">Year_1999.ann</option>
+	<option value="Year_2000.ann">Year_2000.ann</option>
+	<option value="Year_2001.ann">Year_2001.ann</option>
+	<option value="Year_2002.ann">Year_2002.ann</option>
+	<option value="Year_2003.ann">Year_2003.ann</option>
+	<option value="Year_2004.ann">Year_2004.ann</option>
+	<option value="Year_2005.ann">Year_2005.ann</option>
+	<option value="Year_2006.ann">Year_2006.ann</option>
+	<option value="Year_2007.ann">Year_2007.ann</option>
+	<option value="Year_2008.ann">Year_2008.ann</option>
+	<option value="Year_2009.ann">Year_2009.ann</option>
+	<option value="Year_2010.ann">Year_2010.ann</option>
+	<option value="Year_2011.ann">Year_2011.ann</option>
+	<option value="Year_2012.ann">Year_2012.ann</option>
+	<option value="Year_2013.ann">Year_2013.ann</option>
+	<option value="Year_2014.ann">Year_2014.ann</option>
+	<option value="Year_2015.ann">Year_2015.ann</option>
+	<option value="Year_2016.ann">Year_2016.ann</option>
+	<option value="Year_2017.ann">Year_2017.ann</option>
+	<option value="Year_2018.ann">Year_2018.ann</option>
+	<option value="Year_2019.ann">Year_2019.ann</option>
+	<option value="Year_2020.ann">Year_2020.ann</option>
+	<option value="Year_2021.ann">Year_2021.ann</option>
+	<option value="Year_2022.ann">Year_2022.ann</option>
+	<option value="Year_2023.ann">Year_2023.ann</option>
+	<option value="Year_2024.ann">Year_2024.ann</option>
+	<option value="Year_2025.ann">Year_2025.ann</option>
+
+</select>
+                </td>
+           </tr>
+           <tr>
+                <td> &nbsp;&nbsp;Future </td>
+                <td colspan="3"> 
+              <select name="DropD_gcm" id="DropD_gcm" onchange="calculate_fun(2)">
+	<option value="Select a GCM period">Select a GCM period</option>
+	<option value="8GCMs_ensemble_ssp126_2011-2040.gcm">8GCMs_ensemble_ssp126_2011-2040.gcm</option>
+	<option value="8GCMs_ensemble_ssp126_2041-2070.gcm">8GCMs_ensemble_ssp126_2041-2070.gcm</option>
+	<option value="8GCMs_ensemble_ssp126_2071-2100.gcm">8GCMs_ensemble_ssp126_2071-2100.gcm</option>
+	<option value="8GCMs_ensemble_ssp245_2011-2040.gcm">8GCMs_ensemble_ssp245_2011-2040.gcm</option>
+	<option value="8GCMs_ensemble_ssp245_2041-2070.gcm">8GCMs_ensemble_ssp245_2041-2070.gcm</option>
+	<option value="8GCMs_ensemble_ssp245_2071-2100.gcm">8GCMs_ensemble_ssp245_2071-2100.gcm</option>
+	<option value="8GCMs_ensemble_ssp370_2011-2040.gcm">8GCMs_ensemble_ssp370_2011-2040.gcm</option>
+	<option value="8GCMs_ensemble_ssp370_2041-2070.gcm">8GCMs_ensemble_ssp370_2041-2070.gcm</option>
+	<option value="8GCMs_ensemble_ssp370_2071-2100.gcm">8GCMs_ensemble_ssp370_2071-2100.gcm</option>
+	<option value="8GCMs_ensemble_ssp585_2011-2040.gcm">8GCMs_ensemble_ssp585_2011-2040.gcm</option>
+	<option value="8GCMs_ensemble_ssp585_2041-2070.gcm">8GCMs_ensemble_ssp585_2041-2070.gcm</option>
+	<option value="8GCMs_ensemble_ssp585_2071-2100.gcm">8GCMs_ensemble_ssp585_2071-2100.gcm</option>
+	<option value="13GCMs_ensemble_ssp126_2011-2040.gcm">13GCMs_ensemble_ssp126_2011-2040.gcm</option>
+	<option value="13GCMs_ensemble_ssp126_2041-2070.gcm">13GCMs_ensemble_ssp126_2041-2070.gcm</option>
+	<option value="13GCMs_ensemble_ssp126_2071-2100.gcm">13GCMs_ensemble_ssp126_2071-2100.gcm</option>
+	<option value="13GCMs_ensemble_ssp245_2011-2040.gcm">13GCMs_ensemble_ssp245_2011-2040.gcm</option>
+	<option value="13GCMs_ensemble_ssp245_2041-2070.gcm">13GCMs_ensemble_ssp245_2041-2070.gcm</option>
+	<option value="13GCMs_ensemble_ssp245_2071-2100.gcm">13GCMs_ensemble_ssp245_2071-2100.gcm</option>
+	<option value="13GCMs_ensemble_ssp370_2011-2040.gcm">13GCMs_ensemble_ssp370_2011-2040.gcm</option>
+	<option value="13GCMs_ensemble_ssp370_2041-2070.gcm">13GCMs_ensemble_ssp370_2041-2070.gcm</option>
+	<option value="13GCMs_ensemble_ssp370_2071-2100.gcm">13GCMs_ensemble_ssp370_2071-2100.gcm</option>
+	<option value="13GCMs_ensemble_ssp585_2011-2040.gcm">13GCMs_ensemble_ssp585_2011-2040.gcm</option>
+	<option value="13GCMs_ensemble_ssp585_2041-2070.gcm">13GCMs_ensemble_ssp585_2041-2070.gcm</option>
+	<option value="13GCMs_ensemble_ssp585_2071-2100.gcm">13GCMs_ensemble_ssp585_2071-2100.gcm</option>
+
+</select>
+              </td>
+           </tr>
+           <tr>  <td colspan="4">
+                <img id="Image5" src="images/line3.gif" width="410" />       <br />
+           </td> </tr>
+       </tr>
+        </table>
+
+     <table border="0" cellpadding="2%">
+        <td style="width:5%;"></td>
+        <td style="width:20%"><input  style="font-size:10pt;height:30px; width: 113px;" id="tutorial" type="button" value="Quick Tutorial"   onclick="window.open('help/ClimateBC/Tutorial_bc.pdf')"/></td>
+        <td style="width:15%;"> <input style="font-size:10pt;height:30px; width: 80px;" id="help" type="button" value="Help" onclick="window.open('help/Help_webv.aspx')" /></td>
+        <td style="width:30%;">  <input style="font-size:10pt;height:30px; width: 100px;" id="calculate" type="button" value="Calculate" onclick="calculate_fun(3)"/>
+        </td>
+    </table>
+    
+    <img id="Image4" src="images/line3.gif" width="410" />  <br />
+    <table cellspacing="0">
+        <tr > 
+            <td style="width:133px;"> &nbsp;Annual Variables    </td>
+            <td style="width:133px;"> &nbsp;Seasonal Variables   </td>
+            <td style="width:133px;"> &nbsp;Monthly Variables      </td>
+        </tr>
+        <tr>
+            <td style="width:133px;">
+                &nbsp;<select size="4" name="ListBox1" id="ListBox1">
+
+</select>
+            </td>
+            <td style="width:133px;">
+                <select size="4" name="ListBox2" id="ListBox2">
+
+</select>
+            </td>
+             <td style="width:133px;">
+                 <select size="4" name="ListBox3" id="ListBox3">
+
+</select>
+             </td>
+        </tr>
+    </table>
+
+    <!-- Save climate data to local computer -->
+        &nbsp;<input type="submit" name="btnApend" value="Append to" id="btnApend" />
+        <input name="txt_fOut" type="text" value="ClimateData.csv" id="txt_fOut" />
+        <span id="Label10">Count</span>
+        <input name="txt_count" type="text" value="0" id="txt_count" />
+        <input type="submit" name="btnSave" value="Save" id="btnSave" />
+        <input type="submit" name="btn_clear" value="Clear" id="btn_clear" /> 
+      <img id="Image1" src="images/line3.gif" width="410" />  
+        
+    <!-- bottom mesages -->    
+      <span style="font-size: 9pt">Copyright(2022)  </span>
+      <span id="SPAN2" style="behavior: url(mailto:tlwang@interchg.ubc.ca)">
+            <span style="font-size: 10pt;"><span style="font-size: 9pt">
+            University of British Columbia. All  right reserved..<br />
+            Disclaimer: Predictions of historical and future climates are based on the methodologies described in 
+        <a href="http://dx.doi.org/10.1371/journal.pone.0156720">Wang et al. 2016</a>.
+                            Authors do not bear any liability for financial or other losses 
+            due the use of this program.</span></span></span><br />
+            
+   
+    <!--Google map==============================================================================================================----------- -->
+            <td height="21px"> <!-- Map haders -->
+                    <img style="float:right;width:105px; padding-right:10px" src="images/Forestry_logo.png" />
+                    <a href="help\climateBC\help.htm" Target="_blank" >Overlays</a>:
+               
+                 <!-- climate maps -->
+                   <select style="font-size:11px; " id="ovl_clm"  onchange="ovl_clm_fun()" class="auto-style3">
+                       <option value="overlays/climate/mat">Mean annual temperature</option> 
+                       <option value=""> Climate maps </option>
+                       <option value="overlays/climate/map">Mean annual precipitation</option>                        
+                       <option value="overlays/climate/cmd">Climate moisture deficit</option>
+                    </select>
+
+                 <!-- BEC maps -->
+                    <select style="font-size:11px; " id="ovl_bec" onchange="ovl_bec_fun()" class="auto-style1">
+                        <option value="">BEC maps  </option>
+                        <option value="overlays/bec/BEC_zones">BEC Zones </option>
+                    </select>
+
+                <!--species -->
+                     <select style="font-size:11px; " id="ovl_sps"   onchange="ovl_sps_fun()" class="auto-style4">
+                        <option value="">Species maps  </option>
+                        <option value="overlays/species/richness">Species richness</option>
+                         <option value="overlays/species/abieama">pacific silver fir</option>
+                         <option value="overlays/species/abiegra">Grand fir</option>
+                         <option value="overlays/species/abielas">Subalpine fir</option>
+                         <option value="overlays/species/chamnoo">Yellow-cedar</option>
+                         <option value="overlays/species/junisco">Rocky Mtn. juniper</option> 
+                         <option value="overlays/species/larilar">Tamarack</option>
+                         <option value="overlays/species/larilya">Alpine larch</option>
+                         <option value="overlays/species/lariocc">Western larch</option>
+                         <option value="overlays/species/picegla">White spruce</option>
+                         <option value="overlays/species/piceeng">Engelmann spruce</option>
+                         <option value="overlays/species/piceene">Interior spruce</option> 
+                         <option value="overlays/species/picesit">Sitka spruce</option>
+                         <option value="overlays/species/picemar">Black spruce</option>
+                         <option value="overlays/species/pinucon">Lodgepole pine</option>
+                         <option value="overlays/species/pinualb">Whitebark pine</option>
+                         <option value="overlays/species/pinupon">Ponderosa pine</option>
+                         <option value="overlays/species/pinumon">Western white pine</option>
+                         <option value="overlays/species/pinufle">Limber pine</option>
+                         <option value="overlays/species/pinuban">Jack pine</option>
+                         <option value="overlays/species/pseumen">Douglas-fir</option>
+                         <option value="overlays/species/taxubre">Pacific yew</option> 
+                         <option value="overlays/species/thujpli">Western redcedar</option>
+                         <option value="overlays/species/tsugmer">Mountain hemlock</option>
+                         <option value="overlays/species/tsughet">Western hemlock</option>
+                        
+                         <option value="overlays/species/acercir">Vine maple</option> 
+                         <option value="overlays/species/acergla">Douglas maple</option> 
+                         <option value="overlays/species/acermac">Bigleaf maple</option> 
+                         <option value="overlays/species/alnurub">Red alder</option> 
+                         <option value="overlays/species/arbumen">Arbutus</option>
+                         <option value="overlays/species/betuneo">Alaska paper birch</option> 
+                         <option value="overlays/species/betuocc">Water birch</option> 
+                         <option value="overlays/species/betupap">Paper birch</option> 
+                         <option value="overlays/species/cornnut">Western flowering dogwood</option> 
+                         <option value="overlays/species/malufus">Pacific crab apple</option> 
+                         <option value="overlays/species/popubal">Balsam popular</option> 
+                         <option value="overlays/species/poputre">Trembling aspen</option> 
+                         <option value="overlays/species/poputri">Black cottonwood</option> 
+                         <option value="overlays/species/prunema">Bitter cherry</option> 
+                         <option value="overlays/species/quergar">Garry oak</option> 
+                         <option value="overlays/species/rhampur">Cascara</option> 
+                         <option value="overlays/species/saliluc">Pacific willow</option> 
+                         <option value="overlays/species/salisco">Scouler's willow</option> 
+                     </select>&nbsp;
+                    
+                <!--Periods and scenarios -->
+                    <select style="font-size:11px; " id="ovl_period"  onchange="ovl_period_fun()" class="auto-style2" >
+                        <option value="1961-1990"> 1961-1990 </option>
+                        <option value="ssp245_2011-2040"> SSP245_2011-2040 </option>
+                        <option value="ssp245_2041-2070"> SSP245_2041-2070 </option>
+                        <option value="ssp245_2071-2100"> SSP245_2071-2100 </option>
+                    </select>&nbsp;&nbsp; 
+
+                <span id="Labe20" style="font-size: 11pt">Transparency(%):</span>&nbsp;
+                    <input name="txt_opacity" type="text" value="25" id="txt_opacity" style="Width:21px;Height:13px; Font-Size:Small;" />
+                
+                <!-- end of Map haders -->
+                
+                &nbsp;&nbsp;&nbsp;&nbsp; </td> 
+             
+                 
+                 <!-- Google Map -->
+               <tr>
+                  <!-- <td class="style7"> -->
+                  <td height="690">
+                        &nbsp;<input name="txt_ovlTag" type="text" value="Mean annual temperature" id="txt_ovlTag" style="text-align: right;" />   &nbsp;
+                        <img id="img_key"  style="opacity:0.75;" src="overlays/climate/mat_1961-1990_lbl.png" /> 
+                      <div id="googleMap" style="width: 100%; height: 98%">   </div>
+                  </td>
+               </tr>
+               <tr>
+                    <td class="style6">
+                       <input  id="btnRmOverlay" type="button" value="Remove Overlays" onclick="RmOverlay()"/>
+                       <input  id="dl_ovl_tif" type="button" value="Download Overlay Raster Files" onclick="dl_ovl_tif_fun()"/>
+                        <button onclick="window.open('Default.aspx')">Home</button>
+                        <button style="float:right" onclick="window.open('https://climatena.ca/mapVersion')">ClimateNA_Map</button>                    </td>
+               </tr>
+        
+    </TABLE>
+    
+ 
+    <div>               
+        <span style="font-family: 'Times New Roman'">
+        <span style="font-size: 10pt"> 
+            Last update: April 22, 2026 (ClimateBC v7.70).&nbsp;&nbsp; <br />   
+   
+        <br />
+            <!-- default parameters -->
+            <input name="txt_zoom" type="text" value="5" id="txt_zoom" />&nbsp;
+            <input name="txt_mapCt_lat" type="text" value="53.72" id="txt_mapCt_lat" />&nbsp;
+            <input name="txt_mapCt_lng" type="text" value="-125.44" id="txt_mapCt_lng" />&nbsp;
+          <br />
+                        </span>
+        
+        <br />
+        
+        
+        <input name="txt_listNames" type="text" id="txt_listNames" />
+        <input name="txt_listValues" type="text" id="txt_listValues" />
+        <br />
+        <br />
+        &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp;
+        &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;
+        <br />
+ 
+    </div>
+        <br />
+        <br />
+        <br />
+        
+    </form>
+</body>
+</html>
+
+

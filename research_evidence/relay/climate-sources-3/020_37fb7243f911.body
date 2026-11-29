@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+	<head>
+		<meta charset="utf-8"/>
+		<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
+		<title>Analysis tools - Pacific Climate Impacts Consortium - UVic</title>
+		                                    <meta content="1751564435854" name="Last-Modified"/>
+        <meta content="1545257999056382" property="fb:app_id"/>
+        <meta content="website" property="og:type"/>
+        <meta content="@uvic" name="twitter:site"/>
+        <meta content="UVic.ca" property="og:site_name"/>
+        <meta content="Analysis tools - Pacific Climate Impacts - University of Victoria" name="twitter:title"/>
+        <meta content="Analysis tools - Pacific Climate Impacts - University of Victoria" property="og:title"/>
+        <meta content="Our analysis tools support the use of climate data for a variety of applications. " name="description" property="og:description"/>
+        <meta content="https://www.uvic.ca/assets/core-4-0/img/uvic-social-media-default.gif" name="twitter:image"/>
+        <meta content="https://www.uvic.ca/assets/core-4-0/img/uvic-social-media-default.gif" property="og:image"/>
+        <meta content="https://www.uvic.ca/pcic/data-analysis-tools/analysis-tools/index.php" property="og:url"/>
+        <link href="https://www.uvic.ca/pcic/data-analysis-tools/analysis-tools/index.php" rel="canonical"/>
+		<meta content="2d37d4888e68c44a3fe0e69d3ce17af8" name="id"/>
+		
+
+<link href="/assets/core-4-1/img/favicon-32.png" rel="icon"/>
+<!-- Stylesheet -->
+        
+        
+    <link href="/assets/core-4-1/css/core.1792700337.css" rel="stylesheet"/>    
+    
+            
+        
+    <link href="/assets/core-4-1/css/animation/aos.1748380476.css" rel="stylesheet"/>    
+    
+            
+        
+    <link href="/assets/core-4-1/css/animation/splide.min.1748380476.css" rel="stylesheet"/>    
+    
+            
+        
+    <link href="/assets/core-4-1/css/animation/plyr.1748380477.css" rel="stylesheet"/>    
+    
+    
+            
+        
+    <link href="/pcic/_assets/css/site-styles.1795708489.css" rel="stylesheet"/>    
+    
+                                    
+                                        
+            
+                                    
+            
+                                                        
+            
+                                            
+    
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-P7JWL6DH');</script>
+    
+    
+
+        
+        
+    <script src="/assets/core-4-1/js/animation/splide.min.1748380477.js" type="text/javascript"></script>    
+    
+    
+
+
+<!-- site: Pacific Climate Impacts PCIC 4.1 - last modified: July 09 2025 14:42:47. -->
+
+	</head>
+	<body class="uv-info" data-offset="50" data-spy="scroll" data-target="#uv-nav-inpage">
+		<header id="uv-header">
+	                                        
+                                        
+            
+                                    
+            
+                                                        
+            
+                                        
+
+<!-- Google Tag Manager (noscript) -->
+    <noscript><iframe height="0" src="https://www.googletagmanager.com/ns.html?id=GTM-P7JWL6DH" style="display:none;visibility:hidden" title="Google Tag Manager" width="0"></iframe></noscript>
+        <!-- End Google Tag Manager (noscript) -->
+
+        
+
+    		
+
+  <div>
+<section aria-describedby="cookies-description" aria-label="Cookie Notice" class="uv-banner collapse" id="cookies-banner">
+    <div class="container">
+	    <p id="cookies-description">This website stores cookies on your computer. These cookies are used to collect information about how you interact with our website and allow us to remember your browser. We use this information to improve and customize your browsing experience, for analytics and metrics about our visitors both on this website and other media, and for marketing purposes. By using this website, you accept and agree to be bound by UVic’s <a href="/info/terms-of-use/index.php">Terms of Use</a> for <a class="icoa" href="/info/terms-of-use/web-and-social-media-privacy/index.php">web and social media privacy</a>.  If you do not agree to the above, you can configure your browser’s setting to “do not track.”</p>
+<div class="btn-row"><button aria-controls="cookies-banner" aria-expanded="false" aria-label="Close cookie banner" class="btn btn-outline-primary" data-bs-target="#cookies-banner" data-bs-toggle="collapse" id="cookies-btn" type="button">Close</button></div>
+	</div>
+</section>
+
+</div>
+
+            <a class="sr-only sr-only-focusable visually-hidden-focusable" href="#uv-main">Skip to main content</a>
+			
+
+
+  <div>
+
+
+
+ 
+
+                                                                                            <div aria-atomic="true" class="uv-advsry bg--green text--white" role="alert">
+                	<div class="container">
+                		<i aria-hidden="true" class="fa-solid fa-bell uv-advsry__icon"></i> <a class="stretched-link uv-advsry__lnk" href="https://news.uvic.ca/2026/planned-campus-power-outages"> Planned power outage Sunday, Nov. 29</a>
+                	</div>
+                </div>
+                                    <div class="srch collapse" id="searchMain">
+    <div class="container">
+        <div class="row srch__row">
+            
+                
+                                
+                <form class="srch__form col-12 col-lg" action="/pcic/search.php" method="get">
+                    <div class="form-group">                
+                        <label class="srch__lbl" for="searchUVic">Search</label>
+                        <input type="search" id="searchUVic" name="q" class="form-control srch__field js-autocomplete" placeholder="What are you looking for?" data-source="//www.uvic.ca/search/a-z-list/a-z-data.json" />
+                        <label for="searchp" class="d-none">Start page</label>
+                        <input type="hidden" id="searchp" name="p" value="1">
+                        <button type="submit" class="btn btn-light srch__btn"><i class="fa-solid fa-search"></i> <span class="sr-only">Search</span></button>
+                    </div>            
+                </form>
+                
+            
+        </div>
+    </div>
+</div>
+
+  
+<div class="glbl">
+
+
+    <div class="container">
+        <div class="glbl__row row align-items-center">
+            <div class="col-auto">
+                <a class="glbl__home d-flex align-items-center" href="/index.php">
+                    <img alt="UVic" class="glbl__logo" src="https://www.uvic.ca/assets/core-4-0/img/uvic-wordmark-colour.svg"/>
+                </a>                
+            </div>
+            <div class="col-9 glbl__lnks">
+
+            </div>
+            <div class="col-auto d-flex align-items-center">
+                <a aria-controls="searchMain" aria-expanded="false" aria-label="Search button" data-bs-target="#searchMain" data-bs-toggle="collapse" href="/search/index.php" id="search-btn" role="button"><i class="fa-solid fa-magnifying-glass"></i> <span class="sr-only">Search</span></a>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+			        <!-- header -->
+    <div class="uv-hdr uv-hdr--internal">
+    	<div class="uv-hdr__container container">
+    	        		    <button aria-controls="uvic-nav uvic-nav-audience" aria-expanded="false" class="btn uv-nav__tgl btn--ico" data-bs-target=".navbar-collapse" data-bs-toggle="collapse"><i class="fa-solid fa-bars"></i> <span class="visually-hidden">Show menu</span></button>
+    	        	                    		<div class="uv-hdr__name"><a aria-label="Pacific Climate Impacts Consortium home link" href="../../index.php"><img alt="Pacific Climate Impacts Consortium logo" class="py-2" src="../../_assets/images/upload/pciclogohorizontal-white.svg" style="width: 100%; display: inline-block; max-height: 80px;"/></a></div>
+                	</div>
+    </div>
+
+			            <!-- Navigation -->
+<nav aria-label="primary navigation" class="navbar navbar-expand-lg uv-nav uv-nav--topic" id="uvic-nav">
+    <div class="container uv-nav__container">
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav me-auto">
+	            	                	                	                    	                                                                    	                        	                    <li class="nav-item">
+                                <a class="nav-link uv-nav__item" href="../../index.php">Home </a>
+                            </li>
+                        	                	                	            	                	                                        <li class="nav-item dropdown">
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        <a aria-expanded="false" aria-label="Open About menu" class="nav-link uv-nav__item dropdown-toggle icoa icoa--down" data-bs-toggle="dropdown" href="#" role="button">About</a>
+                            <div class="dropdown-menu uv-nav__dropdown">
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
+                                                                                                                <a aria-label="Go to Our services page" class="dropdown-item" href="../../about/our-services/index.php">Our services</a>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            
+                                                                                                                <a aria-label="Go to Our people page" class="dropdown-item" href="../../about/our-people/index.php">Our people</a>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            
+                                                                                                                <a aria-label="Go to Contact us page" class="dropdown-item" href="../../about/contact-us/index.php">Contact us</a>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            
+                                                                                                                <a aria-label="Go to Terms of use &amp; privacy page" class="dropdown-item" href="../../about/terms-of-use/index.php">Terms of use &amp; privacy</a>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            
+                                                                                                                <a aria-label="Go to Careers at PCIC page" class="dropdown-item" href="../../about/careers/index.php">Careers at PCIC</a>
+                                                                                                                                    </div>
+                        </li>
+	                	                	            	                	                                        <li class="nav-item dropdown">
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                <a aria-expanded="false" aria-label="Open Core themes menu" class="nav-link uv-nav__item dropdown-toggle icoa icoa--down" data-bs-toggle="dropdown" href="#" role="button">Core themes</a>
+                            <div class="dropdown-menu uv-nav__dropdown">
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            
+                                                                                                                <a aria-label="Go to Climate analysis &amp; monitoring page" class="dropdown-item" href="../../core-themes/climate-analysis-monitoring/index.php">Climate analysis &amp; monitoring</a>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
+                                                                                                                <a aria-label="Go to Regional climate impacts page" class="dropdown-item" href="../../core-themes/regional-climate-impacts/index.php">Regional climate impacts</a>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
+                                                                                                                <a aria-label="Go to Hydrologic impacts page" class="dropdown-item" href="../../core-themes/hydrologic-impacts/index.php">Hydrologic impacts</a>
+                                                                                                                                    </div>
+                        </li>
+	                	                	            	                	                                        <li class="nav-item dropdown">
+                                                                                                                                                                                                                                                                                                                                                    <a aria-expanded="false" aria-label="Open Data &amp; analysis tools menu" class="nav-link uv-nav__item dropdown-toggle active icoa icoa--down" data-bs-toggle="dropdown" href="#" role="button">Data &amp; analysis tools</a>
+                            <div class="dropdown-menu uv-nav__dropdown">
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                
+                                                                                                                <a aria-label="Go to Data portals page" class="dropdown-item" href="../data-portal/index.php">Data portals</a>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+                                                                                                                <a aria-label="Go to Analysis tools page" class="dropdown-item active" href="index.php">Analysis tools</a>
+                                                                                                                                    </div>
+                        </li>
+	                	                	            	                	                                        <li class="nav-item dropdown">
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                <a aria-expanded="false" aria-label="Open Research &amp; resources menu" class="nav-link uv-nav__item dropdown-toggle icoa icoa--down" data-bs-toggle="dropdown" href="#" role="button">Research &amp; resources</a>
+                            <div class="dropdown-menu uv-nav__dropdown">
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            
+                                                                                                                <a aria-label="Go to Publications library page" class="dropdown-item" href="../../research-resources/publications-library/index.php">Publications library</a>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
+                                                                                                                <a aria-label="Go to Software library page" class="dropdown-item" href="../../research-resources/software-library/index.php">Software library</a>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
+                                                                                                                <a aria-label="Go to Regional assessments page" class="dropdown-item" href="../../research-resources/regional-assessments/index.php">Regional assessments</a>
+                                                                                                                                    </div>
+                        </li>
+	                	                	            	                	                                        <li class="nav-item dropdown">
+                                                                                                                                                                                                                                                                                                                                                                                                                            <a aria-expanded="false" aria-label="Open News &amp; events menu" class="nav-link uv-nav__item dropdown-toggle icoa icoa--down" data-bs-toggle="dropdown" href="#" role="button">News &amp; events</a>
+                            <div class="dropdown-menu uv-nav__dropdown">
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                
+                                                                                                                <a aria-label="Go to News page" class="dropdown-item" href="../../news-events/news/index.php">News</a>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+                                                                                                                <a aria-label="Go to Events &amp; seminars page" class="dropdown-item" href="../../news-events/events-seminars/index.php">Events &amp; seminars</a>
+                                                                                                                                    </div>
+                        </li>
+	                	                	                        </ul>
+        </div>
+    </div>
+</nav>
+
+			
+		</header>
+		<main class="uv-main uv-main--info" id="uv-main">
+			<div class="container">
+				<div class="row uv-main__row--head">
+					<div class="uv-content">
+						                                                                                                        <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+                                                                                                                            <li class="breadcrumb-item"><a aria-label="Go to home page" href="../../index.php">Home</a></li> 
+                                                                                                                <li class="breadcrumb-item">
+                                            Data &amp; analysis tools
+                                    </li>
+                                                                                                </ol>
+    </nav>
+
+						
+    
+    <div class="row uv-sect uv-sect--head">
+        <div class="col-12">
+            <h1 id="ipn-analysis-tools">Analysis tools</h1>
+        </div>
+    </div>
+
+					</div>
+				</div>
+			</div>
+			<div class="container">
+				<div class="row uv-main__row">
+					<div class="uv-left">
+						            
+					</div>
+					<div class="uv-content">
+						
+
+
+            
+
+ 
+
+
+        
+        
+
+
+
+
+
+        
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                                                                                                 
+        <div class="row uv-sect bg--green text--white">
+            <div class="col-12">
+                                                                                                                                                                         Our analysis tools support the use of climate data for a variety of applications. They are produced from a solid foundation of in-house expertise.
+                                                        </div>
+        </div>
+                                                                                                                                      
+        <div class="row uv-sect bg--linear-bottom">
+            <div class="col-12">
+                                                                                                                                                                                                                    
+    <div class="row row-cols row-cols-md-2 g-4 mb-4">
+                                <div class="col">
+                <div class="card h-100">
+                                                            
+                                                            
+                                            <div class="card-body">
+                                                                                        <div class="card-text">
+                                                                                                                                                     <h3><strong><a href="plan2adapt/index.php">Plan2Adapt&#160;</a></strong></h3>
+<p>Plan2Adapt provides high-level, regional scale climate information for areas across BC, based on a standard set of projections. It is designed for any user looking to understand how climate change may impact their region. A number of user-friendly visualization formats are available, including maps, summary tables and trend graphs.</p>
+                                                                        </div>
+                                                    </div>
+                                    </div>
+            </div>
+                                            <div class="col">
+                <div class="card h-100">
+                                                            
+                                                            
+                                            <div class="card-body">
+                                                                                        <div class="card-text">
+                                                                                                                                                     <h3><strong><a href="design-value-explorer/index.php">Design Value Explorer</a></strong></h3>
+<p>Design Value Explorer supports the design of climate-resilient infrastructure across Canada. This tool provides historical and future-projected climatic design variables relevant to the National Building Code of Canada and the Canadian Highway Bridge Design Code.&#160;</p>
+                                                                        </div>
+                                                    </div>
+                                    </div>
+            </div>
+                        </div>
+                                                                                                                                                                                                                                                        
+    <div class="row row-cols row-cols-md-2 g-4 mb-4">
+                                <div class="col">
+                <div class="card h-100">
+                                                            
+                                                            
+                                            <div class="card-body">
+                                                                                        <div class="card-text">
+                                                                                                                                                     <h3><a href="seasonal-anomaly-maps/index.php"><strong>Climate Anomaly Viewer</strong></a></h3>
+<p>The Climate Anomaly Viewer shows how monthly temperature and precipitation measurements at weather stations across BC differ from the historical climate. Maps are available for all months from 1970 to the present. Using this tool, users can learn whether observed conditions during a specific month differ from historical norms at specific locations in BC.</p>
+                                                                        </div>
+                                                    </div>
+                                    </div>
+            </div>
+                                            <div class="col">
+                <div class="card h-100">
+                                                            
+                                                            
+                                            <div class="card-body">
+                                                                                        <div class="card-text">
+                                                                                                                                                     <h3><a href="climate-explorer/index.php"><strong>Climate Explorer&#160;</strong></a></h3>
+<p>With Climate Explorer, users can visualize and download data describing projected future climate conditions for any region in Canada. Projected changes to temperature, precipitation and related climate and hydrologic extremes are available at a high resolution (10 km) for a range of climate models and future scenarios. With a more complex user interface than Plan2Adapt, Climate Explorer is designed to serve the needs of more technical users.</p>
+                                                                        </div>
+                                                    </div>
+                                    </div>
+            </div>
+                        </div>
+                                                                                                        </div>
+        </div>
+                                                                                                                                      
+        <div class="row uv-sect bg--linear-top">
+            <div class="col-12">
+                                                                                                                                                                                                            
+         <div class="card card--promo bg--light-blue card--promo--middle-right">
+        <div class="row">
+                
+    <div class="col-md-6 card--promo__col--img ">
+        <div class="card--promo__img-wrap">
+                                                                            <picture>
+                                                                                                                                                                            <source media="(max-width: 380px)" srcset="../../_assets/images/content-main/hiriver1440x810-380x213.jpg, ../../_assets/images/content-main/hiriver1440x810-760x427.jpg 2x"/>
+                                                                                                                                                                                        <source media="(max-width: 576px)" srcset="../../_assets/images/content-main/hiriver1440x810-576x324.jpg, ../../_assets/images/content-main/hiriver1440x810-1152x648.jpg 2x"/>
+                                                                                                                                                                                                                                                    <source srcset="../../_assets/images/content-main/hiriver1440x810-720x405.jpg, ../../_assets/images/content-main/hiriver1440x810.jpg 2x"/>
+                <img alt="A river with white water flowing through woodland." class="card-img" height="405" loading="lazy" src="../../_assets/images/content-main/hiriver1440x810-720x405.jpg" width="720"/>
+                                    </picture>
+                        </div>
+    </div>
+    
+                        <div class="col-md-6 card--promo__col--txt ">
+                <div class="card-body">
+                                    <div class="card-text">
+                                                                                                                                 <h3><a href="salmon-climate-impacts-portal/index.php"><strong>Salmon Climate Impacts Portal</strong></a></h3>
+<p>The Salmon Climate Impacts Portal helps users understand how climate change may impact freshwater salmon ecosystems within the BC Coastal domain. Users can locate, visualize, summarize, and download data describing projected changes to streamflow and freshwater temperature.</p>
+                                </div>
+                    </div>
+    </div>
+            </div>
+    </div>
+         
+                                                                                                            </div>
+        </div>
+     
+					</div>
+					<div class="uv-right">
+						
+					</div>
+				</div>
+			</div>
+		</main>
+		<footer class="ftr">
+			
+			
+
+
+    
+      <div>
+
+<div class="ftr__lvl1">
+    <div class="container">
+        <div class="row justify-content-center">
+                        <div class="ftr__social"><a aria-label="UVic Instagram" class="btn--social" href="https://www.instagram.com/universityofvictoria/"> <i class="fa-brands fa-instagram">&#8203;</i> <span class="sr-only">UVic Instagram</span> </a> <a aria-label="UVic Facebook" class="btn--social" href="https://www.facebook.com/universityofvictoria"> <i class="fa-brands fa-facebook-square">&#8203;</i> <span class="sr-only">UVic Facebook</span> </a> <a aria-label="UVic Twitter footer link" class="btn--social" href="https://twitter.com/uvic"> <i class="fa-brands fa-square-x-twitter">&#8203;</i> <span class="sr-only">UVic Twitter</span> </a> <a aria-label="UVic Linkedin" class="btn--social" href="https://www.linkedin.com/school/university-of-victoria"> <i class="fa-brands fa-linkedin">&#8203;</i> <span class="sr-only">UVic Linkedin</span> </a> <a aria-label="UVic YouTube" class="btn--social" href="https://www.youtube.com/uvic"> <i class="fa-brands fa-youtube">&#8203;</i> <span class="sr-only">UVic YouTube</span> </a> <a aria-label="View all UVic social media" class="ftr__social__all" href="/info/social-media/index.php">View all UVic social media</a></div>
+                    </div>
+    </div>
+</div>
+<div class="ftr__lvl2">
+    <div class="container">
+        <div class="row justify-content-center">
+                        <div class="col col-lg-4">
+<div class="footer-header">Quicklinks</div>
+<div class="row">
+<div class="col-md">
+<ul class="list-unstyled">
+<li><a aria-label="About UVic footer link" href="/about-uvic/about-the-university/index.php">About UVic</a></li>
+<li><a aria-label="Admissions footer link" href="/admissions/uvic-admissions/index.php">Admissions</a></li>
+<li><a aria-label="Research footer link" href="https://www.uvic.ca/research-innovation/research-at-uvic/index.php">Research</a></li>
+<li><a aria-label="News &amp; Media footer link" href="https://news.uvic.ca/">News &amp; media</a></li>
+</ul>
+</div>
+<div class="col-md">
+<ul class="list-unstyled">
+<li><a aria-label="Events footer link" href="https://events.uvic.ca/">Events</a></li>
+<li><a aria-label="Careers footer link" href="/faculty-staff/careers/why-apply-to-uvic/index.php">Careers</a></li>
+<li><a aria-label="Donate footer link" href="https://www.uvic.ca/support-uvic/index.php">Donate</a></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="col col-lg-4">
+<div class="footer-header">Info for...</div>
+<div class="row">
+<div class="col-md">
+<ul class="list-unstyled">
+<li><a aria-label="Students footer link" href="/students/index.php">Students</a></li>
+<li><a aria-label="Faculty &amp; staff footer link" href="/faculty-staff/index.php">Faculty &amp; staff</a></li>
+<li><a aria-label="Alumni footer link" href="https://www.uvic.ca/alumni/">Alumni</a></li>
+<li><a aria-label="Indigenous footer link" href="/info-for/indigenous/index.php">Indigenous</a></li>
+</ul>
+</div>
+<div class="col-md">
+<ul class="list-unstyled">
+<li><a aria-label="International footer link" href="/info-for/international/index.php">International</a></li>
+<li><a aria-label="2SLGBTQIA+ footer link" href="/info-for/lgbtq/index.php">2SLGBTQIA+</a></li>
+<li><a aria-label="Business &amp; industry footer link" href="/info-for/business-and-industry/index.php">Business &amp; industry</a></li>
+<li><a aria-label="Community footer link" href="/info-for/community/index.php">Community</a></li>
+</ul>
+</div>
+</div>
+</div>
+                    </div>
+    </div>
+</div>
+<div class="ftr__lvl3">
+    <div class="container">
+        <div class="row justify-content-center">
+                        <div class="col col-lg-4">
+<div class="row">
+<div class="col-xl"><a href="/index.php"><img alt="The University of Victoria crest logo." class="ftr__logo" src="https://www.uvic.ca/assets/core-4-1/img/global-footer-logo.svg" width="300"/></a></div>
+<div class="col-xl">
+<p>University of Victoria <br/> 3800 Finnerty Road <br/> Victoria BC&#160;&#160;V8P 5C2 <br/> Canada</p>
+</div>
+</div>
+</div>
+<div class="col col-lg-1">
+<div class="row">
+<div class="col-xl">
+<ul class="list-unstyled">
+<li><a aria-label="UVic Maps footer link" class="ftr__iconlink" href="/search/maps-buildings/index.php"><i aria-hidden="true" class="fa-solid fa-map-marker-alt">&#8203;</i>Maps</a></li>
+<li><a aria-label="UVic Hours footer link" class="ftr__iconlink" href="/about-uvic/contact-us/campus-hours/index.php"><i aria-hidden="true" class="fa-solid fa-clock">&#8203;</i>Hours</a></li>
+<li><a aria-label="Contacts footer link" class="ftr__iconlink" href="/about-uvic/contact-us/index.php"><i aria-hidden="true" class="fa-solid fa-user">&#8203;</i>Contacts</a></li>
+</ul>
+</div>
+</div>
+</div>
+                    </div>
+    </div>
+</div>
+<div class="ftr__lvl4">
+    <div class="container">
+        <div class="row justify-content-center">
+                        <div class="col col-lg-8">
+<ul class="list-inline">
+<li class="list-inline-item"><a aria-label="Terms of use footer link" href="/info/terms-of-use/index.php">Terms of use</a></li>
+<li class="list-inline-item"><a aria-label="Accessibility footer link" href="/info/accessibility/index.php">Accessibility</a></li>
+<li class="list-inline-item"><a aria-label="Emergency contacts footer link" href="/info/emergency-contacts/index.php">Emergency contacts</a></li>
+</ul>
+<ul class="list-inline">
+<li class="list-inline-item"><a aria-label="&#169; University of Victoria copyright footer link" href="/info/copyright-information/index.php">&#169; University of Victoria</a></li>
+<li class="list-inline-item"><a aria-label="Website feedback footer link" href="/info/website-feedback/index.php">Website feedback</a></li>
+</ul>
+</div>
+                    </div>
+    </div>
+</div>
+<a class="btn btn--ico btn--top" href="#uv-header"><i aria-hidden="true" class="fa-solid fa-arrow-up"></i> <span class="sr-only">Back to top of page</span></a>
+</div>    
+
+		</footer>
+		
+
+<!-- JS Pack -->
+        
+        
+    <script src="/assets/core-4-1/js/scripts.1753207015.js" type="text/javascript"></script>    
+    
+    <!-- Loop through and grab all dependencies flags -->
+                                                                                                                                                                                                                                                                                                            
+        
+    <script src="/assets/core-4-1/js/animation/aos.1748380477.js" type="text/javascript"></script>    
+    
+    
+<!-- Font Awesome -->
+<script crossorigin="anonymous" src="https://kit.fontawesome.com/6353bd3065.js"></script>
+                        
+                                        
+            
+                                    
+            
+                                                        
+            
+                                        
+
+	</body>
+</html>

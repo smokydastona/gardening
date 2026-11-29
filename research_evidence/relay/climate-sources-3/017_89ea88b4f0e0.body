@@ -1,0 +1,637 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>
+	Versions - ClimateBC 
+</title><meta name="keywords" content="climateBC, scale-free, climate data, climate variables, future climate, climate change, GCMs, annual climate variables, seasonal climate variables, monthly climate variables,
+       map-based, interactive, overlay maps, species map" /><meta name="description" content="ClimateBC website describing the features of ClimateBC." />
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RZV2YLLZ72"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-RZV2YLLZ72');
+    </script>
+
+    <script src="/bundles/modernizr?v=inCVuEFe6J4Q07A0AcRsbJic_UE5MwpRMNGcOtk94TE1"></script>
+
+    <style type="text/css">
+        .auto-style2 {
+            font-weight: normal;
+        }
+    </style>
+<link href="/Content/css?v=nZ5ZO5DxIKF6qKJiVKTj-I2Cp8hucy-enfDuZKBR57E1" rel="stylesheet"/>
+<link href="favicon.ico" rel="shortcut icon" type="image/x-icon" /></head>
+<body>
+    <form method="post" action="./Versions" id="ctl01">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="HWzfpqAVIYztWKpZdbtfdIASnmKl4Mx2EPokVTC/nW+IOc7ZyrxHZA071cJNQEGlaK6N0s95F02Gb+oifjoTSkvhn38=" />
+
+
+<script src="/bundles/MsAjaxJs?v=D6VN0fHlwFSIWjbVzi6mZyE9Ls-4LNrSSYVGRU46XF81" type="text/javascript"></script>
+<script src="Scripts/jquery-3.3.1.min.js" type="text/javascript"></script>
+<script src="Scripts/bootstrap.min.js" type="text/javascript"></script>
+<script src="/bundles/WebFormsJs?v=N8tymL9KraMLGAMFuPycfH3pXe6uUlRXdhtYv8A_jUU1" type="text/javascript"></script>
+<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="0AE2FDA5" />
+        
+
+        <div class="navbar navbar-inverse navbar-fixed-top" style="height:50px">
+            <div class="container">
+                <div class="navbar-header">
+                    <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                    </button>
+                    <a href="./" class="navbar-brand">ClimateBC</a>
+                </div>
+                <div class="navbar-collapse collapse">
+                    <ul class="nav navbar-nav">
+                         <li><a href="SpatialData.aspx">Spatial data</a></li>
+                         <li><a href="mapVersion.aspx">Map version</a></li>
+                        <li><a href="https://climatebc.ca/cataloguing/default" target="_blank">Conservation status</a></li>
+                        <li><a href="References">References</a></li>
+                        <li><a href="Versions">Version history</a></li>
+                        <li><a href="Help2.aspx">Help</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="container body-content">
+            
+    <title>Version history</title>
+ 
+<h1><span style="font-size: xx-large">ClimateBC version history</span> <o:p></o:p></h1>
+    <h3>ClimateBC v7.70 (April 22, 2026) </h3>
+    <h4>New update</h4>
+    <ul type="disc">
+        <li class="MsoNormal">Historical monthly data for 2025 have been added using our new data.</li>
+    </ul>
+
+    <h3>ClimateBC v7.60 (April 25, 2025) </h3>
+    <h4>New update</h4>
+    <ul type="disc">
+        <li class="MsoNormal">Historical monthly data for 2024 has been added using our new data.</li>
+    </ul>
+
+    <h4>New improvements</h4>
+    <ul type="disc">
+        <li class="MsoNormal">rsds based on Chelsa (relation based) to replace current RAD<span>.</span></li>
+    </ul>
+
+    <h3>ClimateBC v7.50 (April 25, 2024) </h3>
+    <h4>New update</h4>
+    <ul type="disc">
+        <li class="MsoNormal">Historical monthly data for 2023 has been added using our new data.</li>
+    </ul>
+
+    <h3>ClimateBC v7.42 (August 16, 2023)</h3>
+    <h4 >Bugs fixed</h4>
+    <ul>
+        <li class="MsoNormal" style="box-sizing: border-box;">Unusual precipitation predictions in 2022 were identified and rectified by excluding the data from weather stations with inaccurate records.</li>
+    </ul>
+    <h3>ClimateBC v7.41 (August 01, 2023) </h3>
+    <h4>New improvements</h4>
+    <ul type="disc">
+        <li class="MsoNormal">It allows the DEM asc input file to be very large; the maximum value of the integer no longer limits the number of rows and columns.</li>
+        <li class="MsoNormal">Climate variables with decimals are no longer converted to integers in raster format.</li>
+    </ul>
+    <h4>Bugs fixed </h4>
+    <ul type="disc">
+        <li class="MsoNormal">A bug causing “Out of …” error was identified and fixed.</li>
+    </ul>
+    <h3>ClimateBC v7.40 (April 20, 2023) </h3>
+       <h4>New update </h4>
+          <ul type="disc">
+             <li class="MsoNormal">	Historical monthly data for 2022 has been added using our new data..<b><o:p></o:p></b></li>
+          </ul>
+      <h3><b><span style="font-weight: normal">ClimateNA v7.31 (Novemember 05, 2022)<o:p></o:p></span></b></h3>
+       <h4><b><span style="font-weight: normal">New improvement</span></b></h4>
+          <ul type="disc">
+             <li class="MsoNormal">	In all the previous versions, an input elevation was treated as missing if it was beyond the range of 0 ~ 5000m. The range has been updated to reflect the actual range of -86 ~ 6190 m in v7.31. However, the map input mode (using .ASC input file) is never affected by the range settings.<b><o:p></o:p></b></li>
+          </ul>
+      <h4><b><span style="font-weight: normal">Bugs fixed</span><o:p></o:p></b></h4>
+        <ul type="disc">
+          <li class="MsoNormal">A bug was identified and fixed. The bug generates some extra data in a small area outside the coverage of the baseline data at a southeast edge. The bug existed in v7.20 – v7.30. </li>
+       </ul>
+
+   <h3 class="auto-style2">ClimateBC v7.30 (May 08, 2022)<o:p></o:p></h3>
+    <h4 class="auto-style2">New update</h4>
+    <ul type="disc">
+        <li class="MsoNormal">&nbsp;Historical monthly data for 2021 has been added using our new data.<b><o:p></o:p></b></li>
+    </ul>
+    <h4><span><span class="auto-style2">New features</span></span></h4>
+    <ul type="disc">
+        <li class="MsoNormal">8-GCM ensembles have been added for 30-year (normal) and 20-year averages, and annual periods. These new ensembles are generated from 8 GCMs that are within the IPCC&#39;s latest assessment of the “very likely” range of Earth&#39;s equilibrium climate sensitivity (ECS). These ensembles are recommended to address the “too hot” issues of some GCM projections. Please <a href="http://climatena.ca/downloads/ClimateNA_8ModelRationale_Mahony_07May2022.pdf">click </a>here for details.</li>
+    </ul>
+    <h3><b><span style="font-weight: normal">ClimateBC v7.21 (January 08, 2022)<o:p></o:p></span></b></h3>
+    <h4><b><span style="font-weight: normal">New features</span><o:p></o:p></b></h4>
+    <ul type="disc">
+        <li class="MsoNormal">An option of selecting “Annual &amp; Seasonal Variables (85)” has been added for multi-location processing. <b><o:p></o:p></b></li>
+    </ul>
+    <h4><b><span style="font-weight: normal">Improvements</span><o:p></o:p></b></h4>
+    <ul type="disc">
+        <li class="MsoNormal">An additional filter has been added to deal with missing values at the edge tiles to prevent occasional error message.<o:p></o:p></li>
+    </ul>
+    <h4><b><span style="font-weight: normal">Bugs fixed</span><o:p></o:p></b></h4>
+    <ul type="disc">
+        <li class="MsoNormal">GCMs for the future 20-year periods were not working in CMD line mode.<o:p></o:p></li>
+        <li class="MsoNormal">GCMs for individual years were not working for raster output. <o:p></o:p></li>
+    </ul>
+    <h3>ClimateBC v7.20 (December 09, 2021)<o:p></o:p></h3>
+<h4>New features<o:p></o:p></h4>
+<p style="margin-left: 0in; text-indent: -.25in; mso-list: l0 level1 lfo1; font-size: 11.0pt; font-family: Calibri, sans-serif; margin-right: 0in; margin-top: 0in; margin-bottom: .0001pt;">
+    <![if !supportLists]><span>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><![endif]>A new feature has been added to allow users to run the program through a Command<b> </b>Line (CMD prompt). This makes it possible to integrate the program into your workflow in other programs, such R or Python. <b><o:p></o:p></b>
+</p>
+<h4>Improvements<o:p></o:p></h4>
+<p style="margin-left: 0in; text-indent: -.25in; mso-list: l0 level1 lfo1; font-size: 11.0pt; font-family: Calibri, sans-serif; margin-right: 0in; margin-top: 0in; margin-bottom: .0001pt;">
+    <![if !supportLists]><span>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><![endif]>Some improvement has been made to increase processing speed for generating high-resolution spatial layers, up to 7% for 800m grid and 40% for 90m grid.<o:p></o:p></p>
+<ul type="disc">
+    <li class="MsoNormal">MWMT and MCMT are now determined based on Tave01 ~ Tave12 instead of only on Tave07 and Tave08 for MWMT and Tave01 and Tave12 for MCMT.<o:p></o:p></li>
+</ul>
+<h3>ClimateBC v7.10 (June 06, 2021)<o:p></o:p></h3>
+    <h4>Improvements<o:p></o:p></h4>
+    <p style="margin-left: 0in; text-indent: -.25in; mso-list: l0 level1 lfo1; font-size: 11.0pt; font-family: Calibri, sans-serif; margin-right: 0in; margin-top: 0in; margin-bottom: .0001pt;">
+        <![if !supportLists]><span>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><![endif]>Future monthly climate projections of individual years (2011-2100) for the 13 GCM ensembles and 10 individual GCMs from the CMIP6 have been added. <o:p></o:p>
+    </p>
+    <p style="margin-left: 0in; text-indent: -.25in; mso-list: l0 level1 lfo1; font-size: 11.0pt; font-family: Calibri, sans-serif; margin-right: 0in; margin-top: 0in; margin-bottom: .0001pt;">
+        <![if !supportLists]><span>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><![endif]>Time-series function for future periods have been enabled.<o:p></o:p></p>
+    <h3>ClimateBC v7.01 (May 21, 2021)<o:p></o:p></h3>
+    <h4>Bugs fixed<o:p></o:p></h4>
+    <p style="text-indent: -.25in; mso-list: l0 level1 lfo1; line-height: 115%; font-size: 11.0pt; font-family: Calibri, sans-serif; margin-left: .5in; margin-right: 0in; margin-top: 0in; margin-bottom: .0001pt;">
+        <![if !supportLists]><span>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><![endif]>An error was discovered and fixed in downscaling the INM-CM5-0 and EC-Earth3 projections. The multiple GCMs’ ensembles were also affected.<o:p></o:p></p>
+    <h3>ClimateBC v7.00 (April 26, 2021)<o:p></o:p></h3>
+    <h4>Updates<o:p></o:p></h4>
+    <p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+        Historical monthly data for 2020 has been added <span>using our new data.<o:p></o:p></span></p>
+    <h4>Improvements<o:p></o:p></h4>
+    <p style="margin-left: 0in; text-indent: -.25in; mso-list: l0 level1 lfo1; font-size: 11.0pt; font-family: Calibri, sans-serif; margin-right: 0in; margin-top: 0in; margin-bottom: .0001pt;">
+        <![if !supportLists]><span>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><![endif]>Future climate projections of 13 general circulation models from the CMIP6 have been used to replace the ones from the CMIP5.
+<o:p></o:p>
+    </p>
+    <p style="margin-left: 0in; text-indent: -.25in; mso-list: l0 level1 lfo1; font-size: 11.0pt; font-family: Calibri, sans-serif; margin-right: 0in; margin-top: 0in; margin-bottom: .0001pt;">
+        <![if !supportLists]><span>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><![endif]>Future periods with a 20-year interval have been added.<o:p></o:p></p>
+    <h3>ClimateBC v6.40 (January 20, 2021)<o:p></o:p></h3>
+    <h4 style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;"><b>Improvements<o:p></o:p></b></h4>
+    <p style="margin-left: 0in; text-indent: -.25in; mso-list: l0 level1 lfo1; font-size: 11.0pt; font-family: Calibri, sans-serif; margin-right: 0in; margin-top: 0in; margin-bottom: .0001pt;">
+        <![if !supportLists]><span>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><![endif]>CMIs have been added to annual, seasonal and month climate variables.<o:p></o:p></p>
+    <p style="margin-left: 0in; text-indent: -.25in; mso-list: l0 level1 lfo1; font-size: 11.0pt; font-family: Calibri, sans-serif; margin-right: 0in; margin-top: 0in; margin-bottom: .0001pt;">
+        <![if !supportLists]><span>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><![endif]>DD1040 has been added to annual climate variables.<o:p></o:p></p>
+    <p style="margin-left: 0in; text-indent: -.25in; mso-list: l0 level1 lfo1; font-size: 11.0pt; font-family: Calibri, sans-serif; margin-right: 0in; margin-top: 0in; margin-bottom: .0001pt;">
+        <![if !supportLists]><span>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><![endif]>The selection of the output folder has been made more flexible.</p>
+    <h3 style="font-size: x-large">ClimateBC v6.30 (May 25, 2020) </h3>
+    <h4 style="font-size: large">Updates </h4>
+    <ul>
+        <li>
+            Historical monthly data for 2019 has been added using our new data.  
+        </li>
+    </ul>    
+    <h3>ClimateBC v6.22 (April 22, 2020)<o:p></o:p></h3>
+    <h4 style="margin-bottom: .0001pt; font-size: large; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;"><b>Bugs fixed<o:p></o:p></b></h4>
+    <ul>
+        <li>An error was discovered and fixed in downscaling the HadGEM-ES GCMs. It also affected the multiple GCMs’ ensembles, but not to a significant extent (&lt;1% on average).<o:p></o:p>         </li>
+        <li>The name of selected GCM was missing in the default output path for “Future years” in ASC output mode. It has been fixed.</li>
+    </ul>
+    
+    <h3>   ClimateBC v6.21 (November 01, 2019) </h3>
+    <h4 style="font-size: large">  Bugs fixed </h4>
+    <ul>
+        <li> A bug was identified and fixed in generating historical monthly PAS (precipitation as snow) for August-December (PAS_08 – PAS_12) for individual years. It does not affect PAS in normal and decadal periods. </li>
+    </ul>
+<h3>
+    <span>
+    <o:p>ClimateBC v6.20 (September 30, 2019)</o:p></span></h3>
+    <h4>
+        <span>
+        <o:p>Improvements </o:p>
+        </span></h4>
+    <ul>
+        <li> Historical monthly anomaly data from Climate Research Unit (CRU ts4.02) have all been replaced with our own data for improved accuracies. The replaced data include monthly anomaly data for the years 1901-2018, all decadal and normal anomaly data except the reference normal period 1961-1990, which are based on PRISM and WorldClim data.</o:p></span></li>
+    </ul>
+ <h3 style="font-size: x-large">ClimateBC v6.11 (July 14, 2019) </h3>
+    <h4 style="font-size: large">Bugs fixed </h4>
+    <ul>
+        <li>
+            A bug in solar radiation (RAD) data for 2017 and 2018 has been identified and fixed. No RAD data is available for these years, but some values were passed to these two years by mistake. 
+        </li>
+    </ul>
+    <h3 style="font-size: x-large">ClimateBC v6.10 (June 24, 2019) </h3>
+    <h4 style="font-size: large">Updates </h4>
+    <ul>
+        <li>
+            Historical monthly data for 2018 has been added using our new data.  
+        </li>
+    </ul>    
+    <h3>Improvements </h3>
+    <ul>
+        <li>
+            The maximum number of rows/cols of an ascii input file has been from 32,767 to unlimited. 
+        </li>
+    </ul>
+    <h3 style="font-size: x-large">ClimateBC v6.00 (March 20, 2019) </h3>
+    <h4 style="font-size: large">New features</h4>
+    <ul>
+        <li>
+            A new feature has been added that enables the program directly read digital elevation model (DEM) raster (ASC) files and output climate variables in raster format for mapping. The spatial resolution of the raster files is up to user’s preference.
+        </li>
+        <li>
+            RCP 2.6 of the included GCMs have been added for being relevant to the Paris agreement, which requires the increase of global temperature being controlled below 2°C. 
+        </li>
+    </ul>
+    <h4 style="font-size: large">Improvements </h4>
+    <ul>
+        <li>Steps visible on high-resolution maps (&lt;100m x 100m) are removed through bilinear interpolaiton of the lapse rates dynamically estimated for each grid of the baseline data across the two neighbouring grids. 
+    
+    </li>
+    </ul>
+    
+    <h3 style="font-size: x-large">ClimateBC v5.60 (August 31, 2018) </h3>
+    <h4 style="font-size: large">Improvements </h4>
+    <ul>
+        <li>Historical monthly data from the Climate Research Unit (CRU ts4.01) for the years 1999-2016 have been replaced by our newly developed dataset with improved accuracy. </li>
+        <li>Historical monthly data for the year 2017 has been added using our new data. </li>
+        <li>Improvements were made to better handle errors in the input data. 
+    </ul>
+    <h3>ClimateBC v5.51 (May 02, 2018) 
+    </h3>
+    <h4 style="font-size: large">Bugs fixed</h4>
+    <ul>
+        <li>&nbsp;“Divided by zero” error in some occasions for future time-series causing the program to crash. </li>
+        <li>&nbsp;Errors in Radiation (RAD) for future time-series. </li>
+    </ul>
+    <h3>ClimateBC v5.50 (December 2017) </h3>
+    <h4>Updates </h4>
+    <ul>
+        <li>Climate data for historical years and periods updated from CRU ts3.24 to CRU ts4.01. The period extended from 1901-2015 to 1901-2016. </li>
+    </ul>
+    <h4 style="font-size: large">Bugs fixed</h4>
+    <ul>
+        <li>Some missing values for CRU data (for individual historical years) at some edges of the coverage are fixed. </li>
+        <li>&nbsp;PAS_at for individual years was calculated based on previous year’s data. Fixed. This bug does not affect users using 
+        normal or decadal climate data. </li>
+   </ul>
+        <h3>ClimateBC v5.41 (<span>June</span> 2017)<o:p></o:p></h3>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    <b>Bugs fixed<o:p></o:p></b></p>
+<p style="margin-left: 0in; text-indent: -.25in; mso-list: l0 level1 lfo1; font-size: 11.0pt; font-family: Calibri, sans-serif; margin-right: 0in; margin-top: 0in; margin-bottom: .0001pt;">
+    <![if !supportLists]><span>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><![endif]>GCM climate data missing at some edges.<o:p></o:p></p>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    <b>New GCM time series<o:p></o:p></b></p>
+<p style="margin-left: 0in; text-indent: -.25in; mso-list: l0 level1 lfo1; font-size: 11.0pt; font-family: Calibri, sans-serif; margin-right: 0in; margin-top: 0in; margin-bottom: .0001pt;">
+    <![if !supportLists]><span>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><![endif]>Five individual runs for each of the following two GCMs and two RCPs have been added <span>into</span> the package. The two GCMs include “CanESM2” and “CSIRO-Mk3-6-0”, and the two RCPs are RCP 4.5 and RCP 8.5.<o:p></o:p></p>
+<h2>ClimateBC v5.40 (<span>December</span> 2016)<o:p></o:p></h2>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    <b>Update<o:p></o:p></b></p>
+<p style="margin-left: 0in; text-indent: -.25in; mso-list: l0 level1 lfo1; font-size: 11.0pt; font-family: Calibri, sans-serif; margin-right: 0in; margin-top: 0in; margin-bottom: .0001pt;">
+    <![if !supportLists]><span>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><![endif]>Climate data for historical years and periods updated from CRU ts3.23 to CRU ts3.24. The period extended from 1901-2014 to 1901-2015.<o:p></o:p></p>
+<h1>ClimateBC v5.31 (<span>July</span> 2016)<o:p></o:p></h1>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    <b>Bugs fixed<o:p></o:p></b></p>
+<ul type="disc">
+    <li class="MsoNormal">An error in retrieving historical (CRU) data from the previous year in calculating winter variables and PAS for September – December. This bug only affects the historical time-series climate data. <o:p></o:p></li>
+</ul>
+<h1>ClimateBC v5.30 (<span>May</span> 2016)<o:p></o:p></h1>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    <b>New features<o:p></o:p></b></p>
+<ul type="disc">
+    <li class="MsoNormal">Monthly future projections for years of 2011-2100 for RCP4.5 and RCP8.5 of six GCMs with <span>time-series</span> function available; <o:p></o:p></li>
+    <li class="MsoNormal">Monthly paleoclimate data for three paleo periods for four GCMs and one ensemble;<o:p></o:p></li>
+    <li class="MsoNormal">Allowing users to add future time series data for additional GCMs into the program at the user end;<o:p></o:p></li>
+    <li class="MsoNormal">Allowing users to choose multiple GCMs and time periods for a single run;<o:p></o:p></li>
+</ul>
+<p style="margin-left: 0in; text-indent: -.25in; mso-list: l6 level1 lfo9; font-size: 11.0pt; font-family: Calibri, sans-serif; margin-right: 0in; margin-top: 0in; margin-bottom: .0001pt;">
+    <![if !supportLists]><span>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><![endif]>Climate data for historical years updated from CRU ts3.22 to CRU ts3.23 and extended to 2014;<o:p></o:p></p>
+<p style="margin-left: 0in; text-indent: -.25in; mso-list: l6 level1 lfo9; font-size: 11.0pt; font-family: Calibri, sans-serif; margin-right: 0in; margin-top: 0in; margin-bottom: .0001pt;">
+    <![if !supportLists]><span>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><![endif]>Free from dependence on VB library files.<o:p></o:p></p>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    <b><o:p>&nbsp;</o:p></b></p>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    <b>Bugs fixed<o:p></o:p></b></p>
+<ul type="disc">
+    <li class="MsoNormal">An error caused due to multiple parts in ID fields of the input file.<o:p></o:p></li>
+</ul>
+<h1>ClimateBC v5.21 (July 05, 2015)<o:p></o:p></h1>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    <b>Bugs fixed<o:p></o:p></b></p>
+<ul type="disc">
+    <li class="MsoNormal">An error in retrieving historical (CRU) data. <o:p></o:p></li>
+</ul>
+<h1>ClimateBC v5.20 (June 20, 2015)<o:p></o:p></h1>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    <b>Updates<o:p></o:p></b></p>
+<p style="margin-left: 0in; text-indent: -.25in; mso-list: l7 level1 lfo8; font-size: 11.0pt; font-family: Calibri, sans-serif; margin-right: 0in; margin-top: 0in; margin-bottom: .0001pt;">
+    <![if !supportLists]><span>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><![endif]>Climate data for historical years updated from CRU ts3.21 to CRU ts3.22 and extended to 2013.<o:p></o:p></p>
+<p style="margin-left: 0in; text-indent: -.25in; mso-list: l7 level1 lfo8; font-size: 11.0pt; font-family: Calibri, sans-serif; margin-right: 0in; margin-top: 0in; margin-bottom: .0001pt;">
+    <![if !supportLists]><span>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><![endif]>Solar radiation data for the baseline (1961-1990) updated to a new version.<o:p></o:p></p>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    <b>Bugs fixed<o:p></o:p></b></p>
+<ul type="disc">
+    <li class="MsoNormal">An error caused by handling missing values in historical years. <o:p></o:p></li>
+    <li class="MsoNormal">Errors in solar radiation data for the baseline (1961-1990)<o:p></o:p></li>
+    <li class="MsoNormal">An error in incorporating historical solar radiation data.<o:p></o:p></li>
+</ul>
+<h1>ClimateBC v5.10<o:p></o:p></h1>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    <b>New feature<o:p></o:p></b></p>
+<p style="margin-left: 0in; text-indent: -.25in; mso-list: l4 level1 lfo7; font-size: 11.0pt; font-family: Calibri, sans-serif; margin-right: 0in; margin-top: 0in; margin-bottom: .0001pt;">
+    <![if !supportLists]><span>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><![endif]>Added ensemble averages for 15 systematically selected GCMs. <o:p></o:p>
+</p>
+<p style="margin-left: 0in; text-indent: -.25in; mso-list: l4 level1 lfo7; font-size: 11.0pt; font-family: Calibri, sans-serif; margin-right: 0in; margin-top: 0in; margin-bottom: .0001pt;">
+    <![if !supportLists]><span>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><![endif]>Improved the algorithms for estimating DD&gt;5 and DD&gt;18 by separating <span>coastal</span> and interior regions.<b><o:p></o:p></b></p>
+<p style="margin-left: 0in; text-indent: -.25in; mso-list: l4 level1 lfo7; font-size: 11.0pt; font-family: Calibri, sans-serif; margin-right: 0in; margin-top: 0in; margin-bottom: .0001pt;">
+    <![if !supportLists]><span>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><![endif]>Improved elevation adjustment algorithms. The lapse rates for elevation adjustments estimated from local dynamic regression functions are weighted by R-square values to avoid over-adjustment in some occasions.<span>&nbsp; </span><b><o:p></o:p></b>
+</p>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    <b><o:p>&nbsp;</o:p></b></p>
+<h1>ClimateBC v5.04<o:p></o:p></h1>
+<p style="margin-left: 0in; text-indent: -.25in; mso-list: l4 level1 lfo7; font-size: 11.0pt; font-family: Calibri, sans-serif; margin-right: 0in; margin-top: 0in; margin-bottom: .0001pt;">
+    <![if !supportLists]><span>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><![endif]>A bug was identified and fixed. It was related to access previous data for adjusting winter seasonal variables when producing climate data for a specific historical year. It did not affect TimeSeries option for getting climate data for individual historical years. <b><o:p></o:p></b>
+</p>
+<h1>ClimateBC v5.03<o:p></o:p></h1>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    <b>New feature<o:p></o:p></b></p>
+<p style="margin-left: 0in; text-indent: -.25in; mso-list: l4 level1 lfo7; font-size: 11.0pt; font-family: Calibri, sans-serif; margin-right: 0in; margin-top: 0in; margin-bottom: .0001pt;">
+    <![if !supportLists]><span>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><![endif]>Improved the data access speed for historical years and periods.<b><o:p></o:p></b></p>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    <b><o:p>&nbsp;</o:p></b></p>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    <b>Bugs fixed<o:p></o:p></b></p>
+<ol start="1" type="1">
+    <li class="MsoNormal">Set the lapse rate to zero for precipitation and radiation if it is negative. This happens only in rare cases, where the lapse rates are also very small. This change will have almost no effect on the output values, but just to avoid confusion. <o:p></o:p></li>
+    <li class="MsoNormal">An error was identified and fixed in GCM data.<o:p></o:p></li>
+</ol>
+<h1>ClimateBC v5.02<o:p></o:p></h1>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    <b>Bugs fixed<o:p></o:p></b></p>
+<ol start="3" type="1">
+    <li class="MsoNormal">Negative values in precipitation in historical data for 2001-2012;<o:p></o:p></li>
+</ol>
+<h1>ClimateBC v5.01<o:p></o:p></h1>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    <b>Bugs fixed<o:p></o:p></b></p>
+<ol start="4" type="1">
+    <li class="MsoNormal">An error occurs in getting historical data for 2001-2012;<o:p></o:p></li>
+    <li class="MsoNormal">An error occurs in getting future climate data for “<span>GlobalMean</span>”.<o:p></o:p></li>
+</ol>
+<h1>ClimateBC v5.00<o:p></o:p></h1>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    <b>Database updates<o:p></o:p></b></p>
+<p style="margin-left: 0in; text-indent: -.25in; mso-list: l0 level1 lfo5; font-size: 11.0pt; font-family: Calibri, sans-serif; margin-right: 0in; margin-top: 0in; margin-bottom: .0001pt;">
+    <![if !supportLists]><span>1.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><![endif]>The baseline dataset of 1961-1990 PRISM normal data at a <span>spatial</span> resolution of 4,000 x 4,000 m has been updated from to 1971-2000 PRISM normal data at a <span>spatial</span> resolution of 800 x 800 m.<o:p></o:p></p>
+<p style="margin-left: 0in; text-indent: -.25in; mso-list: l0 level1 lfo5; font-size: 11.0pt; font-family: Calibri, sans-serif; margin-right: 0in; margin-top: 0in; margin-bottom: .0001pt;">
+    <![if !supportLists]><span>2.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><![endif]>Historical monthly data from CRU has been updated from the version ts3.1 (1901-2009) to ts3.21 (1901-2012).<o:p></o:p></p>
+<p style="margin-left: 0in; text-indent: -.25in; mso-list: l0 level1 lfo5; font-size: 11.0pt; font-family: Calibri, sans-serif; margin-right: 0in; margin-top: 0in; margin-bottom: .0001pt;">
+    <![if !supportLists]><span>3.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><![endif]>Future climate projections have been updated from IPCC AR4 to IPCC AR5 GCMs. <o:p></o:p>
+</p>
+<p style="margin-left: 0in; text-indent: -.25in; mso-list: l0 level1 lfo5; font-size: 11.0pt; font-family: Calibri, sans-serif; margin-right: 0in; margin-top: 0in; margin-bottom: .0001pt;">
+    <![if !supportLists]><span>4.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><![endif]>Annual projections for the years between 2011 and 2100 from one GCM.<span>&nbsp; </span><o:p></o:p>
+</p>
+<p style="margin-left: 0in; font-size: 11.0pt; font-family: Calibri, sans-serif; margin-right: 0in; margin-top: 0in; margin-bottom: .0001pt;">
+    <o:p>&nbsp;</o:p></p>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    <b>New variables added<o:p></o:p></b></p>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Monthly solar radiation data have been added to historical (1948-2010) and the three future periods. <o:p></o:p>
+</p>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    <o:p>&nbsp;</o:p></p>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    <b>Improvement in downscaling algorithms<o:p></o:p></b></p>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>The algorithms for elevation adjustment in downscaling monthly climate data have been upgraded from global partial derivative functions to local dynamic regression functions. The new downscaling approach is also applied to monthly precipitation and monthly solar radiation.<o:p></o:p></p>
+<h1>ClimateBC v4.72<o:p></o:p></h1>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    <b>Bugs fixed<o:p></o:p></b></p>
+<p style="margin-left: 0in; text-indent: -.25in; mso-list: l1 level1 lfo4; font-size: 11.0pt; font-family: Calibri, sans-serif; margin-right: 0in; margin-top: 0in; margin-bottom: .0001pt;">
+    <![if !supportLists]><span>1.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><![endif]><span>Errors in reading annual climate data after the year 1999.</span><o:p></o:p></p>
+<p style="margin-left: 0in; text-indent: -.25in; mso-list: l1 level1 lfo4; font-size: 11.0pt; font-family: Calibri, sans-serif; margin-right: 0in; margin-top: 0in; margin-bottom: .0001pt;">
+    <![if !supportLists]><span>2.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><![endif]><span>Return only “0” values in time series if elevation is -9999.</span><o:p></o:p></p>
+<h1>ClimateBC v4.71<o:p></o:p></h1>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    <b>New features <o:p></o:p></b>
+</p>
+<ol start="1" type="1">
+    <li class="MsoNormal"><span>Anomaly data for historical years 2010 and 2011 have been added.<o:p></o:p></span></li>
+    <li class="MsoNormal"><span>The anomaly means for the normal period of 1981-2010 and the decadal period of 2001-2010 have also been added.<o:p></o:p></span></li>
+    <li class="MsoNormal"><span>For monthly variable option, in addition to selecting all 144 monthly variables, an option has been added for selecting only primary monthly climate variables, which include monthly minimum, maximum and average temperatures, and monthly precipitation.<o:p></o:p></span></li>
+</ol>
+<p style="margin-left: 0in; font-size: 11.0pt; font-family: Calibri, sans-serif; margin-right: 0in; margin-top: 0in; margin-bottom: .0001pt;">
+    <span>&nbsp;</span><o:p></o:p></p>
+<h1>ClimateBC v4.70<o:p></o:p></h1>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    <b>New features <o:p></o:p></b>
+</p>
+<p style="margin-left: 0in; text-indent: -.25in; mso-list: l5 level1 lfo1; font-size: 11.0pt; font-family: Calibri, sans-serif; margin-right: 0in; margin-top: 0in; margin-bottom: .0001pt;">
+    <![if !supportLists]><span>4.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><![endif]>Derived monthly variables added, including DD&lt;0°C (DD_0), DD&gt;5°C (DD5), DD&lt;18°C (DD_18), DD&gt;18°C (DD18), NFFD, PAS, Eref, <span>and</span> CMD.<o:p></o:p></p>
+<p style="margin-left: 0in; text-indent: -.25in; mso-list: l5 level1 lfo1; font-size: 11.0pt; font-family: Calibri, sans-serif; margin-right: 0in; margin-top: 0in; margin-bottom: .0001pt;">
+    <![if !supportLists]><span>5.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><![endif]>A new derived annual variable, “Extreme maximum temperature (EXT) over a normal period (30 years)” has been added. For an individual year, EXT is estimated for its corresponding normal period where the individual year is centered. This also applies to EMT (extreme minimum temperature.<o:p></o:p></p>
+<p style="margin-left: 0in; text-indent: -.25in; mso-list: l5 level1 lfo1; font-size: 11.0pt; font-family: Calibri, sans-serif; margin-right: 0in; margin-top: 0in; margin-bottom: .0001pt;">
+    <![if !supportLists]><span>6.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><![endif]>Options have been added to allow the selection of a <span>different</span> set of climate variables for the “Time Series”.<o:p></o:p></p>
+<p style="margin-left: 0in; text-indent: -.25in; mso-list: l5 level1 lfo1; font-size: 11.0pt; font-family: Calibri, sans-serif; margin-right: 0in; margin-top: 0in; margin-bottom: .0001pt;">
+    <![if !supportLists]><span>7.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><![endif]>Seven additional climate change scenarios (20 in total) have been included in the package.<span>&nbsp; </span>A CSV file containing coordinates for GCM files is included for users to develop their own GCM files.<o:p></o:p></p>
+<p style="margin-left: 0in; text-indent: -.25in; mso-list: l5 level1 lfo1; font-size: 11.0pt; font-family: Calibri, sans-serif; margin-right: 0in; margin-top: 0in; margin-bottom: .0001pt;">
+    <![if !supportLists]><span>8.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><![endif]>Climate data for historical years and periods (decades and normals) from Climate Research Unit (CRU) have been updated from CRUTS2.1 to CRU TS3.1 that covers the period of 1901-2009.<o:p></o:p></p>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    <o:p>&nbsp;</o:p></p>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    <b>Changes<o:p></o:p></b></p>
+<p style="margin-left: 0in; text-indent: -.25in; mso-list: l8 level1 lfo2; font-size: 11.0pt; font-family: Calibri, sans-serif; margin-right: 0in; margin-top: 0in; margin-bottom: .0001pt;">
+    <![if !supportLists]><span>1.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><![endif]>The estimate of extreme minimum temperature (EMT) for an individual year has been changed to its corresponding normal period where the individual year is centered. <o:p></o:p>
+</p>
+<p style="margin-left: 0in; text-indent: -.25in; mso-list: l8 level1 lfo2; font-size: 11.0pt; font-family: Calibri, sans-serif; margin-right: 0in; margin-top: 0in; margin-bottom: .0001pt;">
+    <![if !supportLists]><span>2.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><![endif]>The symbols of degree-days (DDs) for multiple location <span>outputs</span> have been changed as follows for easy import to ArcGIS and R.<o:p></o:p></p>
+<p style="text-indent: .5in; font-size: 11.0pt; font-family: Calibri, sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in; margin-bottom: .0001pt;">
+    DD_0 = DD&lt;0; DD5 = DD&gt;5; DD_18<span>&nbsp; </span>= DD&lt;18;<span>&nbsp; </span>DD18 = DD&gt;18.<o:p></o:p></p>
+<p style="margin-left: 0in; text-indent: -.25in; mso-list: l8 level1 lfo2; font-size: 11.0pt; font-family: Calibri, sans-serif; margin-right: 0in; margin-top: 0in; margin-bottom: .0001pt;">
+    <![if !supportLists]><span>3.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><![endif]>The interface has been changed to display all the variables.<o:p></o:p></p>
+<h1>ClimateWNA v4.62<o:p></o:p></h1>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    A bug for handling missing values in elevation fixed for time series option.<o:p></o:p></p>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    A bug for repeated runs for time series fixed.<o:p></o:p></p>
+<h1>ClimateWNA v4.61<o:p></o:p></h1>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    Top 10 AR4 scenarios recommended by Dave and Trevor added<o:p></o:p></p>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    AR3 scenarios removed.<o:p></o:p></p>
+<h1>ClimateWNA v4.60<o:p></o:p></h1>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    Annual climate data update: <o:p></o:p>
+</p>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>2007-2009 annual data added with full coverage (data for Alaska added)<o:p></o:p></p>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>2003-2006 annual data replaced by the new dataset with full coverage<o:p></o:p></p>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    <o:p>&nbsp;</o:p></p>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    A bug was fixed in &quot;Time Series&quot; option. The bug caused the program to freeze when a location with &quot;No data values&quot; was <span>encountered.</span><o:p></o:p></p>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    <o:p>&nbsp;</o:p></p>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    <span>&nbsp;</span>&quot;ClimateWNA v4.522_npb.exe&quot; has also been updated to v4.60 for those who use managed computers without installation privileges.<span>&nbsp;&nbsp; </span><o:p></o:p>
+</p>
+<h1>ClimateWNA v4.522<o:p></o:p></h1>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    A bug in estimating EMT was <span>identified</span> and <span>fixed.</span><o:p></o:p></p>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    An additional EXE file named &quot;ClimateWNA v4.522_npb.exe&quot; is included for those who use managed computers without installation privileges.<span>&nbsp;&nbsp; </span><o:p></o:p>
+</p>
+<h1>ClimateWNA v4.521<o:p></o:p></h1>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    A bug in estimating NFFD was <span>identified</span> and <span>fixed.</span><o:p></o:p></p>
+<h1>ClimateWNA v4.52<o:p></o:p></h1>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    New features:<o:p></o:p></p>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Derived variables calibrated and improved based on observations from weather stations in western North America.<o:p></o:p></p>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Add all CGCM3 scenario means over five individual runs<o:p></o:p></p>
+<h1>ClimateWNA v4.51<o:p></o:p></h1>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    New features:<o:p></o:p></p>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Derived variables validated and improved<o:p></o:p></p>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Add CGCM3 means over five runs<o:p></o:p></p>
+<h1>ClimateWNA v4.34<o:p></o:p></h1>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    New features:<o:p></o:p></p>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Eref:<span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Hargreaves annual reference evaporation<o:p></o:p></p>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>CMD:<span>&nbsp;&nbsp;&nbsp;&nbsp; </span>Hargreaves annual climatic moisture deficit<o:p></o:p></p>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    Removed:<o:p></o:p></p>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>DD5_100<o:p></o:p></p>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    Bugs fixed<o:p></o:p></p>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>AR4 GCM data do not cover the edges of the land.<o:p></o:p></p>
+<h1>ClimateWNA v4.33<o:p></o:p></h1>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    Bugs identified and fixed:<o:p></o:p></p>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Nodata</span> values interrupt process<o:p></o:p></p>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Elevation adjustment generates some weird values in the north (&gt;lat=60°) <o:p></o:p>
+</p>
+<h1>ClimateWNA v4.32<o:p></o:p></h1>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    New features:<o:p></o:p></p>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>GCM data added with compression.<o:p></o:p></p>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>GCM AR4 (12 scenarios) added<o:p></o:p></p>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Historical data for recent years (2003-2006) added<o:p></o:p></p>
+<h1>ClimateWNA v4.31<o:p></o:p></h1>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    New features:<o:p></o:p></p>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Historical data (1901-2002) added with compression.<o:p></o:p></p>
+<h1>ClimateWNA v4.30<o:p></o:p></h1>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    New features:<o:p></o:p></p>
+<p class="MsoNormal">
+    <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Coverage expanded to include entire West North America (lat. 24.5 - 80° N; long. -100 - 179° W). <o:p></o:p>
+</p>
+<h1>ClimateWNA v4.21<o:p></o:p></h1>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    New features:<o:p></o:p></p>
+<p class="MsoNormal">
+    <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Historical data are compressed by eliminating <span>nodata</span> (-9999) data points. <o:p></o:p>
+</p>
+<h1>ClimateWNA v4.20<o:p></o:p></h1>
+<p style="margin-bottom: .0001pt; font-size: 11.0pt; font-family: &quot;Calibri&quot;,sans-serif; margin-left: 0in; margin-right: 0in; margin-top: 0in;">
+    New features:<o:p></o:p></p>
+<p class="MsoNormal">
+    <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>PRISM data compressed by eliminating <span>nodata</span> (-9999) data points. Storage requirement has been reduced to half. <o:p></o:p>
+</p>
+<h1>ClimateWNA v4.10<o:p></o:p></h1>
+<p class="MsoNormal">
+    <span>New features:<o:p></o:p></span></p>
+<p class="MsoNormal">
+    <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1. Range expansion: Integrated the coverage of ClimateBC, ClimatePP, and ClimateUS01. Elevation adjustment is carried out separately for &quot;BC and PP&quot; and US. The joint was tested and found no steps at 100m resolution.<o:p></o:p></span></p>
+<p class="MsoNormal">
+    <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 2. The resolution of input historical averages for decadal and normal periods changed from 1° to 0.5°. <o:p></o:p></span>
+</p>
+<p class="MsoNormal">
+    <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 3. More normal periods for historical data.<o:p></o:p></span></p>
+<p class="MsoNormal">
+    <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 4. Calculations of winter and related variables improved. For individual year historical climate variables, both target and previous years&#39; data are used to calculate winter seasonal variables and one annual variable &quot;precipitation as snow (PAS)&quot;, which is the sum between August in previous year and July in the target year.<o:p></o:p></span></p>
+<p class="MsoNormal">
+    <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 5. Time series function added. This function allow users to obtain climate variables for multiple location and for multiple years.<o:p></o:p></span></p>
+<p class="MsoNormal">
+    <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 6. More option added for selecting output variables . Users now can choose all the 83 variables at once.<o:p></o:p></span></p>
+<p class="MsoNormal">
+    <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 7. The Output format for interactive mode (for single location) improved. The new format makes it easier for users to put the output into spreadsheet file (space delimited).<o:p></o:p></span></p>
+<p class="MsoNormal">
+    <b><span><o:p>&nbsp;</o:p></span></b></p>
+<p class="MsoNormal">
+    <b><span>==========================<o:p></o:p></span></b></p>
+<h1>ClimateBC version history<o:p></o:p></h1>
+<p class="MsoNormal">
+    <b><span>Version 3.21<o:p></o:p></span></b></p>
+<p class="MsoNormal">
+    <span>The following bugs have been fixed: <o:p></o:p></span>
+</p>
+<p class="MsoNormal">
+    <![if !supportLists]><span>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><![endif]><span>An error was identified for the degree input option at the interface. Fixed<o:p></o:p></span></p>
+<p class="MsoNormal">
+    <![if !supportLists]><span>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><![endif]><span>Blank rows at the end of an input file cause the program to generate error message. Fixed<o:p></o:p></span></p>
+<p class="MsoNormal">
+    <b><span>Version 3.2<o:p></o:p></span></b></p>
+<p class="MsoNormal">
+    <span>The resolution of the historical climate data (1901-2002) was restored from 1° to the original resolution (0.5°) of the datasets generated by </span><a href="http://www.genetics.forestry.ubc.ca/cfcg/res_climate-models/version_his.html#references"><span>Mitchell and Jones (2005</span></a><span>) to improve the prediction precisions. <o:p></o:p></span>
+</p>
+<p class="MsoNormal">
+    <b><span>Version 3.1<o:p></o:p></span></b></p>
+<p class="MsoNormal">
+    <span>Historical climate data (1901-2002) ( </span><a href="http://www.genetics.forestry.ubc.ca/cfcg/res_climate-models/version_his.html#references"><span>Mitchell and Jones 2005</span></a><span>) were integrated into the model. The historical data were upsampled from the resolution of 0.5° to 1° using Anuspline to match the resolution of downscaled GCM datasets. <o:p></o:p></span>
+</p>
+<p class="MsoNormal">
+    <span>More GCMs were added. <o:p></o:p></span>
+</p>
+<p class="MsoNormal">
+    <b><span>Version 2.3<o:p></o:p></span></b></p>
+<p class="MsoNormal">
+    <span>Some bugs were identified and fixed.<o:p></o:p></span></p>
+<p class="MsoNormal">
+    <b><span>Version 2.0<o:p></o:p></span></b></p>
+<p class="MsoNormal">
+    <span>The downscaling of the PRISM data was achieved through the combination of bilinear interpolation and elevational adjustments.<o:p></o:p></span></p>
+<p class="MsoNormal">
+    <span>Monthly, seasonal and derived climate variables were included.<o:p></o:p></span></p>
+<p class="MsoNormal">
+    <span>Three GCMs were integrated.<o:p></o:p></span></p>
+<p class="MsoNormal">
+    <b><span>Version 1.0<o:p></o:p></span></b></p>
+<p class="MsoNormal">
+    <span>The downscaling of the PRISM data was achieved through elevational adjustments. <o:p></o:p></span>
+</p>
+<p class="MsoNormal">
+    <span>Eight annual climate variables were included. <o:p></o:p></span>
+</p>
+<br />&nbsp;&nbsp;&nbsp;
+    &nbsp;&nbsp;
+    &nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;  
+</span>  
+        </li>
+        </li>
+    </ul>
+
+            <hr />
+            <footer>
+                <p>&copy; 2026 - My ASP.NET Application - last update: April 22, 2026 </p>
+            </footer>
+        </div>
+
+    </form>
+</body>
+</html>
