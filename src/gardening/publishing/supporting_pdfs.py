@@ -6,6 +6,7 @@ import csv
 from pathlib import Path
 from xml.sax.saxutils import escape
 
+from reportlab import rl_config
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import landscape, letter
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
@@ -21,6 +22,8 @@ from gardening.publishing.encyclopedia_pdf import load_plant_illustrations
 
 
 BASE_DIR = find_repository_root(__file__)
+# Reproducible PDFs (fixed dates and IDs) so rebuilds only change when content changes.
+rl_config.invariant = 1
 MONTHS = ("JANUARY","FEBRUARY","MARCH","APRIL","MAY","JUNE","JULY","AUGUST","SEPTEMBER","OCTOBER","NOVEMBER","DECEMBER")
 FONT_NAME = "ReenieBeanie"
 FONT_PATH = BASE_DIR / "fonts" / "ReenieBeanie.ttf"

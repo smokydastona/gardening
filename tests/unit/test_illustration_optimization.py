@@ -1084,3 +1084,14 @@ def test_cpu_ci_is_cpu_only_and_secret_free():
     for forbidden in ("secrets.", "gpu", "huggingface", "illustrations batch", "illustrations pilot",
                       "curl ", "wget ", "api_key", "self-hosted"):
         assert forbidden not in lowered.replace("no gpu", "").replace("gpu generation", ""), forbidden
+
+
+def test_auto_rebuild_is_cpu_only_verified_before_push_and_never_touches_secrets():
+    wf = load("auto-rebuild-deliverables.yml")
+    text = (WORKFLOWS / "auto-rebuild-deliverables.yml").read_text()
+    assert wf["permissions"] == {"contents": "read"}
+    assert set(wf["on"]) == {"push", "workflow_dispatch"} and wf["on"]["push"]["branches"] == ["main"]
+    assert "secrets." not in text and "illustrations batch" not in text and "self-hosted" not in text
+    assert text.index("gardening build all") < text.index("verify-artifact") < text.index("git push")
+    assert "gardening validate" in text[: text.index("gardening build all")]
+    assert "SOURCE_SHA256SUMS.txt" in text
