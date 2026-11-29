@@ -1,24 +1,40 @@
 {
   "schema_version": 1,
   "description": "Exact models, workflows and node classes the GPU runner may use. Entries must be completed by a person who has read the weights licence of the exact file; placeholders deliberately fail validation.",
-  "allowed_node_classes": ["CheckpointLoaderSimple", "CLIPTextEncode", "LoadImage", "ImageScale", "VAEEncode", "LatentBlend", "KSampler", "VAEDecode", "SaveImage", "EmptyLatentImage"],
+  "allowed_node_classes": [
+    "CheckpointLoaderSimple",
+    "CLIPTextEncode",
+    "LoadImage",
+    "ImageScale",
+    "VAEEncode",
+    "LatentBlend",
+    "KSampler",
+    "VAEDecode",
+    "SaveImage",
+    "EmptyLatentImage"
+  ],
   "workflows": {
     "botanical_sdxl_img2img_2ref_v1.json": {
       "version": "1",
-      "sha256": "1c2fefb6ed031d76e5ce27ac63c5717a69a1d76a18739a5325cd0fa3a75b17c6",
+      "sha256": "928eb5cbf621690d0cdf5be55a8c8ffc01a58b3607b104b81e8f774d12e24df7",
       "status": "UNTESTED: written without GPU access; core nodes only, no custom nodes. Latent-blended img2img is a crude baseline, not reference-faithful conditioning."
     }
   },
   "models": {
-    "REPLACE_WITH_VERIFIED_SDXL_CHECKPOINT.safetensors": {
+    "sd_xl_base_1.0.safetensors": {
       "kind": "checkpoint",
-      "version": "UNRECORDED",
-      "sha256": "UNRECORDED",
-      "weights_licence": "UNRECORDED",
-      "weights_licence_url": "UNRECORDED",
-      "source_url": "UNRECORDED",
+      "version": "stabilityai/stable-diffusion-xl-base-1.0 @ 462165984030d82259a11f4367a4eed129e94a7b",
+      "sha256": "31e35c80fc4829d14f90153f4c74cd59c90b779f6afe05a74cd6120b893f7e5b",
+      "size_bytes": 6938078334,
+      "weights_licence": "CreativeML Open RAIL++-M (2023-07-26)",
+      "weights_licence_url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/blob/main/LICENSE.md",
+      "source_url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/resolve/462165984030d82259a11f4367a4eed129e94a7b/sd_xl_base_1.0.safetensors",
+      "metadata_recorded_from": "Hub API via workflow run 46219744254 (hash is the LFS oid)",
+      "licence_assessment": "Open RAIL++-M permits use of the model and outputs including commercial use, subject to its use-based restrictions (no deceptive or harmful use). Agent reading only; not legal advice.",
+      "hardware_note": "SDXL base needs roughly 8-12 GB VRAM at 1536x2304 with tiled/low-VRAM settings; untested here.",
       "weights_licence_verified": false,
-      "ai_illustration_use_permitted": false
+      "ai_illustration_use_permitted": false,
+      "owner_action": "After reading the licence, set both flags above to true. Until then the adapter refuses to run."
     }
   }
 }

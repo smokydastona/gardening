@@ -56,3 +56,12 @@ blending two reference latents. Its checkpoint entry is a deliberately unverifie
 a maintainer must pin a real checkpoint, record its hash and licence review, and only then set the
 verified flags. IP-Adapter, ControlNet and FLUX options need separately reviewed custom nodes and
 weights and are not enabled. No model has been evaluated; no benchmark result exists.
+
+### Current checkpoint record
+
+`sd_xl_base_1.0.safetensors` (Stability AI SDXL base 1.0, Open RAIL++-M) is now recorded with its
+real SHA-256 (`31e35c80…7e5b`), pinned Hub commit and source URL, taken from the Hub API by the
+*Fetch Model Metadata* workflow. Its two verification flags remain `false` until the owner has read
+the licence and sets them; the adapter refuses to run until then. The 2-reference latent-blend
+workflow is still the untested baseline: IP-Adapter/ControlNet conditioning is not implemented,
+no GPU validation has occurred and no model comparison has been run.
