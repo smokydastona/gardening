@@ -1,0 +1,859 @@
+station_name,climate_id,threshold_c,window,metric,value,n_years,low_sample_warning,note
+QUALICUM BEACH AIRPORT,1026562,0.0,all_available,last_spring_frost_p10,Mar 22,20,no,
+QUALICUM BEACH AIRPORT,1026562,0.0,all_available,last_spring_frost_p50,Apr 14,20,no,
+QUALICUM BEACH AIRPORT,1026562,0.0,all_available,last_spring_frost_p90,Apr 28,20,no,
+QUALICUM BEACH AIRPORT,1026562,0.0,all_available,last_spring_frost_years,2007;2008;2009;2010;2011;2012;2013;2014;2015;2016;2017;2018;2019;2020;2021;2022;2023;2024;2025;2026,20,no,years used
+QUALICUM BEACH AIRPORT,1026562,0.0,all_available,first_autumn_frost_p10,Oct 11,19,no,
+QUALICUM BEACH AIRPORT,1026562,0.0,all_available,first_autumn_frost_p50,Oct 27,19,no,
+QUALICUM BEACH AIRPORT,1026562,0.0,all_available,first_autumn_frost_p90,Nov 11,19,no,
+QUALICUM BEACH AIRPORT,1026562,0.0,all_available,first_autumn_frost_years,2007;2008;2009;2010;2011;2012;2013;2014;2015;2016;2017;2018;2019;2020;2021;2022;2023;2024;2025,19,no,years used
+QUALICUM BEACH AIRPORT,1026562,0.0,all_available,frost_free_days_p10,167,19,no,
+QUALICUM BEACH AIRPORT,1026562,0.0,all_available,frost_free_days_p50,196,19,no,
+QUALICUM BEACH AIRPORT,1026562,0.0,all_available,frost_free_days_p90,214,19,no,
+QUALICUM BEACH AIRPORT,1026562,0.0,all_available,frost_free_days_years,2007;2008;2009;2010;2011;2012;2013;2014;2015;2016;2017;2018;2019;2020;2021;2022;2023;2024;2025,19,no,years used
+QUALICUM BEACH AIRPORT,1026562,0.0,all_available,p_frost_on_or_after_04-01,0.85,20,no,empirical share of years
+QUALICUM BEACH AIRPORT,1026562,0.0,all_available,p_frost_on_or_after_04-15,0.5,20,no,empirical share of years
+QUALICUM BEACH AIRPORT,1026562,0.0,all_available,p_frost_on_or_after_05-01,0.1,20,no,empirical share of years
+QUALICUM BEACH AIRPORT,1026562,0.0,all_available,p_frost_on_or_after_05-15,0.0,20,no,empirical share of years
+QUALICUM BEACH AIRPORT,1026562,0.0,all_available,p_frost_on_or_before_09-30,0.0,19,no,empirical share of years
+QUALICUM BEACH AIRPORT,1026562,0.0,all_available,p_frost_on_or_before_10-15,0.211,19,no,empirical share of years
+QUALICUM BEACH AIRPORT,1026562,0.0,all_available,p_frost_on_or_before_11-01,0.684,19,no,empirical share of years
+QUALICUM BEACH AIRPORT,1026562,0.0,all_available,p_frost_on_or_before_11-15,1.0,19,no,empirical share of years
+QUALICUM BEACH AIRPORT,1026562,0.0,2011_onward,last_spring_frost_p10,Mar 22,16,no,
+QUALICUM BEACH AIRPORT,1026562,0.0,2011_onward,last_spring_frost_p50,Apr 14,16,no,
+QUALICUM BEACH AIRPORT,1026562,0.0,2011_onward,last_spring_frost_p90,May 01,16,no,
+QUALICUM BEACH AIRPORT,1026562,0.0,2011_onward,last_spring_frost_years,2011;2012;2013;2014;2015;2016;2017;2018;2019;2020;2021;2022;2023;2024;2025;2026,16,no,years used
+QUALICUM BEACH AIRPORT,1026562,0.0,2011_onward,first_autumn_frost_p10,Oct 11,15,no,
+QUALICUM BEACH AIRPORT,1026562,0.0,2011_onward,first_autumn_frost_p50,Oct 27,15,no,
+QUALICUM BEACH AIRPORT,1026562,0.0,2011_onward,first_autumn_frost_p90,Nov 10,15,no,
+QUALICUM BEACH AIRPORT,1026562,0.0,2011_onward,first_autumn_frost_years,2011;2012;2013;2014;2015;2016;2017;2018;2019;2020;2021;2022;2023;2024;2025,15,no,years used
+QUALICUM BEACH AIRPORT,1026562,0.0,2011_onward,frost_free_days_p10,175,15,no,
+QUALICUM BEACH AIRPORT,1026562,0.0,2011_onward,frost_free_days_p50,196,15,no,
+QUALICUM BEACH AIRPORT,1026562,0.0,2011_onward,frost_free_days_p90,214,15,no,
+QUALICUM BEACH AIRPORT,1026562,0.0,2011_onward,frost_free_days_years,2011;2012;2013;2014;2015;2016;2017;2018;2019;2020;2021;2022;2023;2024;2025,15,no,years used
+QUALICUM BEACH AIRPORT,1026562,0.0,2011_onward,p_frost_on_or_after_04-01,0.812,16,no,empirical share of years
+QUALICUM BEACH AIRPORT,1026562,0.0,2011_onward,p_frost_on_or_after_04-15,0.5,16,no,empirical share of years
+QUALICUM BEACH AIRPORT,1026562,0.0,2011_onward,p_frost_on_or_after_05-01,0.125,16,no,empirical share of years
+QUALICUM BEACH AIRPORT,1026562,0.0,2011_onward,p_frost_on_or_after_05-15,0.0,16,no,empirical share of years
+QUALICUM BEACH AIRPORT,1026562,0.0,2011_onward,p_frost_on_or_before_09-30,0.0,15,no,empirical share of years
+QUALICUM BEACH AIRPORT,1026562,0.0,2011_onward,p_frost_on_or_before_10-15,0.2,15,no,empirical share of years
+QUALICUM BEACH AIRPORT,1026562,0.0,2011_onward,p_frost_on_or_before_11-01,0.667,15,no,empirical share of years
+QUALICUM BEACH AIRPORT,1026562,0.0,2011_onward,p_frost_on_or_before_11-15,1.0,15,no,empirical share of years
+QUALICUM BEACH AIRPORT,1026562,-2.0,all_available,last_spring_frost_p10,Feb 15,20,no,
+QUALICUM BEACH AIRPORT,1026562,-2.0,all_available,last_spring_frost_p50,Mar 16,20,no,
+QUALICUM BEACH AIRPORT,1026562,-2.0,all_available,last_spring_frost_p90,Apr 15,20,no,
+QUALICUM BEACH AIRPORT,1026562,-2.0,all_available,last_spring_frost_years,2007;2008;2009;2010;2011;2012;2013;2014;2015;2016;2017;2018;2019;2020;2021;2022;2023;2024;2025;2026,20,no,years used
+QUALICUM BEACH AIRPORT,1026562,-2.0,all_available,first_autumn_frost_p10,Oct 25,19,no,
+QUALICUM BEACH AIRPORT,1026562,-2.0,all_available,first_autumn_frost_p50,Nov 20,19,no,
+QUALICUM BEACH AIRPORT,1026562,-2.0,all_available,first_autumn_frost_p90,366,19,no,no frost in window for the percentile year
+QUALICUM BEACH AIRPORT,1026562,-2.0,all_available,first_autumn_frost_years,2007;2008;2009;2010;2011;2012;2013;2014;2015;2016;2017;2018;2019;2020;2021;2022;2023;2024;2025,19,no,years used
+QUALICUM BEACH AIRPORT,1026562,-2.0,all_available,frost_free_days_p10,213,17,no,
+QUALICUM BEACH AIRPORT,1026562,-2.0,all_available,frost_free_days_p50,236,17,no,
+QUALICUM BEACH AIRPORT,1026562,-2.0,all_available,frost_free_days_p90,270,17,no,
+QUALICUM BEACH AIRPORT,1026562,-2.0,all_available,frost_free_days_years,2007;2008;2009;2010;2011;2012;2013;2014;2015;2016;2017;2018;2019;2020;2021;2022;2023,17,no,years used
+QUALICUM BEACH AIRPORT,1026562,-2.0,all_available,p_frost_on_or_after_04-01,0.2,20,no,empirical share of years
+QUALICUM BEACH AIRPORT,1026562,-2.0,all_available,p_frost_on_or_after_04-15,0.15,20,no,empirical share of years
+QUALICUM BEACH AIRPORT,1026562,-2.0,all_available,p_frost_on_or_after_05-01,0.0,20,no,empirical share of years
+QUALICUM BEACH AIRPORT,1026562,-2.0,all_available,p_frost_on_or_after_05-15,0.0,20,no,empirical share of years
+QUALICUM BEACH AIRPORT,1026562,-2.0,all_available,p_frost_on_or_before_09-30,0.0,19,no,empirical share of years
+QUALICUM BEACH AIRPORT,1026562,-2.0,all_available,p_frost_on_or_before_10-15,0.053,19,no,empirical share of years
+QUALICUM BEACH AIRPORT,1026562,-2.0,all_available,p_frost_on_or_before_11-01,0.211,19,no,empirical share of years
+QUALICUM BEACH AIRPORT,1026562,-2.0,all_available,p_frost_on_or_before_11-15,0.421,19,no,empirical share of years
+QUALICUM BEACH AIRPORT,1026562,-2.0,2011_onward,last_spring_frost_p10,Feb 15,16,no,
+QUALICUM BEACH AIRPORT,1026562,-2.0,2011_onward,last_spring_frost_p50,Mar 16,16,no,
+QUALICUM BEACH AIRPORT,1026562,-2.0,2011_onward,last_spring_frost_p90,Apr 15,16,no,
+QUALICUM BEACH AIRPORT,1026562,-2.0,2011_onward,last_spring_frost_years,2011;2012;2013;2014;2015;2016;2017;2018;2019;2020;2021;2022;2023;2024;2025;2026,16,no,years used
+QUALICUM BEACH AIRPORT,1026562,-2.0,2011_onward,first_autumn_frost_p10,Oct 25,15,no,
+QUALICUM BEACH AIRPORT,1026562,-2.0,2011_onward,first_autumn_frost_p50,Nov 15,15,no,
+QUALICUM BEACH AIRPORT,1026562,-2.0,2011_onward,first_autumn_frost_p90,366,15,no,no frost in window for the percentile year
+QUALICUM BEACH AIRPORT,1026562,-2.0,2011_onward,first_autumn_frost_years,2011;2012;2013;2014;2015;2016;2017;2018;2019;2020;2021;2022;2023;2024;2025,15,no,years used
+QUALICUM BEACH AIRPORT,1026562,-2.0,2011_onward,frost_free_days_p10,213,13,no,
+QUALICUM BEACH AIRPORT,1026562,-2.0,2011_onward,frost_free_days_p50,228,13,no,
+QUALICUM BEACH AIRPORT,1026562,-2.0,2011_onward,frost_free_days_p90,270,13,no,
+QUALICUM BEACH AIRPORT,1026562,-2.0,2011_onward,frost_free_days_years,2011;2012;2013;2014;2015;2016;2017;2018;2019;2020;2021;2022;2023,13,no,years used
+QUALICUM BEACH AIRPORT,1026562,-2.0,2011_onward,p_frost_on_or_after_04-01,0.125,16,no,empirical share of years
+QUALICUM BEACH AIRPORT,1026562,-2.0,2011_onward,p_frost_on_or_after_04-15,0.125,16,no,empirical share of years
+QUALICUM BEACH AIRPORT,1026562,-2.0,2011_onward,p_frost_on_or_after_05-01,0.0,16,no,empirical share of years
+QUALICUM BEACH AIRPORT,1026562,-2.0,2011_onward,p_frost_on_or_after_05-15,0.0,16,no,empirical share of years
+QUALICUM BEACH AIRPORT,1026562,-2.0,2011_onward,p_frost_on_or_before_09-30,0.0,15,no,empirical share of years
+QUALICUM BEACH AIRPORT,1026562,-2.0,2011_onward,p_frost_on_or_before_10-15,0.067,15,no,empirical share of years
+QUALICUM BEACH AIRPORT,1026562,-2.0,2011_onward,p_frost_on_or_before_11-01,0.267,15,no,empirical share of years
+QUALICUM BEACH AIRPORT,1026562,-2.0,2011_onward,p_frost_on_or_before_11-15,0.533,15,no,empirical share of years
+QUALICUM BEACH AIRPORT,1026562,-4.0,all_available,last_spring_frost_p10,0,20,no,no frost in window for the percentile year
+QUALICUM BEACH AIRPORT,1026562,-4.0,all_available,last_spring_frost_p50,Feb 14,20,no,
+QUALICUM BEACH AIRPORT,1026562,-4.0,all_available,last_spring_frost_p90,Mar 10,20,no,
+QUALICUM BEACH AIRPORT,1026562,-4.0,all_available,last_spring_frost_years,2007;2008;2009;2010;2011;2012;2013;2014;2015;2016;2017;2018;2019;2020;2021;2022;2023;2024;2025;2026,20,no,years used
+QUALICUM BEACH AIRPORT,1026562,-4.0,all_available,first_autumn_frost_p10,Nov 13,19,no,
+QUALICUM BEACH AIRPORT,1026562,-4.0,all_available,first_autumn_frost_p50,Dec 07,19,no,
+QUALICUM BEACH AIRPORT,1026562,-4.0,all_available,first_autumn_frost_p90,366,19,no,no frost in window for the percentile year
+QUALICUM BEACH AIRPORT,1026562,-4.0,all_available,first_autumn_frost_years,2007;2008;2009;2010;2011;2012;2013;2014;2015;2016;2017;2018;2019;2020;2021;2022;2023;2024;2025,19,no,years used
+QUALICUM BEACH AIRPORT,1026562,-4.0,all_available,frost_free_days_p10,265,11,no,
+QUALICUM BEACH AIRPORT,1026562,-4.0,all_available,frost_free_days_p50,276,11,no,
+QUALICUM BEACH AIRPORT,1026562,-4.0,all_available,frost_free_days_p90,328,11,no,
+QUALICUM BEACH AIRPORT,1026562,-4.0,all_available,frost_free_days_years,2008;2009;2011;2014;2015;2016;2017;2018;2019;2021;2022,11,no,years used
+QUALICUM BEACH AIRPORT,1026562,-4.0,all_available,p_frost_on_or_after_04-01,0.0,20,no,empirical share of years
+QUALICUM BEACH AIRPORT,1026562,-4.0,all_available,p_frost_on_or_after_04-15,0.0,20,no,empirical share of years
+QUALICUM BEACH AIRPORT,1026562,-4.0,all_available,p_frost_on_or_after_05-01,0.0,20,no,empirical share of years
+QUALICUM BEACH AIRPORT,1026562,-4.0,all_available,p_frost_on_or_after_05-15,0.0,20,no,empirical share of years
+QUALICUM BEACH AIRPORT,1026562,-4.0,all_available,p_frost_on_or_before_09-30,0.0,19,no,empirical share of years
+QUALICUM BEACH AIRPORT,1026562,-4.0,all_available,p_frost_on_or_before_10-15,0.0,19,no,empirical share of years
+QUALICUM BEACH AIRPORT,1026562,-4.0,all_available,p_frost_on_or_before_11-01,0.0,19,no,empirical share of years
+QUALICUM BEACH AIRPORT,1026562,-4.0,all_available,p_frost_on_or_before_11-15,0.105,19,no,empirical share of years
+QUALICUM BEACH AIRPORT,1026562,-4.0,2011_onward,last_spring_frost_p10,Jan 01,16,no,
+QUALICUM BEACH AIRPORT,1026562,-4.0,2011_onward,last_spring_frost_p50,Feb 14,16,no,
+QUALICUM BEACH AIRPORT,1026562,-4.0,2011_onward,last_spring_frost_p90,Mar 10,16,no,
+QUALICUM BEACH AIRPORT,1026562,-4.0,2011_onward,last_spring_frost_years,2011;2012;2013;2014;2015;2016;2017;2018;2019;2020;2021;2022;2023;2024;2025;2026,16,no,years used
+QUALICUM BEACH AIRPORT,1026562,-4.0,2011_onward,first_autumn_frost_p10,Nov 13,15,no,
+QUALICUM BEACH AIRPORT,1026562,-4.0,2011_onward,first_autumn_frost_p50,Dec 05,15,no,
+QUALICUM BEACH AIRPORT,1026562,-4.0,2011_onward,first_autumn_frost_p90,366,15,no,no frost in window for the percentile year
+QUALICUM BEACH AIRPORT,1026562,-4.0,2011_onward,first_autumn_frost_years,2011;2012;2013;2014;2015;2016;2017;2018;2019;2020;2021;2022;2023;2024;2025,15,no,years used
+QUALICUM BEACH AIRPORT,1026562,-4.0,2011_onward,frost_free_days_p10,263,9,YES,
+QUALICUM BEACH AIRPORT,1026562,-4.0,2011_onward,frost_free_days_p50,276,9,YES,
+QUALICUM BEACH AIRPORT,1026562,-4.0,2011_onward,frost_free_days_p90,335,9,YES,
+QUALICUM BEACH AIRPORT,1026562,-4.0,2011_onward,frost_free_days_years,2011;2014;2015;2016;2017;2018;2019;2021;2022,9,YES,years used
+QUALICUM BEACH AIRPORT,1026562,-4.0,2011_onward,p_frost_on_or_after_04-01,0.0,16,no,empirical share of years
+QUALICUM BEACH AIRPORT,1026562,-4.0,2011_onward,p_frost_on_or_after_04-15,0.0,16,no,empirical share of years
+QUALICUM BEACH AIRPORT,1026562,-4.0,2011_onward,p_frost_on_or_after_05-01,0.0,16,no,empirical share of years
+QUALICUM BEACH AIRPORT,1026562,-4.0,2011_onward,p_frost_on_or_after_05-15,0.0,16,no,empirical share of years
+QUALICUM BEACH AIRPORT,1026562,-4.0,2011_onward,p_frost_on_or_before_09-30,0.0,15,no,empirical share of years
+QUALICUM BEACH AIRPORT,1026562,-4.0,2011_onward,p_frost_on_or_before_10-15,0.0,15,no,empirical share of years
+QUALICUM BEACH AIRPORT,1026562,-4.0,2011_onward,p_frost_on_or_before_11-01,0.0,15,no,empirical share of years
+QUALICUM BEACH AIRPORT,1026562,-4.0,2011_onward,p_frost_on_or_before_11-15,0.133,15,no,empirical share of years
+LITTLE QUALICUM HATCHERY,1024638,0.0,all_available,last_spring_frost_p10,Apr 14,18,no,
+LITTLE QUALICUM HATCHERY,1024638,0.0,all_available,last_spring_frost_p50,Apr 23,18,no,
+LITTLE QUALICUM HATCHERY,1024638,0.0,all_available,last_spring_frost_p90,May 16,18,no,
+LITTLE QUALICUM HATCHERY,1024638,0.0,all_available,last_spring_frost_years,1991;1992;1993;1994;1995;1996;1997;1998;1999;2000;2003;2004;2005;2006;2011;2012;2013;2014,18,no,years used
+LITTLE QUALICUM HATCHERY,1024638,0.0,all_available,first_autumn_frost_p10,Sep 22,19,no,
+LITTLE QUALICUM HATCHERY,1024638,0.0,all_available,first_autumn_frost_p50,Oct 10,19,no,
+LITTLE QUALICUM HATCHERY,1024638,0.0,all_available,first_autumn_frost_p90,Oct 22,19,no,
+LITTLE QUALICUM HATCHERY,1024638,0.0,all_available,first_autumn_frost_years,1991;1992;1993;1994;1995;1997;1998;1999;2000;2001;2002;2003;2004;2005;2006;2010;2011;2012;2013,19,no,years used
+LITTLE QUALICUM HATCHERY,1024638,0.0,all_available,frost_free_days_p10,132,16,no,
+LITTLE QUALICUM HATCHERY,1024638,0.0,all_available,frost_free_days_p50,165,16,no,
+LITTLE QUALICUM HATCHERY,1024638,0.0,all_available,frost_free_days_p90,182,16,no,
+LITTLE QUALICUM HATCHERY,1024638,0.0,all_available,frost_free_days_years,1991;1992;1993;1994;1995;1997;1998;1999;2000;2003;2004;2005;2006;2011;2012;2013,16,no,years used
+LITTLE QUALICUM HATCHERY,1024638,0.0,all_available,p_frost_on_or_after_04-01,1.0,18,no,empirical share of years
+LITTLE QUALICUM HATCHERY,1024638,0.0,all_available,p_frost_on_or_after_04-15,0.889,18,no,empirical share of years
+LITTLE QUALICUM HATCHERY,1024638,0.0,all_available,p_frost_on_or_after_05-01,0.444,18,no,empirical share of years
+LITTLE QUALICUM HATCHERY,1024638,0.0,all_available,p_frost_on_or_after_05-15,0.111,18,no,empirical share of years
+LITTLE QUALICUM HATCHERY,1024638,0.0,all_available,p_frost_on_or_before_09-30,0.105,19,no,empirical share of years
+LITTLE QUALICUM HATCHERY,1024638,0.0,all_available,p_frost_on_or_before_10-15,0.632,19,no,empirical share of years
+LITTLE QUALICUM HATCHERY,1024638,0.0,all_available,p_frost_on_or_before_11-01,1.0,19,no,empirical share of years
+LITTLE QUALICUM HATCHERY,1024638,0.0,all_available,p_frost_on_or_before_11-15,1.0,19,no,empirical share of years
+LITTLE QUALICUM HATCHERY,1024638,0.0,2011_onward,last_spring_frost_p10,Apr 18,4,YES,
+LITTLE QUALICUM HATCHERY,1024638,0.0,2011_onward,last_spring_frost_p50,Apr 21,4,YES,
+LITTLE QUALICUM HATCHERY,1024638,0.0,2011_onward,last_spring_frost_p90,Jun 04,4,YES,
+LITTLE QUALICUM HATCHERY,1024638,0.0,2011_onward,last_spring_frost_years,2011;2012;2013;2014,4,YES,years used
+LITTLE QUALICUM HATCHERY,1024638,0.0,2011_onward,first_autumn_frost_p10,Oct 03,3,YES,
+LITTLE QUALICUM HATCHERY,1024638,0.0,2011_onward,first_autumn_frost_p50,Oct 15,3,YES,
+LITTLE QUALICUM HATCHERY,1024638,0.0,2011_onward,first_autumn_frost_p90,Oct 18,3,YES,
+LITTLE QUALICUM HATCHERY,1024638,0.0,2011_onward,first_autumn_frost_years,2011;2012;2013,3,YES,years used
+LITTLE QUALICUM HATCHERY,1024638,0.0,2011_onward,frost_free_days_p10,132,3,YES,
+LITTLE QUALICUM HATCHERY,1024638,0.0,2011_onward,frost_free_days_p50,164,3,YES,
+LITTLE QUALICUM HATCHERY,1024638,0.0,2011_onward,frost_free_days_p90,169,3,YES,
+LITTLE QUALICUM HATCHERY,1024638,0.0,2011_onward,frost_free_days_years,2011;2012;2013,3,YES,years used
+LITTLE QUALICUM HATCHERY,1024638,0.0,2011_onward,p_frost_on_or_after_04-01,1.0,4,YES,empirical share of years
+LITTLE QUALICUM HATCHERY,1024638,0.0,2011_onward,p_frost_on_or_after_04-15,1.0,4,YES,empirical share of years
+LITTLE QUALICUM HATCHERY,1024638,0.0,2011_onward,p_frost_on_or_after_05-01,0.5,4,YES,empirical share of years
+LITTLE QUALICUM HATCHERY,1024638,0.0,2011_onward,p_frost_on_or_after_05-15,0.25,4,YES,empirical share of years
+LITTLE QUALICUM HATCHERY,1024638,0.0,2011_onward,p_frost_on_or_before_09-30,0.0,3,YES,empirical share of years
+LITTLE QUALICUM HATCHERY,1024638,0.0,2011_onward,p_frost_on_or_before_10-15,0.667,3,YES,empirical share of years
+LITTLE QUALICUM HATCHERY,1024638,0.0,2011_onward,p_frost_on_or_before_11-01,1.0,3,YES,empirical share of years
+LITTLE QUALICUM HATCHERY,1024638,0.0,2011_onward,p_frost_on_or_before_11-15,1.0,3,YES,empirical share of years
+LITTLE QUALICUM HATCHERY,1024638,-2.0,all_available,last_spring_frost_p10,Mar 22,18,no,
+LITTLE QUALICUM HATCHERY,1024638,-2.0,all_available,last_spring_frost_p50,Apr 07,18,no,
+LITTLE QUALICUM HATCHERY,1024638,-2.0,all_available,last_spring_frost_p90,Apr 24,18,no,
+LITTLE QUALICUM HATCHERY,1024638,-2.0,all_available,last_spring_frost_years,1991;1992;1993;1994;1995;1996;1997;1998;1999;2000;2003;2004;2005;2006;2011;2012;2013;2014,18,no,years used
+LITTLE QUALICUM HATCHERY,1024638,-2.0,all_available,first_autumn_frost_p10,Oct 14,19,no,
+LITTLE QUALICUM HATCHERY,1024638,-2.0,all_available,first_autumn_frost_p50,Nov 03,19,no,
+LITTLE QUALICUM HATCHERY,1024638,-2.0,all_available,first_autumn_frost_p90,Nov 21,19,no,
+LITTLE QUALICUM HATCHERY,1024638,-2.0,all_available,first_autumn_frost_years,1991;1992;1993;1994;1995;1997;1998;1999;2000;2001;2002;2003;2004;2005;2006;2010;2011;2012;2013,19,no,years used
+LITTLE QUALICUM HATCHERY,1024638,-2.0,all_available,frost_free_days_p10,182,16,no,
+LITTLE QUALICUM HATCHERY,1024638,-2.0,all_available,frost_free_days_p50,215,16,no,
+LITTLE QUALICUM HATCHERY,1024638,-2.0,all_available,frost_free_days_p90,227,16,no,
+LITTLE QUALICUM HATCHERY,1024638,-2.0,all_available,frost_free_days_years,1991;1992;1993;1994;1995;1997;1998;1999;2000;2003;2004;2005;2006;2011;2012;2013,16,no,years used
+LITTLE QUALICUM HATCHERY,1024638,-2.0,all_available,p_frost_on_or_after_04-01,0.667,18,no,empirical share of years
+LITTLE QUALICUM HATCHERY,1024638,-2.0,all_available,p_frost_on_or_after_04-15,0.222,18,no,empirical share of years
+LITTLE QUALICUM HATCHERY,1024638,-2.0,all_available,p_frost_on_or_after_05-01,0.0,18,no,empirical share of years
+LITTLE QUALICUM HATCHERY,1024638,-2.0,all_available,p_frost_on_or_after_05-15,0.0,18,no,empirical share of years
+LITTLE QUALICUM HATCHERY,1024638,-2.0,all_available,p_frost_on_or_before_09-30,0.0,19,no,empirical share of years
+LITTLE QUALICUM HATCHERY,1024638,-2.0,all_available,p_frost_on_or_before_10-15,0.211,19,no,empirical share of years
+LITTLE QUALICUM HATCHERY,1024638,-2.0,all_available,p_frost_on_or_before_11-01,0.474,19,no,empirical share of years
+LITTLE QUALICUM HATCHERY,1024638,-2.0,all_available,p_frost_on_or_before_11-15,0.789,19,no,empirical share of years
+LITTLE QUALICUM HATCHERY,1024638,-2.0,2011_onward,last_spring_frost_p10,Mar 22,4,YES,
+LITTLE QUALICUM HATCHERY,1024638,-2.0,2011_onward,last_spring_frost_p50,Apr 01,4,YES,
+LITTLE QUALICUM HATCHERY,1024638,-2.0,2011_onward,last_spring_frost_p90,Apr 24,4,YES,
+LITTLE QUALICUM HATCHERY,1024638,-2.0,2011_onward,last_spring_frost_years,2011;2012;2013;2014,4,YES,years used
+LITTLE QUALICUM HATCHERY,1024638,-2.0,2011_onward,first_autumn_frost_p10,Oct 15,3,YES,
+LITTLE QUALICUM HATCHERY,1024638,-2.0,2011_onward,first_autumn_frost_p50,Oct 29,3,YES,
+LITTLE QUALICUM HATCHERY,1024638,-2.0,2011_onward,first_autumn_frost_p90,Nov 09,3,YES,
+LITTLE QUALICUM HATCHERY,1024638,-2.0,2011_onward,first_autumn_frost_years,2011;2012;2013,3,YES,years used
+LITTLE QUALICUM HATCHERY,1024638,-2.0,2011_onward,frost_free_days_p10,173,3,YES,
+LITTLE QUALICUM HATCHERY,1024638,-2.0,2011_onward,frost_free_days_p50,215,3,YES,
+LITTLE QUALICUM HATCHERY,1024638,-2.0,2011_onward,frost_free_days_p90,220,3,YES,
+LITTLE QUALICUM HATCHERY,1024638,-2.0,2011_onward,frost_free_days_years,2011;2012;2013,3,YES,years used
+LITTLE QUALICUM HATCHERY,1024638,-2.0,2011_onward,p_frost_on_or_after_04-01,0.75,4,YES,empirical share of years
+LITTLE QUALICUM HATCHERY,1024638,-2.0,2011_onward,p_frost_on_or_after_04-15,0.25,4,YES,empirical share of years
+LITTLE QUALICUM HATCHERY,1024638,-2.0,2011_onward,p_frost_on_or_after_05-01,0.0,4,YES,empirical share of years
+LITTLE QUALICUM HATCHERY,1024638,-2.0,2011_onward,p_frost_on_or_after_05-15,0.0,4,YES,empirical share of years
+LITTLE QUALICUM HATCHERY,1024638,-2.0,2011_onward,p_frost_on_or_before_09-30,0.0,3,YES,empirical share of years
+LITTLE QUALICUM HATCHERY,1024638,-2.0,2011_onward,p_frost_on_or_before_10-15,0.333,3,YES,empirical share of years
+LITTLE QUALICUM HATCHERY,1024638,-2.0,2011_onward,p_frost_on_or_before_11-01,0.667,3,YES,empirical share of years
+LITTLE QUALICUM HATCHERY,1024638,-2.0,2011_onward,p_frost_on_or_before_11-15,1.0,3,YES,empirical share of years
+LITTLE QUALICUM HATCHERY,1024638,-4.0,all_available,last_spring_frost_p10,Jan 13,18,no,
+LITTLE QUALICUM HATCHERY,1024638,-4.0,all_available,last_spring_frost_p50,Mar 03,18,no,
+LITTLE QUALICUM HATCHERY,1024638,-4.0,all_available,last_spring_frost_p90,Mar 27,18,no,
+LITTLE QUALICUM HATCHERY,1024638,-4.0,all_available,last_spring_frost_years,1991;1992;1993;1994;1995;1996;1997;1998;1999;2000;2003;2004;2005;2006;2011;2012;2013;2014,18,no,years used
+LITTLE QUALICUM HATCHERY,1024638,-4.0,all_available,first_autumn_frost_p10,Oct 30,19,no,
+LITTLE QUALICUM HATCHERY,1024638,-4.0,all_available,first_autumn_frost_p50,Nov 22,19,no,
+LITTLE QUALICUM HATCHERY,1024638,-4.0,all_available,first_autumn_frost_p90,366,19,no,no frost in window for the percentile year
+LITTLE QUALICUM HATCHERY,1024638,-4.0,all_available,first_autumn_frost_years,1991;1992;1993;1994;1995;1997;1998;1999;2000;2001;2002;2003;2004;2005;2006;2010;2011;2012;2013,19,no,years used
+LITTLE QUALICUM HATCHERY,1024638,-4.0,all_available,frost_free_days_p10,224,12,no,
+LITTLE QUALICUM HATCHERY,1024638,-4.0,all_available,frost_free_days_p50,248,12,no,
+LITTLE QUALICUM HATCHERY,1024638,-4.0,all_available,frost_free_days_p90,319,12,no,
+LITTLE QUALICUM HATCHERY,1024638,-4.0,all_available,frost_free_days_years,1991;1992;1993;1994;1995;1998;2000;2003;2005;2006;2011;2013,12,no,years used
+LITTLE QUALICUM HATCHERY,1024638,-4.0,all_available,p_frost_on_or_after_04-01,0.0,18,no,empirical share of years
+LITTLE QUALICUM HATCHERY,1024638,-4.0,all_available,p_frost_on_or_after_04-15,0.0,18,no,empirical share of years
+LITTLE QUALICUM HATCHERY,1024638,-4.0,all_available,p_frost_on_or_after_05-01,0.0,18,no,empirical share of years
+LITTLE QUALICUM HATCHERY,1024638,-4.0,all_available,p_frost_on_or_after_05-15,0.0,18,no,empirical share of years
+LITTLE QUALICUM HATCHERY,1024638,-4.0,all_available,p_frost_on_or_before_09-30,0.0,19,no,empirical share of years
+LITTLE QUALICUM HATCHERY,1024638,-4.0,all_available,p_frost_on_or_before_10-15,0.0,19,no,empirical share of years
+LITTLE QUALICUM HATCHERY,1024638,-4.0,all_available,p_frost_on_or_before_11-01,0.263,19,no,empirical share of years
+LITTLE QUALICUM HATCHERY,1024638,-4.0,all_available,p_frost_on_or_before_11-15,0.368,19,no,empirical share of years
+LITTLE QUALICUM HATCHERY,1024638,-4.0,2011_onward,last_spring_frost_p10,Feb 09,4,YES,
+LITTLE QUALICUM HATCHERY,1024638,-4.0,2011_onward,last_spring_frost_p50,Feb 20,4,YES,
+LITTLE QUALICUM HATCHERY,1024638,-4.0,2011_onward,last_spring_frost_p90,Mar 07,4,YES,
+LITTLE QUALICUM HATCHERY,1024638,-4.0,2011_onward,last_spring_frost_years,2011;2012;2013;2014,4,YES,years used
+LITTLE QUALICUM HATCHERY,1024638,-4.0,2011_onward,first_autumn_frost_p10,Nov 15,3,YES,
+LITTLE QUALICUM HATCHERY,1024638,-4.0,2011_onward,first_autumn_frost_p50,Nov 20,3,YES,
+LITTLE QUALICUM HATCHERY,1024638,-4.0,2011_onward,first_autumn_frost_p90,366,3,YES,no frost in window for the percentile year
+LITTLE QUALICUM HATCHERY,1024638,-4.0,2011_onward,first_autumn_frost_years,2011;2012;2013,3,YES,years used
+LITTLE QUALICUM HATCHERY,1024638,-4.0,2011_onward,frost_free_days_p10,260,2,YES,
+LITTLE QUALICUM HATCHERY,1024638,-4.0,2011_onward,frost_free_days_p50,260,2,YES,
+LITTLE QUALICUM HATCHERY,1024638,-4.0,2011_onward,frost_free_days_p90,272,2,YES,
+LITTLE QUALICUM HATCHERY,1024638,-4.0,2011_onward,frost_free_days_years,2011;2013,2,YES,years used
+LITTLE QUALICUM HATCHERY,1024638,-4.0,2011_onward,p_frost_on_or_after_04-01,0.0,4,YES,empirical share of years
+LITTLE QUALICUM HATCHERY,1024638,-4.0,2011_onward,p_frost_on_or_after_04-15,0.0,4,YES,empirical share of years
+LITTLE QUALICUM HATCHERY,1024638,-4.0,2011_onward,p_frost_on_or_after_05-01,0.0,4,YES,empirical share of years
+LITTLE QUALICUM HATCHERY,1024638,-4.0,2011_onward,p_frost_on_or_after_05-15,0.0,4,YES,empirical share of years
+LITTLE QUALICUM HATCHERY,1024638,-4.0,2011_onward,p_frost_on_or_before_09-30,0.0,3,YES,empirical share of years
+LITTLE QUALICUM HATCHERY,1024638,-4.0,2011_onward,p_frost_on_or_before_10-15,0.0,3,YES,empirical share of years
+LITTLE QUALICUM HATCHERY,1024638,-4.0,2011_onward,p_frost_on_or_before_11-01,0.0,3,YES,empirical share of years
+LITTLE QUALICUM HATCHERY,1024638,-4.0,2011_onward,p_frost_on_or_before_11-15,0.333,3,YES,empirical share of years
+NANAIMO CITY YARD,10253G0,0.0,all_available,last_spring_frost_p50,NOT_AVAILABLE,0,YES,no year met the coverage rule
+NANAIMO CITY YARD,10253G0,0.0,all_available,first_autumn_frost_p50,NOT_AVAILABLE,0,YES,no year met the coverage rule
+NANAIMO CITY YARD,10253G0,0.0,all_available,frost_free_days_p50,NOT_AVAILABLE,0,YES,no year met the coverage rule
+NANAIMO CITY YARD,10253G0,0.0,2011_onward,last_spring_frost_p50,NOT_AVAILABLE,0,YES,no year met the coverage rule
+NANAIMO CITY YARD,10253G0,0.0,2011_onward,first_autumn_frost_p50,NOT_AVAILABLE,0,YES,no year met the coverage rule
+NANAIMO CITY YARD,10253G0,0.0,2011_onward,frost_free_days_p50,NOT_AVAILABLE,0,YES,no year met the coverage rule
+NANAIMO CITY YARD,10253G0,-2.0,all_available,last_spring_frost_p50,NOT_AVAILABLE,0,YES,no year met the coverage rule
+NANAIMO CITY YARD,10253G0,-2.0,all_available,first_autumn_frost_p50,NOT_AVAILABLE,0,YES,no year met the coverage rule
+NANAIMO CITY YARD,10253G0,-2.0,all_available,frost_free_days_p50,NOT_AVAILABLE,0,YES,no year met the coverage rule
+NANAIMO CITY YARD,10253G0,-2.0,2011_onward,last_spring_frost_p50,NOT_AVAILABLE,0,YES,no year met the coverage rule
+NANAIMO CITY YARD,10253G0,-2.0,2011_onward,first_autumn_frost_p50,NOT_AVAILABLE,0,YES,no year met the coverage rule
+NANAIMO CITY YARD,10253G0,-2.0,2011_onward,frost_free_days_p50,NOT_AVAILABLE,0,YES,no year met the coverage rule
+NANAIMO CITY YARD,10253G0,-4.0,all_available,last_spring_frost_p50,NOT_AVAILABLE,0,YES,no year met the coverage rule
+NANAIMO CITY YARD,10253G0,-4.0,all_available,first_autumn_frost_p50,NOT_AVAILABLE,0,YES,no year met the coverage rule
+NANAIMO CITY YARD,10253G0,-4.0,all_available,frost_free_days_p50,NOT_AVAILABLE,0,YES,no year met the coverage rule
+NANAIMO CITY YARD,10253G0,-4.0,2011_onward,last_spring_frost_p50,NOT_AVAILABLE,0,YES,no year met the coverage rule
+NANAIMO CITY YARD,10253G0,-4.0,2011_onward,first_autumn_frost_p50,NOT_AVAILABLE,0,YES,no year met the coverage rule
+NANAIMO CITY YARD,10253G0,-4.0,2011_onward,frost_free_days_p50,NOT_AVAILABLE,0,YES,no year met the coverage rule
+NANAIMO A,1025365,0.0,all_available,last_spring_frost_p10,Mar 22,8,YES,
+NANAIMO A,1025365,0.0,all_available,last_spring_frost_p50,Apr 13,8,YES,
+NANAIMO A,1025365,0.0,all_available,last_spring_frost_p90,May 13,8,YES,
+NANAIMO A,1025365,0.0,all_available,last_spring_frost_years,2019;2020;2021;2022;2023;2024;2025;2026,8,YES,years used
+NANAIMO A,1025365,0.0,all_available,first_autumn_frost_p10,Oct 09,7,YES,
+NANAIMO A,1025365,0.0,all_available,first_autumn_frost_p50,Oct 22,7,YES,
+NANAIMO A,1025365,0.0,all_available,first_autumn_frost_p90,Oct 24,7,YES,
+NANAIMO A,1025365,0.0,all_available,first_autumn_frost_years,2019;2020;2021;2022;2023;2024;2025,7,YES,years used
+NANAIMO A,1025365,0.0,all_available,frost_free_days_p10,162,7,YES,
+NANAIMO A,1025365,0.0,all_available,frost_free_days_p50,186,7,YES,
+NANAIMO A,1025365,0.0,all_available,frost_free_days_p90,204,7,YES,
+NANAIMO A,1025365,0.0,all_available,frost_free_days_years,2019;2020;2021;2022;2023;2024;2025,7,YES,years used
+NANAIMO A,1025365,0.0,all_available,p_frost_on_or_after_04-01,0.75,8,YES,empirical share of years
+NANAIMO A,1025365,0.0,all_available,p_frost_on_or_after_04-15,0.5,8,YES,empirical share of years
+NANAIMO A,1025365,0.0,all_available,p_frost_on_or_after_05-01,0.125,8,YES,empirical share of years
+NANAIMO A,1025365,0.0,all_available,p_frost_on_or_after_05-15,0.0,8,YES,empirical share of years
+NANAIMO A,1025365,0.0,all_available,p_frost_on_or_before_09-30,0.0,7,YES,empirical share of years
+NANAIMO A,1025365,0.0,all_available,p_frost_on_or_before_10-15,0.429,7,YES,empirical share of years
+NANAIMO A,1025365,0.0,all_available,p_frost_on_or_before_11-01,1.0,7,YES,empirical share of years
+NANAIMO A,1025365,0.0,all_available,p_frost_on_or_before_11-15,1.0,7,YES,empirical share of years
+NANAIMO A,1025365,0.0,2011_onward,last_spring_frost_p10,Mar 22,8,YES,
+NANAIMO A,1025365,0.0,2011_onward,last_spring_frost_p50,Apr 13,8,YES,
+NANAIMO A,1025365,0.0,2011_onward,last_spring_frost_p90,May 13,8,YES,
+NANAIMO A,1025365,0.0,2011_onward,last_spring_frost_years,2019;2020;2021;2022;2023;2024;2025;2026,8,YES,years used
+NANAIMO A,1025365,0.0,2011_onward,first_autumn_frost_p10,Oct 09,7,YES,
+NANAIMO A,1025365,0.0,2011_onward,first_autumn_frost_p50,Oct 22,7,YES,
+NANAIMO A,1025365,0.0,2011_onward,first_autumn_frost_p90,Oct 24,7,YES,
+NANAIMO A,1025365,0.0,2011_onward,first_autumn_frost_years,2019;2020;2021;2022;2023;2024;2025,7,YES,years used
+NANAIMO A,1025365,0.0,2011_onward,frost_free_days_p10,162,7,YES,
+NANAIMO A,1025365,0.0,2011_onward,frost_free_days_p50,186,7,YES,
+NANAIMO A,1025365,0.0,2011_onward,frost_free_days_p90,204,7,YES,
+NANAIMO A,1025365,0.0,2011_onward,frost_free_days_years,2019;2020;2021;2022;2023;2024;2025,7,YES,years used
+NANAIMO A,1025365,0.0,2011_onward,p_frost_on_or_after_04-01,0.75,8,YES,empirical share of years
+NANAIMO A,1025365,0.0,2011_onward,p_frost_on_or_after_04-15,0.5,8,YES,empirical share of years
+NANAIMO A,1025365,0.0,2011_onward,p_frost_on_or_after_05-01,0.125,8,YES,empirical share of years
+NANAIMO A,1025365,0.0,2011_onward,p_frost_on_or_after_05-15,0.0,8,YES,empirical share of years
+NANAIMO A,1025365,0.0,2011_onward,p_frost_on_or_before_09-30,0.0,7,YES,empirical share of years
+NANAIMO A,1025365,0.0,2011_onward,p_frost_on_or_before_10-15,0.429,7,YES,empirical share of years
+NANAIMO A,1025365,0.0,2011_onward,p_frost_on_or_before_11-01,1.0,7,YES,empirical share of years
+NANAIMO A,1025365,0.0,2011_onward,p_frost_on_or_before_11-15,1.0,7,YES,empirical share of years
+NANAIMO A,1025365,-2.0,all_available,last_spring_frost_p10,Mar 07,8,YES,
+NANAIMO A,1025365,-2.0,all_available,last_spring_frost_p50,Mar 18,8,YES,
+NANAIMO A,1025365,-2.0,all_available,last_spring_frost_p90,Apr 17,8,YES,
+NANAIMO A,1025365,-2.0,all_available,last_spring_frost_years,2019;2020;2021;2022;2023;2024;2025;2026,8,YES,years used
+NANAIMO A,1025365,-2.0,all_available,first_autumn_frost_p10,Oct 25,7,YES,
+NANAIMO A,1025365,-2.0,all_available,first_autumn_frost_p50,Oct 31,7,YES,
+NANAIMO A,1025365,-2.0,all_available,first_autumn_frost_p90,Dec 19,7,YES,
+NANAIMO A,1025365,-2.0,all_available,first_autumn_frost_years,2019;2020;2021;2022;2023;2024;2025,7,YES,years used
+NANAIMO A,1025365,-2.0,all_available,frost_free_days_p10,201,7,YES,
+NANAIMO A,1025365,-2.0,all_available,frost_free_days_p50,228,7,YES,
+NANAIMO A,1025365,-2.0,all_available,frost_free_days_p90,275,7,YES,
+NANAIMO A,1025365,-2.0,all_available,frost_free_days_years,2019;2020;2021;2022;2023;2024;2025,7,YES,years used
+NANAIMO A,1025365,-2.0,all_available,p_frost_on_or_after_04-01,0.25,8,YES,empirical share of years
+NANAIMO A,1025365,-2.0,all_available,p_frost_on_or_after_04-15,0.125,8,YES,empirical share of years
+NANAIMO A,1025365,-2.0,all_available,p_frost_on_or_after_05-01,0.0,8,YES,empirical share of years
+NANAIMO A,1025365,-2.0,all_available,p_frost_on_or_after_05-15,0.0,8,YES,empirical share of years
+NANAIMO A,1025365,-2.0,all_available,p_frost_on_or_before_09-30,0.0,7,YES,empirical share of years
+NANAIMO A,1025365,-2.0,all_available,p_frost_on_or_before_10-15,0.0,7,YES,empirical share of years
+NANAIMO A,1025365,-2.0,all_available,p_frost_on_or_before_11-01,0.571,7,YES,empirical share of years
+NANAIMO A,1025365,-2.0,all_available,p_frost_on_or_before_11-15,0.714,7,YES,empirical share of years
+NANAIMO A,1025365,-2.0,2011_onward,last_spring_frost_p10,Mar 07,8,YES,
+NANAIMO A,1025365,-2.0,2011_onward,last_spring_frost_p50,Mar 18,8,YES,
+NANAIMO A,1025365,-2.0,2011_onward,last_spring_frost_p90,Apr 17,8,YES,
+NANAIMO A,1025365,-2.0,2011_onward,last_spring_frost_years,2019;2020;2021;2022;2023;2024;2025;2026,8,YES,years used
+NANAIMO A,1025365,-2.0,2011_onward,first_autumn_frost_p10,Oct 25,7,YES,
+NANAIMO A,1025365,-2.0,2011_onward,first_autumn_frost_p50,Oct 31,7,YES,
+NANAIMO A,1025365,-2.0,2011_onward,first_autumn_frost_p90,Dec 19,7,YES,
+NANAIMO A,1025365,-2.0,2011_onward,first_autumn_frost_years,2019;2020;2021;2022;2023;2024;2025,7,YES,years used
+NANAIMO A,1025365,-2.0,2011_onward,frost_free_days_p10,201,7,YES,
+NANAIMO A,1025365,-2.0,2011_onward,frost_free_days_p50,228,7,YES,
+NANAIMO A,1025365,-2.0,2011_onward,frost_free_days_p90,275,7,YES,
+NANAIMO A,1025365,-2.0,2011_onward,frost_free_days_years,2019;2020;2021;2022;2023;2024;2025,7,YES,years used
+NANAIMO A,1025365,-2.0,2011_onward,p_frost_on_or_after_04-01,0.25,8,YES,empirical share of years
+NANAIMO A,1025365,-2.0,2011_onward,p_frost_on_or_after_04-15,0.125,8,YES,empirical share of years
+NANAIMO A,1025365,-2.0,2011_onward,p_frost_on_or_after_05-01,0.0,8,YES,empirical share of years
+NANAIMO A,1025365,-2.0,2011_onward,p_frost_on_or_after_05-15,0.0,8,YES,empirical share of years
+NANAIMO A,1025365,-2.0,2011_onward,p_frost_on_or_before_09-30,0.0,7,YES,empirical share of years
+NANAIMO A,1025365,-2.0,2011_onward,p_frost_on_or_before_10-15,0.0,7,YES,empirical share of years
+NANAIMO A,1025365,-2.0,2011_onward,p_frost_on_or_before_11-01,0.571,7,YES,empirical share of years
+NANAIMO A,1025365,-2.0,2011_onward,p_frost_on_or_before_11-15,0.714,7,YES,empirical share of years
+NANAIMO A,1025365,-4.0,all_available,last_spring_frost_p10,Feb 12,8,YES,
+NANAIMO A,1025365,-4.0,all_available,last_spring_frost_p50,Feb 20,8,YES,
+NANAIMO A,1025365,-4.0,all_available,last_spring_frost_p90,Mar 15,8,YES,
+NANAIMO A,1025365,-4.0,all_available,last_spring_frost_years,2019;2020;2021;2022;2023;2024;2025;2026,8,YES,years used
+NANAIMO A,1025365,-4.0,all_available,first_autumn_frost_p10,Oct 25,7,YES,
+NANAIMO A,1025365,-4.0,all_available,first_autumn_frost_p50,Dec 20,7,YES,
+NANAIMO A,1025365,-4.0,all_available,first_autumn_frost_p90,366,7,YES,no frost in window for the percentile year
+NANAIMO A,1025365,-4.0,all_available,first_autumn_frost_years,2019;2020;2021;2022;2023;2024;2025,7,YES,years used
+NANAIMO A,1025365,-4.0,all_available,frost_free_days_p10,223,4,YES,
+NANAIMO A,1025365,-4.0,all_available,frost_free_days_p50,243,4,YES,
+NANAIMO A,1025365,-4.0,all_available,frost_free_days_p90,310,4,YES,
+NANAIMO A,1025365,-4.0,all_available,frost_free_days_years,2019;2020;2021;2022,4,YES,years used
+NANAIMO A,1025365,-4.0,all_available,p_frost_on_or_after_04-01,0.0,8,YES,empirical share of years
+NANAIMO A,1025365,-4.0,all_available,p_frost_on_or_after_04-15,0.0,8,YES,empirical share of years
+NANAIMO A,1025365,-4.0,all_available,p_frost_on_or_after_05-01,0.0,8,YES,empirical share of years
+NANAIMO A,1025365,-4.0,all_available,p_frost_on_or_after_05-15,0.0,8,YES,empirical share of years
+NANAIMO A,1025365,-4.0,all_available,p_frost_on_or_before_09-30,0.0,7,YES,empirical share of years
+NANAIMO A,1025365,-4.0,all_available,p_frost_on_or_before_10-15,0.0,7,YES,empirical share of years
+NANAIMO A,1025365,-4.0,all_available,p_frost_on_or_before_11-01,0.143,7,YES,empirical share of years
+NANAIMO A,1025365,-4.0,all_available,p_frost_on_or_before_11-15,0.286,7,YES,empirical share of years
+NANAIMO A,1025365,-4.0,2011_onward,last_spring_frost_p10,Feb 12,8,YES,
+NANAIMO A,1025365,-4.0,2011_onward,last_spring_frost_p50,Feb 20,8,YES,
+NANAIMO A,1025365,-4.0,2011_onward,last_spring_frost_p90,Mar 15,8,YES,
+NANAIMO A,1025365,-4.0,2011_onward,last_spring_frost_years,2019;2020;2021;2022;2023;2024;2025;2026,8,YES,years used
+NANAIMO A,1025365,-4.0,2011_onward,first_autumn_frost_p10,Oct 25,7,YES,
+NANAIMO A,1025365,-4.0,2011_onward,first_autumn_frost_p50,Dec 20,7,YES,
+NANAIMO A,1025365,-4.0,2011_onward,first_autumn_frost_p90,366,7,YES,no frost in window for the percentile year
+NANAIMO A,1025365,-4.0,2011_onward,first_autumn_frost_years,2019;2020;2021;2022;2023;2024;2025,7,YES,years used
+NANAIMO A,1025365,-4.0,2011_onward,frost_free_days_p10,223,4,YES,
+NANAIMO A,1025365,-4.0,2011_onward,frost_free_days_p50,243,4,YES,
+NANAIMO A,1025365,-4.0,2011_onward,frost_free_days_p90,310,4,YES,
+NANAIMO A,1025365,-4.0,2011_onward,frost_free_days_years,2019;2020;2021;2022,4,YES,years used
+NANAIMO A,1025365,-4.0,2011_onward,p_frost_on_or_after_04-01,0.0,8,YES,empirical share of years
+NANAIMO A,1025365,-4.0,2011_onward,p_frost_on_or_after_04-15,0.0,8,YES,empirical share of years
+NANAIMO A,1025365,-4.0,2011_onward,p_frost_on_or_after_05-01,0.0,8,YES,empirical share of years
+NANAIMO A,1025365,-4.0,2011_onward,p_frost_on_or_after_05-15,0.0,8,YES,empirical share of years
+NANAIMO A,1025365,-4.0,2011_onward,p_frost_on_or_before_09-30,0.0,7,YES,empirical share of years
+NANAIMO A,1025365,-4.0,2011_onward,p_frost_on_or_before_10-15,0.0,7,YES,empirical share of years
+NANAIMO A,1025365,-4.0,2011_onward,p_frost_on_or_before_11-01,0.143,7,YES,empirical share of years
+NANAIMO A,1025365,-4.0,2011_onward,p_frost_on_or_before_11-15,0.286,7,YES,empirical share of years
+NANAIMO A (interim record),1025369,0.0,all_available,last_spring_frost_p10,Mar 25,5,YES,
+NANAIMO A (interim record),1025369,0.0,all_available,last_spring_frost_p50,Apr 11,5,YES,
+NANAIMO A (interim record),1025369,0.0,all_available,last_spring_frost_p90,Apr 13,5,YES,
+NANAIMO A (interim record),1025369,0.0,all_available,last_spring_frost_years,2017;2018;2019;2020;2021,5,YES,years used
+NANAIMO A (interim record),1025369,0.0,all_available,first_autumn_frost_p10,Oct 09,5,YES,
+NANAIMO A (interim record),1025369,0.0,all_available,first_autumn_frost_p50,Oct 22,5,YES,
+NANAIMO A (interim record),1025369,0.0,all_available,first_autumn_frost_p90,Nov 08,5,YES,
+NANAIMO A (interim record),1025369,0.0,all_available,first_autumn_frost_years,2017;2018;2019;2020;2021,5,YES,years used
+NANAIMO A (interim record),1025369,0.0,all_available,frost_free_days_p10,181,5,YES,
+NANAIMO A (interim record),1025369,0.0,all_available,frost_free_days_p50,195,5,YES,
+NANAIMO A (interim record),1025369,0.0,all_available,frost_free_days_p90,227,5,YES,
+NANAIMO A (interim record),1025369,0.0,all_available,frost_free_days_years,2017;2018;2019;2020;2021,5,YES,years used
+NANAIMO A (interim record),1025369,0.0,all_available,p_frost_on_or_after_04-01,0.6,5,YES,empirical share of years
+NANAIMO A (interim record),1025369,0.0,all_available,p_frost_on_or_after_04-15,0.0,5,YES,empirical share of years
+NANAIMO A (interim record),1025369,0.0,all_available,p_frost_on_or_after_05-01,0.0,5,YES,empirical share of years
+NANAIMO A (interim record),1025369,0.0,all_available,p_frost_on_or_after_05-15,0.0,5,YES,empirical share of years
+NANAIMO A (interim record),1025369,0.0,all_available,p_frost_on_or_before_09-30,0.0,5,YES,empirical share of years
+NANAIMO A (interim record),1025369,0.0,all_available,p_frost_on_or_before_10-15,0.4,5,YES,empirical share of years
+NANAIMO A (interim record),1025369,0.0,all_available,p_frost_on_or_before_11-01,0.8,5,YES,empirical share of years
+NANAIMO A (interim record),1025369,0.0,all_available,p_frost_on_or_before_11-15,1.0,5,YES,empirical share of years
+NANAIMO A (interim record),1025369,0.0,2011_onward,last_spring_frost_p10,Mar 25,5,YES,
+NANAIMO A (interim record),1025369,0.0,2011_onward,last_spring_frost_p50,Apr 11,5,YES,
+NANAIMO A (interim record),1025369,0.0,2011_onward,last_spring_frost_p90,Apr 13,5,YES,
+NANAIMO A (interim record),1025369,0.0,2011_onward,last_spring_frost_years,2017;2018;2019;2020;2021,5,YES,years used
+NANAIMO A (interim record),1025369,0.0,2011_onward,first_autumn_frost_p10,Oct 09,5,YES,
+NANAIMO A (interim record),1025369,0.0,2011_onward,first_autumn_frost_p50,Oct 22,5,YES,
+NANAIMO A (interim record),1025369,0.0,2011_onward,first_autumn_frost_p90,Nov 08,5,YES,
+NANAIMO A (interim record),1025369,0.0,2011_onward,first_autumn_frost_years,2017;2018;2019;2020;2021,5,YES,years used
+NANAIMO A (interim record),1025369,0.0,2011_onward,frost_free_days_p10,181,5,YES,
+NANAIMO A (interim record),1025369,0.0,2011_onward,frost_free_days_p50,195,5,YES,
+NANAIMO A (interim record),1025369,0.0,2011_onward,frost_free_days_p90,227,5,YES,
+NANAIMO A (interim record),1025369,0.0,2011_onward,frost_free_days_years,2017;2018;2019;2020;2021,5,YES,years used
+NANAIMO A (interim record),1025369,0.0,2011_onward,p_frost_on_or_after_04-01,0.6,5,YES,empirical share of years
+NANAIMO A (interim record),1025369,0.0,2011_onward,p_frost_on_or_after_04-15,0.0,5,YES,empirical share of years
+NANAIMO A (interim record),1025369,0.0,2011_onward,p_frost_on_or_after_05-01,0.0,5,YES,empirical share of years
+NANAIMO A (interim record),1025369,0.0,2011_onward,p_frost_on_or_after_05-15,0.0,5,YES,empirical share of years
+NANAIMO A (interim record),1025369,0.0,2011_onward,p_frost_on_or_before_09-30,0.0,5,YES,empirical share of years
+NANAIMO A (interim record),1025369,0.0,2011_onward,p_frost_on_or_before_10-15,0.4,5,YES,empirical share of years
+NANAIMO A (interim record),1025369,0.0,2011_onward,p_frost_on_or_before_11-01,0.8,5,YES,empirical share of years
+NANAIMO A (interim record),1025369,0.0,2011_onward,p_frost_on_or_before_11-15,1.0,5,YES,empirical share of years
+NANAIMO A (interim record),1025369,-2.0,all_available,last_spring_frost_p10,Mar 13,5,YES,
+NANAIMO A (interim record),1025369,-2.0,all_available,last_spring_frost_p50,Apr 03,5,YES,
+NANAIMO A (interim record),1025369,-2.0,all_available,last_spring_frost_p90,Apr 12,5,YES,
+NANAIMO A (interim record),1025369,-2.0,all_available,last_spring_frost_years,2017;2018;2019;2020;2021,5,YES,years used
+NANAIMO A (interim record),1025369,-2.0,all_available,first_autumn_frost_p10,Oct 25,5,YES,
+NANAIMO A (interim record),1025369,-2.0,all_available,first_autumn_frost_p50,Oct 31,5,YES,
+NANAIMO A (interim record),1025369,-2.0,all_available,first_autumn_frost_p90,Nov 18,5,YES,
+NANAIMO A (interim record),1025369,-2.0,all_available,first_autumn_frost_years,2017;2018;2019;2020;2021,5,YES,years used
+NANAIMO A (interim record),1025369,-2.0,all_available,frost_free_days_p10,195,5,YES,
+NANAIMO A (interim record),1025369,-2.0,all_available,frost_free_days_p50,214,5,YES,
+NANAIMO A (interim record),1025369,-2.0,all_available,frost_free_days_p90,237,5,YES,
+NANAIMO A (interim record),1025369,-2.0,all_available,frost_free_days_years,2017;2018;2019;2020;2021,5,YES,years used
+NANAIMO A (interim record),1025369,-2.0,all_available,p_frost_on_or_after_04-01,0.6,5,YES,empirical share of years
+NANAIMO A (interim record),1025369,-2.0,all_available,p_frost_on_or_after_04-15,0.0,5,YES,empirical share of years
+NANAIMO A (interim record),1025369,-2.0,all_available,p_frost_on_or_after_05-01,0.0,5,YES,empirical share of years
+NANAIMO A (interim record),1025369,-2.0,all_available,p_frost_on_or_after_05-15,0.0,5,YES,empirical share of years
+NANAIMO A (interim record),1025369,-2.0,all_available,p_frost_on_or_before_09-30,0.0,5,YES,empirical share of years
+NANAIMO A (interim record),1025369,-2.0,all_available,p_frost_on_or_before_10-15,0.0,5,YES,empirical share of years
+NANAIMO A (interim record),1025369,-2.0,all_available,p_frost_on_or_before_11-01,0.6,5,YES,empirical share of years
+NANAIMO A (interim record),1025369,-2.0,all_available,p_frost_on_or_before_11-15,0.8,5,YES,empirical share of years
+NANAIMO A (interim record),1025369,-2.0,2011_onward,last_spring_frost_p10,Mar 13,5,YES,
+NANAIMO A (interim record),1025369,-2.0,2011_onward,last_spring_frost_p50,Apr 03,5,YES,
+NANAIMO A (interim record),1025369,-2.0,2011_onward,last_spring_frost_p90,Apr 12,5,YES,
+NANAIMO A (interim record),1025369,-2.0,2011_onward,last_spring_frost_years,2017;2018;2019;2020;2021,5,YES,years used
+NANAIMO A (interim record),1025369,-2.0,2011_onward,first_autumn_frost_p10,Oct 25,5,YES,
+NANAIMO A (interim record),1025369,-2.0,2011_onward,first_autumn_frost_p50,Oct 31,5,YES,
+NANAIMO A (interim record),1025369,-2.0,2011_onward,first_autumn_frost_p90,Nov 18,5,YES,
+NANAIMO A (interim record),1025369,-2.0,2011_onward,first_autumn_frost_years,2017;2018;2019;2020;2021,5,YES,years used
+NANAIMO A (interim record),1025369,-2.0,2011_onward,frost_free_days_p10,195,5,YES,
+NANAIMO A (interim record),1025369,-2.0,2011_onward,frost_free_days_p50,214,5,YES,
+NANAIMO A (interim record),1025369,-2.0,2011_onward,frost_free_days_p90,237,5,YES,
+NANAIMO A (interim record),1025369,-2.0,2011_onward,frost_free_days_years,2017;2018;2019;2020;2021,5,YES,years used
+NANAIMO A (interim record),1025369,-2.0,2011_onward,p_frost_on_or_after_04-01,0.6,5,YES,empirical share of years
+NANAIMO A (interim record),1025369,-2.0,2011_onward,p_frost_on_or_after_04-15,0.0,5,YES,empirical share of years
+NANAIMO A (interim record),1025369,-2.0,2011_onward,p_frost_on_or_after_05-01,0.0,5,YES,empirical share of years
+NANAIMO A (interim record),1025369,-2.0,2011_onward,p_frost_on_or_after_05-15,0.0,5,YES,empirical share of years
+NANAIMO A (interim record),1025369,-2.0,2011_onward,p_frost_on_or_before_09-30,0.0,5,YES,empirical share of years
+NANAIMO A (interim record),1025369,-2.0,2011_onward,p_frost_on_or_before_10-15,0.0,5,YES,empirical share of years
+NANAIMO A (interim record),1025369,-2.0,2011_onward,p_frost_on_or_before_11-01,0.6,5,YES,empirical share of years
+NANAIMO A (interim record),1025369,-2.0,2011_onward,p_frost_on_or_before_11-15,0.8,5,YES,empirical share of years
+NANAIMO A (interim record),1025369,-4.0,all_available,last_spring_frost_p10,Feb 23,5,YES,
+NANAIMO A (interim record),1025369,-4.0,all_available,last_spring_frost_p50,Mar 06,5,YES,
+NANAIMO A (interim record),1025369,-4.0,all_available,last_spring_frost_p90,Mar 15,5,YES,
+NANAIMO A (interim record),1025369,-4.0,all_available,last_spring_frost_years,2017;2018;2019;2020;2021,5,YES,years used
+NANAIMO A (interim record),1025369,-4.0,all_available,first_autumn_frost_p10,Oct 25,5,YES,
+NANAIMO A (interim record),1025369,-4.0,all_available,first_autumn_frost_p50,Nov 28,5,YES,
+NANAIMO A (interim record),1025369,-4.0,all_available,first_autumn_frost_p90,Dec 21,5,YES,
+NANAIMO A (interim record),1025369,-4.0,all_available,first_autumn_frost_years,2017;2018;2019;2020;2021,5,YES,years used
+NANAIMO A (interim record),1025369,-4.0,all_available,frost_free_days_p10,223,5,YES,
+NANAIMO A (interim record),1025369,-4.0,all_available,frost_free_days_p50,262,5,YES,
+NANAIMO A (interim record),1025369,-4.0,all_available,frost_free_days_p90,299,5,YES,
+NANAIMO A (interim record),1025369,-4.0,all_available,frost_free_days_years,2017;2018;2019;2020;2021,5,YES,years used
+NANAIMO A (interim record),1025369,-4.0,all_available,p_frost_on_or_after_04-01,0.0,5,YES,empirical share of years
+NANAIMO A (interim record),1025369,-4.0,all_available,p_frost_on_or_after_04-15,0.0,5,YES,empirical share of years
+NANAIMO A (interim record),1025369,-4.0,all_available,p_frost_on_or_after_05-01,0.0,5,YES,empirical share of years
+NANAIMO A (interim record),1025369,-4.0,all_available,p_frost_on_or_after_05-15,0.0,5,YES,empirical share of years
+NANAIMO A (interim record),1025369,-4.0,all_available,p_frost_on_or_before_09-30,0.0,5,YES,empirical share of years
+NANAIMO A (interim record),1025369,-4.0,all_available,p_frost_on_or_before_10-15,0.0,5,YES,empirical share of years
+NANAIMO A (interim record),1025369,-4.0,all_available,p_frost_on_or_before_11-01,0.2,5,YES,empirical share of years
+NANAIMO A (interim record),1025369,-4.0,all_available,p_frost_on_or_before_11-15,0.4,5,YES,empirical share of years
+NANAIMO A (interim record),1025369,-4.0,2011_onward,last_spring_frost_p10,Feb 23,5,YES,
+NANAIMO A (interim record),1025369,-4.0,2011_onward,last_spring_frost_p50,Mar 06,5,YES,
+NANAIMO A (interim record),1025369,-4.0,2011_onward,last_spring_frost_p90,Mar 15,5,YES,
+NANAIMO A (interim record),1025369,-4.0,2011_onward,last_spring_frost_years,2017;2018;2019;2020;2021,5,YES,years used
+NANAIMO A (interim record),1025369,-4.0,2011_onward,first_autumn_frost_p10,Oct 25,5,YES,
+NANAIMO A (interim record),1025369,-4.0,2011_onward,first_autumn_frost_p50,Nov 28,5,YES,
+NANAIMO A (interim record),1025369,-4.0,2011_onward,first_autumn_frost_p90,Dec 21,5,YES,
+NANAIMO A (interim record),1025369,-4.0,2011_onward,first_autumn_frost_years,2017;2018;2019;2020;2021,5,YES,years used
+NANAIMO A (interim record),1025369,-4.0,2011_onward,frost_free_days_p10,223,5,YES,
+NANAIMO A (interim record),1025369,-4.0,2011_onward,frost_free_days_p50,262,5,YES,
+NANAIMO A (interim record),1025369,-4.0,2011_onward,frost_free_days_p90,299,5,YES,
+NANAIMO A (interim record),1025369,-4.0,2011_onward,frost_free_days_years,2017;2018;2019;2020;2021,5,YES,years used
+NANAIMO A (interim record),1025369,-4.0,2011_onward,p_frost_on_or_after_04-01,0.0,5,YES,empirical share of years
+NANAIMO A (interim record),1025369,-4.0,2011_onward,p_frost_on_or_after_04-15,0.0,5,YES,empirical share of years
+NANAIMO A (interim record),1025369,-4.0,2011_onward,p_frost_on_or_after_05-01,0.0,5,YES,empirical share of years
+NANAIMO A (interim record),1025369,-4.0,2011_onward,p_frost_on_or_after_05-15,0.0,5,YES,empirical share of years
+NANAIMO A (interim record),1025369,-4.0,2011_onward,p_frost_on_or_before_09-30,0.0,5,YES,empirical share of years
+NANAIMO A (interim record),1025369,-4.0,2011_onward,p_frost_on_or_before_10-15,0.0,5,YES,empirical share of years
+NANAIMO A (interim record),1025369,-4.0,2011_onward,p_frost_on_or_before_11-01,0.2,5,YES,empirical share of years
+NANAIMO A (interim record),1025369,-4.0,2011_onward,p_frost_on_or_before_11-15,0.4,5,YES,empirical share of years
+NANAIMO A (earlier record),1025370,0.0,all_available,last_spring_frost_p10,Apr 01,24,no,
+NANAIMO A (earlier record),1025370,0.0,all_available,last_spring_frost_p50,Apr 14,24,no,
+NANAIMO A (earlier record),1025370,0.0,all_available,last_spring_frost_p90,May 07,24,no,
+NANAIMO A (earlier record),1025370,0.0,all_available,last_spring_frost_years,1991;1992;1993;1994;1995;1996;1997;1998;1999;2000;2001;2002;2003;2004;2005;2007;2008;2009;2010;2011;2012;2013;2014;2015,24,no,years used
+NANAIMO A (earlier record),1025370,0.0,all_available,first_autumn_frost_p10,Oct 15,23,no,
+NANAIMO A (earlier record),1025370,0.0,all_available,first_autumn_frost_p50,Oct 29,23,no,
+NANAIMO A (earlier record),1025370,0.0,all_available,first_autumn_frost_p90,Nov 10,23,no,
+NANAIMO A (earlier record),1025370,0.0,all_available,first_autumn_frost_years,1991;1992;1993;1994;1995;1996;1997;1998;1999;2000;2001;2003;2004;2005;2006;2008;2009;2010;2011;2012;2013;2014;2015,23,no,years used
+NANAIMO A (earlier record),1025370,0.0,all_available,frost_free_days_p10,171,22,no,
+NANAIMO A (earlier record),1025370,0.0,all_available,frost_free_days_p50,197,22,no,
+NANAIMO A (earlier record),1025370,0.0,all_available,frost_free_days_p90,215,22,no,
+NANAIMO A (earlier record),1025370,0.0,all_available,frost_free_days_years,1991;1992;1993;1994;1995;1996;1997;1998;1999;2000;2001;2003;2004;2005;2008;2009;2010;2011;2012;2013;2014;2015,22,no,years used
+NANAIMO A (earlier record),1025370,0.0,all_available,p_frost_on_or_after_04-01,0.917,24,no,empirical share of years
+NANAIMO A (earlier record),1025370,0.0,all_available,p_frost_on_or_after_04-15,0.5,24,no,empirical share of years
+NANAIMO A (earlier record),1025370,0.0,all_available,p_frost_on_or_after_05-01,0.125,24,no,empirical share of years
+NANAIMO A (earlier record),1025370,0.0,all_available,p_frost_on_or_after_05-15,0.042,24,no,empirical share of years
+NANAIMO A (earlier record),1025370,0.0,all_available,p_frost_on_or_before_09-30,0.0,23,no,empirical share of years
+NANAIMO A (earlier record),1025370,0.0,all_available,p_frost_on_or_before_10-15,0.174,23,no,empirical share of years
+NANAIMO A (earlier record),1025370,0.0,all_available,p_frost_on_or_before_11-01,0.739,23,no,empirical share of years
+NANAIMO A (earlier record),1025370,0.0,all_available,p_frost_on_or_before_11-15,1.0,23,no,empirical share of years
+NANAIMO A (earlier record),1025370,0.0,2011_onward,last_spring_frost_p10,Apr 13,5,YES,
+NANAIMO A (earlier record),1025370,0.0,2011_onward,last_spring_frost_p50,Apr 15,5,YES,
+NANAIMO A (earlier record),1025370,0.0,2011_onward,last_spring_frost_p90,Apr 23,5,YES,
+NANAIMO A (earlier record),1025370,0.0,2011_onward,last_spring_frost_years,2011;2012;2013;2014;2015,5,YES,years used
+NANAIMO A (earlier record),1025370,0.0,2011_onward,first_autumn_frost_p10,Oct 15,5,YES,
+NANAIMO A (earlier record),1025370,0.0,2011_onward,first_autumn_frost_p50,Nov 09,5,YES,
+NANAIMO A (earlier record),1025370,0.0,2011_onward,first_autumn_frost_p90,Nov 11,5,YES,
+NANAIMO A (earlier record),1025370,0.0,2011_onward,first_autumn_frost_years,2011;2012;2013;2014;2015,5,YES,years used
+NANAIMO A (earlier record),1025370,0.0,2011_onward,frost_free_days_p10,174,5,YES,
+NANAIMO A (earlier record),1025370,0.0,2011_onward,frost_free_days_p50,205,5,YES,
+NANAIMO A (earlier record),1025370,0.0,2011_onward,frost_free_days_p90,210,5,YES,
+NANAIMO A (earlier record),1025370,0.0,2011_onward,frost_free_days_years,2011;2012;2013;2014;2015,5,YES,years used
+NANAIMO A (earlier record),1025370,0.0,2011_onward,p_frost_on_or_after_04-01,1.0,5,YES,empirical share of years
+NANAIMO A (earlier record),1025370,0.0,2011_onward,p_frost_on_or_after_04-15,0.6,5,YES,empirical share of years
+NANAIMO A (earlier record),1025370,0.0,2011_onward,p_frost_on_or_after_05-01,0.0,5,YES,empirical share of years
+NANAIMO A (earlier record),1025370,0.0,2011_onward,p_frost_on_or_after_05-15,0.0,5,YES,empirical share of years
+NANAIMO A (earlier record),1025370,0.0,2011_onward,p_frost_on_or_before_09-30,0.0,5,YES,empirical share of years
+NANAIMO A (earlier record),1025370,0.0,2011_onward,p_frost_on_or_before_10-15,0.2,5,YES,empirical share of years
+NANAIMO A (earlier record),1025370,0.0,2011_onward,p_frost_on_or_before_11-01,0.4,5,YES,empirical share of years
+NANAIMO A (earlier record),1025370,0.0,2011_onward,p_frost_on_or_before_11-15,1.0,5,YES,empirical share of years
+NANAIMO A (earlier record),1025370,-2.0,all_available,last_spring_frost_p10,Mar 04,24,no,
+NANAIMO A (earlier record),1025370,-2.0,all_available,last_spring_frost_p50,Mar 24,24,no,
+NANAIMO A (earlier record),1025370,-2.0,all_available,last_spring_frost_p90,Apr 15,24,no,
+NANAIMO A (earlier record),1025370,-2.0,all_available,last_spring_frost_years,1991;1992;1993;1994;1995;1996;1997;1998;1999;2000;2001;2002;2003;2004;2005;2007;2008;2009;2010;2011;2012;2013;2014;2015,24,no,years used
+NANAIMO A (earlier record),1025370,-2.0,all_available,first_autumn_frost_p10,Oct 30,23,no,
+NANAIMO A (earlier record),1025370,-2.0,all_available,first_autumn_frost_p50,Nov 11,23,no,
+NANAIMO A (earlier record),1025370,-2.0,all_available,first_autumn_frost_p90,Nov 21,23,no,
+NANAIMO A (earlier record),1025370,-2.0,all_available,first_autumn_frost_years,1991;1992;1993;1994;1995;1996;1997;1998;1999;2000;2001;2003;2004;2005;2006;2008;2009;2010;2011;2012;2013;2014;2015,23,no,years used
+NANAIMO A (earlier record),1025370,-2.0,all_available,frost_free_days_p10,203,22,no,
+NANAIMO A (earlier record),1025370,-2.0,all_available,frost_free_days_p50,225,22,no,
+NANAIMO A (earlier record),1025370,-2.0,all_available,frost_free_days_p90,256,22,no,
+NANAIMO A (earlier record),1025370,-2.0,all_available,frost_free_days_years,1991;1992;1993;1994;1995;1996;1997;1998;1999;2000;2001;2003;2004;2005;2008;2009;2010;2011;2012;2013;2014;2015,22,no,years used
+NANAIMO A (earlier record),1025370,-2.0,all_available,p_frost_on_or_after_04-01,0.333,24,no,empirical share of years
+NANAIMO A (earlier record),1025370,-2.0,all_available,p_frost_on_or_after_04-15,0.125,24,no,empirical share of years
+NANAIMO A (earlier record),1025370,-2.0,all_available,p_frost_on_or_after_05-01,0.0,24,no,empirical share of years
+NANAIMO A (earlier record),1025370,-2.0,all_available,p_frost_on_or_after_05-15,0.0,24,no,empirical share of years
+NANAIMO A (earlier record),1025370,-2.0,all_available,p_frost_on_or_before_09-30,0.0,23,no,empirical share of years
+NANAIMO A (earlier record),1025370,-2.0,all_available,p_frost_on_or_before_10-15,0.0,23,no,empirical share of years
+NANAIMO A (earlier record),1025370,-2.0,all_available,p_frost_on_or_before_11-01,0.217,23,no,empirical share of years
+NANAIMO A (earlier record),1025370,-2.0,all_available,p_frost_on_or_before_11-15,0.652,23,no,empirical share of years
+NANAIMO A (earlier record),1025370,-2.0,2011_onward,last_spring_frost_p10,Mar 04,5,YES,
+NANAIMO A (earlier record),1025370,-2.0,2011_onward,last_spring_frost_p50,Mar 21,5,YES,
+NANAIMO A (earlier record),1025370,-2.0,2011_onward,last_spring_frost_p90,Apr 15,5,YES,
+NANAIMO A (earlier record),1025370,-2.0,2011_onward,last_spring_frost_years,2011;2012;2013;2014;2015,5,YES,years used
+NANAIMO A (earlier record),1025370,-2.0,2011_onward,first_autumn_frost_p10,Nov 05,5,YES,
+NANAIMO A (earlier record),1025370,-2.0,2011_onward,first_autumn_frost_p50,Nov 11,5,YES,
+NANAIMO A (earlier record),1025370,-2.0,2011_onward,first_autumn_frost_p90,Nov 20,5,YES,
+NANAIMO A (earlier record),1025370,-2.0,2011_onward,first_autumn_frost_years,2011;2012;2013;2014;2015,5,YES,years used
+NANAIMO A (earlier record),1025370,-2.0,2011_onward,frost_free_days_p10,203,5,YES,
+NANAIMO A (earlier record),1025370,-2.0,2011_onward,frost_free_days_p50,235,5,YES,
+NANAIMO A (earlier record),1025370,-2.0,2011_onward,frost_free_days_p90,256,5,YES,
+NANAIMO A (earlier record),1025370,-2.0,2011_onward,frost_free_days_years,2011;2012;2013;2014;2015,5,YES,years used
+NANAIMO A (earlier record),1025370,-2.0,2011_onward,p_frost_on_or_after_04-01,0.4,5,YES,empirical share of years
+NANAIMO A (earlier record),1025370,-2.0,2011_onward,p_frost_on_or_after_04-15,0.2,5,YES,empirical share of years
+NANAIMO A (earlier record),1025370,-2.0,2011_onward,p_frost_on_or_after_05-01,0.0,5,YES,empirical share of years
+NANAIMO A (earlier record),1025370,-2.0,2011_onward,p_frost_on_or_after_05-15,0.0,5,YES,empirical share of years
+NANAIMO A (earlier record),1025370,-2.0,2011_onward,p_frost_on_or_before_09-30,0.0,5,YES,empirical share of years
+NANAIMO A (earlier record),1025370,-2.0,2011_onward,p_frost_on_or_before_10-15,0.0,5,YES,empirical share of years
+NANAIMO A (earlier record),1025370,-2.0,2011_onward,p_frost_on_or_before_11-01,0.0,5,YES,empirical share of years
+NANAIMO A (earlier record),1025370,-2.0,2011_onward,p_frost_on_or_before_11-15,0.6,5,YES,empirical share of years
+NANAIMO A (earlier record),1025370,-4.0,all_available,last_spring_frost_p10,Jan 06,24,no,
+NANAIMO A (earlier record),1025370,-4.0,all_available,last_spring_frost_p50,Feb 26,24,no,
+NANAIMO A (earlier record),1025370,-4.0,all_available,last_spring_frost_p90,Mar 09,24,no,
+NANAIMO A (earlier record),1025370,-4.0,all_available,last_spring_frost_years,1991;1992;1993;1994;1995;1996;1997;1998;1999;2000;2001;2002;2003;2004;2005;2007;2008;2009;2010;2011;2012;2013;2014;2015,24,no,years used
+NANAIMO A (earlier record),1025370,-4.0,all_available,first_autumn_frost_p10,Oct 31,23,no,
+NANAIMO A (earlier record),1025370,-4.0,all_available,first_autumn_frost_p50,Dec 01,23,no,
+NANAIMO A (earlier record),1025370,-4.0,all_available,first_autumn_frost_p90,366,23,no,no frost in window for the percentile year
+NANAIMO A (earlier record),1025370,-4.0,all_available,first_autumn_frost_years,1991;1992;1993;1994;1995;1996;1997;1998;1999;2000;2001;2003;2004;2005;2006;2008;2009;2010;2011;2012;2013;2014;2015,23,no,years used
+NANAIMO A (earlier record),1025370,-4.0,all_available,frost_free_days_p10,256,17,no,
+NANAIMO A (earlier record),1025370,-4.0,all_available,frost_free_days_p50,272,17,no,
+NANAIMO A (earlier record),1025370,-4.0,all_available,frost_free_days_p90,314,17,no,
+NANAIMO A (earlier record),1025370,-4.0,all_available,frost_free_days_years,1991;1993;1994;1995;1996;1998;2000;2001;2003;2005;2008;2009;2010;2011;2013;2014;2015,17,no,years used
+NANAIMO A (earlier record),1025370,-4.0,all_available,p_frost_on_or_after_04-01,0.0,24,no,empirical share of years
+NANAIMO A (earlier record),1025370,-4.0,all_available,p_frost_on_or_after_04-15,0.0,24,no,empirical share of years
+NANAIMO A (earlier record),1025370,-4.0,all_available,p_frost_on_or_after_05-01,0.0,24,no,empirical share of years
+NANAIMO A (earlier record),1025370,-4.0,all_available,p_frost_on_or_after_05-15,0.0,24,no,empirical share of years
+NANAIMO A (earlier record),1025370,-4.0,all_available,p_frost_on_or_before_09-30,0.0,23,no,empirical share of years
+NANAIMO A (earlier record),1025370,-4.0,all_available,p_frost_on_or_before_10-15,0.0,23,no,empirical share of years
+NANAIMO A (earlier record),1025370,-4.0,all_available,p_frost_on_or_before_11-01,0.13,23,no,empirical share of years
+NANAIMO A (earlier record),1025370,-4.0,all_available,p_frost_on_or_before_11-15,0.217,23,no,empirical share of years
+NANAIMO A (earlier record),1025370,-4.0,2011_onward,last_spring_frost_p10,Jan 21,5,YES,
+NANAIMO A (earlier record),1025370,-4.0,2011_onward,last_spring_frost_p50,Mar 01,5,YES,
+NANAIMO A (earlier record),1025370,-4.0,2011_onward,last_spring_frost_p90,Mar 19,5,YES,
+NANAIMO A (earlier record),1025370,-4.0,2011_onward,last_spring_frost_years,2011;2012;2013;2014;2015,5,YES,years used
+NANAIMO A (earlier record),1025370,-4.0,2011_onward,first_autumn_frost_p10,Nov 13,5,YES,
+NANAIMO A (earlier record),1025370,-4.0,2011_onward,first_autumn_frost_p50,Nov 20,5,YES,
+NANAIMO A (earlier record),1025370,-4.0,2011_onward,first_autumn_frost_p90,366,5,YES,no frost in window for the percentile year
+NANAIMO A (earlier record),1025370,-4.0,2011_onward,first_autumn_frost_years,2011;2012;2013;2014;2015,5,YES,years used
+NANAIMO A (earlier record),1025370,-4.0,2011_onward,frost_free_days_p10,256,4,YES,
+NANAIMO A (earlier record),1025370,-4.0,2011_onward,frost_free_days_p50,261,4,YES,
+NANAIMO A (earlier record),1025370,-4.0,2011_onward,frost_free_days_p90,302,4,YES,
+NANAIMO A (earlier record),1025370,-4.0,2011_onward,frost_free_days_years,2011;2013;2014;2015,4,YES,years used
+NANAIMO A (earlier record),1025370,-4.0,2011_onward,p_frost_on_or_after_04-01,0.0,5,YES,empirical share of years
+NANAIMO A (earlier record),1025370,-4.0,2011_onward,p_frost_on_or_after_04-15,0.0,5,YES,empirical share of years
+NANAIMO A (earlier record),1025370,-4.0,2011_onward,p_frost_on_or_after_05-01,0.0,5,YES,empirical share of years
+NANAIMO A (earlier record),1025370,-4.0,2011_onward,p_frost_on_or_after_05-15,0.0,5,YES,empirical share of years
+NANAIMO A (earlier record),1025370,-4.0,2011_onward,p_frost_on_or_before_09-30,0.0,5,YES,empirical share of years
+NANAIMO A (earlier record),1025370,-4.0,2011_onward,p_frost_on_or_before_10-15,0.0,5,YES,empirical share of years
+NANAIMO A (earlier record),1025370,-4.0,2011_onward,p_frost_on_or_before_11-01,0.0,5,YES,empirical share of years
+NANAIMO A (earlier record),1025370,-4.0,2011_onward,p_frost_on_or_before_11-15,0.4,5,YES,empirical share of years
+PORT ALBERNI (AUT),1036B06,0.0,all_available,last_spring_frost_p10,Apr 13,29,no,
+PORT ALBERNI (AUT),1036B06,0.0,all_available,last_spring_frost_p50,Apr 28,29,no,
+PORT ALBERNI (AUT),1036B06,0.0,all_available,last_spring_frost_p90,May 11,29,no,
+PORT ALBERNI (AUT),1036B06,0.0,all_available,last_spring_frost_years,1995;1996;1997;1998;1999;2000;2001;2002;2004;2005;2006;2007;2008;2009;2010;2011;2012;2013;2014;2015;2016;2019;2020;2021;2022;2023;2024;2025;2026,29,no,years used
+PORT ALBERNI (AUT),1036B06,0.0,all_available,first_autumn_frost_p10,Oct 03,27,no,
+PORT ALBERNI (AUT),1036B06,0.0,all_available,first_autumn_frost_p50,Oct 23,27,no,
+PORT ALBERNI (AUT),1036B06,0.0,all_available,first_autumn_frost_p90,Nov 09,27,no,
+PORT ALBERNI (AUT),1036B06,0.0,all_available,first_autumn_frost_years,1996;1997;1999;2000;2001;2003;2004;2005;2006;2007;2008;2009;2010;2011;2012;2013;2014;2015;2016;2018;2019;2020;2021;2022;2023;2024;2025,27,no,years used
+PORT ALBERNI (AUT),1036B06,0.0,all_available,frost_free_days_p10,155,25,no,
+PORT ALBERNI (AUT),1036B06,0.0,all_available,frost_free_days_p50,180,25,no,
+PORT ALBERNI (AUT),1036B06,0.0,all_available,frost_free_days_p90,209,25,no,
+PORT ALBERNI (AUT),1036B06,0.0,all_available,frost_free_days_years,1996;1997;1999;2000;2001;2004;2005;2006;2007;2008;2009;2010;2011;2012;2013;2014;2015;2016;2019;2020;2021;2022;2023;2024;2025,25,no,years used
+PORT ALBERNI (AUT),1036B06,0.0,all_available,p_frost_on_or_after_04-01,0.966,29,no,empirical share of years
+PORT ALBERNI (AUT),1036B06,0.0,all_available,p_frost_on_or_after_04-15,0.828,29,no,empirical share of years
+PORT ALBERNI (AUT),1036B06,0.0,all_available,p_frost_on_or_after_05-01,0.414,29,no,empirical share of years
+PORT ALBERNI (AUT),1036B06,0.0,all_available,p_frost_on_or_after_05-15,0.0,29,no,empirical share of years
+PORT ALBERNI (AUT),1036B06,0.0,all_available,p_frost_on_or_before_09-30,0.037,27,no,empirical share of years
+PORT ALBERNI (AUT),1036B06,0.0,all_available,p_frost_on_or_before_10-15,0.37,27,no,empirical share of years
+PORT ALBERNI (AUT),1036B06,0.0,all_available,p_frost_on_or_before_11-01,0.741,27,no,empirical share of years
+PORT ALBERNI (AUT),1036B06,0.0,all_available,p_frost_on_or_before_11-15,0.963,27,no,empirical share of years
+PORT ALBERNI (AUT),1036B06,0.0,2011_onward,last_spring_frost_p10,Apr 13,14,no,
+PORT ALBERNI (AUT),1036B06,0.0,2011_onward,last_spring_frost_p50,Apr 18,14,no,
+PORT ALBERNI (AUT),1036B06,0.0,2011_onward,last_spring_frost_p90,May 11,14,no,
+PORT ALBERNI (AUT),1036B06,0.0,2011_onward,last_spring_frost_years,2011;2012;2013;2014;2015;2016;2019;2020;2021;2022;2023;2024;2025;2026,14,no,years used
+PORT ALBERNI (AUT),1036B06,0.0,2011_onward,first_autumn_frost_p10,Oct 03,14,no,
+PORT ALBERNI (AUT),1036B06,0.0,2011_onward,first_autumn_frost_p50,Oct 22,14,no,
+PORT ALBERNI (AUT),1036B06,0.0,2011_onward,first_autumn_frost_p90,Nov 09,14,no,
+PORT ALBERNI (AUT),1036B06,0.0,2011_onward,first_autumn_frost_years,2011;2012;2013;2014;2015;2016;2018;2019;2020;2021;2022;2023;2024;2025,14,no,years used
+PORT ALBERNI (AUT),1036B06,0.0,2011_onward,frost_free_days_p10,152,13,no,
+PORT ALBERNI (AUT),1036B06,0.0,2011_onward,frost_free_days_p50,181,13,no,
+PORT ALBERNI (AUT),1036B06,0.0,2011_onward,frost_free_days_p90,207,13,no,
+PORT ALBERNI (AUT),1036B06,0.0,2011_onward,frost_free_days_years,2011;2012;2013;2014;2015;2016;2019;2020;2021;2022;2023;2024;2025,13,no,years used
+PORT ALBERNI (AUT),1036B06,0.0,2011_onward,p_frost_on_or_after_04-01,0.929,14,no,empirical share of years
+PORT ALBERNI (AUT),1036B06,0.0,2011_onward,p_frost_on_or_after_04-15,0.786,14,no,empirical share of years
+PORT ALBERNI (AUT),1036B06,0.0,2011_onward,p_frost_on_or_after_05-01,0.429,14,no,empirical share of years
+PORT ALBERNI (AUT),1036B06,0.0,2011_onward,p_frost_on_or_after_05-15,0.0,14,no,empirical share of years
+PORT ALBERNI (AUT),1036B06,0.0,2011_onward,p_frost_on_or_before_09-30,0.071,14,no,empirical share of years
+PORT ALBERNI (AUT),1036B06,0.0,2011_onward,p_frost_on_or_before_10-15,0.429,14,no,empirical share of years
+PORT ALBERNI (AUT),1036B06,0.0,2011_onward,p_frost_on_or_before_11-01,0.786,14,no,empirical share of years
+PORT ALBERNI (AUT),1036B06,0.0,2011_onward,p_frost_on_or_before_11-15,1.0,14,no,empirical share of years
+PORT ALBERNI (AUT),1036B06,-2.0,all_available,last_spring_frost_p10,Mar 04,29,no,
+PORT ALBERNI (AUT),1036B06,-2.0,all_available,last_spring_frost_p50,Apr 06,29,no,
+PORT ALBERNI (AUT),1036B06,-2.0,all_available,last_spring_frost_p90,Apr 26,29,no,
+PORT ALBERNI (AUT),1036B06,-2.0,all_available,last_spring_frost_years,1995;1996;1997;1998;1999;2000;2001;2002;2004;2005;2006;2007;2008;2009;2010;2011;2012;2013;2014;2015;2016;2019;2020;2021;2022;2023;2024;2025;2026,29,no,years used
+PORT ALBERNI (AUT),1036B06,-2.0,all_available,first_autumn_frost_p10,Oct 23,27,no,
+PORT ALBERNI (AUT),1036B06,-2.0,all_available,first_autumn_frost_p50,Nov 12,27,no,
+PORT ALBERNI (AUT),1036B06,-2.0,all_available,first_autumn_frost_p90,Dec 28,27,no,
+PORT ALBERNI (AUT),1036B06,-2.0,all_available,first_autumn_frost_years,1996;1997;1999;2000;2001;2003;2004;2005;2006;2007;2008;2009;2010;2011;2012;2013;2014;2015;2016;2018;2019;2020;2021;2022;2023;2024;2025,27,no,years used
+PORT ALBERNI (AUT),1036B06,-2.0,all_available,frost_free_days_p10,185,23,no,
+PORT ALBERNI (AUT),1036B06,-2.0,all_available,frost_free_days_p50,224,23,no,
+PORT ALBERNI (AUT),1036B06,-2.0,all_available,frost_free_days_p90,256,23,no,
+PORT ALBERNI (AUT),1036B06,-2.0,all_available,frost_free_days_years,1996;1999;2000;2001;2004;2005;2006;2007;2008;2009;2010;2011;2012;2013;2014;2015;2016;2019;2020;2021;2022;2023;2025,23,no,years used
+PORT ALBERNI (AUT),1036B06,-2.0,all_available,p_frost_on_or_after_04-01,0.621,29,no,empirical share of years
+PORT ALBERNI (AUT),1036B06,-2.0,all_available,p_frost_on_or_after_04-15,0.345,29,no,empirical share of years
+PORT ALBERNI (AUT),1036B06,-2.0,all_available,p_frost_on_or_after_05-01,0.034,29,no,empirical share of years
+PORT ALBERNI (AUT),1036B06,-2.0,all_available,p_frost_on_or_after_05-15,0.0,29,no,empirical share of years
+PORT ALBERNI (AUT),1036B06,-2.0,all_available,p_frost_on_or_before_09-30,0.0,27,no,empirical share of years
+PORT ALBERNI (AUT),1036B06,-2.0,all_available,p_frost_on_or_before_10-15,0.074,27,no,empirical share of years
+PORT ALBERNI (AUT),1036B06,-2.0,all_available,p_frost_on_or_before_11-01,0.407,27,no,empirical share of years
+PORT ALBERNI (AUT),1036B06,-2.0,all_available,p_frost_on_or_before_11-15,0.556,27,no,empirical share of years
+PORT ALBERNI (AUT),1036B06,-2.0,2011_onward,last_spring_frost_p10,Mar 04,14,no,
+PORT ALBERNI (AUT),1036B06,-2.0,2011_onward,last_spring_frost_p50,Apr 08,14,no,
+PORT ALBERNI (AUT),1036B06,-2.0,2011_onward,last_spring_frost_p90,Apr 29,14,no,
+PORT ALBERNI (AUT),1036B06,-2.0,2011_onward,last_spring_frost_years,2011;2012;2013;2014;2015;2016;2019;2020;2021;2022;2023;2024;2025;2026,14,no,years used
+PORT ALBERNI (AUT),1036B06,-2.0,2011_onward,first_autumn_frost_p10,Oct 13,14,no,
+PORT ALBERNI (AUT),1036B06,-2.0,2011_onward,first_autumn_frost_p50,Oct 31,14,no,
+PORT ALBERNI (AUT),1036B06,-2.0,2011_onward,first_autumn_frost_p90,Dec 12,14,no,
+PORT ALBERNI (AUT),1036B06,-2.0,2011_onward,first_autumn_frost_years,2011;2012;2013;2014;2015;2016;2018;2019;2020;2021;2022;2023;2024;2025,14,no,years used
+PORT ALBERNI (AUT),1036B06,-2.0,2011_onward,frost_free_days_p10,180,12,no,
+PORT ALBERNI (AUT),1036B06,-2.0,2011_onward,frost_free_days_p50,202,12,no,
+PORT ALBERNI (AUT),1036B06,-2.0,2011_onward,frost_free_days_p90,256,12,no,
+PORT ALBERNI (AUT),1036B06,-2.0,2011_onward,frost_free_days_years,2011;2012;2013;2014;2015;2016;2019;2020;2021;2022;2023;2025,12,no,years used
+PORT ALBERNI (AUT),1036B06,-2.0,2011_onward,p_frost_on_or_after_04-01,0.643,14,no,empirical share of years
+PORT ALBERNI (AUT),1036B06,-2.0,2011_onward,p_frost_on_or_after_04-15,0.357,14,no,empirical share of years
+PORT ALBERNI (AUT),1036B06,-2.0,2011_onward,p_frost_on_or_after_05-01,0.071,14,no,empirical share of years
+PORT ALBERNI (AUT),1036B06,-2.0,2011_onward,p_frost_on_or_after_05-15,0.0,14,no,empirical share of years
+PORT ALBERNI (AUT),1036B06,-2.0,2011_onward,p_frost_on_or_before_09-30,0.0,14,no,empirical share of years
+PORT ALBERNI (AUT),1036B06,-2.0,2011_onward,p_frost_on_or_before_10-15,0.143,14,no,empirical share of years
+PORT ALBERNI (AUT),1036B06,-2.0,2011_onward,p_frost_on_or_before_11-01,0.5,14,no,empirical share of years
+PORT ALBERNI (AUT),1036B06,-2.0,2011_onward,p_frost_on_or_before_11-15,0.714,14,no,empirical share of years
+PORT ALBERNI (AUT),1036B06,-4.0,all_available,last_spring_frost_p10,0,29,no,no frost in window for the percentile year
+PORT ALBERNI (AUT),1036B06,-4.0,all_available,last_spring_frost_p50,Mar 07,29,no,
+PORT ALBERNI (AUT),1036B06,-4.0,all_available,last_spring_frost_p90,Apr 08,29,no,
+PORT ALBERNI (AUT),1036B06,-4.0,all_available,last_spring_frost_years,1995;1996;1997;1998;1999;2000;2001;2002;2004;2005;2006;2007;2008;2009;2010;2011;2012;2013;2014;2015;2016;2019;2020;2021;2022;2023;2024;2025;2026,29,no,years used
+PORT ALBERNI (AUT),1036B06,-4.0,all_available,first_autumn_frost_p10,Oct 30,27,no,
+PORT ALBERNI (AUT),1036B06,-4.0,all_available,first_autumn_frost_p50,Dec 04,27,no,
+PORT ALBERNI (AUT),1036B06,-4.0,all_available,first_autumn_frost_p90,366,27,no,no frost in window for the percentile year
+PORT ALBERNI (AUT),1036B06,-4.0,all_available,first_autumn_frost_years,1996;1997;1999;2000;2001;2003;2004;2005;2006;2007;2008;2009;2010;2011;2012;2013;2014;2015;2016;2018;2019;2020;2021;2022;2023;2024;2025,27,no,years used
+PORT ALBERNI (AUT),1036B06,-4.0,all_available,frost_free_days_p10,220,16,no,
+PORT ALBERNI (AUT),1036B06,-4.0,all_available,frost_free_days_p50,243,16,no,
+PORT ALBERNI (AUT),1036B06,-4.0,all_available,frost_free_days_p90,315,16,no,
+PORT ALBERNI (AUT),1036B06,-4.0,all_available,frost_free_days_years,1996;2000;2001;2005;2006;2007;2008;2009;2011;2013;2014;2016;2019;2020;2021;2022,16,no,years used
+PORT ALBERNI (AUT),1036B06,-4.0,all_available,p_frost_on_or_after_04-01,0.103,29,no,empirical share of years
+PORT ALBERNI (AUT),1036B06,-4.0,all_available,p_frost_on_or_after_04-15,0.034,29,no,empirical share of years
+PORT ALBERNI (AUT),1036B06,-4.0,all_available,p_frost_on_or_after_05-01,0.0,29,no,empirical share of years
+PORT ALBERNI (AUT),1036B06,-4.0,all_available,p_frost_on_or_after_05-15,0.0,29,no,empirical share of years
+PORT ALBERNI (AUT),1036B06,-4.0,all_available,p_frost_on_or_before_09-30,0.0,27,no,empirical share of years
+PORT ALBERNI (AUT),1036B06,-4.0,all_available,p_frost_on_or_before_10-15,0.0,27,no,empirical share of years
+PORT ALBERNI (AUT),1036B06,-4.0,all_available,p_frost_on_or_before_11-01,0.148,27,no,empirical share of years
+PORT ALBERNI (AUT),1036B06,-4.0,all_available,p_frost_on_or_before_11-15,0.259,27,no,empirical share of years
+PORT ALBERNI (AUT),1036B06,-4.0,2011_onward,last_spring_frost_p10,Jan 05,14,no,
+PORT ALBERNI (AUT),1036B06,-4.0,2011_onward,last_spring_frost_p50,Mar 10,14,no,
+PORT ALBERNI (AUT),1036B06,-4.0,2011_onward,last_spring_frost_p90,Apr 08,14,no,
+PORT ALBERNI (AUT),1036B06,-4.0,2011_onward,last_spring_frost_years,2011;2012;2013;2014;2015;2016;2019;2020;2021;2022;2023;2024;2025;2026,14,no,years used
+PORT ALBERNI (AUT),1036B06,-4.0,2011_onward,first_autumn_frost_p10,Oct 30,14,no,
+PORT ALBERNI (AUT),1036B06,-4.0,2011_onward,first_autumn_frost_p50,Nov 25,14,no,
+PORT ALBERNI (AUT),1036B06,-4.0,2011_onward,first_autumn_frost_p90,366,14,no,no frost in window for the percentile year
+PORT ALBERNI (AUT),1036B06,-4.0,2011_onward,first_autumn_frost_years,2011;2012;2013;2014;2015;2016;2018;2019;2020;2021;2022;2023;2024;2025,14,no,years used
+PORT ALBERNI (AUT),1036B06,-4.0,2011_onward,frost_free_days_p10,220,8,YES,
+PORT ALBERNI (AUT),1036B06,-4.0,2011_onward,frost_free_days_p50,242,8,YES,
+PORT ALBERNI (AUT),1036B06,-4.0,2011_onward,frost_free_days_p90,341,8,YES,
+PORT ALBERNI (AUT),1036B06,-4.0,2011_onward,frost_free_days_years,2011;2013;2014;2016;2019;2020;2021;2022,8,YES,years used
+PORT ALBERNI (AUT),1036B06,-4.0,2011_onward,p_frost_on_or_after_04-01,0.143,14,no,empirical share of years
+PORT ALBERNI (AUT),1036B06,-4.0,2011_onward,p_frost_on_or_after_04-15,0.0,14,no,empirical share of years
+PORT ALBERNI (AUT),1036B06,-4.0,2011_onward,p_frost_on_or_after_05-01,0.0,14,no,empirical share of years
+PORT ALBERNI (AUT),1036B06,-4.0,2011_onward,p_frost_on_or_after_05-15,0.0,14,no,empirical share of years
+PORT ALBERNI (AUT),1036B06,-4.0,2011_onward,p_frost_on_or_before_09-30,0.0,14,no,empirical share of years
+PORT ALBERNI (AUT),1036B06,-4.0,2011_onward,p_frost_on_or_before_10-15,0.0,14,no,empirical share of years
+PORT ALBERNI (AUT),1036B06,-4.0,2011_onward,p_frost_on_or_before_11-01,0.143,14,no,empirical share of years
+PORT ALBERNI (AUT),1036B06,-4.0,2011_onward,p_frost_on_or_before_11-15,0.357,14,no,empirical share of years
+ALBERNI ROBERTSON CREEK,1030230,0.0,all_available,last_spring_frost_p10,Apr 03,28,no,
+ALBERNI ROBERTSON CREEK,1030230,0.0,all_available,last_spring_frost_p50,Apr 23,28,no,
+ALBERNI ROBERTSON CREEK,1030230,0.0,all_available,last_spring_frost_p90,May 13,28,no,
+ALBERNI ROBERTSON CREEK,1030230,0.0,all_available,last_spring_frost_years,1991;1992;1993;1994;1995;1996;1997;1998;1999;2000;2001;2002;2003;2005;2006;2007;2008;2009;2011;2013;2016;2017;2018;2021;2022;2023;2024;2025,28,no,years used
+ALBERNI ROBERTSON CREEK,1030230,0.0,all_available,first_autumn_frost_p10,Oct 07,28,no,
+ALBERNI ROBERTSON CREEK,1030230,0.0,all_available,first_autumn_frost_p50,Oct 29,28,no,
+ALBERNI ROBERTSON CREEK,1030230,0.0,all_available,first_autumn_frost_p90,Nov 15,28,no,
+ALBERNI ROBERTSON CREEK,1030230,0.0,all_available,first_autumn_frost_years,1991;1992;1993;1994;1995;1996;1997;1998;1999;2000;2001;2002;2003;2004;2005;2006;2007;2008;2009;2010;2017;2019;2020;2021;2022;2023;2024;2025,28,no,years used
+ALBERNI ROBERTSON CREEK,1030230,0.0,all_available,frost_free_days_p10,156,24,no,
+ALBERNI ROBERTSON CREEK,1030230,0.0,all_available,frost_free_days_p50,191,24,no,
+ALBERNI ROBERTSON CREEK,1030230,0.0,all_available,frost_free_days_p90,209,24,no,
+ALBERNI ROBERTSON CREEK,1030230,0.0,all_available,frost_free_days_years,1991;1992;1993;1994;1995;1996;1997;1998;1999;2000;2001;2002;2003;2005;2006;2007;2008;2009;2017;2021;2022;2023;2024;2025,24,no,years used
+ALBERNI ROBERTSON CREEK,1030230,0.0,all_available,p_frost_on_or_after_04-01,1.0,28,no,empirical share of years
+ALBERNI ROBERTSON CREEK,1030230,0.0,all_available,p_frost_on_or_after_04-15,0.75,28,no,empirical share of years
+ALBERNI ROBERTSON CREEK,1030230,0.0,all_available,p_frost_on_or_after_05-01,0.321,28,no,empirical share of years
+ALBERNI ROBERTSON CREEK,1030230,0.0,all_available,p_frost_on_or_after_05-15,0.036,28,no,empirical share of years
+ALBERNI ROBERTSON CREEK,1030230,0.0,all_available,p_frost_on_or_before_09-30,0.071,28,no,empirical share of years
+ALBERNI ROBERTSON CREEK,1030230,0.0,all_available,p_frost_on_or_before_10-15,0.214,28,no,empirical share of years
+ALBERNI ROBERTSON CREEK,1030230,0.0,all_available,p_frost_on_or_before_11-01,0.679,28,no,empirical share of years
+ALBERNI ROBERTSON CREEK,1030230,0.0,all_available,p_frost_on_or_before_11-15,0.929,28,no,empirical share of years
+ALBERNI ROBERTSON CREEK,1030230,0.0,2011_onward,last_spring_frost_p10,Apr 03,10,no,
+ALBERNI ROBERTSON CREEK,1030230,0.0,2011_onward,last_spring_frost_p50,Apr 15,10,no,
+ALBERNI ROBERTSON CREEK,1030230,0.0,2011_onward,last_spring_frost_p90,May 01,10,no,
+ALBERNI ROBERTSON CREEK,1030230,0.0,2011_onward,last_spring_frost_years,2011;2013;2016;2017;2018;2021;2022;2023;2024;2025,10,no,years used
+ALBERNI ROBERTSON CREEK,1030230,0.0,2011_onward,first_autumn_frost_p10,Sep 30,8,YES,
+ALBERNI ROBERTSON CREEK,1030230,0.0,2011_onward,first_autumn_frost_p50,Oct 23,8,YES,
+ALBERNI ROBERTSON CREEK,1030230,0.0,2011_onward,first_autumn_frost_p90,Nov 05,8,YES,
+ALBERNI ROBERTSON CREEK,1030230,0.0,2011_onward,first_autumn_frost_years,2017;2019;2020;2021;2022;2023;2024;2025,8,YES,years used
+ALBERNI ROBERTSON CREEK,1030230,0.0,2011_onward,frost_free_days_p10,176,6,YES,
+ALBERNI ROBERTSON CREEK,1030230,0.0,2011_onward,frost_free_days_p50,192,6,YES,
+ALBERNI ROBERTSON CREEK,1030230,0.0,2011_onward,frost_free_days_p90,209,6,YES,
+ALBERNI ROBERTSON CREEK,1030230,0.0,2011_onward,frost_free_days_years,2017;2021;2022;2023;2024;2025,6,YES,years used
+ALBERNI ROBERTSON CREEK,1030230,0.0,2011_onward,p_frost_on_or_after_04-01,1.0,10,no,empirical share of years
+ALBERNI ROBERTSON CREEK,1030230,0.0,2011_onward,p_frost_on_or_after_04-15,0.6,10,no,empirical share of years
+ALBERNI ROBERTSON CREEK,1030230,0.0,2011_onward,p_frost_on_or_after_05-01,0.2,10,no,empirical share of years
+ALBERNI ROBERTSON CREEK,1030230,0.0,2011_onward,p_frost_on_or_after_05-15,0.0,10,no,empirical share of years
+ALBERNI ROBERTSON CREEK,1030230,0.0,2011_onward,p_frost_on_or_before_09-30,0.125,8,YES,empirical share of years
+ALBERNI ROBERTSON CREEK,1030230,0.0,2011_onward,p_frost_on_or_before_10-15,0.25,8,YES,empirical share of years
+ALBERNI ROBERTSON CREEK,1030230,0.0,2011_onward,p_frost_on_or_before_11-01,0.875,8,YES,empirical share of years
+ALBERNI ROBERTSON CREEK,1030230,0.0,2011_onward,p_frost_on_or_before_11-15,1.0,8,YES,empirical share of years
+ALBERNI ROBERTSON CREEK,1030230,-2.0,all_available,last_spring_frost_p10,Mar 18,28,no,
+ALBERNI ROBERTSON CREEK,1030230,-2.0,all_available,last_spring_frost_p50,Apr 04,28,no,
+ALBERNI ROBERTSON CREEK,1030230,-2.0,all_available,last_spring_frost_p90,Apr 22,28,no,
+ALBERNI ROBERTSON CREEK,1030230,-2.0,all_available,last_spring_frost_years,1991;1992;1993;1994;1995;1996;1997;1998;1999;2000;2001;2002;2003;2005;2006;2007;2008;2009;2011;2013;2016;2017;2018;2021;2022;2023;2024;2025,28,no,years used
+ALBERNI ROBERTSON CREEK,1030230,-2.0,all_available,first_autumn_frost_p10,Oct 15,28,no,
+ALBERNI ROBERTSON CREEK,1030230,-2.0,all_available,first_autumn_frost_p50,Nov 10,28,no,
+ALBERNI ROBERTSON CREEK,1030230,-2.0,all_available,first_autumn_frost_p90,Dec 26,28,no,
+ALBERNI ROBERTSON CREEK,1030230,-2.0,all_available,first_autumn_frost_years,1991;1992;1993;1994;1995;1996;1997;1998;1999;2000;2001;2002;2003;2004;2005;2006;2007;2008;2009;2010;2017;2019;2020;2021;2022;2023;2024;2025,28,no,years used
+ALBERNI ROBERTSON CREEK,1030230,-2.0,all_available,frost_free_days_p10,190,22,no,
+ALBERNI ROBERTSON CREEK,1030230,-2.0,all_available,frost_free_days_p50,224,22,no,
+ALBERNI ROBERTSON CREEK,1030230,-2.0,all_available,frost_free_days_p90,241,22,no,
+ALBERNI ROBERTSON CREEK,1030230,-2.0,all_available,frost_free_days_years,1991;1992;1993;1994;1995;1996;1998;1999;2000;2001;2002;2003;2005;2006;2007;2008;2009;2017;2021;2022;2023;2025,22,no,years used
+ALBERNI ROBERTSON CREEK,1030230,-2.0,all_available,p_frost_on_or_after_04-01,0.679,28,no,empirical share of years
+ALBERNI ROBERTSON CREEK,1030230,-2.0,all_available,p_frost_on_or_after_04-15,0.321,28,no,empirical share of years
+ALBERNI ROBERTSON CREEK,1030230,-2.0,all_available,p_frost_on_or_after_05-01,0.0,28,no,empirical share of years
+ALBERNI ROBERTSON CREEK,1030230,-2.0,all_available,p_frost_on_or_after_05-15,0.0,28,no,empirical share of years
+ALBERNI ROBERTSON CREEK,1030230,-2.0,all_available,p_frost_on_or_before_09-30,0.0,28,no,empirical share of years
+ALBERNI ROBERTSON CREEK,1030230,-2.0,all_available,p_frost_on_or_before_10-15,0.107,28,no,empirical share of years
+ALBERNI ROBERTSON CREEK,1030230,-2.0,all_available,p_frost_on_or_before_11-01,0.429,28,no,empirical share of years
+ALBERNI ROBERTSON CREEK,1030230,-2.0,all_available,p_frost_on_or_before_11-15,0.536,28,no,empirical share of years
+ALBERNI ROBERTSON CREEK,1030230,-2.0,2011_onward,last_spring_frost_p10,Jan 15,10,no,
+ALBERNI ROBERTSON CREEK,1030230,-2.0,2011_onward,last_spring_frost_p50,Mar 31,10,no,
+ALBERNI ROBERTSON CREEK,1030230,-2.0,2011_onward,last_spring_frost_p90,Apr 15,10,no,
+ALBERNI ROBERTSON CREEK,1030230,-2.0,2011_onward,last_spring_frost_years,2011;2013;2016;2017;2018;2021;2022;2023;2024;2025,10,no,years used
+ALBERNI ROBERTSON CREEK,1030230,-2.0,2011_onward,first_autumn_frost_p10,Oct 09,8,YES,
+ALBERNI ROBERTSON CREEK,1030230,-2.0,2011_onward,first_autumn_frost_p50,Oct 24,8,YES,
+ALBERNI ROBERTSON CREEK,1030230,-2.0,2011_onward,first_autumn_frost_p90,366,8,YES,no frost in window for the percentile year
+ALBERNI ROBERTSON CREEK,1030230,-2.0,2011_onward,first_autumn_frost_years,2017;2019;2020;2021;2022;2023;2024;2025,8,YES,years used
+ALBERNI ROBERTSON CREEK,1030230,-2.0,2011_onward,frost_free_days_p10,190,5,YES,
+ALBERNI ROBERTSON CREEK,1030230,-2.0,2011_onward,frost_free_days_p50,208,5,YES,
+ALBERNI ROBERTSON CREEK,1030230,-2.0,2011_onward,frost_free_days_p90,227,5,YES,
+ALBERNI ROBERTSON CREEK,1030230,-2.0,2011_onward,frost_free_days_years,2017;2021;2022;2023;2025,5,YES,years used
+ALBERNI ROBERTSON CREEK,1030230,-2.0,2011_onward,p_frost_on_or_after_04-01,0.5,10,no,empirical share of years
+ALBERNI ROBERTSON CREEK,1030230,-2.0,2011_onward,p_frost_on_or_after_04-15,0.3,10,no,empirical share of years
+ALBERNI ROBERTSON CREEK,1030230,-2.0,2011_onward,p_frost_on_or_after_05-01,0.0,10,no,empirical share of years
+ALBERNI ROBERTSON CREEK,1030230,-2.0,2011_onward,p_frost_on_or_after_05-15,0.0,10,no,empirical share of years
+ALBERNI ROBERTSON CREEK,1030230,-2.0,2011_onward,p_frost_on_or_before_09-30,0.0,8,YES,empirical share of years
+ALBERNI ROBERTSON CREEK,1030230,-2.0,2011_onward,p_frost_on_or_before_10-15,0.25,8,YES,empirical share of years
+ALBERNI ROBERTSON CREEK,1030230,-2.0,2011_onward,p_frost_on_or_before_11-01,0.75,8,YES,empirical share of years
+ALBERNI ROBERTSON CREEK,1030230,-2.0,2011_onward,p_frost_on_or_before_11-15,0.875,8,YES,empirical share of years
+ALBERNI ROBERTSON CREEK,1030230,-4.0,all_available,last_spring_frost_p10,Jan 05,28,no,
+ALBERNI ROBERTSON CREEK,1030230,-4.0,all_available,last_spring_frost_p50,Mar 03,28,no,
+ALBERNI ROBERTSON CREEK,1030230,-4.0,all_available,last_spring_frost_p90,Apr 01,28,no,
+ALBERNI ROBERTSON CREEK,1030230,-4.0,all_available,last_spring_frost_years,1991;1992;1993;1994;1995;1996;1997;1998;1999;2000;2001;2002;2003;2005;2006;2007;2008;2009;2011;2013;2016;2017;2018;2021;2022;2023;2024;2025,28,no,years used
+ALBERNI ROBERTSON CREEK,1030230,-4.0,all_available,first_autumn_frost_p10,Oct 27,28,no,
+ALBERNI ROBERTSON CREEK,1030230,-4.0,all_available,first_autumn_frost_p50,Dec 05,28,no,
+ALBERNI ROBERTSON CREEK,1030230,-4.0,all_available,first_autumn_frost_p90,366,28,no,no frost in window for the percentile year
+ALBERNI ROBERTSON CREEK,1030230,-4.0,all_available,first_autumn_frost_years,1991;1992;1993;1994;1995;1996;1997;1998;1999;2000;2001;2002;2003;2004;2005;2006;2007;2008;2009;2010;2017;2019;2020;2021;2022;2023;2024;2025,28,no,years used
+ALBERNI ROBERTSON CREEK,1030230,-4.0,all_available,frost_free_days_p10,225,17,no,
+ALBERNI ROBERTSON CREEK,1030230,-4.0,all_available,frost_free_days_p50,256,17,no,
+ALBERNI ROBERTSON CREEK,1030230,-4.0,all_available,frost_free_days_p90,315,17,no,
+ALBERNI ROBERTSON CREEK,1030230,-4.0,all_available,frost_free_days_years,1991;1993;1994;1995;1996;1998;2000;2001;2002;2003;2005;2006;2008;2009;2017;2021;2022,17,no,years used
+ALBERNI ROBERTSON CREEK,1030230,-4.0,all_available,p_frost_on_or_after_04-01,0.107,28,no,empirical share of years
+ALBERNI ROBERTSON CREEK,1030230,-4.0,all_available,p_frost_on_or_after_04-15,0.0,28,no,empirical share of years
+ALBERNI ROBERTSON CREEK,1030230,-4.0,all_available,p_frost_on_or_after_05-01,0.0,28,no,empirical share of years
+ALBERNI ROBERTSON CREEK,1030230,-4.0,all_available,p_frost_on_or_after_05-15,0.0,28,no,empirical share of years
+ALBERNI ROBERTSON CREEK,1030230,-4.0,all_available,p_frost_on_or_before_09-30,0.0,28,no,empirical share of years
+ALBERNI ROBERTSON CREEK,1030230,-4.0,all_available,p_frost_on_or_before_10-15,0.036,28,no,empirical share of years
+ALBERNI ROBERTSON CREEK,1030230,-4.0,all_available,p_frost_on_or_before_11-01,0.214,28,no,empirical share of years
+ALBERNI ROBERTSON CREEK,1030230,-4.0,all_available,p_frost_on_or_before_11-15,0.286,28,no,empirical share of years
+ALBERNI ROBERTSON CREEK,1030230,-4.0,2011_onward,last_spring_frost_p10,Jan 05,10,no,
+ALBERNI ROBERTSON CREEK,1030230,-4.0,2011_onward,last_spring_frost_p50,Feb 28,10,no,
+ALBERNI ROBERTSON CREEK,1030230,-4.0,2011_onward,last_spring_frost_p90,Mar 29,10,no,
+ALBERNI ROBERTSON CREEK,1030230,-4.0,2011_onward,last_spring_frost_years,2011;2013;2016;2017;2018;2021;2022;2023;2024;2025,10,no,years used
+ALBERNI ROBERTSON CREEK,1030230,-4.0,2011_onward,first_autumn_frost_p10,Oct 25,8,YES,
+ALBERNI ROBERTSON CREEK,1030230,-4.0,2011_onward,first_autumn_frost_p50,Nov 28,8,YES,
+ALBERNI ROBERTSON CREEK,1030230,-4.0,2011_onward,first_autumn_frost_p90,366,8,YES,no frost in window for the percentile year
+ALBERNI ROBERTSON CREEK,1030230,-4.0,2011_onward,first_autumn_frost_years,2017;2019;2020;2021;2022;2023;2024;2025,8,YES,years used
+ALBERNI ROBERTSON CREEK,1030230,-4.0,2011_onward,frost_free_days_p10,243,3,YES,
+ALBERNI ROBERTSON CREEK,1030230,-4.0,2011_onward,frost_free_days_p50,248,3,YES,
+ALBERNI ROBERTSON CREEK,1030230,-4.0,2011_onward,frost_free_days_p90,265,3,YES,
+ALBERNI ROBERTSON CREEK,1030230,-4.0,2011_onward,frost_free_days_years,2017;2021;2022,3,YES,years used
+ALBERNI ROBERTSON CREEK,1030230,-4.0,2011_onward,p_frost_on_or_after_04-01,0.1,10,no,empirical share of years
+ALBERNI ROBERTSON CREEK,1030230,-4.0,2011_onward,p_frost_on_or_after_04-15,0.0,10,no,empirical share of years
+ALBERNI ROBERTSON CREEK,1030230,-4.0,2011_onward,p_frost_on_or_after_05-01,0.0,10,no,empirical share of years
+ALBERNI ROBERTSON CREEK,1030230,-4.0,2011_onward,p_frost_on_or_after_05-15,0.0,10,no,empirical share of years
+ALBERNI ROBERTSON CREEK,1030230,-4.0,2011_onward,p_frost_on_or_before_09-30,0.0,8,YES,empirical share of years
+ALBERNI ROBERTSON CREEK,1030230,-4.0,2011_onward,p_frost_on_or_before_10-15,0.0,8,YES,empirical share of years
+ALBERNI ROBERTSON CREEK,1030230,-4.0,2011_onward,p_frost_on_or_before_11-01,0.125,8,YES,empirical share of years
+ALBERNI ROBERTSON CREEK,1030230,-4.0,2011_onward,p_frost_on_or_before_11-15,0.375,8,YES,empirical share of years

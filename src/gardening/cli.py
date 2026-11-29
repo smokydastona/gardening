@@ -159,6 +159,12 @@ def build_parser() -> argparse.ArgumentParser:
     commands.add_parser(
         "reconcile-plan", help="Reconcile the 125-entry historical master plan with the registry (report only)"
     ).set_defaults(handler=_reconcile_plan)
+    commands.add_parser(
+        "audit-calendar", help="Layered mechanical audit of the 359 calendar entries (report only; source untouched)"
+    ).set_defaults(handler=_audit_calendar)
+    commands.add_parser(
+        "audit-climate", help="Compute station frost and climate statistics from retrieved ECCC data (report only)"
+    ).set_defaults(handler=_audit_climate)
     test = commands.add_parser("test", help="Run the repository test suite")
     _external_command(test, ("-m", "pytest"), forward_args=True)
 
@@ -523,6 +529,37 @@ def _reconcile_plan(args: argparse.Namespace) -> int:
         f"{result['plan_entries']} plan entries vs {result['registry_records']} registry records: "
         f"{result['unique_registry_records_matched']} matched, {len(result['registry_without_plan_entry'])} registry-only, "
         f"{len(result['plan_without_registry_match'])} plan entries unmatched. Report: {plan_reconciliation.OUT_MD}"
+    )
+    return 0
+
+
+def _audit_climate(args: argparse.Namespace) -> int:
+    from gardening.validation import climate_audit
+
+    try:
+        summary = climate_audit.build(args.repo)
+    except (OSError, KeyError, ValueError) as error:
+        LOGGER.error("climate audit failed: %s", error)
+        return 2
+    print(
+        f"{summary['stations']} stations inventoried, {summary['frost_rows']} frost rows, "
+        f"{summary['summary_rows']} station-year rows (data retrieved {summary['as_of']})."
+    )
+    return 0
+
+
+def _audit_calendar(args: argparse.Namespace) -> int:
+    from gardening.validation import calendar_audit
+
+    try:
+        summary = calendar_audit.write(args.repo)
+    except (OSError, KeyError, ValueError) as error:
+        LOGGER.error("calendar audit failed: %s", error)
+        return 2
+    print(
+        f"{summary['entries']} entries, {summary['grouped_rows']} grouped rows ({summary['members']} members), "
+        f"{summary['entries_with_any_flag']} flagged, {summary['reviewed']} reviewed, {summary['verified']} verified. "
+        f"Report: {calendar_audit.OUT_DIR / 'CALENDAR_AUDIT.md'}"
     )
     return 0
 

@@ -1,0 +1,463 @@
+entry_id,month,section,member_text,registry_candidates,status
+CAL-0005,JANUARY,VEGETABLES,Stored Squash,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0005,JANUARY,VEGETABLES,Roots,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0006,JANUARY,FRUITS & BERRIES,Apple,plant-apple,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0006,JANUARY,FRUITS & BERRIES,Pear,plant-pear,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0006,JANUARY,FRUITS & BERRIES,Plum,plant-plum,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0006,JANUARY,FRUITS & BERRIES,Cherry,plant-cherry,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0008,JANUARY,ROOTS & TUBERS,Potatoes,plant-potatoes,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0008,JANUARY,ROOTS & TUBERS,Carrots,plant-carrots,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0008,JANUARY,ROOTS & TUBERS,Beets,plant-beets,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0020,JANUARY,SHRUBS & TREES (Ornamental),Buddleja,plant-buddleja,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0020,JANUARY,SHRUBS & TREES (Ornamental),Hydrangea paniculata,plant-hydrangea-paniculata,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0022,JANUARY,CUT FLOWERS,Amaryllis,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0024,FEBRUARY,VEGETABLES,Celery,plant-celery,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0024,FEBRUARY,VEGETABLES,Celeriac,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0029,FEBRUARY,VEGETABLES,Kale,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0029,FEBRUARY,VEGETABLES,Chard,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0033,FEBRUARY,FRUITS & BERRIES,Apple,plant-apple,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0033,FEBRUARY,FRUITS & BERRIES,Pear,plant-pear,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0033,FEBRUARY,FRUITS & BERRIES,Plum,plant-plum,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0033,FEBRUARY,FRUITS & BERRIES,Cherry,plant-cherry,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0047,FEBRUARY,BULBS & CORMS,Snowdrops,plant-snowdrops,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0047,FEBRUARY,BULBS & CORMS,early Crocus,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0056,MARCH,VEGETABLES,Peppers,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0056,MARCH,VEGETABLES,Eggplant Continue from Feb,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0057,MARCH,VEGETABLES,Broccoli,plant-broccoli,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0057,MARCH,VEGETABLES,Cauliflower,plant-cauliflower,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0057,MARCH,VEGETABLES,Cabbage,plant-cabbage,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0060,MARCH,VEGETABLES,Lettuce,plant-lettuce,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0060,MARCH,VEGETABLES,Spinach,plant-spinach,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0063,MARCH,VEGETABLES,Radish,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0063,MARCH,VEGETABLES,Arugula,plant-arugula,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0063,MARCH,VEGETABLES,Mâche,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0068,MARCH,FRUITS & BERRIES,Strawberries,plant-strawberries,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0068,MARCH,FRUITS & BERRIES,Currants,plant-currants,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0068,MARCH,FRUITS & BERRIES,Gooseberries,plant-gooseberries,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0070,MARCH,FRUITS & BERRIES,Apple,plant-apple,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0070,MARCH,FRUITS & BERRIES,Pear,plant-pear,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0070,MARCH,FRUITS & BERRIES,Cherry,plant-cherry,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0080,MARCH,ANNUAL FLOWERS,Nicotiana,plant-nicotiana,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0080,MARCH,ANNUAL FLOWERS,Cleome,plant-cleome,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0082,MARCH,ANNUAL FLOWERS,Zinnia,plant-zinnia,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0082,MARCH,ANNUAL FLOWERS,Cosmos,plant-cosmos,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0084,MARCH,HARDY PERENNIALS,Coneflower,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0084,MARCH,HARDY PERENNIALS,Rudbeckia,plant-rudbeckia,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0086,MARCH,HARDY PERENNIALS,Larkspur,plant-larkspur,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0086,MARCH,HARDY PERENNIALS,Poppy,plant-poppy,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0087,MARCH,HARDY PERENNIALS,Hostas,plant-hostas,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0087,MARCH,HARDY PERENNIALS,Daylilies,plant-daylily,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0087,MARCH,HARDY PERENNIALS,Asters,plant-asters,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0089,MARCH,BULBS & CORMS,Daffodils,plant-daffodil,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0089,MARCH,BULBS & CORMS,Crocus,plant-crocus,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0089,MARCH,BULBS & CORMS,early Tulips,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0090,MARCH,SHRUBS & TREES (Ornamental),Forsythia,plant-forsythia,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0090,MARCH,SHRUBS & TREES (Ornamental),Pieris,plant-pieris,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0095,MARCH,BC NATIVE PLANTS,Osoberry,plant-osoberry,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0095,MARCH,BC NATIVE PLANTS,Trillium,plant-trillium,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0096,MARCH,CUT FLOWERS,Celosia,plant-celosia,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0096,MARCH,CUT FLOWERS,Strawflower,plant-strawflower,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0096,MARCH,CUT FLOWERS,Scabiosa,plant-scabiosa,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0098,APRIL,HERBS,Dill,plant-dill,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0098,APRIL,HERBS,Cilantro,plant-cilantro,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0098,APRIL,HERBS,Chervil,plant-chervil,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0098,APRIL,HERBS,Fennel,plant-fennel,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0099,APRIL,HERBS,Chives,plant-chives,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0099,APRIL,HERBS,Parsley,plant-parsley,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0102,APRIL,FRUITS & BERRIES,Blueberries,plant-blueberries,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0102,APRIL,FRUITS & BERRIES,Currants,plant-currants,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0104,APRIL,ROOTS & TUBERS,Carrots,plant-carrots,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0104,APRIL,ROOTS & TUBERS,Beets,plant-beets,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0108,APRIL,ANNUAL FLOWERS,Snapdragons,plant-snapdragons,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0108,APRIL,ANNUAL FLOWERS,Pansies,plant-pansy,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0108,APRIL,ANNUAL FLOWERS,Stocks,plant-stocks,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0110,APRIL,ANNUAL FLOWERS,Larkspur,plant-larkspur,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0110,APRIL,ANNUAL FLOWERS,Poppy,plant-poppy,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0110,APRIL,ANNUAL FLOWERS,Nigella,plant-nigella,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0110,APRIL,ANNUAL FLOWERS,Calendula,plant-calendula,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0110,APRIL,ANNUAL FLOWERS,Borage,plant-borage,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0111,APRIL,HARDY PERENNIALS,Primula,plant-primula,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0111,APRIL,HARDY PERENNIALS,Wallflower,plant-wallflower,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0111,APRIL,HARDY PERENNIALS,Aubretia,plant-aubretia,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0111,APRIL,HARDY PERENNIALS,Iberis,plant-iberis,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0113,APRIL,HARDY PERENNIALS,Hostas,plant-hostas,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0113,APRIL,HARDY PERENNIALS,Daylilies,plant-daylily,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0113,APRIL,HARDY PERENNIALS,Asters,plant-asters,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0114,APRIL,SHRUBS & TREES (Ornamental),Magnolia,plant-magnolia,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0114,APRIL,SHRUBS & TREES (Ornamental),Camellia,plant-camellia,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0114,APRIL,SHRUBS & TREES (Ornamental),Rhododendron,plant-rhododendron,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0114,APRIL,SHRUBS & TREES (Ornamental),Azalea,plant-azalea,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0115,APRIL,SHRUBS & TREES (Ornamental),Spring-flowering shrubs,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0119,APRIL,BC NATIVE PLANTS,Bleeding Heart,plant-bleeding-heart,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0119,APRIL,BC NATIVE PLANTS,Pacific Trillium,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0123,MAY,VEGETABLES,Peppers,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0123,MAY,VEGETABLES,Eggplant,plant-eggplant,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0124,MAY,VEGETABLES,Cucumber,plant-cucumber,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0124,MAY,VEGETABLES,Zucchini,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0124,MAY,VEGETABLES,Squash,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0125,MAY,VEGETABLES,Beans,plant-beans,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0127,MAY,VEGETABLES,Beets,plant-beets,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0127,MAY,VEGETABLES,Carrots,plant-carrots,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0127,MAY,VEGETABLES,Lettuce,plant-lettuce,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0127,MAY,VEGETABLES,Chard,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0127,MAY,VEGETABLES,Kale,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0130,MAY,HERBS,Rosemary,plant-rosemary,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0130,MAY,HERBS,Thyme,plant-thyme,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0130,MAY,HERBS,Oregano,plant-oregano,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0131,MAY,HERBS,Dill,plant-dill,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0131,MAY,HERBS,Cilantro,plant-cilantro,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0131,MAY,HERBS,Fennel,plant-fennel,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0133,MAY,FRUITS & BERRIES,Blueberries,plant-blueberries,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0133,MAY,FRUITS & BERRIES,Gooseberries,plant-gooseberries,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0134,MAY,FRUITS & BERRIES,Apple,plant-apple,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0134,MAY,FRUITS & BERRIES,Pear,plant-pear,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0135,MAY,ROOTS & TUBERS,Carrots,plant-carrots,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0135,MAY,ROOTS & TUBERS,Beets,plant-beets,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0135,MAY,ROOTS & TUBERS,Parsnips,plant-parsnips,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0137,MAY,LEGUMES & GRAINS,Beans,plant-beans,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0137,MAY,LEGUMES & GRAINS,Edamame,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0139,MAY,LEGUMES & GRAINS,Corn,plant-corn,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0139,MAY,LEGUMES & GRAINS,Sunflower,plant-sunflower,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0143,MAY,ANNUAL FLOWERS,Impatiens,plant-impatiens,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0143,MAY,ANNUAL FLOWERS,Marigolds,plant-marigold,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0143,MAY,ANNUAL FLOWERS,Petunias,plant-petunias,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0143,MAY,ANNUAL FLOWERS,Begonias,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0144,MAY,ANNUAL FLOWERS,Zinnias,plant-zinnia,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0144,MAY,ANNUAL FLOWERS,Cosmos,plant-cosmos,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0144,MAY,ANNUAL FLOWERS,Nicotiana,plant-nicotiana,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0144,MAY,ANNUAL FLOWERS,Cleome,plant-cleome,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0145,MAY,ANNUAL FLOWERS,Zinnia,plant-zinnia,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0145,MAY,ANNUAL FLOWERS,Cosmos,plant-cosmos,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0145,MAY,ANNUAL FLOWERS,Nasturtium,plant-nasturtium,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0145,MAY,ANNUAL FLOWERS,Sunflower,plant-sunflower,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0145,MAY,ANNUAL FLOWERS,Morning Glory,plant-morning-glory,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0145,MAY,ANNUAL FLOWERS,Borage,plant-borage,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0146,MAY,HARDY PERENNIALS,Aquilegia,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0146,MAY,HARDY PERENNIALS,Geranium,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0146,MAY,HARDY PERENNIALS,Lupine,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0146,MAY,HARDY PERENNIALS,Iris,plant-iris,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0147,MAY,HARDY PERENNIALS,Allium,plant-allium,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0147,MAY,HARDY PERENNIALS,Centaurea,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0149,MAY,SHRUBS & TREES (Ornamental),Rhododendron,plant-rhododendron,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0149,MAY,SHRUBS & TREES (Ornamental),Azalea,plant-azalea,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0149,MAY,SHRUBS & TREES (Ornamental),Lilac,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0149,MAY,SHRUBS & TREES (Ornamental),Ceanothus,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0149,MAY,SHRUBS & TREES (Ornamental),Weigela,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0150,MAY,SHRUBS & TREES (Ornamental),Forsythia,plant-forsythia,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0150,MAY,SHRUBS & TREES (Ornamental),Kerria,plant-kerria,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0150,MAY,SHRUBS & TREES (Ornamental),Ribes,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0151,MAY,CLIMBING VINES,Morning Glory,plant-morning-glory,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0151,MAY,CLIMBING VINES,Cobaea scandens,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0154,MAY,BC NATIVE PLANTS,Camas,plant-camas,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0154,MAY,BC NATIVE PLANTS,Bleeding Heart,plant-bleeding-heart,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0154,MAY,BC NATIVE PLANTS,Nootka Rose,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0154,MAY,BC NATIVE PLANTS,Bunchberry,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0156,MAY,CUT FLOWERS,Sweet Peas,plant-sweet-pea,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0156,MAY,CUT FLOWERS,Allium,plant-allium,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0156,MAY,CUT FLOWERS,Iris,plant-iris,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0156,MAY,CUT FLOWERS,Aquilegia,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0157,JUNE,HERBS,Chives,plant-chives,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0157,JUNE,HERBS,Parsley,plant-parsley,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0157,JUNE,HERBS,Dill,plant-dill,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0157,JUNE,HERBS,Chervil,plant-chervil,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0162,JUNE,FRUITS & BERRIES,Apple,plant-apple,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0162,JUNE,FRUITS & BERRIES,Pear,plant-pear,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0163,JUNE,ROOTS & TUBERS,Carrots,plant-carrots,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0163,JUNE,ROOTS & TUBERS,Beets,plant-beets,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0167,JUNE,ANNUAL FLOWERS,Marigold,plant-marigold,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0167,JUNE,ANNUAL FLOWERS,Lobelia,plant-lobelia,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0167,JUNE,ANNUAL FLOWERS,Petunia,plant-petunias,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0167,JUNE,ANNUAL FLOWERS,Snapdragon,plant-snapdragons,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0168,JUNE,ANNUAL FLOWERS,Nasturtium,plant-nasturtium,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0168,JUNE,ANNUAL FLOWERS,Cosmos,plant-cosmos,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0168,JUNE,ANNUAL FLOWERS,Zinnia,plant-zinnia,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0169,JUNE,HARDY PERENNIALS,Lupine,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0169,JUNE,HARDY PERENNIALS,Iris,plant-iris,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0169,JUNE,HARDY PERENNIALS,Salvia nemorosa,plant-salvia-nemorosa,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0169,JUNE,HARDY PERENNIALS,Allium,plant-allium,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0170,JUNE,HARDY PERENNIALS,Foxglove,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0170,JUNE,HARDY PERENNIALS,Veronica,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0170,JUNE,HARDY PERENNIALS,Astrantia,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0173,JUNE,BULBS & CORMS,Allium,plant-allium,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0173,JUNE,BULBS & CORMS,late Iris,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0173,JUNE,BULBS & CORMS,first Lily buds,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0175,JUNE,SHRUBS & TREES (Ornamental),Roses,plant-roses,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0175,JUNE,SHRUBS & TREES (Ornamental),Philadelphus,plant-philadelphus,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0175,JUNE,SHRUBS & TREES (Ornamental),Weigela,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0175,JUNE,SHRUBS & TREES (Ornamental),Escallonia,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0176,JUNE,SHRUBS & TREES (Ornamental),Philadelphus,plant-philadelphus,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0176,JUNE,SHRUBS & TREES (Ornamental),Weigela,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0177,JUNE,CLIMBING VINES,Honeysuckle,plant-honeysuckle,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0177,JUNE,CLIMBING VINES,Clematis 'Nelly Moser' type,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0177,JUNE,CLIMBING VINES,Sweet Peas,plant-sweet-pea,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0179,JUNE,BC NATIVE PLANTS,Nootka Rose,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0179,JUNE,BC NATIVE PLANTS,Ocean Spray,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0180,JUNE,BC NATIVE PLANTS,Yarrow,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0180,JUNE,BC NATIVE PLANTS,Blue-eyed Grass,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0181,JUNE,CUT FLOWERS,Allium,plant-allium,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0181,JUNE,CUT FLOWERS,Iris,plant-iris,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0181,JUNE,CUT FLOWERS,Sweet Pea,plant-sweet-pea,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0181,JUNE,CUT FLOWERS,Lupine,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0181,JUNE,CUT FLOWERS,Foxglove,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0181,JUNE,CUT FLOWERS,Salvia,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0182,JULY,VEGETABLES,Beans,plant-beans,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0182,JULY,VEGETABLES,Lettuce,plant-lettuce,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0183,JULY,VEGETABLES,Beets,plant-beets,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0183,JULY,VEGETABLES,Carrots,plant-carrots,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0183,JULY,VEGETABLES,Kale,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0183,JULY,VEGETABLES,Chard,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0184,JULY,VEGETABLES,Peas,plant-peas,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0184,JULY,VEGETABLES,Beans,plant-beans,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0184,JULY,VEGETABLES,Zucchini,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0184,JULY,VEGETABLES,Cucumber,plant-cucumber,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0185,JULY,HERBS,Basil,plant-basil,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0185,JULY,HERBS,Dill,plant-dill,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0185,JULY,HERBS,Cilantro,plant-cilantro,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0185,JULY,HERBS,Parsley,plant-parsley,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0185,JULY,HERBS,Thyme,plant-thyme,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0185,JULY,HERBS,Oregano,plant-oregano,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0185,JULY,HERBS,Mint,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0189,JULY,FRUITS & BERRIES,Red,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0189,JULY,FRUITS & BERRIES,White Currants,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0189,JULY,FRUITS & BERRIES,Gooseberries,plant-gooseberries,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0191,JULY,ROOTS & TUBERS,Carrots,plant-carrots,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0191,JULY,ROOTS & TUBERS,Beets,plant-beets,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0191,JULY,ROOTS & TUBERS,Turnips,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0194,JULY,PERENNIAL EDIBLES,Rhubarb,plant-rhubarb,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0194,JULY,PERENNIAL EDIBLES,Asparagus,plant-asparagus,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0195,JULY,ANNUAL FLOWERS,Zinnia,plant-zinnia,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0195,JULY,ANNUAL FLOWERS,Cosmos,plant-cosmos,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0195,JULY,ANNUAL FLOWERS,Marigold,plant-marigold,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0195,JULY,ANNUAL FLOWERS,Cleome,plant-cleome,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0195,JULY,ANNUAL FLOWERS,Nicotiana,plant-nicotiana,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0197,JULY,ANNUAL FLOWERS,Nasturtium,plant-nasturtium,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0197,JULY,ANNUAL FLOWERS,Calendula,plant-calendula,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0198,JULY,HARDY PERENNIALS,Daylily,plant-daylily,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0198,JULY,HARDY PERENNIALS,Echinacea,plant-echinacea,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0198,JULY,HARDY PERENNIALS,Rudbeckia,plant-rudbeckia,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0198,JULY,HARDY PERENNIALS,Monarda,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0199,JULY,HARDY PERENNIALS,Agapanthus,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0199,JULY,HARDY PERENNIALS,Veronicastrum,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0199,JULY,HARDY PERENNIALS,Penstemon,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0199,JULY,HARDY PERENNIALS,Shasta Daisy,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0200,JULY,HARDY PERENNIALS,Achillea,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0200,JULY,HARDY PERENNIALS,Kniphofia,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0201,JULY,BULBS & CORMS,Oriental,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0201,JULY,BULBS & CORMS,Asiatic Lilies,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0201,JULY,BULBS & CORMS,Gladiolus,plant-gladiolus,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0203,JULY,SHRUBS & TREES (Ornamental),Roses,plant-roses,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0203,JULY,SHRUBS & TREES (Ornamental),Lavender,plant-lavender,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0203,JULY,SHRUBS & TREES (Ornamental),Hydrangea macrophylla,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0206,JULY,CLIMBING VINES,Morning Glory,plant-morning-glory,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0206,JULY,CLIMBING VINES,Clematis viticella,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0206,JULY,CLIMBING VINES,Honeysuckle,plant-honeysuckle,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0208,JULY,BC NATIVE PLANTS,Ocean Spray,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0208,JULY,BC NATIVE PLANTS,Yarrow,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0208,JULY,BC NATIVE PLANTS,Spirea douglasii,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0208,JULY,BC NATIVE PLANTS,Fireweed,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0210,JULY,CUT FLOWERS,Zinnia,plant-zinnia,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0210,JULY,CUT FLOWERS,Cosmos,plant-cosmos,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0210,JULY,CUT FLOWERS,Sunflower,plant-sunflower,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0210,JULY,CUT FLOWERS,Dahlia,plant-dahlia,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0210,JULY,CUT FLOWERS,Lily,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0210,JULY,CUT FLOWERS,Echinacea,plant-echinacea,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0210,JULY,CUT FLOWERS,Rudbeckia,plant-rudbeckia,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0210,JULY,CUT FLOWERS,Sweet Pea,plant-sweet-pea,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0210,JULY,CUT FLOWERS,Lavender,plant-lavender,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0212,AUGUST,HERBS,Dill,plant-dill,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0212,AUGUST,HERBS,Cilantro seeds,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0214,AUGUST,FRUITS & BERRIES,Raspberries,plant-raspberries,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0214,AUGUST,FRUITS & BERRIES,Blackberries,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0214,AUGUST,FRUITS & BERRIES,Plums,plant-plum,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0217,AUGUST,ROOTS & TUBERS,Turnips,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0217,AUGUST,ROOTS & TUBERS,Radish,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0218,AUGUST,ROOTS & TUBERS,Potatoes,plant-potatoes,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0218,AUGUST,ROOTS & TUBERS,Carrots,plant-carrots,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0218,AUGUST,ROOTS & TUBERS,Beets,plant-beets,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0221,AUGUST,LEGUMES & GRAINS,Sunflower,plant-sunflower,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0221,AUGUST,LEGUMES & GRAINS,Corn,plant-corn,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0223,AUGUST,PERENNIAL EDIBLES,Rhubarb,plant-rhubarb,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0223,AUGUST,PERENNIAL EDIBLES,Asparagus,plant-asparagus,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0224,AUGUST,ANNUAL FLOWERS,Zinnia,plant-zinnia,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0224,AUGUST,ANNUAL FLOWERS,Cosmos,plant-cosmos,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0224,AUGUST,ANNUAL FLOWERS,Marigold,plant-marigold,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0224,AUGUST,ANNUAL FLOWERS,Cleome,plant-cleome,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0224,AUGUST,ANNUAL FLOWERS,Nicotiana,plant-nicotiana,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0225,AUGUST,ANNUAL FLOWERS,Calendula,plant-calendula,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0225,AUGUST,ANNUAL FLOWERS,Pansy,plant-pansy,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0225,AUGUST,ANNUAL FLOWERS,Wallflower,plant-wallflower,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0226,AUGUST,HARDY PERENNIALS,Rudbeckia,plant-rudbeckia,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0226,AUGUST,HARDY PERENNIALS,Echinacea,plant-echinacea,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0226,AUGUST,HARDY PERENNIALS,Helenium,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0226,AUGUST,HARDY PERENNIALS,Solidago,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0227,AUGUST,HARDY PERENNIALS,Sedum 'Autumn Joy',,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0227,AUGUST,HARDY PERENNIALS,Anemone japonica,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0228,AUGUST,HARDY PERENNIALS,Early-summer perennials,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0230,AUGUST,SHRUBS & TREES (Ornamental),Hydrangea,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0230,AUGUST,SHRUBS & TREES (Ornamental),Roses,plant-roses,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0230,AUGUST,SHRUBS & TREES (Ornamental),Fuchsia,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0234,AUGUST,CLIMBING VINES,Clematis viticella,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0234,AUGUST,CLIMBING VINES,Passion Flower,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0234,AUGUST,CLIMBING VINES,Morning Glory,plant-morning-glory,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0235,AUGUST,BC NATIVE PLANTS,Fireweed,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0235,AUGUST,BC NATIVE PLANTS,Pearly Everlasting,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0235,AUGUST,BC NATIVE PLANTS,Goldenrod,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0237,SEPTEMBER,VEGETABLES,Winter Lettuce,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0237,SEPTEMBER,VEGETABLES,Mâche,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0237,SEPTEMBER,VEGETABLES,Corn Salad,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0238,SEPTEMBER,VEGETABLES,Spinach,plant-spinach,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0238,SEPTEMBER,VEGETABLES,Pak Choi,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0238,SEPTEMBER,VEGETABLES,Arugula,plant-arugula,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0239,SEPTEMBER,VEGETABLES,Asian Greens,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0239,SEPTEMBER,VEGETABLES,Claytonia,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0240,SEPTEMBER,VEGETABLES,Broccoli,plant-broccoli,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0240,SEPTEMBER,VEGETABLES,Kale,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0242,SEPTEMBER,VEGETABLES,Winter Squash,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0242,SEPTEMBER,VEGETABLES,Peppers,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0242,SEPTEMBER,VEGETABLES,Corn,plant-corn,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0242,SEPTEMBER,VEGETABLES,Cucumbers,plant-cucumber,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0242,SEPTEMBER,VEGETABLES,Eggplant,plant-eggplant,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0243,SEPTEMBER,VEGETABLES,Beets,plant-beets,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0243,SEPTEMBER,VEGETABLES,Carrots,plant-carrots,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0243,SEPTEMBER,VEGETABLES,Parsnips,plant-parsnips,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0243,SEPTEMBER,VEGETABLES,Kale,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0243,SEPTEMBER,VEGETABLES,Chard,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0243,SEPTEMBER,VEGETABLES,Leeks,plant-leeks,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0245,SEPTEMBER,HERBS,Chives,plant-chives,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0245,SEPTEMBER,HERBS,Parsley,plant-parsley,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0245,SEPTEMBER,HERBS,Basil,plant-basil,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0246,SEPTEMBER,FRUITS & BERRIES,Apples,plant-apple,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0246,SEPTEMBER,FRUITS & BERRIES,Pears,plant-pear,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0246,SEPTEMBER,FRUITS & BERRIES,Grapes,plant-grapes,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0247,SEPTEMBER,FRUITS & BERRIES,Fall Raspberries,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0247,SEPTEMBER,FRUITS & BERRIES,Blackberries,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0247,SEPTEMBER,FRUITS & BERRIES,Everbearing Strawberries,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0249,SEPTEMBER,LEGUMES & GRAINS,Shell beans,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0249,SEPTEMBER,LEGUMES & GRAINS,Runner beans,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0253,SEPTEMBER,ANNUAL FLOWERS,Zinnia,plant-zinnia,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0253,SEPTEMBER,ANNUAL FLOWERS,Cosmos,plant-cosmos,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0253,SEPTEMBER,ANNUAL FLOWERS,Marigold,plant-marigold,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0253,SEPTEMBER,ANNUAL FLOWERS,Nasturtium,plant-nasturtium,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0253,SEPTEMBER,ANNUAL FLOWERS,Dahlia,plant-dahlia,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0254,SEPTEMBER,ANNUAL FLOWERS,Cosmos,plant-cosmos,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0254,SEPTEMBER,ANNUAL FLOWERS,Calendula,plant-calendula,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0254,SEPTEMBER,ANNUAL FLOWERS,Nigella,plant-nigella,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0255,SEPTEMBER,ANNUAL FLOWERS,Winter Pansy,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0255,SEPTEMBER,ANNUAL FLOWERS,Wallflower,plant-wallflower,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0256,SEPTEMBER,HARDY PERENNIALS,Japanese Anemone,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0256,SEPTEMBER,HARDY PERENNIALS,Rudbeckia,plant-rudbeckia,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0256,SEPTEMBER,HARDY PERENNIALS,Helenium,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0256,SEPTEMBER,HARDY PERENNIALS,Sedum,plant-sedum,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0257,SEPTEMBER,HARDY PERENNIALS,Aster,plant-asters,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0257,SEPTEMBER,HARDY PERENNIALS,Tricyrtis,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0257,SEPTEMBER,HARDY PERENNIALS,Persicaria,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0258,SEPTEMBER,HARDY PERENNIALS,Iris,plant-iris,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0258,SEPTEMBER,HARDY PERENNIALS,Daylily,plant-daylily,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0258,SEPTEMBER,HARDY PERENNIALS,Hosta,plant-hostas,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0259,SEPTEMBER,SHRUBS & TREES (Ornamental),Hydrangea,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0259,SEPTEMBER,SHRUBS & TREES (Ornamental),Caryopteris,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0259,SEPTEMBER,SHRUBS & TREES (Ornamental),Perovskia,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0259,SEPTEMBER,SHRUBS & TREES (Ornamental),late Roses,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0260,SEPTEMBER,SHRUBS & TREES (Ornamental),Roses,plant-roses,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0260,SEPTEMBER,SHRUBS & TREES (Ornamental),shrubs,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0261,SEPTEMBER,SHRUBS & TREES (Ornamental),Tender shrubs,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0264,SEPTEMBER,BC NATIVE PLANTS,Aster subspicatus,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0264,SEPTEMBER,BC NATIVE PLANTS,Goldenrod,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0266,OCTOBER,VEGETABLES,Mâche,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0266,OCTOBER,VEGETABLES,Claytonia,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0266,OCTOBER,VEGETABLES,Winter Spinach,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0270,OCTOBER,VEGETABLES,Peppers,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0270,OCTOBER,VEGETABLES,Tomatoes,plant-tomatoes,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0271,OCTOBER,VEGETABLES,Beets,plant-beets,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0271,OCTOBER,VEGETABLES,Carrots,plant-carrots,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0271,OCTOBER,VEGETABLES,Parsnips,plant-parsnips,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0272,OCTOBER,VEGETABLES,Leeks,plant-leeks,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0272,OCTOBER,VEGETABLES,Kale,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0272,OCTOBER,VEGETABLES,Chard,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0272,OCTOBER,VEGETABLES,Brussels Sprouts,plant-brussels-sprouts,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0272,OCTOBER,VEGETABLES,Turnips,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0272,OCTOBER,VEGETABLES,Celeriac,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0274,OCTOBER,HERBS,Parsley,plant-parsley,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0274,OCTOBER,HERBS,Chives,plant-chives,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0275,OCTOBER,FRUITS & BERRIES,Apples,plant-apple,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0275,OCTOBER,FRUITS & BERRIES,Pears,plant-pear,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0275,OCTOBER,FRUITS & BERRIES,Quince,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0276,OCTOBER,FRUITS & BERRIES,Hazelnut,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0276,OCTOBER,FRUITS & BERRIES,Walnut,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0279,OCTOBER,ROOTS & TUBERS,Carrots,plant-carrots,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0279,OCTOBER,ROOTS & TUBERS,Beets,plant-beets,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0284,OCTOBER,HARDY PERENNIALS,Japanese Anemone,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0284,OCTOBER,HARDY PERENNIALS,Aster,plant-asters,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0284,OCTOBER,HARDY PERENNIALS,Sedum,plant-sedum,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0284,OCTOBER,HARDY PERENNIALS,Schizostylis,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0285,OCTOBER,HARDY PERENNIALS,Agapanthus,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0285,OCTOBER,HARDY PERENNIALS,Crocosmia,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0285,OCTOBER,HARDY PERENNIALS,Gunnera,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0286,OCTOBER,BULBS & CORMS,Daffodil,plant-daffodil,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0286,OCTOBER,BULBS & CORMS,Hyacinth,plant-hyacinth|plant-hyacinths,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0286,OCTOBER,BULBS & CORMS,Allium,plant-allium,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0286,OCTOBER,BULBS & CORMS,Crocus,plant-crocus,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0286,OCTOBER,BULBS & CORMS,Muscari,plant-muscari,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0291,OCTOBER,SHRUBS & TREES (Ornamental),Borderline-hardy shrubs,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0295,OCTOBER,BC NATIVE PLANTS,Snowberry,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0295,OCTOBER,BC NATIVE PLANTS,Highbush Cranberry,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0295,OCTOBER,BC NATIVE PLANTS,Red Osier,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0296,OCTOBER,CUT FLOWERS,Rudbeckia,plant-rudbeckia,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0296,OCTOBER,CUT FLOWERS,Sedum,plant-sedum,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0296,OCTOBER,CUT FLOWERS,Schizostylis,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0296,OCTOBER,CUT FLOWERS,Ornamental grasses,plant-ornamental-grasses,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0299,NOVEMBER,VEGETABLES,Kale,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0299,NOVEMBER,VEGETABLES,Chard,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0299,NOVEMBER,VEGETABLES,Mâche,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0300,NOVEMBER,VEGETABLES,Winter Spinach,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0300,NOVEMBER,VEGETABLES,Claytonia,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0300,NOVEMBER,VEGETABLES,Overwintering Lettuce,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0301,NOVEMBER,VEGETABLES,Parsnips,plant-parsnips,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0301,NOVEMBER,VEGETABLES,Turnips,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0301,NOVEMBER,VEGETABLES,Celeriac,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0303,NOVEMBER,HERBS,Parsley,plant-parsley,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0303,NOVEMBER,HERBS,Chives,plant-chives,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0303,NOVEMBER,HERBS,Rosemary,plant-rosemary,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0304,NOVEMBER,HERBS,Sage,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0304,NOVEMBER,HERBS,Thyme,plant-thyme,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0305,NOVEMBER,FRUITS & BERRIES,Stored apples,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0305,NOVEMBER,FRUITS & BERRIES,pears,plant-pear,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0306,NOVEMBER,FRUITS & BERRIES,Bare-root fruit trees,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0306,NOVEMBER,FRUITS & BERRIES,canes,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0307,NOVEMBER,FRUITS & BERRIES,Currants,plant-currants,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0307,NOVEMBER,FRUITS & BERRIES,Gooseberries,plant-gooseberries,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0308,NOVEMBER,ROOTS & TUBERS,Parsnips,plant-parsnips,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0308,NOVEMBER,ROOTS & TUBERS,Carrots,plant-carrots,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0308,NOVEMBER,ROOTS & TUBERS,Beets,plant-beets,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0319,NOVEMBER,BULBS & CORMS,Daffodil,plant-daffodil,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0319,NOVEMBER,BULBS & CORMS,Crocus,plant-crocus,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0319,NOVEMBER,BULBS & CORMS,Allium,plant-allium,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0319,NOVEMBER,BULBS & CORMS,Muscari,plant-muscari,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0319,NOVEMBER,BULBS & CORMS,Tulips,plant-tulip,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0320,NOVEMBER,BULBS & CORMS,All dormant underground Stored Dahlia tubers,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0320,NOVEMBER,BULBS & CORMS,Gladiolus corms,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0324,NOVEMBER,SHRUBS & TREES (Ornamental),Tender shrubs,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0326,NOVEMBER,BC NATIVE PLANTS,Snowberry,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0326,NOVEMBER,BC NATIVE PLANTS,Red Osier Dogwood,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0327,NOVEMBER,CUT FLOWERS,Viburnum,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0327,NOVEMBER,CUT FLOWERS,Mahonia stems,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0327,NOVEMBER,CUT FLOWERS,Holly berries,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0328,NOVEMBER,CUT FLOWERS,Dried everlastings,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0331,DECEMBER,VEGETABLES,Leeks,plant-leeks,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0331,DECEMBER,VEGETABLES,Chard,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0335,DECEMBER,HERBS,Parsley,plant-parsley,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0336,DECEMBER,HERBS,Rosemary,plant-rosemary,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0336,DECEMBER,HERBS,Sage,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0336,DECEMBER,HERBS,Thyme,plant-thyme,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0338,DECEMBER,FRUITS & BERRIES,Stored apples,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0338,DECEMBER,FRUITS & BERRIES,pears,plant-pear,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0340,DECEMBER,FRUITS & BERRIES,Apple,plant-apple,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0340,DECEMBER,FRUITS & BERRIES,Pear,plant-pear,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0342,DECEMBER,ROOTS & TUBERS,Parsnips,plant-parsnips,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0342,DECEMBER,ROOTS & TUBERS,Carrots,plant-carrots,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0342,DECEMBER,ROOTS & TUBERS,Beets,plant-beets,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0342,DECEMBER,ROOTS & TUBERS,Celeriac,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0345,DECEMBER,PERENNIAL EDIBLES,Jan,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0345,DECEMBER,PERENNIAL EDIBLES,Feb harvest. Asparagus,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0359,DECEMBER,BC NATIVE PLANTS,Holly,,member of a grouped source row; not an individual recommendation; unreviewed
+CAL-0359,DECEMBER,BC NATIVE PLANTS,Evergreen Huckleberry,,member of a grouped source row; not an individual recommendation; unreviewed
