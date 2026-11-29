@@ -129,6 +129,11 @@ def _write(repo: Path, records: list[dict]) -> None:
     path.write_text(json.dumps(records, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+def _book_title(asset_id: str) -> str:
+    parts = asset_id.split("_", 4)
+    return re.sub(r"\s+", " ", parts[4].rsplit("_", 1)[0]).strip() if len(parts) == 5 else ""
+
+
 def _absolute(url: str) -> str:
     return url if url.startswith("http") else SPACE + url
 
@@ -168,7 +173,7 @@ def acquire(repo: Path, rows: list[dict], query: str, fetch: Fetcher, purpose: s
             "source_url": url,
             "collection_url": DATASET_URL,
             "creator": "Unknown (original illustrator or engraver not recorded in the dataset index)",
-            "publication": str(row.get("title") or "British Library digitised book (title not returned by index)"),
+            "publication": str(row.get("title") or _book_title(asset_id) or "British Library digitised book (title not returned by index)"),
             "approximate_date": str(row.get("year") or "unknown"),
             "copyright_status": RIGHTS,
             "licence": "CC0 1.0 (dataset); public domain",

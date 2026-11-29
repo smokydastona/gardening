@@ -106,7 +106,7 @@ jobs:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: historical-candidates-${{ github.run_id }}
-          path: candidate-output
+          path: candidate-output/plant_illustrations
       - name: Verify the untrusted artifact (hashes, paths, no verification claims)
         run: gardening illustrations references verify-historical candidate-output
       - name: Commit unverified candidates
