@@ -1,0 +1,13 @@
+{
+  "figure_id": "FIG-026",
+  "file": "FIG-026.png",
+  "image_sha256": "b4e7dc1fef4bbf0b284fce2ba21fb1c748a5a07915f3bdbce52f869e23c228f0",
+  "spec_sha256": "c332148fefb5e21f3faf8674c336570992235be895c4fa299668305c0dd637db",
+  "generator": "gardening.figures.diagrams (deterministic)",
+  "alt_text": "Four boxes arranged in a circle with arrows clockwise: legumes, leafy and brassica crops, fruiting and root crops, then a rest or green-manure year before returning to legumes.",
+  "caption": "Illustrative four-bed rotation: each bed moves to the next crop group every year. Group assignments are a common convention and must be confirmed against sources before approval.",
+  "sources": [],
+  "sources_complete": false,
+  "status": "candidate-pending-review",
+  "note": "Rendered from a spec; scientific content still requires source-backed review."
+}

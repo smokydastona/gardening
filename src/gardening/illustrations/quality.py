@@ -1,0 +1,116 @@
+"""Automated screening of candidate images and a transparent scoring rubric.
+
+Screening finds mechanical problems only. It cannot identify a species, verify anatomy or
+detect lettering, and nothing here can approve an image.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+from PIL import Image, ImageFilter, ImageStat
+
+PRINT_TARGET = (1536, 2304)
+PAPER_RGB = (240, 230, 210)
+
+WEIGHTS = {
+    "botanical_identity": 0.25,
+    "morphological_accuracy": 0.25,
+    "reference_fidelity": 0.15,
+    "composition": 0.10,
+    "illustration_quality": 0.10,
+    "style_consistency": 0.05,
+    "print_quality": 0.05,
+    "educational_usefulness": 0.05,
+}
+CRITICAL_FLAGS = ("wrong_species", "incorrect_diagnostic_feature", "fabricated_structure", "unwanted_text")
+
+
+def dhash(image: Image.Image, size: int = 8) -> int:
+    small = image.convert("L").resize((size + 1, size), Image.Resampling.LANCZOS)
+    pixels = list(small.tobytes())
+    bits = 0
+    for row in range(size):
+        for col in range(size):
+            bits = (bits << 1) | (pixels[row * (size + 1) + col] > pixels[row * (size + 1) + col + 1])
+    return bits
+
+
+def hamming(a: int, b: int) -> int:
+    return bin(a ^ b).count("1")
+
+
+def inspect_image(path: Path, others: dict[str, int] | None = None) -> dict:
+    """Return mechanical checks. ``others`` maps names to dhashes for duplicate detection."""
+    with Image.open(path) as image:
+        image.load()
+        width, height = image.size
+        rgb = image.convert("RGB")
+        fmt = image.format
+        edges = rgb.convert("L").filter(ImageFilter.FIND_EDGES).crop((2, 2, width - 2, height - 2))
+        sharpness = ImageStat.Stat(edges).var[0]
+        border = max(8, min(width, height) // 40)
+        strips = [
+            rgb.crop((0, 0, width, border)),
+            rgb.crop((0, height - border, width, height)),
+            rgb.crop((0, 0, border, height)),
+            rgb.crop((width - border, 0, width, height)),
+        ]
+        ink = sum(1 for s in strips if ImageStat.Stat(s.convert("L")).mean[0] < 170)
+        mean = ImageStat.Stat(rgb).mean
+        paper_delta = max(abs(m - p) for m, p in zip(mean, PAPER_RGB))
+        digest = dhash(rgb)
+    duplicates = sorted(n for n, h in (others or {}).items() if hamming(digest, h) <= 4)
+    checks = {
+        "format_png": fmt == "PNG",
+        "portrait_2_3": abs(width / height - 2 / 3) < 0.01,
+        "meets_print_target": width >= PRINT_TARGET[0] and height >= PRINT_TARGET[1],
+        "sharpness_ok": sharpness > 40,
+        "margins_clear": ink == 0,
+        "paper_tone_near_style": paper_delta < 45,
+        "near_duplicates": duplicates,
+    }
+    return {
+        "native_dimensions": [width, height],
+        "sharpness_edge_variance": round(sharpness, 1),
+        "mean_rgb": [round(m, 1) for m in mean],
+        "dhash": f"{digest:016x}",
+        "checks": checks,
+        "not_assessed": ["species identity", "anatomical correctness", "unwanted lettering", "reference fidelity"],
+        "note": "Mechanical screening only; not botanical review or approval.",
+    }
+
+
+def score_candidate(scores: dict[str, float], flags: dict[str, bool] | None = None) -> dict:
+    """Weighted 0-5 score; any critical flag rejects regardless of the number."""
+    missing = [k for k in WEIGHTS if k not in scores]
+    if missing:
+        raise ValueError(f"missing rubric scores: {', '.join(missing)}")
+    if any(not 0 <= scores[k] <= 5 for k in WEIGHTS):
+        raise ValueError("rubric scores must be between 0 and 5")
+    raised = sorted(k for k in CRITICAL_FLAGS if (flags or {}).get(k))
+    total = round(sum(scores[k] * w for k, w in WEIGHTS.items()), 2)
+    return {
+        "weighted_score": total,
+        "scores": {k: scores[k] for k in WEIGHTS},
+        "critical_flags": raised,
+        "decision": "REJECT" if raised else ("PRIORITISE_FOR_REVIEW" if total >= 3.5 else "LOW_PRIORITY"),
+        "note": "A prioritisation aid; human botanical review is still required.",
+    }
+
+
+def comparison_sheet(candidate: Path, references: list[Path], output: Path, height: int = 900) -> Path:
+    """Side-by-side sheet: references on the left, candidate on the right, for human review."""
+    tiles = []
+    for path in [*references, candidate]:
+        with Image.open(path) as image:
+            image = image.convert("RGB")
+            tiles.append(image.resize((max(1, round(image.width * height / image.height)), height)))
+    sheet = Image.new("RGB", (sum(t.width for t in tiles) + 16 * (len(tiles) + 1), height + 32), PAPER_RGB)
+    x = 16
+    for tile in tiles:
+        sheet.paste(tile, (x, 16))
+        x += tile.width + 16
+    output.parent.mkdir(parents=True, exist_ok=True)
+    sheet.save(output)
+    return output

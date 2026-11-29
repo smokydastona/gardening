@@ -1,7 +1,29 @@
-name: Generate Gemini Illustration Candidates
+name: Generate Illustration Candidates
 
 on:
   workflow_dispatch:
+    inputs:
+      provider:
+        description: Image provider (candidates only; never approves)
+        type: choice
+        options: [gemini, openai]
+        default: gemini
+      model:
+        description: Model ID (blank = documented recommended default)
+        type: string
+        default: ''
+      plant_ids:
+        description: Space-separated stable plant IDs (blank = all evidence-eligible)
+        type: string
+        default: ''
+      count:
+        description: Candidates per plant
+        type: string
+        default: '1'
+      dry_run:
+        description: List eligibility only; make no provider calls
+        type: boolean
+        default: true
 
 jobs:
   generate:
@@ -11,6 +33,7 @@ jobs:
       contents: write
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,30 +45,31 @@ jobs:
         run: |
           python -m pip install -r requirements.lock.txt google-genai==3.6.1
           python -m pip check
-      - name: Check Gemini secret without exposing it
+      - name: Install local CLI
+        run: python -m pip install --no-deps -e . openai
+      - name: Generate evidence-gated candidates
+        env:
+          PROVIDER: ${{ inputs.provider }}
+          MODEL: ${{ inputs.model }}
+          PLANT_IDS: ${{ inputs.plant_ids }}
+          COUNT: ${{ inputs.count }}
+          DRY_RUN: ${{ inputs.dry_run }}
         run: |
-          python - <<'PY'
-          import os
-          if not os.environ.get("GEMINI_API_KEY"):
-              raise SystemExit("GEMINI_API_KEY is not available in the copilot environment")
-          print("GEMINI_API_KEY is available")
-          PY
-      - name: Generate verified-evidence Gemini candidates
-        run: |
-          python generate_illustrations.py generate-pending-candidates \
-            --candidate "gemini-${{ github.run_id }}"
+          args=(--provider "$PROVIDER" --count "$COUNT")
+          [ -n "$MODEL" ] && args+=(--model "$MODEL")
+          for id in $PLANT_IDS; do args+=(--plant "$id"); done
+          [ "$DRY_RUN" = "true" ] && args+=(--dry-run)
+          gardening illustrations batch "${args[@]}"
       - name: Commit pending candidates
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add gemini_generation_report.txt
           if [ -d plant_illustrations/pending_review ]; then
-            git add plant_illustrations/pending_review
+            git add plant_illustrations/pending_review plant_illustrations/reports
           fi
           if git diff --cached --quiet; then
             echo "No Gemini candidates or report changes to commit"
           else
-            git diff --cached --quiet gemini_generation_report.txt || true
             git -c commit.gpgsign=false commit -m "Generate Gemini illustration candidates" -m "Co-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>"
             git push
           fi

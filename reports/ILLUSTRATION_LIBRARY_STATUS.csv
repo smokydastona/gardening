@@ -1,0 +1,138 @@
+plant_id,display_name,category,status,blockers
+plant-arugula,Arugula,vegetable,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-asparagus,Asparagus,vegetable,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-beans,Beans,vegetable,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-beets,Beets,vegetable,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-bell-pepper,Bell Pepper,vegetable,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-broccoli,Broccoli,vegetable,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-brussels-sprouts,Brussels Sprouts,vegetable,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-cabbage,Cabbage,vegetable,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-cantaloupe,Cantaloupe,vegetable,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-carrots,Carrots,vegetable,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-cauliflower,Cauliflower,vegetable,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-celery,Celery,vegetable,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-corn,Corn,vegetable,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-cucumber,Cucumber,vegetable,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-garlic,Garlic,vegetable,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-kohlrabi,Kohlrabi,vegetable,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-leeks,Leeks,vegetable,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-lettuce,Lettuce,vegetable,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-eggplant,Eggplant,vegetable,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-melons,Melons,vegetable,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-okra,Okra,vegetable,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-parsnips,Parsnips,vegetable,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-peas,Peas,vegetable,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-potatoes,Potatoes,vegetable,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-spinach,Spinach,vegetable,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-sweet-potato,Sweet Potato,vegetable,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-summer-squash,Summer Squash,vegetable,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-swiss-chard,Swiss Chard,vegetable,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-tomatoes,Tomatoes,vegetable,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-marigold,Marigold,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-zinnia,Zinnia,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-cosmos,Cosmos,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-nasturtium,Nasturtium,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-sunflower,Sunflower,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-sweet-pea,Sweet Pea,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-calendula,Calendula,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-dahlia,Dahlia,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-peony,Peony,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-iris,Iris,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-daylily,Daylily,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-lavender,Lavender,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-echinacea,Echinacea,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-rudbeckia,Rudbeckia,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-tulip,Tulip,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-daffodil,Daffodil,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-crocus,Crocus,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-allium,Allium,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-hyacinth,Hyacinth,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-hostas,Hostas,ornamental,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-ferns,Ferns,ornamental,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-ornamental-grasses,Ornamental Grasses,ornamental,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-sedum,Sedum,ornamental,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-heuchera,Heuchera,ornamental,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-astilbe,Astilbe,ornamental,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-rosemary,Rosemary,herb,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-thyme,Thyme,herb,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-oregano,Oregano,herb,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-parsley,Parsley,herb,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-chives,Chives,herb,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-basil,Basil,herb,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-dill,Dill,herb,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-cilantro,Cilantro,herb,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-chervil,Chervil,herb,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-fennel,Fennel,herb,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-apple,Apple,fruit,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-pear,Pear,fruit,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-plum,Plum,fruit,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-cherry,Cherry,fruit,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-grapes,Grapes,fruit,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-strawberries,Strawberries,fruit,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-raspberries,Raspberries,fruit,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-blueberries,Blueberries,fruit,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-currants,Currants,fruit,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-gooseberries,Gooseberries,fruit,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-rhubarb,Rhubarb,perennial-edible,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-globe-artichoke,Globe Artichoke,perennial-edible,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-snapdragons,Snapdragons,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-petunias,Petunias,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-lobelia,Lobelia,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-pansy,Pansy,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-stocks,Stocks,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-statice,Statice,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-antirrhinum,Antirrhinum,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-impatiens,Impatiens,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-nicotiana,Nicotiana,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-cleome,Cleome,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-larkspur,Larkspur,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-poppy,Poppy,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-nigella,Nigella,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-borage,Borage,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-cornflower,Cornflower,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-ammi-majus,Ammi majus,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-orlaya,Orlaya,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-celosia,Celosia,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-strawflower,Strawflower,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-scabiosa,Scabiosa,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-hellebores,Hellebores,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-snowdrops,Snowdrops,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-delphinium,Delphinium,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-salvia-nemorosa,Salvia nemorosa,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-gaillardia,Gaillardia,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-asters,Asters,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-primula,Primula,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-wallflower,Wallflower,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-aubretia,Aubretia,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-iberis,Iberis,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-hyacinths,Hyacinths,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-muscari,Muscari,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-gladiolus,Gladiolus,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-anemone,Anemone,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-camassia,Camassia,flower,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-witch-hazel,Witch Hazel,shrub-tree,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-buddleja,Buddleja,shrub-tree,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-deutzia,Deutzia,shrub-tree,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-hydrangea-paniculata,Hydrangea paniculata,shrub-tree,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-roses,Roses,shrub-tree,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-forsythia,Forsythia,shrub-tree,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-philadelphus,Philadelphus,shrub-tree,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-pieris,Pieris,shrub-tree,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-magnolia,Magnolia,shrub-tree,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-camellia,Camellia,shrub-tree,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-rhododendron,Rhododendron,shrub-tree,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-spiraea,Spiraea,shrub-tree,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-azalea,Azalea,shrub-tree,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-kerria,Kerria,shrub-tree,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-garry-oak,Garry Oak,shrub-tree,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-wisteria,Wisteria,vine,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-clematis-group-3,Clematis Group 3,vine,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-clematis-montana,Clematis montana,vine,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-honeysuckle,Honeysuckle,vine,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-morning-glory,Morning Glory,vine,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-osoberry,Osoberry,native,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-red-flowering-currant,Red-flowering Currant,native,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-trillium,Trillium,native,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-bleeding-heart,Bleeding Heart,native,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-camas,Camas,native,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing
+plant-sword-fern,Sword Fern,native,EVIDENCE_INCOMPLETE,taxon not verified by a human; accepted_name missing; taxonomic_authority missing

@@ -13,6 +13,7 @@ from gardening.config import find_repository_root
 from gardening.edition.coverage import write_coverage, write_templates
 from gardening.edition.gate import validate_publish
 from gardening.edition.prompts import generate_prompts
+from gardening.illustrations import commands as illustration_commands_module
 from gardening.research import relay
 from gardening.research.gbif import collect_gbif_candidates, write_candidate_report
 from gardening.verification.engine import (
@@ -274,12 +275,21 @@ def build_parser() -> argparse.ArgumentParser:
         handler=lambda args: _review_illustrations(args.repo, args.plant)
     )
 
+    illustration_commands_module.register(illustration_commands)
+
     figures = commands.add_parser("figures", help="Educational figure workflow")
     figure_commands = figures.add_subparsers(dest="figure_command", required=True)
     figure_audit = figure_commands.add_parser(
         "validate", help="Validate figure files, checksums, and source references"
     )
     figure_audit.set_defaults(handler=lambda args: _show_asset_audit(args.repo, "figure"))
+
+    render = figure_commands.add_parser(
+        "render", help="Render deterministic diagram candidates from JSON specs"
+    )
+    render.add_argument("specs", nargs="*", type=Path)
+    render.add_argument("--output-dir", type=Path, default=Path("educational_figures/diagrams"))
+    render.set_defaults(handler=_render_figures)
 
     edition = commands.add_parser("edition", help="Complete-edition gap registers and templates")
     edition_commands = edition.add_subparsers(dest="edition_command", required=True)
@@ -424,6 +434,23 @@ def _review_illustrations(repository: Path, plant_id: str | None) -> int:
         )
     print(f"{len(rows)} candidate(s) require human review; none are approved by this command.")
     return 0
+
+
+def _render_figures(args: argparse.Namespace) -> int:
+    from gardening.figures.diagrams import DiagramError, render
+
+    output = _repository_path(args.repo, args.output_dir)
+    specs = args.specs or sorted((output / "specs").glob("*.json"))
+    status = 0
+    for spec_path in specs:
+        try:
+            spec = json.loads(Path(spec_path).read_text(encoding="utf-8"))
+            sidecar = render(spec, output / f"{spec['figure_id']}.png")
+            print(f"Rendered {sidecar['file']} (sources_complete={sidecar['sources_complete']}; unapproved)")
+        except (DiagramError, OSError, ValueError, KeyError) as error:
+            LOGGER.error("%s: %s", spec_path, error)
+            status = 2
+    return status
 
 
 def _relay_fetch(args: argparse.Namespace) -> int:

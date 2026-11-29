@@ -1,0 +1,247 @@
+from __future__ import annotations
+
+import csv
+import io
+import json
+import sys
+from argparse import Namespace
+from pathlib import Path
+
+import pytest
+from PIL import Image, ImageDraw
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+
+import generate_illustrations as legacy  # noqa: E402
+from gardening.illustrations import annotate, manager, providers, quality  # noqa: E402
+from gardening.illustrations.evidence import check_evidence, load_evidence  # noqa: E402
+from gardening.illustrations.prompts import build_prompt  # noqa: E402
+from gardening.illustrations.publication_gate import publication_problem  # noqa: E402
+
+ROW = {"plant_id": "plant-test", "display_name": "Test Plant", "category": "vegetable", "subcategory": ""}
+
+
+def png(size=(1536, 2304), seed=0) -> bytes:
+    image = Image.new("RGB", size, (240, 230, 210))
+    draw = ImageDraw.Draw(image)
+    for i in range(60):
+        draw.ellipse([300 + i * 10 + seed * 7, 400 + i * 20, 500 + i * 10, 700 + i * 20], outline=(40, 90, 40), width=3)
+    buffer = io.BytesIO()
+    image.save(buffer, "PNG")
+    return buffer.getvalue()
+
+
+@pytest.fixture()
+def repo(tmp_path):
+    (tmp_path / "refs").mkdir()
+    (tmp_path / "botanical_evidence").mkdir()
+    for i in (1, 2):
+        Image.new("RGB", (64, 64), (i * 40, 90, 30)).save(tmp_path / "refs" / f"r{i}.png")
+    evidence = {
+        "plant_key": "TEST_PLANT",
+        "display_name": "Test Plant",
+        "accepted_name": "Testus plantus",
+        "taxon_verified": True,
+        "taxonomic_authority": "L.",
+        "cultivar_or_group": "",
+        "diagnostic_traits": {
+            "growth_habit": "upright annual",
+            "leaf_arrangement": "alternate",
+            "leaf_morphology": "lobed",
+            "diagnostic_features": "fixture only",
+        },
+        "reference_images": [
+            {"path": f"refs/r{i}.png", "source_url": "https://example.org/x", "creator": "Fixture", "license": "CC0",
+             "view": view, "ai_input_permitted": True}
+            for i, view in ((1, "whole plant"), (2, "leaf close-up"))
+        ],
+        "sources": [
+            {"title": "A", "url": "https://a.example.org/p", "supports": "habit"},
+            {"title": "B", "url": "https://b.example.net/p", "supports": "leaf"},
+        ],
+        "human_verification": {"reviewer": "Fixture Reviewer", "date": "2026-01-01", "notes": "fixture"},
+    }
+    (tmp_path / "botanical_evidence" / "TEST_PLANT.json").write_text(json.dumps(evidence))
+    with (tmp_path / "plant_registry.csv").open("w", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(ROW))
+        writer.writeheader()
+        writer.writerow(ROW)
+    return tmp_path
+
+
+class FakeClient:
+    def __init__(self, failures=0):
+        self.calls = 0
+        self.failures = failures
+
+    class _Images:
+        def __init__(self, outer):
+            self.outer = outer
+
+        def _respond(self, **kwargs):
+            import base64
+
+            self.outer.calls += 1
+            if self.outer.calls <= self.outer.failures:
+                error = RuntimeError("busy")
+                error.status_code = 429
+                raise error
+            data = base64.b64encode(png(seed=self.outer.calls)).decode()
+            return Namespace(data=[Namespace(b64_json=data)], usage=None)
+
+        generate = _respond
+        edit = _respond
+
+    @property
+    def images(self):
+        return self._Images(self)
+
+
+def adapter(client):
+    return providers.OpenAIAdapter("gpt-image-2.5-sunburst", client)
+
+
+def test_unknown_and_deprecated_models_are_rejected_not_downgraded():
+    with pytest.raises(providers.ProviderError, match="Unknown openai model"):
+        providers.spec_for("openai", "gpt-image-9")
+    with pytest.raises(providers.ProviderError, match="deprecated"):
+        providers.validate_model("openai", "gpt-image-1")
+    with pytest.raises(providers.ProviderError, match="not in the live"):
+        providers.validate_model("openai", "gpt-image-2.5-flare", lambda: ["other"])
+
+
+def test_request_validation_follows_documented_limits():
+    spec = providers.spec_for("openai", "gpt-image-2.5-sunburst")
+    providers.check_request(spec, providers.GenerationRequest("p", size="1536x2304"))
+    for bad in ("1000x1500", "4096x2048", "256x256", "100x2000"):
+        with pytest.raises(providers.ProviderError):
+            providers.check_request(spec, providers.GenerationRequest("p", size=bad))
+    with pytest.raises(providers.ProviderError, match="documents portrait tiers"):
+        providers.check_request(providers.spec_for("gemini", "gemini-2.5-flash-image"), providers.GenerationRequest("p", size="4K"))
+    with pytest.raises(providers.ProviderError, match="at most"):
+        providers.check_request(providers.spec_for("gemini", "gemini-2.5-flash-image"), providers.GenerationRequest("p", [Path("a")] * 4, size="1K"))
+
+
+def test_missing_credentials_and_redaction(monkeypatch):
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    with pytest.raises(providers.ProviderError, match="OPENAI_API_KEY is not set"):
+        providers.OpenAIAdapter("gpt-image-2.5-sunburst").generate(providers.GenerationRequest("p"))
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-secretsecretsecret")
+    assert "sk-secret" not in providers.redact("failed with sk-secretsecretsecret here")
+
+
+def test_retries_transient_errors_then_succeeds(monkeypatch):
+    monkeypatch.setattr(providers.time, "sleep", lambda _: None)
+    client = FakeClient(failures=2)
+    result = adapter(client).generate(providers.GenerationRequest("p"))
+    assert client.calls == 3 and result.provider == "openai"
+
+
+def test_evidence_gate_blocks_incomplete_and_unauthorised_references(repo):
+    assert load_evidence(repo, ROW).eligible
+    data = json.loads((repo / "botanical_evidence" / "TEST_PLANT.json").read_text())
+    data["reference_images"][0]["ai_input_permitted"] = False
+    data["sources"][1]["url"] = "https://a.example.org/other"
+    data["taxon_verified"] = False
+    problems = check_evidence(data, ROW, repo).problems
+    assert any("AI input" in p for p in problems)
+    assert any("independent source hosts" in p for p in problems)
+    assert any("taxon not verified" in p for p in problems)
+
+
+def test_prompt_contains_only_documented_traits_and_is_reproducible(repo):
+    evidence = load_evidence(repo, ROW).evidence
+    first = build_prompt(evidence, "vegetable", "")
+    assert first == build_prompt(evidence, "vegetable", "")
+    assert "upright annual" in first["prompt"] and "flower structure" not in first["prompt"]
+    assert "no lettering" in first["sections"]["F_output"]
+    assert set(first["sections"]) == {"A_subject_identity", "B_morphology", "C_composition", "D_technique", "E_accuracy", "F_output"}
+
+
+def test_batch_generates_resumes_and_never_touches_approved(repo, monkeypatch):
+    monkeypatch.setattr(providers.time, "sleep", lambda _: None)
+    client = FakeClient()
+    tally = manager.generate_candidates(repo, [ROW], adapter(client), count=2, size="1536x2304", log=lambda _: None)
+    assert tally["generated"] == 2 and client.calls == 2
+    again = manager.generate_candidates(repo, [ROW], adapter(client), count=2, size="1536x2304", log=lambda _: None)
+    assert again["generated"] == 0 and again["skipped_existing"] == 2 and client.calls == 2
+    sidecars = list((repo / manager.PENDING / "TEST_PLANT").glob("*.json"))
+    meta = json.loads(sidecars[0].read_text())
+    assert meta["status"] == "pending-human-review" and meta["automated_inspection"]["checks"]["meets_print_target"]
+    assert meta["stages"]["human_review"] == "pending"
+    assert manager.plant_status(repo, ROW)[0] == "BOTANICAL_REVIEW_REQUIRED"
+    (repo / manager.APPROVED).mkdir(parents=True)
+    (repo / manager.APPROVED / "TEST_PLANT.png").write_bytes(b"x")
+    blocked = manager.generate_candidates(repo, [ROW], adapter(client), size="1536x2304", count=1, log=lambda _: None)
+    assert blocked["skipped_existing"] >= 1 and client.calls == 2
+
+
+def test_batch_reports_failures_and_blocks_missing_evidence(repo, monkeypatch):
+    monkeypatch.setattr(providers.time, "sleep", lambda _: None)
+    failing = FakeClient(failures=99)
+    tally = manager.generate_candidates(repo, [ROW], adapter(failing), size="1536x2304", count=1, log=lambda _: None)
+    assert tally["failed"] == 1 and not list((repo / manager.PENDING).glob("*/*.png"))
+    (repo / "botanical_evidence" / "TEST_PLANT.json").unlink()
+    assert manager.generate_candidates(repo, [ROW], adapter(FakeClient()), size="1536x2304", log=lambda _: None)["blocked"] == 1
+
+
+def test_candidate_approval_is_bound_to_bytes_and_requires_human_checklist(repo, tmp_path):
+    manager.generate_candidates(repo, [ROW], adapter(FakeClient()), size="1536x2304", log=lambda _: None)
+    name = next((repo / manager.PENDING / "TEST_PLANT").glob("*.png")).stem
+    checklist = tmp_path / "check.json"
+    checklist.write_text(json.dumps({k: "pass" for k in legacy.REVIEW_FIELDS}))
+    args = Namespace(candidate=name, pending_dir=manager.PENDING, evidence_dir="botanical_evidence", checklist=checklist,
+                     reviewer="Fixture Reviewer", notes="reviewed against refs", output_dir=manager.APPROVED)
+    legacy.approve(args, repo, ROW)
+    approved = repo / manager.APPROVED / "TEST_PLANT.png"
+    assert publication_problem(approved) is None
+    approved.write_bytes(approved.read_bytes() + b"0")
+    assert publication_problem(approved) == "image changed after review"
+
+
+def test_reject_preserves_candidate_and_requires_reason(repo):
+    manager.generate_candidates(repo, [ROW], adapter(FakeClient()), size="1536x2304", log=lambda _: None)
+    name = next((repo / manager.PENDING / "TEST_PLANT").glob("*.png")).stem
+    with pytest.raises(ValueError):
+        manager.reject_candidate(repo, "TEST_PLANT", name, "R", " ")
+    moved = manager.reject_candidate(repo, "TEST_PLANT", name, "R", "extra petals")
+    assert moved.is_file() and json.loads(moved.with_suffix(".json").read_text())["status"] == "rejected"
+    assert not list((repo / manager.PENDING / "TEST_PLANT").glob("*.png"))
+
+
+def test_scoring_rejects_on_critical_flag_regardless_of_score():
+    scores = {k: 5 for k in quality.WEIGHTS}
+    assert quality.score_candidate(scores)["decision"] == "PRIORITISE_FOR_REVIEW"
+    assert quality.score_candidate(scores, {"wrong_species": True})["decision"] == "REJECT"
+    with pytest.raises(ValueError):
+        quality.score_candidate({"botanical_identity": 5})
+
+
+def test_inspection_flags_small_blank_and_duplicate_images(tmp_path):
+    good = tmp_path / "g.png"
+    good.write_bytes(png())
+    report = quality.inspect_image(good)
+    assert report["checks"]["meets_print_target"] and report["checks"]["format_png"]
+    small = tmp_path / "s.png"
+    Image.new("RGB", (400, 600), (240, 230, 210)).save(small)
+    assert not quality.inspect_image(small)["checks"]["meets_print_target"]
+    assert not quality.inspect_image(small)["checks"]["sharpness_ok"]
+    other = quality.inspect_image(good, {"first.png": int(report["dhash"], 16)})
+    assert other["checks"]["near_duplicates"] == ["first.png"]
+
+
+def test_annotation_is_deterministic_and_validates(tmp_path):
+    master = tmp_path / "m.png"
+    master.write_bytes(png())
+    spec = {"scientific_name": "Testus plantus", "common_name": "Test", "family": "Testaceae",
+            "callouts": [{"label": "Lobed leaf", "anchor": [0.3, 0.3]}, {"label": "Stem", "anchor": [0.7, 0.6]}]}
+    a, b = tmp_path / "a.png", tmp_path / "b.png"
+    annotate.annotate(master, spec, a)
+    annotate.annotate(master, spec, b)
+    assert a.read_bytes() == b.read_bytes() and Image.open(a).width > 1536
+    assert master.read_bytes() == png()
+    for bad in ({"callouts": [{"label": "x", "anchor": [2, 0]}], "scientific_name": "s", "common_name": "c"},
+                {"scientific_name": "s", "common_name": "c", "scale_bar": {"label": "1 cm", "fraction_of_width": 0.1}}):
+        with pytest.raises(annotate.AnnotationError):
+            annotate.annotate(master, bad, tmp_path / "bad.png")
