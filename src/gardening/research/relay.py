@@ -2,7 +2,7 @@
 
 Direct retrieval can fail in restricted environments (DNS, proxy, firewall) even though
 the GitHub API stays reachable. The relay dispatches ``research-relay.yml``, which stores
-raw responses on the ``research-evidence`` branch, and this module reads them back through
+raw responses to ``research_evidence/relay/`` on ``main``, and this module reads them back through
 the GitHub API. Failures are recorded, never converted into evidence.
 """
 
@@ -22,7 +22,8 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-EVIDENCE_BRANCH = "research-evidence"
+EVIDENCE_BRANCH = "main"
+EVIDENCE_ROOT = "research_evidence/relay"
 WORKFLOW_FILE = "research-relay.yml"
 MAX_BODY_BYTES = 20_000_000
 USER_AGENT = "errington-gardening-research/1.0 (+https://github.com/smokydastona/gardening)"
@@ -187,7 +188,7 @@ def wait_for_index(
     deadline = time.monotonic() + timeout
     while True:
         try:
-            _contents(repo, f"relay/{request_id}/index.json", gh)
+            _contents(repo, f"{EVIDENCE_ROOT}/{request_id}/index.json", gh)
             return True
         except RuntimeError:
             if time.monotonic() >= deadline:
@@ -197,7 +198,7 @@ def wait_for_index(
 
 def pull(repo: str, request_id: str, out_dir: Path, gh: GhRunner = default_gh) -> list[Path]:
     """Download every file the relay stored for ``request_id`` into ``out_dir``."""
-    listing = json.loads(_contents(repo, f"relay/{request_id}", gh))
+    listing = json.loads(_contents(repo, f"{EVIDENCE_ROOT}/{request_id}", gh))
     out_dir.mkdir(parents=True, exist_ok=True)
     written: list[Path] = []
     for item in listing:
@@ -212,7 +213,7 @@ def pull(repo: str, request_id: str, out_dir: Path, gh: GhRunner = default_gh) -
 
 def _binary(repo: str, request_id: str, name: str, gh: GhRunner) -> bytes:
     # The JSON form carries lossless base64; files over 1 MB fall back to the blob API.
-    meta = json.loads(_contents(repo, f"relay/{request_id}/{name}", gh))
+    meta = json.loads(_contents(repo, f"{EVIDENCE_ROOT}/{request_id}/{name}", gh))
     if meta.get("content"):
         return base64.b64decode(meta["content"])
     blob = json.loads(gh(["api", f"repos/{repo}/git/blobs/{meta['sha']}"]))

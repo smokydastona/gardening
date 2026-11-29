@@ -1,7 +1,7 @@
 name: Research Relay
 
 # Runs network retrieval on a GitHub-hosted runner and stores raw results on the
-# research-evidence branch, so restricted environments can pull them via the GitHub API
+# main branch (research_evidence/relay/), so restricted environments can pull them via the GitHub API
 # (`gardening research relay ...`). Results are retrieval records, not verification.
 
 on:
@@ -95,24 +95,22 @@ jobs:
         with:
           name: research-relay-${{ env.RELAY_REQUEST_ID }}
           path: relay-out
-      - name: Commit results to research-evidence branch
+      - name: Commit results to main branch (research_evidence/relay/)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           git clone --quiet "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" repo
           cd repo
-          if git ls-remote --exit-code --heads origin research-evidence >/dev/null; then
-            git fetch --quiet origin research-evidence
-            git checkout --quiet research-evidence
-          else
-            git checkout --quiet --orphan research-evidence
-            git rm -rf --quiet . || true
-          fi
-          mkdir -p "relay/$RELAY_REQUEST_ID"
-          cp -r "../relay-out/$RELAY_REQUEST_ID/." "relay/$RELAY_REQUEST_ID/"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add relay
-          git commit --quiet -m "Research relay results: $RELAY_REQUEST_ID" || exit 0
-          git push --quiet origin research-evidence
+          dest="research_evidence/relay/$RELAY_REQUEST_ID"
+          mkdir -p "$dest"
+          cp -r "../relay-out/$RELAY_REQUEST_ID/." "$dest/"
+          git add research_evidence
+          git commit --quiet -m "Research relay results: $RELAY_REQUEST_ID"
+          for attempt in 1 2 3; do
+            git push --quiet origin HEAD:main && exit 0
+            git pull --quiet --rebase origin main
+          done
+          exit 1

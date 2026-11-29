@@ -48,7 +48,7 @@ def test_dispatch_pull_and_wait_use_gh_api(tmp_path):
         if args[0] == "workflow":
             return ""
         path = args[1]
-        if path.endswith("/relay/req1?ref=research-evidence"):
+        if path.endswith("/research_evidence/relay/req1?ref=main"):
             return json.dumps([{"type": "file", "name": "x.body"}])
         return json.dumps({"content": base64.b64encode(payload).decode(), "sha": "s"})
 

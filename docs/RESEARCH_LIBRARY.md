@@ -327,8 +327,8 @@ gardening research relay pull REQUEST_ID               # collect an earlier/--no
 ```
 
 `.github/workflows/research-relay.yml` runs the job and commits raw bodies, headers, redirect
-chains, SHA-256 hashes and failures to the `research-evidence` branch under
-`relay/<request_id>/`; the CLI downloads them to `build/research/relay/<request_id>/`. The
+chains, SHA-256 hashes and failures to `main` under
+`research_evidence/relay/<request_id>/`; the CLI downloads them to `build/research/relay/<request_id>/`. The
 workflow must exist on the default branch (or pass `--ref`), and it also runs monthly for GBIF.
 Per-URL failures are recorded in `index.json`, never dropped. Relay output is retrieval
 evidence only: it does not verify claims or approve names.
