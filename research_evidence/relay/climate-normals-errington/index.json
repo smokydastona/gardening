@@ -1,0 +1,62 @@
+{
+  "generated_at_utc": "2026-11-29T04:26:16+00:00",
+  "note": "Retrieval records only; a successful fetch is not verification of content.",
+  "results": [
+    {
+      "url": "https://api.weather.gc.ca/collections/climate-normals/items?f=json&limit=2000&CLIMATE_IDENTIFIER=1021850",
+      "retrieved_at_utc": "2026-11-29T04:26:15+00:00",
+      "fetch_status": "OK",
+      "http_status": 200,
+      "final_url": "https://api.weather.gc.ca/collections/climate-normals/items?f=json&limit=2000&CLIMATE_IDENTIFIER=1021850",
+      "redirects": [],
+      "content_type": "application/json",
+      "bytes": 631247,
+      "sha256": "d1cfa598be13ba4d2618f8622e9ed833e2e9de12bc859503b28fc2b1a83e70de",
+      "body_file": "001_d1cfa598be13.body",
+      "error": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/climate-normals/items?f=json&limit=2000&CLIMATE_IDENTIFIER=1026562",
+      "retrieved_at_utc": "2026-11-29T04:26:16+00:00",
+      "fetch_status": "OK",
+      "http_status": 200,
+      "final_url": "https://api.weather.gc.ca/collections/climate-normals/items?f=json&limit=2000&CLIMATE_IDENTIFIER=1026562",
+      "redirects": [],
+      "content_type": "application/json",
+      "bytes": 864,
+      "sha256": "e0e371b245d192aa34190d5ff44ebcf82300771e71dec6e18a9d83a52da07651",
+      "body_file": "002_e0e371b245d1.body",
+      "error": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/climate-normals/items?f=json&limit=2000&CLIMATE_IDENTIFIER=1025370",
+      "retrieved_at_utc": "2026-11-29T04:26:16+00:00",
+      "fetch_status": "OK",
+      "http_status": 200,
+      "final_url": "https://api.weather.gc.ca/collections/climate-normals/items?f=json&limit=2000&CLIMATE_IDENTIFIER=1025370",
+      "redirects": [],
+      "content_type": "application/json",
+      "bytes": 792062,
+      "sha256": "efb17bb8c54933e2978b07d5dc4f754d8f9cf4b31129a4a3ac865277a3922f95",
+      "body_file": "003_efb17bb8c549.body",
+      "error": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/climate-normals/items?f=json&limit=2000&CLIMATE_IDENTIFIER=1024638",
+      "retrieved_at_utc": "2026-11-29T04:26:16+00:00",
+      "fetch_status": "OK",
+      "http_status": 200,
+      "final_url": "https://api.weather.gc.ca/collections/climate-normals/items?f=json&limit=2000&CLIMATE_IDENTIFIER=1024638",
+      "redirects": [],
+      "content_type": "application/json",
+      "bytes": 864,
+      "sha256": "aa4cd43e04a3a333b4f09541f9e1e230be6fee4abe908890ccbfa96ae49f55e2",
+      "body_file": "004_aa4cd43e04a3.body",
+      "error": "",
+      "attempts": 1
+    }
+  ]
+}

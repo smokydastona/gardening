@@ -1,0 +1,4 @@
+https://api.weather.gc.ca/collections/climate-normals/items?f=json&limit=2000&CLIMATE_IDENTIFIER=1021850
+https://api.weather.gc.ca/collections/climate-normals/items?f=json&limit=2000&CLIMATE_IDENTIFIER=1026562
+https://api.weather.gc.ca/collections/climate-normals/items?f=json&limit=2000&CLIMATE_IDENTIFIER=1025370
+https://api.weather.gc.ca/collections/climate-normals/items?f=json&limit=2000&CLIMATE_IDENTIFIER=1024638
