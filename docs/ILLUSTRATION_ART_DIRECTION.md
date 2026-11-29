@@ -150,3 +150,14 @@ licence, AI-input permission, download date, SHA-256, purpose). It is currently 
 been acquired because no network was available and nothing may be added without verified rights.
 Style references never serve as anatomy evidence. All text is typeset separately; generated lettering
 is detected by OCR and rejected. The three styles and their configuration hash are unchanged.
+
+### Acquiring historical references (workflow, because the build sandbox has no network)
+
+Run the manual **Acquire Historical Style References** workflow. It searches the British Library
+public-domain book-image index (CC0 dataset) on a hosted runner, downloads unmodified images and
+commits them as *unverified* candidates under `historical_style_references/_unverified/` with a
+candidate manifest (`manifests/historical_reference_candidates.json`). The publish job re-verifies
+hashes and refuses verification claims. A person then checks rights and subject and runs
+`gardening illustrations references promote-historical ID --verified-by "Name"`, which is the only
+path into the verified library. The creator is often unrecorded in the index and is stated as such.
+The workflow's first live run is untested; the code is covered by mocked tests only.

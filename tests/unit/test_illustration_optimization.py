@@ -556,7 +556,7 @@ def test_jobs_that_see_secrets_or_run_generation_never_hold_write_permission(nam
             assert all(s.get("with", {}).get("persist-credentials") is False for s in checkout), f"{name}:{job_name}"
         if "git push" in text:
             assert "secrets." not in text and "illustrations batch" not in text, f"{name}:{job_name}"
-            assert name == "research-relay.yml" or "verify-artifact" in text, f"{name}:{job_name} publishes without verifying the artifact"
+            assert name == "research-relay.yml" or "verify-artifact" in text or "verify-historical" in text, f"{name}:{job_name} publishes without verifying the artifact"
 
 
 def test_free_generation_defaults_to_dry_run_and_gates_on_evidence_first():
@@ -608,3 +608,73 @@ def test_dry_run_cli_reports_manifest_blockers_without_provider_calls(capsys):
     )
     out = capsys.readouterr().out
     assert code == 2 and "weights licence not verified" in out
+
+
+# --- historical (British Library) candidate acquisition -------------------------------------
+def _png_bytes(colour=(200, 190, 170)):
+    buffer = io.BytesIO()
+    Image.new("RGB", (64, 96), colour).save(buffer, format="PNG")
+    return buffer.getvalue()
+
+
+def _repo_with_library(tmp_path):
+    from gardening.illustrations import reference_library as lib
+    manifest = tmp_path / lib.MANIFEST
+    manifest.parent.mkdir(parents=True)
+    manifest.write_text('{"schema_version": 1, "records": []}')
+    (tmp_path / lib.DIRECTORY).mkdir(parents=True)
+    return tmp_path
+
+
+def test_historical_search_parses_gradio_stream_and_rejects_errors():
+    from gardening.illustrations import historical_acquisition as ha
+    rows = [{"asset_id": "a1", "full": "https://huggingface.co/x.png", "year": 1870, "title": "Flora"}]
+    stream = "event: generating\ndata: []\n\nevent: complete\ndata: " + json.dumps([json.dumps(rows)]) + "\n"
+    assert ha.parse_results(stream)[0]["asset_id"] == "a1"
+    with pytest.raises(ValueError):
+        ha.parse_results("event: error\ndata: boom\n")
+    with pytest.raises(ValueError):
+        ha.parse_results("event: complete\ndata: [[]]\n")
+
+
+def test_historical_fetch_refuses_foreign_hosts():
+    from gardening.illustrations import historical_acquisition as ha
+    for url in ("http://huggingface.co/x", "https://evil.example.org/x.png", "https://huggingface.co.evil.org/x"):
+        with pytest.raises(ValueError):
+            ha.http_fetch(url)
+
+
+def test_historical_candidates_are_unverified_deduplicated_and_promotion_needs_a_person(tmp_path):
+    from gardening.illustrations import historical_acquisition as ha, reference_library as lib
+    repo = _repo_with_library(tmp_path)
+    rows = [{"asset_id": "a1", "full": "https://huggingface.co/a.png", "year": 1870, "title": "Flora"},
+            {"asset_id": "a2", "full": "https://huggingface.co/b.png"}]
+    out = ha.acquire(repo, rows, "botanical", lambda url: _png_bytes())
+    assert [o["status"] for o in out] == ["queued", "duplicate-bytes"]
+    record = ha.load_candidates(repo)[0]
+    assert record["rights_verified_by"] == "" and record["subject_checked"] is False
+    assert ha.acquire(repo, rows[:1], "botanical", lambda url: _png_bytes())[0]["status"] == "already-queued"
+    with pytest.raises(ValueError):
+        ha.promote(repo, record["id"], "  ")
+    ha.promote(repo, record["id"], "A. Reviewer")
+    assert lib.validate_library(repo) == []
+    assert ha.load_candidates(repo) == []
+
+
+def test_historical_artifact_guard_rejects_tampering_and_verification_claims(tmp_path):
+    from gardening.illustrations import historical_acquisition as ha
+    repo = _repo_with_library(tmp_path / "src")
+    ha.acquire(repo, [{"asset_id": "a1", "full": "https://huggingface.co/a.png"}], "q", lambda url: _png_bytes())
+    (repo / "plant_illustrations/manifests/historical_reference_library.json").unlink()
+    assert ha.verify_artifact(repo) == []
+    image = next((repo / ha.UNVERIFIED).iterdir())
+    image.write_bytes(_png_bytes((1, 2, 3)))
+    assert any("sha256" in p for p in ha.verify_artifact(repo))
+    image.write_bytes(_png_bytes())
+    (repo / ha.UNVERIFIED / "extra.sh").write_text("x")
+    assert any("unexpected" in p for p in ha.verify_artifact(repo))
+    (repo / ha.UNVERIFIED / "extra.sh").unlink()
+    data = json.loads((repo / ha.CANDIDATES).read_text())
+    data[0]["rights_verified_by"] = "bot"
+    (repo / ha.CANDIDATES).write_text(json.dumps(data))
+    assert any("verification claim" in p for p in ha.verify_artifact(repo))

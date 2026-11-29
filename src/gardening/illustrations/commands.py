@@ -8,7 +8,7 @@ import logging
 import os
 from pathlib import Path
 
-from gardening.illustrations import acquisition, artifact_guard, audit, benchmark, manager, providers, reference_library
+from gardening.illustrations import acquisition, artifact_guard, audit, benchmark, historical_acquisition, manager, providers, reference_library
 from gardening.illustrations.annotate import AnnotationError, annotate_file
 from gardening.illustrations.evidence import load_evidence, read_registry
 from gardening.illustrations.prompts import build_prompt
@@ -264,6 +264,38 @@ def _references_acquire(args: argparse.Namespace) -> int:
         return 2
 
 
+def _historical_acquire(args: argparse.Namespace) -> int:
+    try:
+        fetch = acquisition.cached_fetch(args.repo / "build/reference-cache", historical_acquisition.http_fetch)
+        rows = historical_acquisition.search(
+            args.query, year_from=args.year_from, year_to=args.year_to, limit=args.limit,
+            fetch=lambda url, data=None: fetch(url) if data is None else historical_acquisition.http_fetch(url, data),
+        )
+        for outcome in historical_acquisition.acquire(args.repo, rows, args.query, fetch, args.purpose):
+            print(f"{outcome['status']}\t{outcome['asset_id']}")
+        return 0
+    except (OSError, ValueError, KeyError) as error:
+        LOGGER.error("historical acquisition failed: %s", providers.redact(str(error)))
+        return 2
+
+
+def _historical_promote(args: argparse.Namespace) -> int:
+    try:
+        print("Promoted to", historical_acquisition.promote(args.repo, args.id, args.verified_by))
+        return 0
+    except (OSError, ValueError) as error:
+        LOGGER.error("%s", error)
+        return 2
+
+
+def _historical_verify(args: argparse.Namespace) -> int:
+    problems = historical_acquisition.verify_artifact(args.directory)
+    for problem in problems:
+        print(f"REJECTED {problem}")
+    print(f"Historical candidate artifact: {len(problems)} problem(s)")
+    return 1 if problems else 0
+
+
 def register(commands: argparse._SubParsersAction) -> None:
     commands.add_parser("providers", help="List image models and documented capabilities").set_defaults(handler=_providers)
     library = commands.add_parser("library", help="Show per-plant illustration status")
@@ -372,3 +404,17 @@ def register(commands: argparse._SubParsersAction) -> None:
     acquire.add_argument("--view", default="unclassified")
     acquire.add_argument("--limit", type=int, default=10)
     acquire.set_defaults(handler=_references_acquire)
+    hist = refs_sub.add_parser("acquire-historical", help="Queue British Library public-domain engravings as unverified style candidates")
+    hist.add_argument("query")
+    hist.add_argument("--year-from", type=int, default=1850)
+    hist.add_argument("--year-to", type=int, default=1910)
+    hist.add_argument("--limit", type=int, default=8)
+    hist.add_argument("--purpose", default="engraving-technique")
+    hist.set_defaults(handler=_historical_acquire)
+    promote = refs_sub.add_parser("promote-historical", help="Move a reviewed candidate into the verified library")
+    promote.add_argument("id")
+    promote.add_argument("--verified-by", required=True, help="Person who checked rights and subject")
+    promote.set_defaults(handler=_historical_promote)
+    verify = refs_sub.add_parser("verify-historical", help="Guard for transferred candidate artifacts")
+    verify.add_argument("directory", type=Path)
+    verify.set_defaults(handler=_historical_verify)
