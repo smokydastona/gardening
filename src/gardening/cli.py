@@ -156,6 +156,9 @@ def build_parser() -> argparse.ArgumentParser:
     validate = commands.add_parser("validate", help="Validate sources and records")
     _external_command(validate, ("validate_pipeline.py",), forward_args=True)
 
+    commands.add_parser(
+        "reconcile-plan", help="Reconcile the 125-entry historical master plan with the registry (report only)"
+    ).set_defaults(handler=_reconcile_plan)
     test = commands.add_parser("test", help="Run the repository test suite")
     _external_command(test, ("-m", "pytest"), forward_args=True)
 
@@ -506,6 +509,22 @@ def _relay_pull(args: argparse.Namespace) -> int:
     except (RuntimeError, ValueError, OSError) as error:
         LOGGER.error("relay pull failed: %s", error)
         return 2
+
+
+def _reconcile_plan(args: argparse.Namespace) -> int:
+    from gardening.validation import plan_reconciliation
+
+    try:
+        result = plan_reconciliation.reconcile(args.repo)
+    except (OSError, KeyError, ValueError) as error:
+        LOGGER.error("plan reconciliation failed: %s", error)
+        return 2
+    print(
+        f"{result['plan_entries']} plan entries vs {result['registry_records']} registry records: "
+        f"{result['unique_registry_records_matched']} matched, {len(result['registry_without_plan_entry'])} registry-only, "
+        f"{len(result['plan_without_registry_match'])} plan entries unmatched. Report: {plan_reconciliation.OUT_MD}"
+    )
+    return 0
 
 
 def main(argv: Sequence[str] | None = None) -> int:

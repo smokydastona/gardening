@@ -385,7 +385,8 @@ Every illustration must show:
 
 This historical plan enumerates 125 scope entries. The current retained registry contains
 137 records; the 12-record difference must be reconciled by stable identity and category,
-not removed to force the historical count. All 137 evidence templates remain unverified.
+not removed to force the historical count. The mapping is in
+`reports/PLAN_REGISTRY_RECONCILIATION.md` (`gardening reconcile-plan`). All 137 evidence templates remain unverified.
 
 The remaining completion work includes:
 

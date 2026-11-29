@@ -901,3 +901,22 @@ def test_model_flags_need_a_named_dated_human_reviewer():
     assert any("licence_reviewed_by" in p for p in model_manifest.model_problems("m", entry))
     entry.update(licence_reviewed_by="Jo Owner")
     assert model_manifest.model_problems("m", entry) == []
+
+
+def test_plan_reconciliation_accounts_for_all_137_records_without_changing_them():
+    from gardening.validation import plan_reconciliation as pr
+    root = Path(__file__).resolve().parents[2]
+    before = (root / "plant_registry.csv").read_bytes()
+    result = pr.reconcile(root, write=False)
+    assert result["plan_entries"] == result["stated_total"] == 125 and not result["section_count_mismatches"]
+    assert result["plan_without_registry_match"] == []
+    assert result["unique_registry_records_matched"] + len(result["registry_without_plan_entry"]) == result["registry_records"] == 137
+    assert {r["plan_name"] for r in result["repeated_in_plan"]} == {"Asparagus", "Garry Oak"}
+    assert ["plant-hyacinth", "plant-hyacinths"] in [sorted(x) for x in result["registry_duplicate_name_candidates"]]
+    assert (root / "plant_registry.csv").read_bytes() == before
+
+
+def test_plan_normalisation_handles_plurals_without_merging_distinct_plants():
+    from gardening.validation.plan_reconciliation import normalise
+    assert normalise("Strawberries") == normalise("Strawberry") and normalise("Tomatoes") == normalise("Tomato")
+    assert normalise("Camas") != normalise("Camassia") and normalise("Snapdragons") != normalise("Antirrhinum")
