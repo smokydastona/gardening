@@ -1,0 +1,180 @@
+﻿<!DOCTYPE html>
+<!--[if lt IE 9]><html class="no-js lt-ie9" lang="en" dir="ltr"><![endif]-->
+<!--[if gt IE 8]><!--><html class="no-js" lang="en" dir="ltr"><!--<![endif]-->
+	<head>
+		<meta charset="utf-8">
+		<!-- Web Experience Toolkit (WET) / Boîte à outils de l'expérience Web (BOEW) wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licence-fr.html -->
+		<title>Atlas of Canada - Plant Hardiness Zones</title>
+		<meta name="viewport" content="width=device-width,initial-scale=1">
+		<meta name="description" content="Interactive plant hardiness zones map shows the zones related to perennial plant survival in Canada.">
+		<link rel="canonical" href="https://atlas.gc.ca/PlantHardiness/plantHardinessZones.html">
+
+		<!-- dcterms metadata (core set) -->
+		<meta name="dcterms.title" content="Atlas of Canada - Plant Hardiness Zones">
+		<meta name="dcterms.description" content="Interactive plant hardiness zones map shows the zones related to perennial plant survival in Canada.">
+		<meta name="dcterms.creator" content="Government of Canada, Natural Resources Canada">
+		<meta name="dcterms.publisher" content="Natural Resources Canada">
+		<meta name="dcterms.issued" title="W3CDTF" content="2026-03-10">
+		<meta name="dcterms.modified" title="W3CDTF" content="2026-08-11">
+		<meta name="dcterms.language" title="ISO639-2" content="eng">
+
+		<!-- Google Tag Manager -->
+    	<script>(function (w, d, s, l, i) {
+			w[l] = w[l] || []; w[l].push({
+			'gtm.start':
+				new Date().getTime(), event: 'gtm.js'
+			}); var f = d.getElementsByTagName(s)[0],
+			j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+				'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f
+				);
+		})(window, document, 'script', 'dataLayer', 'GTM-KG9WWH6');
+		</script>
+	  <!-- End Google Tag Manager -->
+	   <!-- GeoView Text Sizing -->
+<style>
+html {
+font-size: 16px !important;
+}
+</style>
+		<script src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/rn/cdts/compiled/soyutils.js"></script>
+		<script src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/rn/cdts/compiled/wet-en.js"></script>
+		<noscript>
+			<!-- Write closure fall-back static file -->
+			<!-- refTop.html -->
+		</noscript>
+		<!-- Write closure template -->
+		<script>
+			document.write(wet.builder.refTop({ "cdnEnv": "prod" }));
+		</script>
+	</head>
+		<body vocab="https://schema.org/" typeof="WebPage">
+
+		<!-- Google Tag Manager (noscript) -->
+    	<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KG9WWH6" height="0" width="0"
+		style="display:none;visibility:hidden"></iframe></noscript>
+    	<!-- End Google Tag Manager (noscript) -->
+		<div id="def-top">
+			<!-- Write closure fall-back static file -->
+			<!-- top-en.html -->
+		</div>
+		<!-- Write closure template -->
+		<script>
+			document.getElementById("def-top").outerHTML = wet.builder.top({
+				"lngLinks": [{
+					"lang": "fr",
+					"href": "./zonesRusticitedesPlantes.html",
+					"text": "Français"
+				}],
+				"breadcrumbs": [{
+					"title": "Canada.ca",
+					"acronym": "Canada.ca",
+					"href": "https://www.canada.ca/en.html"
+				}, {
+					"title": "Natural Resources Canada",
+					"href": "https://natural-resources.canada.ca"
+				}, {
+					"title": "Maps, tools and publications",
+					"href":"https://natural-resources.canada.ca/maps-tools-publications"
+				}, {
+					"title": "Maps",
+					"href":"https://natural-resources.canada.ca/maps-tools-publications/maps"
+				}, {
+					"title": "The Atlas of Canada",
+					"href":"https://natural-resources.canada.ca/maps-tools-publications/maps/atlas-canada"
+				}, {
+					
+					"title": "Climate and environment",
+					"href":"https://natural-resources.canada.ca/maps-tools-publications/maps/atlas-canada/climate-environment"
+				}],
+				"cdnEnv": "prod"
+			});
+		</script>
+		<main property="mainContentOfPage" typeof="WebPageElement" class="container">
+			<h1 property="name" id="wb-cont">Plant Hardiness Zones</h1>
+            <section>
+				<div id="mapOne" class="geoview-map" style="height: 75vh;" data-lang="en" data-config-url="./phz_EN.json"></div>
+				<script
+					src="https://viewer-visualiseur.services.geo.ca/apps/GeoView/2.3.0/cgpv-main.js"></script>
+				<script>
+				// init functions, takes one parameter as a function callback. Any code inside the callback will run once map has finished rendering.
+					cgpv.init(function () { });
+				</script> 
+			</section>
+			<section id="about">
+				<h2>Download</h2>
+				<ul>
+					<li><a href="https://ftp.maps.canada.ca/pub/nrcan_rncan/Geographical-maps_Carte-geographique/Plant-Hardiness-Zones_Zones-rusticite/StaticMaps/phz_600dpi.pdf">Download the map (PDF, 36.4 MB) </a></li>
+					<li><a href="https://app.geo.ca/en-ca/map-browser/record/adda404d-93e4-48e9-b6bf-5d1d3952ff22">Download the data from GEO.ca </a></li>
+				</ul>
+				<h2>Description </h2>
+				<p>This 4th edition Plant Hardiness Zones map shows updated zones related to perennial plant survival in Canada. The map is based on a formula using seven climate variables that influence plant survival:</p>
+							<ol>
+								<li>Monthly mean of the daily minimum temperatures of the coldest month</li>
+								<li>Mean frost-free period above 0°C in days</li>
+								<li>Amount of rainfall from June to November</li>
+								<li>Monthly mean of the daily maximum temperatures of the warmest month</li>
+								<li>A winter harshness index related to rainfall in January</li>
+								<li>Mean maximum snow depth</li>
+								<li>Maximum wind gust in 30 year period</li>
+							</ol>
+							<p>The original map was developed by Agriculture and Agri-Food Canada in the early 1960s based on average climate values from 1930 to 1960. This new map uses 1991 to 2020 averages.</p>
+							<p>The development of this map was made possible through a collaborative effort by scientists at Natural Resources Canada’s Canadian Forest Service, Environment Canada, and Agriculture and Agri-Food Canada. Read about the updates to Canada’s plant hardiness zones in the Simply Science article, <a href="https://prod-natural-resources.azure.cloud.nrcan-rncan.gc.ca/stories/simply-science/zone-canada-s-plant-hardiness-zone-maps-website-get-update" target="_blank">In the zone: Canada's plant hardiness zone maps and website get an update</a>.</p>
+			</section>
+			<section id="data-sources">
+				<h2>Data sources</h2>
+				<h3>Hardiness Zones</h3>
+				<ul>
+					<li><a href="https://www.planthardiness.gc.ca/">Canada's Plant Hardiness Zones</a></li>
+				</ul>
+			</section>
+			<section id="related-info">
+				<h2>Related information</h2>
+				<ul>
+					<li><a href="https://ostrnrcan-dostrncan.canada.ca/entities/publication/d170d965-2e85-4a86-b25d-c28c1cb33c80">2014 Map of Plant Hardiness Zones</a></li>
+					<li><a href="https://ostrnrcan-dostrncan.canada.ca/entities/publication/47abbdfb-a508-4fcc-84b0-b1c4abf45320?fromSearchPage=true">2014 Map of Extreme Minimum Temperature Zones</a></li>
+				</ul>
+			</section>
+			<div id="def-preFooter">
+				<!-- Write closure fall-back static file -->
+				<!-- preFooter-en.html -->
+			</div>
+			<!-- Write closure template -->
+			<script>
+				document.getElementById("def-preFooter").outerHTML = wet.builder.preFooter({ "cdnEnv": "prod", "dateModified": "2026-08-11", "showPostContent": false });
+			</script>
+		</main>
+		<div id="def-footer">
+			<!-- Write closure fall-back static file -->
+			<!-- footer-en.html -->
+		</div>
+		<!-- Write closure template -->
+		<script>
+				document.getElementById("def-footer").outerHTML = wet.builder.footer({
+				"cdnEnv": "prod",
+				"contextualFooter":{
+                    "title": "Natural Resources Canada",
+                    "links": [{
+                        "text": "Contact NRCan",
+                        "href":"https://contact-contactez.nrcan-rncan.gc.ca/index.cfm?lang=eng&amp;context=https%3A//admin.natural-resources.canada.ca/home"
+                    },
+                    {
+                        "text": "News",
+                        "href":"https://www.canada.ca/en/news/advanced-news-search/news-results.html?typ=newsreleases&amp;dprtmnt=naturalresourcescanada&amp;start=&amp;end="
+                    },
+                    {
+                        "text": "Careers",
+                        "href":"https://natural-resources.canada.ca/science-data/science-research/research-centres/careers",
+                    }]
+                }
+
+			});
+		</script>
+		<!-- Write closure template -->
+		<script>
+			/* RefFooter must be called once at the end. It injects GCWeb assets automatically. */
+			document.write(wet.builder.refFooter({
+				"cdnEnv": "prod"
+			}));
+		</script>
+	</body>
+</html>

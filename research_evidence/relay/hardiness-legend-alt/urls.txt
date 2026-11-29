@@ -1,0 +1,6 @@
+https://atlas.gc.ca/PlantHardiness/plantHardinessZones.html
+https://open.canada.ca/data/api/action/package_show?id=adda404d-93e4-48e9-b6bf-5d1d3952ff22
+http://www.planthardiness.gc.ca/index.php?lang=en&m=15
+https://www.planthardiness.gc.ca/images/phz_2025_600dpi.pdf
+https://ftp.maps.canada.ca/pub/nrcan_rncan/Climate-archives_Archives-climatologiques/plant_hardiness/phz1991-2020_canada.tif.xml
+https://open.canada.ca/data/api/action/package_search?q=plant+hardiness+zones+1991-2020&rows=10

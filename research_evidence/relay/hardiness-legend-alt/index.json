@@ -1,0 +1,90 @@
+{
+  "generated_at_utc": "2026-11-29T05:07:55+00:00",
+  "note": "Retrieval records only; a successful fetch is not verification of content.",
+  "results": [
+    {
+      "url": "https://atlas.gc.ca/PlantHardiness/plantHardinessZones.html",
+      "retrieved_at_utc": "2026-11-29T05:07:41+00:00",
+      "fetch_status": "OK",
+      "http_status": 200,
+      "final_url": "https://atlas.gc.ca/PlantHardiness/plantHardinessZones.html",
+      "redirects": [],
+      "content_type": "text/html; charset=ISO-8859-1",
+      "bytes": 8699,
+      "sha256": "69e7ffb4a403ce2bdd4dbf38d4038c1cbd97e2c7729b340ce726a1f6d0974055",
+      "body_file": "001_69e7ffb4a403.body",
+      "error": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://open.canada.ca/data/api/action/package_show?id=adda404d-93e4-48e9-b6bf-5d1d3952ff22",
+      "retrieved_at_utc": "2026-11-29T05:07:41+00:00",
+      "fetch_status": "OK",
+      "http_status": 200,
+      "final_url": "https://open.canada.ca/data/api/action/package_show?id=adda404d-93e4-48e9-b6bf-5d1d3952ff22",
+      "redirects": [],
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 16012,
+      "sha256": "583d2e52e0ac49a569ed11ac586062a49b6e0a37406dfcc5904b8cb807061ae7",
+      "body_file": "002_583d2e52e0ac.body",
+      "error": "",
+      "attempts": 1
+    },
+    {
+      "url": "http://www.planthardiness.gc.ca/index.php?lang=en&m=15",
+      "retrieved_at_utc": "2026-11-29T05:07:42+00:00",
+      "fetch_status": "ERROR",
+      "http_status": null,
+      "final_url": "",
+      "redirects": [],
+      "content_type": "",
+      "bytes": 0,
+      "sha256": "",
+      "body_file": "",
+      "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)>",
+      "attempts": 3
+    },
+    {
+      "url": "https://www.planthardiness.gc.ca/images/phz_2025_600dpi.pdf",
+      "retrieved_at_utc": "2026-11-29T05:07:48+00:00",
+      "fetch_status": "ERROR",
+      "http_status": null,
+      "final_url": "",
+      "redirects": [],
+      "content_type": "",
+      "bytes": 0,
+      "sha256": "",
+      "body_file": "",
+      "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)>",
+      "attempts": 3
+    },
+    {
+      "url": "https://ftp.maps.canada.ca/pub/nrcan_rncan/Climate-archives_Archives-climatologiques/plant_hardiness/phz1991-2020_canada.tif.xml",
+      "retrieved_at_utc": "2026-11-29T05:07:54+00:00",
+      "fetch_status": "HTTP_ERROR",
+      "http_status": 404,
+      "final_url": "https://ftp.maps.canada.ca/pub/nrcan_rncan/Climate-archives_Archives-climatologiques/plant_hardiness/phz1991-2020_canada.tif.xml",
+      "redirects": [],
+      "content_type": "text/html; charset=iso-8859-1",
+      "bytes": 196,
+      "sha256": "80c3fe2ae1062abf56456f52518bd670f9ec3917b7f85e152b347ac6b6faf880",
+      "body_file": "005_80c3fe2ae106.body",
+      "error": "HTTP 404: Not Found",
+      "attempts": 1
+    },
+    {
+      "url": "https://open.canada.ca/data/api/action/package_search?q=plant+hardiness+zones+1991-2020&rows=10",
+      "retrieved_at_utc": "2026-11-29T05:07:55+00:00",
+      "fetch_status": "OK",
+      "http_status": 200,
+      "final_url": "https://open.canada.ca/data/api/action/package_search?q=plant+hardiness+zones+1991-2020&rows=10",
+      "redirects": [],
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 135762,
+      "sha256": "666f80657e3b49516fd8b491e34b800848ed4492eb9382e5a1814a1ef9c83dbc",
+      "body_file": "006_666f80657e3b.body",
+      "error": "",
+      "attempts": 1
+    }
+  ]
+}
