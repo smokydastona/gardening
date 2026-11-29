@@ -1,0 +1,34 @@
+{
+  "generated_at_utc": "2026-11-29T04:24:53+00:00",
+  "note": "Retrieval records only; a successful fetch is not verification of content.",
+  "results": [
+    {
+      "url": "https://api.weather.gc.ca/collections/climate-stations/items?f=json&bbox=-124.9,49.0,-123.8,49.6&limit=200",
+      "retrieved_at_utc": "2026-11-29T04:24:52+00:00",
+      "fetch_status": "OK",
+      "http_status": 200,
+      "final_url": "https://api.weather.gc.ca/collections/climate-stations/items?f=json&bbox=-124.9,49.0,-123.8,49.6&limit=200",
+      "redirects": [],
+      "content_type": "application/json",
+      "bytes": 57581,
+      "sha256": "38cc0a18612939bcf471205fd8c304edd770ae981925c78ebdfd29afd5c75aa9",
+      "body_file": "001_38cc0a186129.body",
+      "error": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/climate-normals/queryables?f=json",
+      "retrieved_at_utc": "2026-11-29T04:24:53+00:00",
+      "fetch_status": "OK",
+      "http_status": 200,
+      "final_url": "https://api.weather.gc.ca/collections/climate-normals/queryables?f=json",
+      "redirects": [],
+      "content_type": "application/schema+json",
+      "bytes": 1996,
+      "sha256": "8d18eef5212e1ecd73db7303306b9bf437438fe085dff6ae369c0d86e7b0219d",
+      "body_file": "002_8d18eef5212e.body",
+      "error": "",
+      "attempts": 1
+    }
+  ]
+}

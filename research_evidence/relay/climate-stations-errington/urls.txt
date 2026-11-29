@@ -1,0 +1,2 @@
+https://api.weather.gc.ca/collections/climate-stations/items?f=json&bbox=-124.9,49.0,-123.8,49.6&limit=200
+https://api.weather.gc.ca/collections/climate-normals/queryables?f=json
