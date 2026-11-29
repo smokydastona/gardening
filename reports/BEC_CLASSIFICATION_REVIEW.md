@@ -31,3 +31,12 @@ Bounding-box queries were unusable (they return envelope-matched multipolygons).
 * CDFmm being the warmest, driest coastal unit is consistent with the observed dry summers at QBA Airport (§4 of the
   climate audit), but this is not used to derive frost dates.
 * The subzone/variant/phase for Errington was not separately mapped (the layer returned subzone level; variant and phase fields were not evaluated).
+
+## Statements kept separate
+
+| Statement | Status |
+|---|---|
+| BEC map edition is 13.1 (released 2026-07-08) | Corroborated by catalogue lineage |
+| CDFmm at the queried gazetteer point | Recorded result |
+| Queried layer is Version 13.1 | Presumed, not proven (no layer-version attribute) |
+| CDFmm for an individual garden or all of Errington | Not established |

@@ -11,3 +11,11 @@ Relay `pilot-camas-bec` items 001–004. **Toxicity and lookalike risk remain UN
 An authoritative source stating that death-camas (*Toxicoscordion*) is poisonous and can be mistaken for edible *Camassia* at
 non-flowering stages is still needed (e.g. a poison-plant or ethnobotanical reference). Until it is retrieved and human-reviewed,
 the encyclopedia must not make a safety claim from memory, and camas entries keep the toxicity category UNRESOLVED.
+
+## Status: OPEN. The next source must specifically address
+
+* Toxicity of *Camassia* species, including bulbs and other plant parts.
+* Identification differences between edible camas and poisonous lookalikes (*Toxicoscordion*).
+* Reliable identification characteristics suitable for a Central Vancouver Island gardening reference.
+
+The absence of a toxicity statement in a botanical database must never be read as evidence that camas is safe to eat.

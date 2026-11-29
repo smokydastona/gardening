@@ -8,6 +8,8 @@ not mark any plant claim, calendar entry or illustration as verified or approved
 
 - Use **Canadian Plant Hardiness Zone 8a (1991–2020)** as the conservative regional planning baseline.
 - Label it the Canadian system, never USDA 8a.
+- Standard label: **Canadian Plant Hardiness Zone 8a — provisional regional planning baseline; not independently
+  human-verified for every Errington location.** It is an editorial choice, not a completed climatic verification.
 - Do not describe Errington as 8b. Mention that sheltered, warmer sites may behave more like 8b and exposed, elevated or
   frost-prone sites worse; do not generalize either way.
 - Support in the repository: the NRCan polygon layer returned 8a at the Errington gazetteer point
