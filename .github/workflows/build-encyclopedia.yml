@@ -130,6 +130,13 @@ jobs:
             --pdf Errington_Complete_Gardening_Handbook.pdf \
             --output-dir build/pdf_qa/complete-handbook
 
+      - name: Require the committed handbook to be current
+        run: |
+          if ! git diff --quiet -- Errington_Complete_Gardening_Handbook.pdf; then
+            echo "::error::Errington_Complete_Gardening_Handbook.pdf is stale. Run 'gardening build all' and commit the rebuilt PDF."
+            exit 1
+          fi
+
       - name: Upload encyclopedia outputs
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
