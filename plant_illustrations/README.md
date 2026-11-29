@@ -15,7 +15,9 @@ images are never embedded. The reviewed sidecar's plant key must match the stabl
 ID. Rebuilding preserves existing manifest entries and stops on orphaned IDs rather than
 discarding review data.
 
-The separate `illustration-assets` branch contains 70 image files, but those assets are not
+The separate `illustration-assets` branch (no longer listed on the remote; its last known commit
+`c7bdbde9e5fc81c514a40decc7b9bfcdb1f00da5` is still retrievable with
+`git fetch origin c7bdbde9e5fc81c514a40decc7b9bfcdb1f00da5`) contains 70 image files, but those assets are not
 retrieved by CI or the deterministic build. Their identity, attribution, and license remain
 unverified. Do not copy or associate an asset until it has been reviewed.
 

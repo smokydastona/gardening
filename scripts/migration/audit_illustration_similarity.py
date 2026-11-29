@@ -14,7 +14,8 @@ from PIL import Image
 
 
 ROOT = Path(__file__).resolve().parents[2]
-REF = "origin/illustration-assets"
+# The branch is no longer on the remote; this commit is still fetchable by SHA.
+REF = "c7bdbde9e5fc81c514a40decc7b9bfcdb1f00da5"
 OUTPUT = ROOT / "reports" / "ILLUSTRATION_SIMILARITY_AUDIT.csv"
 FIELDS = (
     "source_ref",
