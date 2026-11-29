@@ -13,6 +13,7 @@ from gardening.config import find_repository_root
 from gardening.edition.coverage import write_coverage, write_templates
 from gardening.edition.gate import validate_publish
 from gardening.edition.prompts import generate_prompts
+from gardening.research import relay
 from gardening.research.gbif import collect_gbif_candidates, write_candidate_report
 from gardening.verification.engine import (
     VerificationInputError,
@@ -211,6 +212,40 @@ def build_parser() -> argparse.ArgumentParser:
         )
     )
 
+    relay_fetch = research_commands.add_parser(
+        "relay-fetch", help="Fetch URLs directly, keeping raw bodies and metadata (runs on the relay runner)"
+    )
+    relay_fetch.add_argument("urls", nargs="*")
+    relay_fetch.add_argument("--urls-file", type=Path)
+    relay_fetch.add_argument("--output-dir", type=Path, default=Path("build/research/fetch"))
+    relay_fetch.add_argument("--timeout", type=float, default=30.0)
+    relay_fetch.set_defaults(handler=_relay_fetch)
+
+    relay_parser = research_commands.add_parser(
+        "relay", help="Run retrieval on GitHub Actions when direct network access fails"
+    )
+    relay_commands = relay_parser.add_subparsers(dest="relay_command", required=True)
+    relay_common = argparse.ArgumentParser(add_help=False)
+    relay_common.add_argument("--github-repo", help="owner/name (default: from git remote)")
+    relay_common.add_argument(
+        "--output-dir", type=Path, default=Path("build/research/relay")
+    )
+    for name, job in (("fetch", "fetch-urls"), ("taxonomy", "gbif-taxonomy"), ("validate", "research-validate")):
+        sub = relay_commands.add_parser(name, parents=[relay_common], help=f"Dispatch the {job} relay job")
+        if name == "fetch":
+            sub.add_argument("urls", nargs="+")
+        else:
+            sub.set_defaults(urls=[])
+        sub.add_argument("--ref", default="main", help="Branch containing research-relay.yml")
+        sub.add_argument("--timeout", type=float, default=1200)
+        sub.add_argument("--no-wait", action="store_true")
+        sub.set_defaults(job=job, handler=_relay_run)
+    pull_parser = relay_commands.add_parser(
+        "pull", parents=[relay_common], help="Download results of an earlier relay request"
+    )
+    pull_parser.add_argument("request_id")
+    pull_parser.set_defaults(handler=_relay_pull)
+
     calendar = commands.add_parser("calendar", help="Calendar validation")
     calendar_commands = calendar.add_subparsers(dest="calendar_command", required=True)
     _external_command(
@@ -389,6 +424,58 @@ def _review_illustrations(repository: Path, plant_id: str | None) -> int:
         )
     print(f"{len(rows)} candidate(s) require human review; none are approved by this command.")
     return 0
+
+
+def _relay_fetch(args: argparse.Namespace) -> int:
+    urls = list(args.urls)
+    if args.urls_file:
+        urls += relay.parse_urls(args.urls_file.read_text(encoding="utf-8"))
+    urls = relay.parse_urls("\n".join(urls))
+    if not urls:
+        LOGGER.error("no URLs supplied")
+        return 2
+    index = relay.fetch_urls(urls, args.output_dir, args.timeout)
+    failed = [r for r in index["results"] if r["fetch_status"] != "OK"]
+    print(f"Fetched {len(urls) - len(failed)}/{len(urls)} URL(s) into {args.output_dir}")
+    for row in failed:
+        print(f"  FAILED {row['url']}: {row['error'] or row['http_status']}")
+    return 0
+
+
+def _relay_run(args: argparse.Namespace) -> int:
+    try:
+        repo = args.github_repo or relay.github_repository(args.repo)
+        urls: list[str] = list(args.urls) if args.job == "fetch-urls" else []
+        if args.job == "fetch-urls" and not urls:
+            LOGGER.error("fetch-urls needs at least one URL")
+            return 2
+        request_id = relay.dispatch(repo, args.job, urls, ref=args.ref)
+        print(f"Dispatched relay request {request_id} on {repo}@{args.ref}")
+        if args.no_wait:
+            print(f"Collect later with: gardening research relay pull {request_id}")
+            return 0
+        if not relay.wait_for_index(repo, request_id, timeout=args.timeout):
+            LOGGER.error("timed out; retry later with: gardening research relay pull %s", request_id)
+            return 1
+        return _relay_pull_id(repo, request_id, args.output_dir)
+    except (RuntimeError, ValueError, OSError) as error:
+        LOGGER.error("relay failed: %s", error)
+        return 2
+
+
+def _relay_pull_id(repo: str, request_id: str, output_dir: Path) -> int:
+    files = relay.pull(repo, request_id, output_dir / request_id)
+    print(f"Pulled {len(files)} file(s) to {output_dir / request_id}")
+    return 0
+
+
+def _relay_pull(args: argparse.Namespace) -> int:
+    try:
+        repo = args.github_repo or relay.github_repository(args.repo)
+        return _relay_pull_id(repo, args.request_id, args.output_dir)
+    except (RuntimeError, ValueError, OSError) as error:
+        LOGGER.error("relay pull failed: %s", error)
+        return 2
 
 
 def main(argv: Sequence[str] | None = None) -> int:

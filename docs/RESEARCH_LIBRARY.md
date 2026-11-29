@@ -313,3 +313,22 @@ Hardiness Zones dataset](https://open.canada.ca/data/en/dataset/adda404d-93e4-48
 already listed above, and document the map edition and method. The user's access snapshot
 does not independently verify that dataset or resolve the supplied Errington calendar's
 Zone 8a/8b discrepancy.
+
+## Network relay (restricted-network fallback)
+
+When direct retrieval fails (DNS, proxy, firewall) but the GitHub API is reachable, run the
+retrieval on a GitHub-hosted runner and pull the raw results back:
+
+```bash
+gardening research relay taxonomy                      # GBIF candidates for all plants
+gardening research relay fetch URL [URL ...]           # any http(s) pages or APIs
+gardening research relay validate                      # candidate-link check
+gardening research relay pull REQUEST_ID               # collect an earlier/--no-wait request
+```
+
+`.github/workflows/research-relay.yml` runs the job and commits raw bodies, headers, redirect
+chains, SHA-256 hashes and failures to `main` under
+`research_evidence/relay/<request_id>/`; the CLI downloads them to `build/research/relay/<request_id>/`. The
+workflow must exist on the default branch (or pass `--ref`), and it also runs monthly for GBIF.
+Per-URL failures are recorded in `index.json`, never dropped. Relay output is retrieval
+evidence only: it does not verify claims or approve names.
