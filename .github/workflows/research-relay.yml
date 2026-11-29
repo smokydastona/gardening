@@ -71,7 +71,7 @@ jobs:
               python -m pip install --only-binary :all: rasterio pyproj
               printf '%s\n' "$RELAY_URLS" > "$out/urls.txt"
               python scripts/climate/sample_raster.py --urls-file "$out/urls.txt" --output-dir "$out" --window 5 \
-                --points-json '{"Errington":[-124.3694,49.2889],"Parksville":[-124.3114,49.3181],"Qualicum Beach":[-124.4439,49.3481],"Nanaimo":[-123.9381,49.1639],"Port Alberni":[-124.8058,49.2344],"Qualicum Beach Airport station":[-124.3939,49.3372],"Little Qualicum Hatchery station":[-124.5122,49.3528],"Nanaimo A station":[-123.87,49.0544],"Port Alberni AUT station":[-124.8,49.3]}'
+                --points-json '{"Errington":[-124.3694,49.2889],"Parksville":[-124.3114,49.3181],"Qualicum Beach":[-124.4439,49.3481],"Nanaimo":[-123.9381,49.1639],"Port Alberni":[-124.8058,49.2344],"Qualicum Beach Airport station":[-124.39389,49.33722],"Little Qualicum Hatchery station":[-124.51222,49.35278],"Nanaimo A station":[-123.87,49.05444],"Port Alberni AUT station":[-124.92683,49.31658]}'
               ;;
             research-validate)
               gardening research validate || true
