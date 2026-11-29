@@ -1,0 +1,211 @@
+{
+  "generated_at_utc": "2026-11-29T04:44:51+00:00",
+  "note": "Retrieval records only; a successful fetch is not verification of content.",
+  "results": [
+    {
+      "url": "https://openmaps.gov.bc.ca/geo/pub/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=pub:WHSE_FOREST_VEGETATION.BEC_BIOGEOCLIMATIC_POLY&outputFormat=application/json&count=5&propertyName=ZONE,SUBZONE,VARIANT,PHASE,MAP_LABEL,BGC_LABEL,NATURAL_DISTURBANCE,FEATURE_AREA_SQM&bbox=-124.3699,49.288399999999996,-124.3689,49.2894,EPSG:4326",
+      "retrieved_at_utc": "2026-11-29T04:44:45+00:00",
+      "fetch_status": "OK",
+      "http_status": 200,
+      "final_url": "https://openmaps.gov.bc.ca/geo/pub/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=pub:WHSE_FOREST_VEGETATION.BEC_BIOGEOCLIMATIC_POLY&outputFormat=application/json&count=5&propertyName=ZONE,SUBZONE,VARIANT,PHASE,MAP_LABEL,BGC_LABEL,NATURAL_DISTURBANCE,FEATURE_AREA_SQM&bbox=-124.3699,49.288399999999996,-124.3689,49.2894,EPSG:4326",
+      "redirects": [],
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 2733,
+      "sha256": "0f855db8c9dc77d76725170dcf5aaa7a32875c322d3bf23e601b8a14ba6ad7ee",
+      "body_file": "001_0f855db8c9dc.body",
+      "error": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://openmaps.gov.bc.ca/geo/pub/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=pub:WHSE_FOREST_VEGETATION.BEC_BIOGEOCLIMATIC_POLY&outputFormat=application/json&count=5&propertyName=ZONE,SUBZONE,VARIANT,PHASE,MAP_LABEL,BGC_LABEL,NATURAL_DISTURBANCE,FEATURE_AREA_SQM&bbox=-124.31190000000001,49.3176,-124.3109,49.3186,EPSG:4326",
+      "retrieved_at_utc": "2026-11-29T04:44:46+00:00",
+      "fetch_status": "OK",
+      "http_status": 200,
+      "final_url": "https://openmaps.gov.bc.ca/geo/pub/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=pub:WHSE_FOREST_VEGETATION.BEC_BIOGEOCLIMATIC_POLY&outputFormat=application/json&count=5&propertyName=ZONE,SUBZONE,VARIANT,PHASE,MAP_LABEL,BGC_LABEL,NATURAL_DISTURBANCE,FEATURE_AREA_SQM&bbox=-124.31190000000001,49.3176,-124.3109,49.3186,EPSG:4326",
+      "redirects": [],
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 2733,
+      "sha256": "db8653c2813dba02a72cef688e68f64e89c9c5f0307749c9b48b2b51275a7e2e",
+      "body_file": "002_db8653c2813d.body",
+      "error": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://openmaps.gov.bc.ca/geo/pub/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=pub:WHSE_FOREST_VEGETATION.BEC_BIOGEOCLIMATIC_POLY&outputFormat=application/json&count=5&propertyName=ZONE,SUBZONE,VARIANT,PHASE,MAP_LABEL,BGC_LABEL,NATURAL_DISTURBANCE,FEATURE_AREA_SQM&bbox=-124.4444,49.3476,-124.4434,49.348600000000005,EPSG:4326",
+      "retrieved_at_utc": "2026-11-29T04:44:46+00:00",
+      "fetch_status": "OK",
+      "http_status": 200,
+      "final_url": "https://openmaps.gov.bc.ca/geo/pub/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=pub:WHSE_FOREST_VEGETATION.BEC_BIOGEOCLIMATIC_POLY&outputFormat=application/json&count=5&propertyName=ZONE,SUBZONE,VARIANT,PHASE,MAP_LABEL,BGC_LABEL,NATURAL_DISTURBANCE,FEATURE_AREA_SQM&bbox=-124.4444,49.3476,-124.4434,49.348600000000005,EPSG:4326",
+      "redirects": [],
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 2733,
+      "sha256": "604e4b4d8773f2809e5326d2a77561e7226b12d7fe7dd7f1fcd0c0c87d135282",
+      "body_file": "003_604e4b4d8773.body",
+      "error": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://openmaps.gov.bc.ca/geo/pub/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=pub:WHSE_FOREST_VEGETATION.BEC_BIOGEOCLIMATIC_POLY&outputFormat=application/json&count=5&propertyName=ZONE,SUBZONE,VARIANT,PHASE,MAP_LABEL,BGC_LABEL,NATURAL_DISTURBANCE,FEATURE_AREA_SQM&bbox=-123.93860000000001,49.163399999999996,-123.9376,49.1644,EPSG:4326",
+      "retrieved_at_utc": "2026-11-29T04:44:46+00:00",
+      "fetch_status": "OK",
+      "http_status": 200,
+      "final_url": "https://openmaps.gov.bc.ca/geo/pub/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=pub:WHSE_FOREST_VEGETATION.BEC_BIOGEOCLIMATIC_POLY&outputFormat=application/json&count=5&propertyName=ZONE,SUBZONE,VARIANT,PHASE,MAP_LABEL,BGC_LABEL,NATURAL_DISTURBANCE,FEATURE_AREA_SQM&bbox=-123.93860000000001,49.163399999999996,-123.9376,49.1644,EPSG:4326",
+      "redirects": [],
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 2732,
+      "sha256": "b2f6a9d58f2652618b8c997af8736c204e9be49bf6888e8059cfc65f4a6715cc",
+      "body_file": "004_b2f6a9d58f26.body",
+      "error": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://openmaps.gov.bc.ca/geo/pub/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=pub:WHSE_FOREST_VEGETATION.BEC_BIOGEOCLIMATIC_POLY&outputFormat=application/json&count=5&propertyName=ZONE,SUBZONE,VARIANT,PHASE,MAP_LABEL,BGC_LABEL,NATURAL_DISTURBANCE,FEATURE_AREA_SQM&bbox=-124.80630000000001,49.2339,-124.8053,49.2349,EPSG:4326",
+      "retrieved_at_utc": "2026-11-29T04:44:46+00:00",
+      "fetch_status": "OK",
+      "http_status": 200,
+      "final_url": "https://openmaps.gov.bc.ca/geo/pub/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=pub:WHSE_FOREST_VEGETATION.BEC_BIOGEOCLIMATIC_POLY&outputFormat=application/json&count=5&propertyName=ZONE,SUBZONE,VARIANT,PHASE,MAP_LABEL,BGC_LABEL,NATURAL_DISTURBANCE,FEATURE_AREA_SQM&bbox=-124.80630000000001,49.2339,-124.8053,49.2349,EPSG:4326",
+      "redirects": [],
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 2733,
+      "sha256": "e845b1db438eb3c6bd5abb20de33f00fc30a5f4d6bfc37cc00cd4eb7231a28ca",
+      "body_file": "005_e845b1db438e.body",
+      "error": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://openmaps.gov.bc.ca/geo/pub/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=pub:WHSE_FOREST_VEGETATION.BEC_BIOGEOCLIMATIC_POLY&outputFormat=application/json&count=5&propertyName=ZONE,SUBZONE,VARIANT,PHASE,MAP_LABEL,BGC_LABEL,NATURAL_DISTURBANCE,FEATURE_AREA_SQM&bbox=-124.3944,49.3367,-124.3934,49.337700000000005,EPSG:4326",
+      "retrieved_at_utc": "2026-11-29T04:44:47+00:00",
+      "fetch_status": "OK",
+      "http_status": 200,
+      "final_url": "https://openmaps.gov.bc.ca/geo/pub/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=pub:WHSE_FOREST_VEGETATION.BEC_BIOGEOCLIMATIC_POLY&outputFormat=application/json&count=5&propertyName=ZONE,SUBZONE,VARIANT,PHASE,MAP_LABEL,BGC_LABEL,NATURAL_DISTURBANCE,FEATURE_AREA_SQM&bbox=-124.3944,49.3367,-124.3934,49.337700000000005,EPSG:4326",
+      "redirects": [],
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 2733,
+      "sha256": "6d8ba4a5c19dcabc70c952fba3549cdca42d7b2d41ffff6b018ef9a0b21716a2",
+      "body_file": "006_6d8ba4a5c19d.body",
+      "error": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://openmaps.gov.bc.ca/geo/pub/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=pub:WHSE_FOREST_VEGETATION.BEC_BIOGEOCLIMATIC_POLY&outputFormat=application/json&count=5&propertyName=ZONE,SUBZONE,VARIANT,PHASE,MAP_LABEL,BGC_LABEL,NATURAL_DISTURBANCE,FEATURE_AREA_SQM&bbox=-124.51270000000001,49.3523,-124.5117,49.353300000000004,EPSG:4326",
+      "retrieved_at_utc": "2026-11-29T04:44:47+00:00",
+      "fetch_status": "OK",
+      "http_status": 200,
+      "final_url": "https://openmaps.gov.bc.ca/geo/pub/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=pub:WHSE_FOREST_VEGETATION.BEC_BIOGEOCLIMATIC_POLY&outputFormat=application/json&count=5&propertyName=ZONE,SUBZONE,VARIANT,PHASE,MAP_LABEL,BGC_LABEL,NATURAL_DISTURBANCE,FEATURE_AREA_SQM&bbox=-124.51270000000001,49.3523,-124.5117,49.353300000000004,EPSG:4326",
+      "redirects": [],
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 2733,
+      "sha256": "9af9427706209d26c9dc0e0791e018356a40e09823778bc4dbeeccbe6163ef6a",
+      "body_file": "007_9af942770620.body",
+      "error": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://doi.org/10.1038/s41598-025-00931-5",
+      "retrieved_at_utc": "2026-11-29T04:44:47+00:00",
+      "fetch_status": "OK",
+      "http_status": 200,
+      "final_url": "https://www.nature.com/articles/s41598-025-00931-5?error=cookies_not_supported&code=a2f5d5b7-246e-4c27-b9c0-620064f6b80c",
+      "redirects": [
+        {
+          "from": "https://doi.org/10.1038/s41598-025-00931-5",
+          "status": 302,
+          "to": "https://www.nature.com/articles/s41598-025-00931-5"
+        },
+        {
+          "from": "https://www.nature.com/articles/s41598-025-00931-5",
+          "status": 303,
+          "to": "https://idp.nature.com/authorize?response_type=cookie&client_id=grover&redirect_uri=https%3A%2F%2Fwww.nature.com%2Farticles%2Fs41598-025-00931-5"
+        },
+        {
+          "from": "https://idp.nature.com/authorize?response_type=cookie&client_id=grover&redirect_uri=https%3A%2F%2Fwww.nature.com%2Farticles%2Fs41598-025-00931-5",
+          "status": 302,
+          "to": "https://idp.nature.com/transit?redirect_uri=https%3A%2F%2Fwww.nature.com%2Farticles%2Fs41598-025-00931-5&code=a2f5d5b7-246e-4c27-b9c0-620064f6b80c"
+        },
+        {
+          "from": "https://idp.nature.com/transit?redirect_uri=https%3A%2F%2Fwww.nature.com%2Farticles%2Fs41598-025-00931-5&code=a2f5d5b7-246e-4c27-b9c0-620064f6b80c",
+          "status": 302,
+          "to": "https://www.nature.com/articles/s41598-025-00931-5?error=cookies_not_supported&code=a2f5d5b7-246e-4c27-b9c0-620064f6b80c"
+        }
+      ],
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 401931,
+      "sha256": "c212bbd98de62a03de0f9eb940b335d86f2911eb8e07807e57aa010fa587900b",
+      "body_file": "008_c212bbd98de6.body",
+      "error": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://www.nature.com/articles/s41598-025-00931-5",
+      "retrieved_at_utc": "2026-11-29T04:44:49+00:00",
+      "fetch_status": "OK",
+      "http_status": 200,
+      "final_url": "https://www.nature.com/articles/s41598-025-00931-5?error=cookies_not_supported&code=95e21d23-34ad-4521-bcb2-15e22ef12b9d",
+      "redirects": [
+        {
+          "from": "https://www.nature.com/articles/s41598-025-00931-5",
+          "status": 303,
+          "to": "https://idp.nature.com/authorize?response_type=cookie&client_id=grover&redirect_uri=https%3A%2F%2Fwww.nature.com%2Farticles%2Fs41598-025-00931-5"
+        },
+        {
+          "from": "https://idp.nature.com/authorize?response_type=cookie&client_id=grover&redirect_uri=https%3A%2F%2Fwww.nature.com%2Farticles%2Fs41598-025-00931-5",
+          "status": 302,
+          "to": "https://idp.nature.com/transit?redirect_uri=https%3A%2F%2Fwww.nature.com%2Farticles%2Fs41598-025-00931-5&code=95e21d23-34ad-4521-bcb2-15e22ef12b9d"
+        },
+        {
+          "from": "https://idp.nature.com/transit?redirect_uri=https%3A%2F%2Fwww.nature.com%2Farticles%2Fs41598-025-00931-5&code=95e21d23-34ad-4521-bcb2-15e22ef12b9d",
+          "status": 302,
+          "to": "https://www.nature.com/articles/s41598-025-00931-5?error=cookies_not_supported&code=95e21d23-34ad-4521-bcb2-15e22ef12b9d"
+        }
+      ],
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 401933,
+      "sha256": "98b7d2a840ac88da7f86d71d4a905c646dd400d66c0b20413ee4082e5e277bec",
+      "body_file": "009_98b7d2a840ac.body",
+      "error": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://api.crossref.org/works/10.1038/s41598-025-00931-5",
+      "retrieved_at_utc": "2026-11-29T04:44:50+00:00",
+      "fetch_status": "OK",
+      "http_status": 200,
+      "final_url": "https://api.crossref.org/works/10.1038/s41598-025-00931-5",
+      "redirects": [],
+      "content_type": "application/json",
+      "bytes": 22676,
+      "sha256": "b6079a9dbc6cd7f56b3f5162a7d72f21c4113ab3ba92858d92d3c26927d7ffe3",
+      "body_file": "010_b6079a9dbc6c.body",
+      "error": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://open.canada.ca/data/api/action/package_show?id=adda404d-93e4-48e9-b6bf-5d1d3952ff22",
+      "retrieved_at_utc": "2026-11-29T04:44:51+00:00",
+      "fetch_status": "OK",
+      "http_status": 200,
+      "final_url": "https://open.canada.ca/data/api/action/package_show?id=adda404d-93e4-48e9-b6bf-5d1d3952ff22",
+      "redirects": [],
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 16012,
+      "sha256": "583d2e52e0ac49a569ed11ac586062a49b6e0a37406dfcc5904b8cb807061ae7",
+      "body_file": "011_583d2e52e0ac.body",
+      "error": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://open.canada.ca/data/api/action/package_show?id=ab4dea99-9827-46de-a240-5c22af506564",
+      "retrieved_at_utc": "2026-11-29T04:44:51+00:00",
+      "fetch_status": "OK",
+      "http_status": 200,
+      "final_url": "https://open.canada.ca/data/api/action/package_show?id=ab4dea99-9827-46de-a240-5c22af506564",
+      "redirects": [],
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 12059,
+      "sha256": "e7b433baf3d0fdb41829d2e307885d55f71dd3f3ec61a8161204cd873d4bc3dc",
+      "body_file": "012_e7b433baf3d0.body",
+      "error": "",
+      "attempts": 1
+    }
+  ]
+}
