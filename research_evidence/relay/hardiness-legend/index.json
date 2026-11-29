@@ -1,0 +1,48 @@
+{
+  "generated_at_utc": "2026-11-29T05:05:46+00:00",
+  "note": "Retrieval records only; a successful fetch is not verification of content.",
+  "results": [
+    {
+      "url": "https://www.planthardiness.gc.ca/index.php?lang=en&m=15",
+      "retrieved_at_utc": "2026-11-29T05:05:31+00:00",
+      "fetch_status": "ERROR",
+      "http_status": null,
+      "final_url": "",
+      "redirects": [],
+      "content_type": "",
+      "bytes": 0,
+      "sha256": "",
+      "body_file": "",
+      "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)>",
+      "attempts": 3
+    },
+    {
+      "url": "https://planthardiness.gc.ca/index.php?lang=en&m=15",
+      "retrieved_at_utc": "2026-11-29T05:05:37+00:00",
+      "fetch_status": "ERROR",
+      "http_status": null,
+      "final_url": "",
+      "redirects": [],
+      "content_type": "",
+      "bytes": 0,
+      "sha256": "",
+      "body_file": "",
+      "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)>",
+      "attempts": 3
+    },
+    {
+      "url": "https://ftp.maps.canada.ca/pub/nrcan_rncan/Climate-archives_Archives-climatologiques/plant_hardiness/",
+      "retrieved_at_utc": "2026-11-29T05:05:43+00:00",
+      "fetch_status": "OK",
+      "http_status": 200,
+      "final_url": "https://ftp.maps.canada.ca/pub/nrcan_rncan/Climate-archives_Archives-climatologiques/plant_hardiness/",
+      "redirects": [],
+      "content_type": "text/html;charset=ISO-8859-1",
+      "bytes": 1545,
+      "sha256": "6d1a418a5c47b4107c2ccc40df905e00a9488ea87528b6104f0d61bb56f3db33",
+      "body_file": "003_6d1a418a5c47.body",
+      "error": "",
+      "attempts": 1
+    }
+  ]
+}
