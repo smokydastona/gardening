@@ -679,9 +679,9 @@
   ],
   "inputs_sha256": {
     "Errington_Botanical_Illustration_Collection.pdf": "36fe000ca943ff7f2ac99aa9af74769f1c7c54d05c5914d01c751d7501590949",
-    "Errington_Complete_Gardening_Handbook.pdf": "896aedfa2085a009c316d438ac379f18417593965b2fde34402fb07991de1d32",
+    "Errington_Complete_Gardening_Handbook.pdf": "bcc6a2dadcaee30ad687a83be18591717e5572caae16f3c2e9cd226da9dfafeb",
     "Errington_Educational_Figure_Collection.pdf": "10653aaba21addcd2de7d97814cd4fe30691016de228defc8b52a3ec713ec011",
-    "Errington_Gardening_Encyclopedia.pdf": "b2298e68955c91df24aac35265f8151680627e7495e269e712780e7aa7157f40",
+    "Errington_Gardening_Encyclopedia.pdf": "aab7593376345fc806265dbef2527b6d163f005243b21e5c591115d08d941b71",
     "Errington_Illustrated_Plant_Directory.pdf": "32aab4d82a6f1884897e31650fc443363236455ccfc63033ff08255b4191c041",
     "Errington_Monthly_Gardening_Guide.pdf": "054fc9912f965af5137c8f2fd8ddf62d07a3c2ea4e6b2ab2dee431a3f2156101",
     "SOURCE_SHA256SUMS.txt": "a2a94017ae1b8a1261dcb952929edae78a1a6fdce97047b3916179062745cf09",
@@ -3289,7 +3289,7 @@
       },
       "Errington_Complete_Gardening_Handbook.pdf": {
         "metadata_author": "Errington Gardening Encyclopedia Editorial Project",
-        "pdf_bytes": 4463511,
+        "pdf_bytes": 4463757,
         "pdf_pages": 452
       },
       "Errington_Educational_Figure_Collection.pdf": {
@@ -3299,7 +3299,7 @@
       },
       "Errington_Gardening_Encyclopedia.pdf": {
         "metadata_author": "Errington Gardening Encyclopedia Editorial Project",
-        "pdf_bytes": 4124522,
+        "pdf_bytes": 4124768,
         "pdf_pages": 226
       },
       "Errington_Illustrated_Plant_Directory.pdf": {

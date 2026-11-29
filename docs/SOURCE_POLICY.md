@@ -41,8 +41,10 @@ evidence that a source was accessed or that it supports a particular claim.
 
 ## Climate and calendar policy
 
-The supplied calendar PDF says Zone 8a; both chart images say Zone 8b. Keep both statements
-with their source locations until an authoritative source resolves the discrepancy. USDA
+The supplied calendar PDF says Zone 8a; both chart images say Zone 8b. Per the owner's decision of
+2026-11-29 (`docs/CLIMATE_PUBLICATION_DECISIONS.md`) the publication baseline is Canadian Plant
+Hardiness Zone 8a (1991–2020); the 8b chart labels are kept as source statements with their locations.
+USDA
 hardiness zones describe average annual extreme minimum temperatures and are not Canadian
 Plant Hardiness Zones, frost-date statistics, or a prediction for a particular garden.
 

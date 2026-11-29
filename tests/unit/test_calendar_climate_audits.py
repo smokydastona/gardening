@@ -101,3 +101,16 @@ def test_committed_station_inventory_flags_discontinued_stations_and_keeps_local
     assert by_name["QUALICUM BEACH AIRPORT"]["operating_at_retrieval"] == "YES"
     frost = list(csv.DictReader((ROOT / "reports/ERRINGTON_FROST_STATISTICS.csv").open(encoding="utf-8")))
     assert frost and all(r["low_sample_warning"] in {"YES", "no"} for r in frost)
+
+
+def test_climate_publication_decisions_are_recorded_and_reader_text_follows_them():
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[2]
+    decisions = (root / "docs/CLIMATE_PUBLICATION_DECISIONS.md").read_text(encoding="utf-8")
+    assert "Canadian Plant Hardiness Zone 8a" in decisions and "not independent" in decisions
+    assert "map edition" in decisions and "CWHdm1" in decisions
+    assert "never" in decisions.lower() and "Errington average" in decisions
+    guide = (root / "src/gardening/publishing/content.py").read_text(encoding="utf-8")
+    assert "baseline is Canadian Plant Hardiness Zone 8a" in guide and "remains unresolved" not in guide
+    assert "provisional planning dates" in (root / "README.md").read_text(encoding="utf-8")

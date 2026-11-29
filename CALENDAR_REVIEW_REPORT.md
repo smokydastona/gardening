@@ -4,7 +4,7 @@
 
 The source transcription contains 359 entries across 12 months. 158 entries combine multiple plant names, and 359 entries are flagged for manual review. Every flagged row and its source page are listed in `calendar_review.csv`.
 
-The calendar PDF reports Zone 8a; both chart images report Zone 8b. April 15 and October 15 are presented by the source as expected frost anchors, not guaranteed frost dates. This project has not independently established a climate-zone or date correction.
+The calendar PDF reports Zone 8a; both chart images report Zone 8b. The publication baseline is Canadian Zone 8a (owner decision, docs/CLIMATE_PUBLICATION_DECISIONS.md). April 15 and October 15 are provisional planning dates, not verified frost probabilities.
 
 | Month | Transcribed entries |
 |---|---:|

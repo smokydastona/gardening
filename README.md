@@ -38,8 +38,8 @@ are migrated.
 |---|---|
 | Plant inventory | 137 records preserved; taxonomy/profile verification pending |
 | Calendar transcription | 359 entries across all 12 months; grouped rows and action meanings require review |
-| Errington zone | Unresolved: calendar PDF says 8a; both chart images say 8b |
-| Frost anchors | April 15 and October 15 are approximate source values, not guaranteed dates |
+| Errington zone | Canadian Zone 8a (1991–2020) regional baseline per owner decision (`docs/CLIMATE_PUBLICATION_DECISIONS.md`); not 8b, not USDA 8a; microclimates qualified |
+| Frost anchors | April 15 and October 15 are provisional planning dates, not verified frost probabilities |
 | Core handbook | Expanded foundations on climate risk, microclimates, planning, soil, raised beds, seed starting, watering, and plant-health diagnosis; plant-specific research remains pending |
 | Grower's handbook | Working skills chapters, standardized plant-profile template, seasonal worksheets, calculations, and garden logs; external sources still need direct review |
 | Illustrations | 0 approved; owner-confirmed 70-image branch set includes exact duplicates and visibly mismatched labels; taxonomic and anatomical review remains pending |

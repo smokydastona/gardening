@@ -1165,7 +1165,7 @@ statuses.
 
 ## How to read this calendar
 
-These are source transcriptions, not independently reviewed recommendations. The calendar PDF identifies Zone 8a while both chart images identify Zone 8b; the discrepancy remains unresolved. April 15 and October 15 are approximate source frost anchors, not guaranteed frost dates.
+These are source transcriptions, not independently reviewed recommendations. The regional planning baseline is Canadian Plant Hardiness Zone 8a (1991–2020); sheltered sites may behave more like 8b and exposed or frost-prone sites worse. The supplied chart images are labelled 8b and are retained as source statements only. April 15 and October 15 are provisional planning dates, not verified frost probabilities.
 
 Action labels are mechanically classified from transcribed wording. They are not editorially verified. Source pictograms are omitted from this reader-facing line; the exact transcription is retained in calendar_actions.csv. Plant names joined by a slash or comma remain source groups and are not interchangeable crops.
 
@@ -6984,8 +6984,10 @@ evidence that a source was accessed or that it supports a particular claim.
 
 ## Climate and calendar policy
 
-The supplied calendar PDF says Zone 8a; both chart images say Zone 8b. Keep both statements
-with their source locations until an authoritative source resolves the discrepancy. USDA
+The supplied calendar PDF says Zone 8a; both chart images say Zone 8b. Per the owner's decision of
+2026-11-29 (`docs/CLIMATE_PUBLICATION_DECISIONS.md`) the publication baseline is Canadian Plant
+Hardiness Zone 8a (1991–2020); the 8b chart labels are kept as source statements with their locations.
+USDA
 hardiness zones describe average annual extreme minimum temperatures and are not Canadian
 Plant Hardiness Zones, frost-date statistics, or a prediction for a particular garden.
 
