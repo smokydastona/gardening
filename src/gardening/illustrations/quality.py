@@ -6,6 +6,7 @@ detect lettering, and nothing here can approve an image.
 
 from __future__ import annotations
 
+import math
 from pathlib import Path
 
 from PIL import Image, ImageFilter, ImageStat
@@ -45,6 +46,8 @@ def inspect_image(path: Path, others: dict[str, int] | None = None) -> dict:
     with Image.open(path) as image:
         image.load()
         width, height = image.size
+        if width < 5 or height < 5:
+            raise ValueError("image dimensions must be at least 5x5 pixels")
         rgb = image.convert("RGB")
         fmt = image.format
         edges = rgb.convert("L").filter(ImageFilter.FIND_EDGES).crop((2, 2, width - 2, height - 2))
@@ -86,7 +89,13 @@ def score_candidate(scores: dict[str, float], flags: dict[str, bool] | None = No
     missing = [k for k in WEIGHTS if k not in scores]
     if missing:
         raise ValueError(f"missing rubric scores: {', '.join(missing)}")
-    if any(not 0 <= scores[k] <= 5 for k in WEIGHTS):
+    if any(
+        isinstance(scores[k], bool)
+        or not isinstance(scores[k], (int, float))
+        or not math.isfinite(scores[k])
+        or not 0 <= scores[k] <= 5
+        for k in WEIGHTS
+    ):
         raise ValueError("rubric scores must be between 0 and 5")
     raised = sorted(k for k in CRITICAL_FLAGS if (flags or {}).get(k))
     total = round(sum(scores[k] * w for k, w in WEIGHTS.items()), 2)
@@ -101,6 +110,8 @@ def score_candidate(scores: dict[str, float], flags: dict[str, bool] | None = No
 
 def comparison_sheet(candidate: Path, references: list[Path], output: Path, height: int = 900) -> Path:
     """Side-by-side sheet: references on the left, candidate on the right, for human review."""
+    if isinstance(height, bool) or not isinstance(height, int) or height < 1:
+        raise ValueError("contact-sheet height must be a positive integer")
     tiles = []
     for path in [*references, candidate]:
         with Image.open(path) as image:

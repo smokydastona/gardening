@@ -27,6 +27,9 @@ gardening = "gardening.cli:main"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+"gardening.illustrations.art_direction" = ["styles.json"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]

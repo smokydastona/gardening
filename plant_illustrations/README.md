@@ -27,6 +27,28 @@ unverified. Do not copy or associate an asset until it has been reviewed.
 - `missing_illustrations.txt` lists expected filenames not present in this checkout.
 ## Evidence preparation, generation, and review
 
+The current provider-based pipeline is exposed through `gardening illustrations` and
+uses the centralized styles in
+[`docs/ILLUSTRATION_ART_DIRECTION.md`](../docs/ILLUSTRATION_ART_DIRECTION.md). Preview
+prompts without provider calls with:
+
+```sh
+gardening illustrations prompt ARUGULA --style edwardian-watercolour
+```
+
+Batch generation remains evidence-gated and writes candidates under
+`pending_review/`; it does not approve or publish them:
+
+```sh
+gardening illustrations batch --provider gemini --plant ARUGULA \
+  --count 2 --style victorian-engraving
+```
+
+The separate `generate_illustrations.py` interface is retained for its import, annotation
+and hash-bound approval operations. Both generators place output in the pending review
+boundary. See the [pipeline guide](../docs/ILLUSTRATION_PIPELINE.md) for provider setup,
+ComfyUI reference handling, quality checks and workflow limitations.
+
 ### Style and review standards
 
 The encyclopedia's hard visual standard is the portrait, warm-paper,
@@ -67,6 +89,13 @@ python generate_illustrations.py generate --plant Arugula --dry-run
 python generate_illustrations.py generate --plant Arugula --backend openai \
   --candidate openai-1 --style-reference /path/to/authorized-style-plate.png
 ```
+
+When a style plate is supplied, place a hash-bound rights record beside it as
+`authorized-style-plate.png.style.json`. It must include its creator, license, permission
+basis, rights reviewer/date, the exact image SHA-256, `ai_input_permitted: true`, and
+`visual_scope: "style-only"`. See
+[`ILLUSTRATION_ART_DIRECTION.md`](../docs/ILLUSTRATION_ART_DIRECTION.md) for the schema
+and checks.
 
 Set `OPENAI_API_KEY` for OpenAI. The photographs and optional style plate are
 sent to the provider; use only images you have permission to send. The style

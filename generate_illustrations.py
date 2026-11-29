@@ -20,20 +20,18 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from illustration_assets import ORGANS, REVIEW_FIELDS, keyify, sha256_file, sha256_json
+from gardening.illustrations.art_direction import (
+    IllustrationSubject,
+    SubjectKind,
+    available_styles,
+    build_prompt,
+)
+from gardening.illustrations.art_direction.style_validation import (
+    StyleConfiguration,
+    load_style_configuration,
+)
+from gardening.illustrations.art_direction.style_references import load_style_reference
 
-
-STYLE = """Portrait botanical encyclopedia plate matching the Errington illustration
-assets: warm ivory textured paper, fine hand-drawn archival ink and graphite,
-delicate cross-hatching, richly but naturally colored transparent watercolor.
-Arrange one clear whole specimen vertically with room for documented anatomical
-details and a title above it; elegant vintage field-guide composition, readable
-at book size. Leave clear margins for a frame and callouts.
-Do not add text, lettering, titles, labels, borders or watermarks: these can be
-added separately after verification. Not a photograph, 3-D render, clip-art,
-cartoon, decorative pattern or imaginary habitat. Depict only the documented
-taxon and its verified characteristics. Do not copy the subject of a style
-reference. Never invent flowers, fruit, roots, organs or life stages; omit
-undocumented details. No other species or decorative objects."""
 
 TRAITS = ("growth_habit", "leaf_arrangement", "leaf_morphology", "diagnostic_features")
 DEFAULT_MODEL = "gpt-image-2.6-sunburst"
@@ -161,16 +159,42 @@ def verify_image(path: Path, portrait: bool = False) -> None:
         image.verify()
 
 
-def prompt_for(evidence: dict, has_style: bool, has_geometry: bool) -> str:
-    traits = "\n".join(f"- {k.replace('_', ' ')}: {v}" for k, v in evidence["diagnostic_traits"].items() if v.strip())
-    return (
-        f"Create one botanical plate for {evidence['display_name']}, "
-        f"accepted name {evidence['accepted_name']}, group {evidence.get('cultivar_or_group') or 'not specified'}.\n"
-        f"Verified morphology:\n{traits}\n"
-        "Use reference photographs as botanical evidence when supplied. "
-        + ("The last reference is only a style exemplar, not botanical evidence. " if has_style else "")
-        + ("A PlantGen render is a tentative geometry aid, not botanical evidence. " if has_geometry else "")
-        + "\n" + STYLE
+def prompt_for(
+    evidence: dict,
+    has_style: bool,
+    has_geometry: bool,
+    style_id: str = "edwardian-watercolour",
+    configuration: StyleConfiguration | None = None,
+) -> str:
+    morphology = {
+        key.replace("_", " "): value
+        for key, value in evidence["diagnostic_traits"].items()
+        if key != "known_variation_or_uncertainty"
+        if isinstance(value, str) and value.strip()
+    }
+    subject = IllustrationSubject(
+        name=evidence["display_name"],
+        accepted_name=evidence["accepted_name"],
+        morphology=morphology,
+        kind=SubjectKind.BOTANICAL_PLATE,
+        authority=evidence.get("taxonomic_authority", ""),
+        cultivar_or_group=evidence.get("cultivar_or_group", ""),
+        uncertainty=evidence["diagnostic_traits"].get("known_variation_or_uncertainty", ""),
+    )
+    prompt = build_prompt(subject, style_id, configuration=configuration)
+    conditioning = [
+        "Use reviewed reference photographs as botanical evidence when supplied."
+    ]
+    if has_style:
+        conditioning.append(
+            "The style-reference image controls visual treatment only; it is not botanical evidence."
+        )
+    if has_geometry:
+        conditioning.append(
+            "The PlantGen render is a tentative geometry aid only, not botanical evidence."
+        )
+    return prompt + "\n\nREFERENCE EVIDENCE POLICY:\n" + "\n".join(
+        f"- {item}" for item in conditioning
     )
 
 
@@ -369,11 +393,19 @@ def generate(args: argparse.Namespace, repo: Path, row: dict[str, str]) -> None:
     if args.backend in ("i1", "kandinsky") and args.model:
         raise ValueError(f"{args.backend} uses its documented fixed checkpoint; --model is not supported")
     style = Path(args.style_reference).resolve() if args.style_reference else None
+    style_reference_rights = load_style_reference(style) if style else None
     if style:
         verify_image(style)
     if args.plantgen:
         text(evidence.get("plantgen_species"), "plantgen_species")
-    prompt = prompt_for(evidence, bool(style), bool(args.plantgen))
+    art_direction = load_style_configuration()
+    prompt = prompt_for(
+        evidence,
+        bool(style),
+        bool(args.plantgen),
+        args.style,
+        configuration=art_direction,
+    )
     if args.dry_run:
         print(prompt)
         print(f"\nBackend: {args.backend}; candidate: {args.candidate or f'{args.backend}-{args.seed}'}")
@@ -415,11 +447,17 @@ def generate(args: argparse.Namespace, repo: Path, row: dict[str, str]) -> None:
             "model": model, "model_type": args.model_type if args.backend in ("o1", "i1") else None,
             "seed": args.seed if args.backend not in ("openai", "gemini") else None,
             "conditioning": conditioning, "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+            "art_direction": {
+                "style_id": args.style,
+                "style_version": art_direction.style_version,
+                "configuration_sha256": art_direction.source_sha256,
+            },
             "prompt": prompt, "prompt_sha256": hashlib.sha256(prompt.encode("utf-8")).hexdigest(),
             "image_sha256": sha256_file(generated), "evidence": evidence,
             "evidence_sha256": sha256_json(evidence),
             "reference_sha256": [sha256_file(path) for path in refs],
             "style_reference_sha256": sha256_file(style) if style else None,
+            "style_reference_rights": style_reference_rights,
             "plantgen_sha256": sha256_file(geometry) if geometry else None,
         }
         if geometry:
@@ -587,6 +625,12 @@ def main() -> int:
     generation.add_argument("--model-type", choices=("full", "dev", "fast"), default="full")
     generation.add_argument("--seed", type=int, default=32)
     generation.add_argument("--candidate")
+    generation.add_argument(
+        "--style",
+        choices=available_styles(),
+        default="edwardian-watercolour",
+        help="Versioned historical art direction (default: edwardian-watercolour)",
+    )
     generation.add_argument("--style-reference")
     generation.add_argument("--plantgen", help="Path to the plantc executable")
     generation.add_argument("--dry-run", action="store_true")

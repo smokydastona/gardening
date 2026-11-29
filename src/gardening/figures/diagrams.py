@@ -14,8 +14,9 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+from gardening.illustrations.art_direction.style_validation import load_style_configuration
+
 FONTS = Path(__file__).resolve().parents[3] / "fonts"
-PAPER, INK, FILL = (243, 234, 214), (52, 40, 30), (226, 214, 186)
 SIZE = (2400, 1600)
 REQUIRED = ("figure_id", "title", "caption", "alt_text", "kind", "items")
 
@@ -52,23 +53,23 @@ def _wrap(draw, text, font, width):
     return [*lines, line]
 
 
-def _box(draw, center, item, font, small, width=560):
+def _box(draw, center, item, font, small, ink, fill, width=560):
     lines = _wrap(draw, item["label"], font, width - 40)
     detail = _wrap(draw, item.get("detail", ""), small, width - 40) if item.get("detail") else []
     height = 40 + len(lines) * (font.size + 6) + len(detail) * (small.size + 4)
     x0, y0 = center[0] - width / 2, center[1] - height / 2
-    draw.rounded_rectangle([x0, y0, x0 + width, y0 + height], 24, fill=FILL, outline=INK, width=4)
+    draw.rounded_rectangle([x0, y0, x0 + width, y0 + height], 24, fill=fill, outline=ink, width=4)
     y = y0 + 20
     for line in lines:
-        draw.text((center[0], y), line, font=font, fill=INK, anchor="mt")
+        draw.text((center[0], y), line, font=font, fill=ink, anchor="mt")
         y += font.size + 6
     for line in detail:
-        draw.text((center[0], y), line, font=small, fill=INK, anchor="mt")
+        draw.text((center[0], y), line, font=small, fill=ink, anchor="mt")
         y += small.size + 4
     return (x0, y0, x0 + width, y0 + height)
 
 
-def _arrow(draw, a, b, box_a, box_b):
+def _arrow(draw, a, b, box_a, box_b, ink):
     def edge(box, toward):
         cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
         dx, dy = toward[0] - cx, toward[1] - cy
@@ -79,24 +80,39 @@ def _arrow(draw, a, b, box_a, box_b):
         return cx + dx * scale, cy + dy * scale
 
     start, end = edge(box_a, b), edge(box_b, a)
-    draw.line([start, end], fill=INK, width=6)
+    draw.line([start, end], fill=ink, width=6)
     angle = math.atan2(end[1] - start[1], end[0] - start[0])
     for side in (-0.45, 0.45):
         draw.line(
             [end, (end[0] - 36 * math.cos(angle + side), end[1] - 36 * math.sin(angle + side))],
-            fill=INK,
+            fill=ink,
             width=6,
         )
 
 
-def render(spec: dict, output: Path) -> dict:
+def _rgb(value: str) -> tuple[int, int, int]:
+    return tuple(int(value[index:index + 2], 16) for index in (1, 3, 5))
+
+
+def render(
+    spec: dict,
+    output: Path,
+    style_id: str = "edwardian-watercolour",
+) -> dict:
     validate(spec)
-    image = Image.new("RGB", SIZE, PAPER)
+    configuration = load_style_configuration()
+    configuration.get_style(style_id)
+    figure_style = configuration.shared["figure_rendering"]
+    paper = tuple(figure_style["paper_rgb"])
+    ink = _rgb(configuration.shared["palette"][figure_style["ink_palette"]])
+    accent = _rgb(configuration.shared["palette"][figure_style["fill_palette"]])
+    fill = tuple(round(p * 0.82 + a * 0.18) for p, a in zip(paper, accent))
+    image = Image.new("RGB", SIZE, paper)
     draw = ImageDraw.Draw(image)
     title_font = ImageFont.truetype(str(FONTS / "IndieFlower-Regular.ttf"), 78)
     font = ImageFont.truetype(str(FONTS / "ArchitectsDaughter-Regular.ttf"), 46)
     small = ImageFont.truetype(str(FONTS / "ArchitectsDaughter-Regular.ttf"), 34)
-    draw.text((SIZE[0] / 2, 90), spec["title"], font=title_font, fill=INK, anchor="mm")
+    draw.text((SIZE[0] / 2, 90), spec["title"], font=title_font, fill=ink, anchor="mm")
     items = spec["items"]
     n = len(items)
     if spec["kind"] == "cycle":
@@ -108,20 +124,23 @@ def render(spec: dict, output: Path) -> dict:
         gap = (SIZE[0] - 200) / n
         centers = [(100 + gap * (i + 0.5), 800) for i in range(n)]
     width = 560 if spec["kind"] == "cycle" else min(560, int((SIZE[0] - 200) / n) - 70)
-    boxes = [_box(draw, c, it, font, small, width) for c, it in zip(centers, items)]
+    boxes = [
+        _box(draw, c, it, font, small, ink, fill, width)
+        for c, it in zip(centers, items)
+    ]
     pairs = [(i, (i + 1) % n) for i in range(n)] if spec["kind"] == "cycle" else [(i, i + 1) for i in range(n - 1)]
     for a, b in pairs:
-        _arrow(draw, centers[a], centers[b], boxes[a], boxes[b])
+        _arrow(draw, centers[a], centers[b], boxes[a], boxes[b], ink)
     footer = [spec["caption"]]
     sources = spec.get("sources", [])
     footer.append("Sources: " + "; ".join(s["title"] for s in sources) if sources else "Sources: none recorded - not yet verified")
     y = SIZE[1] - 150
     for line in footer:
         for part in _wrap(draw, line, small, SIZE[0] - 200):
-            draw.text((100, y), part, font=small, fill=INK)
+            draw.text((100, y), part, font=small, fill=ink)
             y += 38
     output.parent.mkdir(parents=True, exist_ok=True)
-    image.save(output, format="PNG")
+    image.save(output, format="PNG", dpi=(300, 300))
     sidecar = {
         "figure_id": spec["figure_id"],
         "file": output.name,
@@ -133,6 +152,12 @@ def render(spec: dict, output: Path) -> dict:
         "sources": sources,
         "sources_complete": bool(sources),
         "status": "candidate-pending-review",
+        "art_direction": {
+            "style_id": style_id,
+            "style_version": configuration.style_version,
+            "configuration_sha256": configuration.source_sha256,
+        },
+        "dpi_metadata": [300, 300],
         "note": "Rendered from a spec; scientific content still requires source-backed review.",
     }
     output.with_suffix(".json").write_text(json.dumps(sidecar, indent=2) + "\n", encoding="utf-8")

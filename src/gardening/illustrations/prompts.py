@@ -4,9 +4,15 @@ from __future__ import annotations
 
 import hashlib
 
+from gardening.illustrations.art_direction import (
+    IllustrationSubject,
+    SubjectKind,
+    build_prompt as build_art_direction_prompt,
+)
+from gardening.illustrations.art_direction.style_validation import load_style_configuration
 from gardening.illustrations.evidence import OPTIONAL_TRAITS, REQUIRED_TRAITS, template_for
 
-PROMPT_VERSION = "2.0"
+PROMPT_VERSION = "3.0"
 
 COMPOSITION = {
     "vegetable": "one whole plant at harvest-relevant stage, with the edible part drawn at the same scale as the plant, plus only documented leaf, flower or seed details",
@@ -20,13 +26,6 @@ COMPOSITION = {
     "climber": "a documented climbing stem with its attachment method visible, with leaves and flowers or fruit as documented",
     "ornamental": "one whole plant in its documented habit, with documented flower and foliage details",
 }
-
-STYLE = (
-    "Archival botanical field-journal plate: fine graphite construction, delicate ink linework, "
-    "natural transparent watercolour washes, careful cross-hatching, accurate organic colouring, "
-    "subtle warm ivory textured paper, professional botanical plate composition, portrait 2:3, "
-    "generous clear margins for a frame and separately added labels."
-)
 
 RESTRICTIONS = (
     "Accuracy restrictions: draw only features listed in the specification. Do not invent organs, "
@@ -42,7 +41,12 @@ OUTPUT_RULES = (
 
 
 def build_prompt(
-    evidence: dict, category: str, subcategory: str, *, has_style_reference: bool = False
+    evidence: dict,
+    category: str,
+    subcategory: str,
+    *,
+    has_style_reference: bool = False,
+    style_id: str = "edwardian-watercolour",
 ) -> dict:
     traits = evidence["diagnostic_traits"]
     template = template_for(category, subcategory)
@@ -51,6 +55,29 @@ def build_prompt(
         for name in (*REQUIRED_TRAITS, *OPTIONAL_TRAITS)
         if isinstance(traits.get(name), str) and traits[name].strip()
     ]
+    configuration = load_style_configuration()
+    subject = IllustrationSubject(
+        name=evidence["display_name"],
+        accepted_name=evidence["accepted_name"],
+        authority=evidence["taxonomic_authority"],
+        cultivar_or_group=evidence.get("cultivar_or_group", ""),
+        morphology={
+            name.replace("_", " "): traits[name]
+            for name in (*REQUIRED_TRAITS, *OPTIONAL_TRAITS)
+            if name != "known_variation_or_uncertainty"
+            if isinstance(traits.get(name), str) and traits[name].strip()
+        },
+        kind=SubjectKind.BOTANICAL_PLATE,
+        uncertainty=traits.get("known_variation_or_uncertainty", ""),
+    )
+    art_direction = build_art_direction_prompt(
+        subject, style_id, configuration=configuration
+    )
+    if has_style_reference:
+        art_direction += (
+            "\n\nSTYLE REFERENCE POLICY: the supplied style reference controls visual "
+            "treatment only; it is never botanical evidence."
+        )
     sections = {
         "A_subject_identity": (
             f"Subject: {evidence['display_name']}, accepted name {evidence['accepted_name']} "
@@ -59,8 +86,7 @@ def build_prompt(
         ),
         "B_morphology": "Verified morphology (draw nothing beyond this):\n" + "\n".join(morphology),
         "C_composition": f"Composition ({template}): {COMPOSITION[template]}. Natural orientation and proportions as documented.",
-        "D_technique": STYLE
-        + (" The final reference image is a style exemplar only, never botanical evidence." if has_style_reference else ""),
+        "D_technique": art_direction,
         "E_accuracy": RESTRICTIONS
         + " Reference photographs supplied are botanical evidence for identity and morphology.",
         "F_output": OUTPUT_RULES,
@@ -69,6 +95,11 @@ def build_prompt(
     return {
         "prompt_version": PROMPT_VERSION,
         "template": template,
+        "art_direction": {
+            "style_id": style_id,
+            "style_version": configuration.style_version,
+            "configuration_sha256": configuration.source_sha256,
+        },
         "sections": sections,
         "prompt": text,
         "prompt_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),

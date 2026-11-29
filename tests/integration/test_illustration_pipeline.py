@@ -174,6 +174,22 @@ def test_openai_uses_photographs_and_portrait_size(ready, monkeypatch):
 
 def test_gemini_uses_references_and_records_pending_candidate(ready, monkeypatch):
     repo, _, _ = ready
+    style_reference = repo / "ref0.png"
+    generator.write_json(
+        style_reference.with_suffix(style_reference.suffix + ".style.json"),
+        {
+            "schema_version": 1,
+            "file": style_reference.name,
+            "image_sha256": generator.sha256_file(style_reference),
+            "creator": "Fixture owner",
+            "license": "Owner permission",
+            "permission_basis": "Written permission for style conditioning",
+            "rights_verified_by": "Fixture reviewer",
+            "rights_verified_at": "2026-01-01",
+            "ai_input_permitted": True,
+            "visual_scope": "style-only",
+        },
+    )
     buf = io.BytesIO()
     Image.new("RGB", (20, 30), "red").save(buf, format="JPEG")
 
@@ -191,7 +207,7 @@ def test_gemini_uses_references_and_records_pending_candidate(ready, monkeypatch
     monkeypatch.setenv("GEMINI_API_KEY", "test-key")
     assert run_cli([
         "--repo", str(repo), "generate", "--plant", "Iris", "--backend", "gemini",
-        "--model", "custom-gemini-image", "--style-reference", str(repo / "ref0.png"),
+        "--model", "custom-gemini-image", "--style-reference", str(style_reference),
     ]) == 0
     pending = repo / "plant_illustrations/pending_review/IRIS"
     metadata = json.loads((pending / "gemini-32.json").read_text())

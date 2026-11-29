@@ -1,0 +1,42 @@
+# Illustration GitHub Actions
+
+## Hosted candidate workflow
+
+`.github/workflows/generate-gemini-illustrations.yml` is manually dispatched. Its default
+is a dry run; set `dry_run` to `false` to request candidates. It supports the registered
+Gemini and OpenAI providers, commits only pending/exploratory candidates and reports, and
+does not approve or publish images. Configure provider keys as GitHub environment secrets
+(`GEMINI_API_KEY`, `OPENAI_API_KEY`) in the `copilot` environment. Do not add credentials
+to workflow files, variables or the repository.
+
+## Self-hosted ComfyUI
+
+`.github/workflows/generate-comfyui-illustrations.yml` targets a self-hosted Linux runner
+in the `illustration-gpu-trusted` runner group and labelled `illustration-gpu`. The
+repository/organization administrator must restrict this runner group to the exact
+workflow path on the protected `main` ref; do not grant the group to arbitrary repository
+workflows. Configure the `illustration-gpu` environment with `main` as its only allowed
+deployment branch and required human approval before enabling the workflow. The in-file
+branch condition is additional protection, not a substitute for these server-side
+controls. If the group or environment is not configured, generation should remain
+unavailable rather than falling back to an unrestricted runner.
+
+The GPU job has `contents: read` only and does not persist checkout credentials. It uploads
+candidate files as a short-lived artifact. A separate GitHub-hosted job, conditioned on
+the protected `main` ref, receives `contents: write` solely to commit pending candidates.
+GitHub's contents permission is repository-wide rather than path-scoped; the publish job
+only stages the pending-candidate and reports directories, and must remain restricted to
+the trusted `main` workflow. The machine administrator must install Python dependencies,
+ComfyUI, the selected model and the model-specific workflow, then keep the ComfyUI server
+available to the job (default loopback URL or `COMFYUI_SERVER` repository variable).
+The workflow path must be a repository-relative file present in the checked-out `main`
+branch. This is a manually dispatched candidate-generation workflow; it does not approve
+or publish its output.
+
+Before enabling it, protect the runner and environment: do not run untrusted pull-request
+code on a machine that has model credentials or sensitive files and constrain repository
+access. The checked-in Actions are pinned to immutable commit SHAs; review and update those
+pins through normal dependency maintenance.
+
+The ComfyUI job has not been demonstrated on GPU hardware in this environment. A
+successful YAML parse is not a live workflow, generation or model-quality result.

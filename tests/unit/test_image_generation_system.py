@@ -14,10 +14,10 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 import generate_illustrations as legacy  # noqa: E402
-from gardening.illustrations import annotate, manager, providers, quality  # noqa: E402
-from gardening.illustrations.evidence import check_evidence, load_evidence  # noqa: E402
+from gardening.illustrations import annotate, commands, manager, providers, quality  # noqa: E402
+from gardening.illustrations.evidence import check_evidence, evidence_snapshot, load_evidence  # noqa: E402
 from gardening.illustrations.prompts import build_prompt  # noqa: E402
-from gardening.illustrations.publication_gate import publication_problem  # noqa: E402
+from gardening.illustrations.publication_gate import publication_problem, sha256_file  # noqa: E402
 
 ROW = {"plant_id": "plant-test", "display_name": "Test Plant", "category": "vegetable", "subcategory": ""}
 
@@ -121,6 +121,180 @@ def test_request_validation_follows_documented_limits():
         providers.check_request(providers.spec_for("gemini", "gemini-2.5-flash-image"), providers.GenerationRequest("p", size="4K"))
     with pytest.raises(providers.ProviderError, match="at most"):
         providers.check_request(providers.spec_for("gemini", "gemini-2.5-flash-image"), providers.GenerationRequest("p", [Path("a")] * 4, size="1K"))
+    comfy = providers.spec_for("comfyui", "workflow")
+    providers.check_request(comfy, providers.GenerationRequest("p", size="1536x2304"))
+    for bad in ("1024x1600", "1536x2304x1", "3072x2048", "7000x10500"):
+        with pytest.raises(providers.ProviderError):
+            providers.check_request(comfy, providers.GenerationRequest("p", size=bad))
+
+
+def test_comfyui_workflow_uploads_evidence_and_substitutes_prompt_seed_and_image(tmp_path, monkeypatch):
+    reference = tmp_path / "evidence.png"
+    Image.new("RGB", (64, 64), (20, 90, 30)).save(reference)
+    workflow = tmp_path / "workflow.json"
+    workflow.write_text(json.dumps({
+        "1": {"class_type": "CLIPTextEncode", "inputs": {"text": "__PROMPT__"}},
+        "2": {"class_type": "KSampler", "inputs": {"seed": "__SEED__"}},
+        "3": {"class_type": "LoadImage", "inputs": {"image": "__REFERENCE_1__"}},
+        "4": {"class_type": "EmptyLatentImage", "inputs": {"width": "__WIDTH__", "height": "__HEIGHT__"}},
+    }))
+    adapter = providers.ComfyUIAdapter(workflow)
+    response_png = png()
+    submitted = {}
+
+    def request(path, payload=None, *, data=None, headers=None):
+        if path == "/upload/image":
+            assert "multipart/form-data" in headers["Content-Type"]
+            assert reference.read_bytes() in data
+            return json.dumps({"name": "reference.png", "subfolder": "gardening/test"}).encode()
+        if path == "/prompt":
+            submitted.update(payload["prompt"])
+            return b'{"prompt_id":"run-1"}'
+        if path == "/history/run-1":
+            return b'{"run-1":{"outputs":{"4":{"images":[{"filename":"candidate.png","type":"output"}]}}}}'
+        if path.startswith("/view?"):
+            return response_png
+        raise AssertionError(path)
+
+    monkeypatch.setattr(adapter, "_request", request)
+    result = adapter.generate(
+        providers.GenerationRequest("reviewed botanical prompt", [reference], seed=27)
+    )
+    assert result.image == response_png
+    assert submitted["1"]["inputs"]["text"] == "reviewed botanical prompt"
+    assert submitted["2"]["inputs"]["seed"] == 27
+    assert submitted["3"]["inputs"]["image"] == "gardening/test/reference.png"
+    assert submitted["4"]["inputs"]["width"] == 1536
+    assert submitted["4"]["inputs"]["height"] == 2304
+    assert result.parameters["seed"] == 27
+
+
+def test_comfyui_rejects_workflow_that_ignores_evidence_images(tmp_path):
+    workflow = tmp_path / "workflow.json"
+    workflow.write_text(
+        '{"1":{"inputs":{"text":"__PROMPT__","seed":"__SEED__",'
+        '"width":"__WIDTH__","height":"__HEIGHT__"}}}'
+    )
+    reference = tmp_path / "reference.png"
+    Image.new("RGB", (4, 4)).save(reference)
+    adapter = providers.ComfyUIAdapter(workflow)
+    with pytest.raises(providers.ProviderError, match="every supplied reference"):
+        adapter.generate(providers.GenerationRequest("prompt", [reference]))
+
+
+def test_comfyui_restricts_credentials_and_remote_http(tmp_path):
+    workflow = tmp_path / "workflow.json"
+    workflow.write_text("{}")
+    with pytest.raises(providers.ProviderError, match="HTTPS"):
+        providers.ComfyUIAdapter(workflow, server="http://comfy.example.org:8188")
+    with pytest.raises(providers.ProviderError, match="without credentials"):
+        providers.ComfyUIAdapter(workflow, server="https://user:pass@comfy.example.org")
+
+
+class ProcessingAdapter:
+    provider = "comfyui"
+    model = "workflow"
+
+    def __init__(self, output, workflow):
+        self.output = output
+        self.workflow = workflow
+        self.request = None
+
+    def generate(self, request):
+        self.request = request
+        return providers.GenerationResult(
+            self.output,
+            self.provider,
+            self.model,
+            {"workflow": self.workflow.name, "seed": 12},
+        )
+
+
+def pending_source(repo, row, name="source"):
+    check = load_evidence(repo, row)
+    path = repo / manager.PENDING / "TEST_PLANT" / f"{name}.png"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(png(size=(120, 180)))
+    metadata = {
+        "schema_version": 1,
+        "asset_id": check.key,
+        "plant_id": row["plant_id"],
+        "display_name": row["display_name"],
+        "file": path.name,
+        "status": "pending-human-review",
+        "image_sha256": sha256_file(path),
+        "evidence": check.evidence,
+        **evidence_snapshot(check),
+        "art_direction": {
+            "style_id": "edwardian-watercolour",
+            "style_version": "1.0.0",
+        },
+        "stages": {"human_review": "pending"},
+        "editing_history": [],
+        "upscaling_history": [],
+        "processing_history": [],
+    }
+    path.with_suffix(".json").write_text(json.dumps(metadata))
+    return path
+
+
+def test_refinement_and_upscale_create_lineaged_candidates_without_overwriting(repo, tmp_path):
+    source = pending_source(repo, ROW)
+    source_bytes = source.read_bytes()
+    workflow = tmp_path / "workflow.json"
+    workflow.write_text('{"prompt":"__PROMPT__","seed":"__SEED__"}')
+
+    refine_adapter = ProcessingAdapter(png(size=(120, 180), seed=3), workflow)
+    refined = manager.transform_candidate(
+        repo,
+        ROW,
+        "source",
+        "source-refined",
+        refine_adapter,
+        operation="refinement",
+        size="1536x2304",
+        instructions="Improve line clarity without changing leaf shape.",
+    )
+    refined_metadata = json.loads(refined.with_suffix(".json").read_text())
+    assert source.read_bytes() == source_bytes
+    assert refined_metadata["parent_candidate"]["file"] == source.name
+    assert refined_metadata["stages"]["refinement"] == "completed"
+    assert refined_metadata["editing_history"][0]["instructions"].startswith("Improve line")
+    assert len(refine_adapter.request.references) == 3
+    assert refine_adapter.request.references[0] == source
+
+    upscale_adapter = ProcessingAdapter(png(size=(240, 360), seed=4), workflow)
+    upscaled = manager.transform_candidate(
+        repo,
+        ROW,
+        "source",
+        "source-upscaled",
+        upscale_adapter,
+        operation="upscaling",
+        size="1536x2304",
+    )
+    upscale_metadata = json.loads(upscaled.with_suffix(".json").read_text())
+    assert upscale_metadata["stages"]["upscaling"] == "completed"
+    assert upscale_metadata["upscaling_history"][0]["output_image_sha256"]
+    assert upscale_metadata["processing_history"][0]["workflow_sha256"]
+
+
+def test_upscale_rejects_non_enlarged_result_without_creating_candidate(repo, tmp_path):
+    pending_source(repo, ROW)
+    workflow = tmp_path / "workflow.json"
+    workflow.write_text("{}")
+    adapter = ProcessingAdapter(png(size=(120, 180)), workflow)
+    with pytest.raises(ValueError, match="not larger"):
+        manager.transform_candidate(
+            repo,
+            ROW,
+            "source",
+            "failed-upscale",
+            adapter,
+            operation="upscaling",
+            size="1536x2304",
+        )
+    assert not (repo / manager.PENDING / "TEST_PLANT" / "failed-upscale.png").exists()
 
 
 def test_missing_credentials_and_redaction(monkeypatch):
@@ -157,6 +331,80 @@ def test_prompt_contains_only_documented_traits_and_is_reproducible(repo):
     assert "upright annual" in first["prompt"] and "flower structure" not in first["prompt"]
     assert "no lettering" in first["sections"]["F_output"]
     assert set(first["sections"]) == {"A_subject_identity", "B_morphology", "C_composition", "D_technique", "E_accuracy", "F_output"}
+    assert first["art_direction"]["style_id"] == "edwardian-watercolour"
+    assert first["art_direction"]["configuration_sha256"]
+    assert "HISTORICAL STYLE: Edwardian botanical watercolour" in first["prompt"]
+    assert "known variation or uncertainty" not in first["prompt"]
+
+
+def test_styles_change_prompt_and_candidate_identity(repo, monkeypatch):
+    evidence = load_evidence(repo, ROW).evidence
+    watercolour = build_prompt(evidence, "vegetable", "", style_id="edwardian-watercolour")
+    engraving = build_prompt(evidence, "vegetable", "", style_id="victorian-engraving")
+    assert watercolour["prompt_sha256"] != engraving["prompt_sha256"]
+    assert watercolour["art_direction"]["style_id"] != engraving["art_direction"]["style_id"]
+
+    client = FakeClient()
+    tally = manager.generate_candidates(
+        repo,
+        [ROW],
+        adapter(client),
+        count=1,
+        size="1536x2304",
+        style_id="victorian-engraving",
+        log=lambda _: None,
+    )
+    assert tally["generated"] == 1
+    sidecar = next((repo / manager.PENDING / "TEST_PLANT").glob("*.json"))
+    metadata = json.loads(sidecar.read_text())
+    assert "victorian-engraving" in metadata["file"]
+    assert metadata["art_direction"]["style_id"] == "victorian-engraving"
+    assert metadata["art_direction"]["configuration_sha256"]
+
+
+def test_style_reference_requires_rights_and_records_separate_provenance(repo, tmp_path):
+    style = tmp_path / "style.png"
+    Image.new("RGB", (64, 64), (230, 220, 200)).save(style)
+    rights = {
+        "schema_version": 1,
+        "file": style.name,
+        "image_sha256": sha256_file(style),
+        "creator": "Fixture owner",
+        "license": "Owner permission",
+        "permission_basis": "Written permission for style conditioning",
+        "rights_verified_by": "Fixture reviewer",
+        "rights_verified_at": "2026-01-01",
+        "ai_input_permitted": True,
+        "visual_scope": "style-only",
+    }
+    manifest = style.with_suffix(style.suffix + ".style.json")
+    manifest.write_text(json.dumps(rights))
+    client = FakeClient()
+    tally = manager.generate_candidates(
+        repo,
+        [ROW],
+        adapter(client),
+        size="1536x2304",
+        style_reference=style,
+        log=lambda _: None,
+    )
+    assert tally["generated"] == 1
+    metadata = json.loads(next((repo / manager.PENDING / "TEST_PLANT").glob("*.json")).read_text())
+    assert metadata["style_reference_sha256"] == rights["image_sha256"]
+    assert metadata["style_reference_rights"]["visual_scope"] == "style-only"
+    assert "never botanical evidence" in metadata["prompt"]
+
+    rights["ai_input_permitted"] = False
+    manifest.write_text(json.dumps(rights))
+    with pytest.raises(ValueError, match="permit AI input"):
+        manager.generate_candidates(
+            repo,
+            [ROW],
+            adapter(FakeClient()),
+            size="1536x2304",
+            style_reference=style,
+            log=lambda _: None,
+        )
 
 
 def test_batch_generates_resumes_and_never_touches_approved(repo, monkeypatch):
@@ -216,6 +464,10 @@ def test_scoring_rejects_on_critical_flag_regardless_of_score():
     assert quality.score_candidate(scores, {"wrong_species": True})["decision"] == "REJECT"
     with pytest.raises(ValueError):
         quality.score_candidate({"botanical_identity": 5})
+    bad_scores = {key: 4 for key in quality.WEIGHTS}
+    bad_scores["print_quality"] = float("nan")
+    with pytest.raises(ValueError, match="between 0 and 5"):
+        quality.score_candidate(bad_scores)
 
 
 def test_inspection_flags_small_blank_and_duplicate_images(tmp_path):
@@ -229,6 +481,26 @@ def test_inspection_flags_small_blank_and_duplicate_images(tmp_path):
     assert not quality.inspect_image(small)["checks"]["sharpness_ok"]
     other = quality.inspect_image(good, {"first.png": int(report["dhash"], 16)})
     assert other["checks"]["near_duplicates"] == ["first.png"]
+    tiny = small.with_name("tiny.png")
+    Image.new("RGB", (4, 4), (240, 230, 210)).save(tiny)
+    with pytest.raises(ValueError, match="at least 5x5"):
+        quality.inspect_image(tiny)
+
+
+def test_quality_commands_write_inspection_and_contact_sheet_reports(tmp_path, capsys):
+    candidate, reference = tmp_path / "candidate.png", tmp_path / "reference.png"
+    candidate.write_bytes(png(size=(120, 180)))
+    reference.write_bytes(png(size=(120, 180), seed=1))
+    report = tmp_path / "reports" / "inspection.json"
+    assert commands._inspect(Namespace(image=candidate, output=report)) == 0
+    data = json.loads(report.read_text())
+    assert data["native_dimensions"] == [120, 180]
+    sheet = tmp_path / "reports" / "comparison.png"
+    args = Namespace(candidate=candidate, output=sheet, reference=[reference], height=180)
+    assert commands._compare(args) == 0 and sheet.is_file()
+    assert "comparison.png" in capsys.readouterr().out
+    with pytest.raises(ValueError, match="positive integer"):
+        quality.comparison_sheet(candidate, [reference], tmp_path / "bad.png", height=0)
 
 
 def test_annotation_is_deterministic_and_validates(tmp_path):

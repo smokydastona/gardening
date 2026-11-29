@@ -20,6 +20,14 @@ on:
         description: Candidates per plant
         type: string
         default: '1'
+      style:
+        description: Historical art-direction style
+        type: choice
+        options:
+          - edwardian-watercolour
+          - victorian-engraving
+          - edwardian-field-journal
+        default: edwardian-watercolour
       exploratory:
         description: Unverified drafts without evidence (separate folder, never approvable)
         type: boolean
@@ -39,8 +47,8 @@ jobs:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.12"
           cache: pip
@@ -57,12 +65,14 @@ jobs:
           MODEL: ${{ inputs.model }}
           PLANT_IDS: ${{ inputs.plant_ids }}
           COUNT: ${{ inputs.count }}
+          STYLE: ${{ inputs.style }}
           DRY_RUN: ${{ inputs.dry_run }}
           EXPLORATORY: ${{ inputs.exploratory }}
         run: |
-          args=(--provider "$PROVIDER" --count "$COUNT")
+          args=(--provider "$PROVIDER" --count "$COUNT" --style "$STYLE")
           [ -n "$MODEL" ] && args+=(--model "$MODEL")
-          for id in $PLANT_IDS; do args+=(--plant "$id"); done
+          IFS=' ' read -r -a ids <<< "$PLANT_IDS"
+          for id in "${ids[@]}"; do args+=(--plant "$id"); done
           [ "$DRY_RUN" = "true" ] && args+=(--dry-run)
           [ "$EXPLORATORY" = "true" ] && args+=(--exploratory)
           gardening illustrations batch "${args[@]}"

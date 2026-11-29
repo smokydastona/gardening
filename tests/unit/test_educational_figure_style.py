@@ -1,0 +1,37 @@
+import json
+
+import pytest
+from PIL import Image
+
+from gardening.figures.diagrams import DiagramError, render
+
+
+def fixture_spec():
+    return {
+        "figure_id": "TEST-FIGURE",
+        "title": "Synthetic sequence",
+        "caption": "Test-only diagram content.",
+        "alt_text": "Two synthetic stages connected in sequence.",
+        "kind": "sequence",
+        "items": [{"label": "Stage A"}, {"label": "Stage B"}],
+    }
+
+
+def test_educational_figure_uses_shared_art_direction_and_print_metadata(tmp_path):
+    output = tmp_path / "figure.png"
+    sidecar = render(fixture_spec(), output, "victorian-engraving")
+
+    assert sidecar["status"] == "candidate-pending-review"
+    assert sidecar["sources_complete"] is False
+    assert sidecar["art_direction"]["style_id"] == "victorian-engraving"
+    assert sidecar["art_direction"]["configuration_sha256"]
+    assert sidecar["dpi_metadata"] == [300, 300]
+    with Image.open(output) as image:
+        assert image.getpixel((0, 0)) == (240, 230, 210)
+        assert image.info["dpi"][0] == pytest.approx(300, abs=1)
+    assert json.loads(output.with_suffix(".json").read_text())["image_sha256"] == sidecar["image_sha256"]
+
+
+def test_educational_figure_rejects_unknown_style(tmp_path):
+    with pytest.raises(ValueError, match="Unknown illustration style"):
+        render(fixture_spec(), tmp_path / "figure.png", "modern")

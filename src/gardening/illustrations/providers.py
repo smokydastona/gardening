@@ -10,6 +10,8 @@ exist. Nothing here downgrades a requested model or silently resizes output.
 from __future__ import annotations
 
 import base64
+import hashlib
+import ipaddress
 import io
 import json
 import os
@@ -134,7 +136,7 @@ COMFYUI_SPEC = ModelSpec(
     "comfyui",
     "workflow",
     Capabilities(
-        reference_images=0,
+        reference_images=16,
         editing=True,
         inpainting=True,
         seed=True,
@@ -201,6 +203,8 @@ def check_request(spec: ModelSpec, request: GenerationRequest) -> None:
         raise ProviderError(
             f"{spec.model} documents portrait tiers {caps.portrait_sizes}; got {request.size!r}"
         )
+    elif spec.provider == "comfyui":
+        _check_comfyui_size(request.size)
 
 
 def _check_openai_size(size: str) -> None:
@@ -217,6 +221,27 @@ def _check_openai_size(size: str) -> None:
         or not 655_360 <= pixels <= 8_294_400
     ):
         raise ProviderError(f"size {size} violates documented OpenAI image size constraints")
+
+
+def _check_comfyui_size(size: str) -> tuple[int, int]:
+    match = re.fullmatch(r"(\d+)x(\d+)", size)
+    if not match:
+        raise ProviderError(f"ComfyUI size must be WIDTHxHEIGHT, got {size!r}")
+    width, height = int(match[1]), int(match[2])
+    if (
+        width < 64
+        or height < 96
+        or width > 6144
+        or height > 6144
+        or width % 8
+        or height % 8
+        or width * 3 != height * 2
+        or width * height > 20_000_000
+    ):
+        raise ProviderError(
+            f"ComfyUI size {size} must be a portrait 2:3 image in supported safe bounds"
+        )
+    return width, height
 
 
 def validate_model(
@@ -397,7 +422,8 @@ class ComfyUIAdapter(Adapter):
     """Submit an API-format workflow to a ComfyUI server and download the first output image.
 
     The workflow JSON must contain the literal placeholders ``__PROMPT__`` and ``__SEED__``
-    (strings) which are replaced before submission.
+    in values; ``__REFERENCE_1__`` through ``__REFERENCE_N__`` are required when images
+    are supplied.
     """
 
     provider = "comfyui"
@@ -406,12 +432,38 @@ class ComfyUIAdapter(Adapter):
         super().__init__("workflow")
         self.workflow = workflow
         self.server = server.rstrip("/")
+        parsed = urllib.parse.urlparse(self.server)
+        if (
+            parsed.scheme not in ("http", "https")
+            or not parsed.hostname
+            or parsed.username
+            or parsed.password
+            or parsed.query
+            or parsed.fragment
+        ):
+            raise ProviderError("ComfyUI server must be an HTTP(S) URL without credentials or query data")
+        try:
+            loopback = parsed.hostname == "localhost" or ipaddress.ip_address(parsed.hostname).is_loopback
+        except ValueError:
+            loopback = parsed.hostname.endswith(".localhost")
+        if parsed.scheme != "https" and not loopback:
+            raise ProviderError("non-loopback ComfyUI servers must use HTTPS")
         self.timeout = timeout
 
-    def _request(self, path: str, payload: dict | None = None) -> bytes:
-        data = json.dumps(payload).encode() if payload is not None else None
+    def _request(
+        self,
+        path: str,
+        payload: dict | None = None,
+        *,
+        data: bytes | None = None,
+        headers: dict[str, str] | None = None,
+    ) -> bytes:
+        if payload is not None:
+            data = json.dumps(payload).encode()
         req = urllib.request.Request(
-            self.server + path, data=data, headers={"Content-Type": "application/json"}
+            self.server + path,
+            data=data,
+            headers=headers or {"Content-Type": "application/json"},
         )
         try:
             with urllib.request.urlopen(req, timeout=60) as response:
@@ -421,14 +473,113 @@ class ComfyUIAdapter(Adapter):
         except (urllib.error.URLError, TimeoutError, OSError) as error:
             raise ProviderError(f"ComfyUI unreachable: {error}", retryable=True) from error
 
-    def _call(self, request: GenerationRequest) -> GenerationResult:
-        template = self.workflow.read_text(encoding="utf-8")
-        if "__PROMPT__" not in template:
-            raise ProviderError("workflow must contain the __PROMPT__ placeholder")
-        seed = request.seed if request.seed is not None else int(uuid.uuid4().int % 2**31)
-        workflow = json.loads(
-            template.replace("__PROMPT__", json.dumps(request.prompt)[1:-1]).replace('"__SEED__"', str(seed))
+    def _upload_reference(self, path: Path, subfolder: str) -> str:
+        if not path.is_file():
+            raise ProviderError(f"ComfyUI reference image not found: {path}")
+        boundary = f"----gardening-{uuid.uuid4().hex}"
+        suffix = path.suffix.lower()
+        if not re.fullmatch(r"\.[a-z0-9]{1,8}", suffix):
+            suffix = ".png"
+        filename = f"reference-{uuid.uuid4().hex}{suffix}"
+        content = path.read_bytes()
+        fields = (
+            (b"image", filename.encode("ascii"), content, b"application/octet-stream"),
+            (b"subfolder", None, subfolder.encode("ascii"), None),
+            (b"type", None, b"input", None),
+            (b"overwrite", None, b"false", None),
         )
+        chunks = []
+        for name, field_filename, value, content_type in fields:
+            chunks.extend((f"--{boundary}\r\n".encode(),))
+            disposition = f'Content-Disposition: form-data; name="{name.decode()}"'
+            if field_filename:
+                disposition += f'; filename="{field_filename.decode()}"'
+            chunks.append((disposition + "\r\n").encode())
+            if content_type:
+                chunks.append(b"Content-Type: " + content_type + b"\r\n")
+            chunks.extend((b"\r\n", value, b"\r\n"))
+        chunks.append(f"--{boundary}--\r\n".encode())
+        response = self._request(
+            "/upload/image",
+            data=b"".join(chunks),
+            headers={"Content-Type": f"multipart/form-data; boundary={boundary}"},
+        )
+        try:
+            uploaded = json.loads(response)
+            name = uploaded["name"]
+            folder = uploaded.get("subfolder", "")
+        except (json.JSONDecodeError, KeyError, TypeError) as error:
+            raise ProviderError("ComfyUI returned invalid reference-upload metadata") from error
+        if not isinstance(name, str) or not name or not isinstance(folder, str):
+            raise ProviderError("ComfyUI returned invalid reference-upload metadata")
+        return f"{folder}/{name}" if folder else name
+
+    def _call(self, request: GenerationRequest) -> GenerationResult:
+        try:
+            workflow_bytes = self.workflow.read_bytes()
+            workflow_hash = hashlib.sha256(workflow_bytes).hexdigest()
+            workflow = json.loads(workflow_bytes)
+        except (OSError, json.JSONDecodeError) as error:
+            raise ProviderError(f"Cannot read ComfyUI workflow: {error}") from error
+        if not isinstance(workflow, dict):
+            raise ProviderError("ComfyUI workflow must be a JSON object")
+        def strings(value):
+            if isinstance(value, dict):
+                for item in value.values():
+                    yield from strings(item)
+            elif isinstance(value, list):
+                for item in value:
+                    yield from strings(item)
+            elif isinstance(value, str):
+                yield value
+
+        workflow_strings = tuple(strings(workflow))
+        if not any("__PROMPT__" in value for value in workflow_strings):
+            raise ProviderError("workflow must contain the __PROMPT__ placeholder")
+        for placeholder in ("__SEED__", "__WIDTH__", "__HEIGHT__"):
+            if not any(value == placeholder for value in workflow_strings):
+                raise ProviderError(f"workflow must contain the {placeholder} placeholder")
+        width, height = _check_comfyui_size(request.size)
+        reference_ids = {
+            int(match)
+            for value in workflow_strings
+            for match in re.findall(r"__REFERENCE_(\d+)__", value)
+        }
+        expected_ids = set(range(1, len(request.references) + 1))
+        if reference_ids != expected_ids:
+            if request.references:
+                raise ProviderError(
+                    "workflow must use every supplied reference through consecutive "
+                    "__REFERENCE_1__...__REFERENCE_N__ placeholders"
+                )
+            if reference_ids:
+                raise ProviderError("workflow has reference placeholders but no reference images were supplied")
+        if len(request.references) > self.spec.capabilities.reference_images:
+            raise ProviderError("too many ComfyUI reference images")
+        seed = request.seed if request.seed is not None else int(uuid.uuid4().int % 2**31)
+        reference_names = [
+            self._upload_reference(path, f"gardening/{uuid.uuid4().hex}")
+            for path in request.references
+        ]
+
+        def substitute(value):
+            if isinstance(value, dict):
+                return {key: substitute(item) for key, item in value.items()}
+            if isinstance(value, list):
+                return [substitute(item) for item in value]
+            if value == "__SEED__":
+                return seed
+            if value == "__WIDTH__":
+                return width
+            if value == "__HEIGHT__":
+                return height
+            if isinstance(value, str):
+                value = value.replace("__PROMPT__", request.prompt)
+                for index, name in enumerate(reference_names, start=1):
+                    value = value.replace(f"__REFERENCE_{index}__", name)
+            return value
+
+        workflow = substitute(workflow)
         prompt_id = json.loads(self._request("/prompt", {"prompt": workflow}))["prompt_id"]
         deadline = time.monotonic() + self.timeout
         while time.monotonic() < deadline:
@@ -443,7 +594,12 @@ class ComfyUIAdapter(Adapter):
                             self._request(f"/view?{query}"),
                             "comfyui",
                             "workflow",
-                            {"workflow": self.workflow.name, "seed": seed, "prompt_id": prompt_id},
+                            {
+                                "workflow": self.workflow.name,
+                                "workflow_sha256": workflow_hash,
+                                "seed": seed,
+                                "prompt_id": prompt_id,
+                            },
                         )
                 raise ProviderError("ComfyUI finished without an output image")
             time.sleep(2)
@@ -466,5 +622,7 @@ def recommended(provider: str) -> str:
 
 
 def default_size(provider: str, model: str) -> str:
-    return "1536x2304" if provider == "openai" else ("2K" if "2K" in spec_for(provider, model).capabilities.portrait_sizes else "1K")
+    if provider in ("openai", "comfyui"):
+        return "1536x2304"
+    return "2K" if "2K" in spec_for(provider, model).capabilities.portrait_sizes else "1K"
 

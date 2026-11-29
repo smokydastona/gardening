@@ -287,8 +287,11 @@ def build_parser() -> argparse.ArgumentParser:
     render = figure_commands.add_parser(
         "render", help="Render deterministic diagram candidates from JSON specs"
     )
+    from gardening.illustrations.art_direction import available_styles
+
     render.add_argument("specs", nargs="*", type=Path)
     render.add_argument("--output-dir", type=Path, default=Path("educational_figures/diagrams"))
+    render.add_argument("--style", choices=available_styles(), default="edwardian-watercolour")
     render.set_defaults(handler=_render_figures)
 
     edition = commands.add_parser("edition", help="Complete-edition gap registers and templates")
@@ -445,7 +448,7 @@ def _render_figures(args: argparse.Namespace) -> int:
     for spec_path in specs:
         try:
             spec = json.loads(Path(spec_path).read_text(encoding="utf-8"))
-            sidecar = render(spec, output / f"{spec['figure_id']}.png")
+            sidecar = render(spec, output / f"{spec['figure_id']}.png", args.style)
             print(f"Rendered {sidecar['file']} (sources_complete={sidecar['sources_complete']}; unapproved)")
         except (DiagramError, OSError, ValueError, KeyError) as error:
             LOGGER.error("%s: %s", spec_path, error)

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "style_version": "1.0.0",
+  "shared": {
+    "paper": "warm natural ivory with restrained archival grain and gentle tonal variation; no stains, foxing, heavy grunge, or bright white",
+    "palette": {
+      "sap_green": "#56734B",
+      "olive_green": "#6B7045",
+      "hookers_green": "#355D4B",
+      "terre_verte": "#788269",
+      "yellow_ochre": "#C49A45",
+      "raw_sienna": "#B77D49",
+      "burnt_sienna": "#965C43",
+      "venetian_red": "#9B5148",
+      "madder_lake": "#8C4050",
+      "cobalt_blue": "#526D91",
+      "ultramarine": "#455B87",
+      "paynes_grey": "#51545A",
+      "sepia": "#554638"
+    },
+    "composition": "portrait 2:3 plate, generous clear ivory margins, balanced specimen placement, disciplined negative space, a clear main subject and restrained secondary details",
+    "print": {
+      "width": 1536,
+      "height": 2304,
+      "dpi_metadata": 300,
+      "dpi_note": "DPI is output metadata only and does not add image detail."
+    },
+    "figure_rendering": {
+      "paper_rgb": [240, 230, 210],
+      "ink_palette": "sepia",
+      "fill_palette": "yellow_ochre"
+    },
+    "negative_constraints": [
+      "Do not invent or infer undocumented botanical structures, flower counts, leaf arrangements, roots, fruit, seeds, cultivars, or life stages.",
+      "Omit any structure not supplied in the reviewed morphology evidence.",
+      "No generated lettering, labels, title, caption, border, signature, logo, or watermark.",
+      "No extra species, decorative specimens, imaginary habitat, photorealistic camera look, 3-D rendering, cartoon, or oversaturated digital colour.",
+      "A style reference controls visual treatment only; it is never botanical evidence."
+    ]
+  },
+  "styles": {
+    "edwardian-watercolour": {
+      "label": "Edwardian botanical watercolour",
+      "period": "1880–1915",
+      "technique": "naturalistic transparent watercolour washes over delicate graphite construction and fine pen-and-ink outlines; subtle cross-hatching, layered muted pigments, carefully observed venation and anatomy only where evidenced",
+      "palette": ["sap_green", "olive_green", "terre_verte", "yellow_ochre", "raw_sienna", "madder_lake", "cobalt_blue", "paynes_grey"],
+      "subject_treatment": "an elegant botanical plate with one dominant specimen and only evidence-supported diagnostic details"
+    },
+    "victorian-engraving": {
+      "label": "Victorian scientific engraving",
+      "period": "1880–1915",
+      "technique": "precise nineteenth-century engraved linework, fine black and sepia contours, controlled cross-hatching, clear sectional geometry, restrained hand-colouring only when supported by evidence",
+      "palette": ["sepia", "paynes_grey", "terre_verte", "yellow_ochre", "venetian_red"],
+      "subject_treatment": "an analytical scientific plate; separate views only when each view is identified by the evidence and remains anatomically consistent"
+    },
+    "edwardian-field-journal": {
+      "label": "Edwardian field-journal illustration",
+      "period": "1880–1915",
+      "technique": "observational graphite and ink drawing with light transparent watercolour, natural paper, economical field-sketch marks, and historically appropriate gardening objects",
+      "palette": ["sap_green", "olive_green", "raw_sienna", "burnt_sienna", "cobalt_blue", "sepia"],
+      "subject_treatment": "a practical instructional scene whose plant features and actions are limited to supplied evidence; add no lettering because notes are typeset separately"
+    }
+  }
+}

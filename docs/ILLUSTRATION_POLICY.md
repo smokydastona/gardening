@@ -10,4 +10,12 @@ Generated, annotated, imported, and existing plates remain pending until identit
 accuracy, provenance, license, reviewer, date, and notes are all recorded.
 
 Prompt wording for candidate generation lives in
-[ILLUSTRATION_STYLE_SCRIPT.md](ILLUSTRATION_STYLE_SCRIPT.md).
+[ILLUSTRATION_STYLE_SCRIPT.md](ILLUSTRATION_STYLE_SCRIPT.md); the machine-readable style
+configuration and reproducible prompt metadata are documented in
+[ILLUSTRATION_ART_DIRECTION.md](ILLUSTRATION_ART_DIRECTION.md).
+
+Candidate prompts and automated image checks never establish botanical correctness.
+The human reviewer must compare the exact image bytes against the recorded evidence and
+confirm identity, visible structures, reference fidelity, style, rights and annotations.
+Approval remains hash-bound and separate from generation, annotation, refinement or
+workflow execution.
