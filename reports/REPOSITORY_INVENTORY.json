@@ -36,8 +36,8 @@
     "plants_profile_verified": 0,
     "plants_taxonomy_verified": 0
   },
-  "generated_at_utc": "2026-11-30T14:48:43+00:00",
-  "inventory_id": "c39948a3c03975f07d74bde46ac474cdd53f5d1a28d93d5ee667c6bf18122c21",
+  "generated_at_utc": "2026-11-30T14:55:31+00:00",
+  "inventory_id": "07141ce0349275815a68b4b4813fd073ea7409efe08212891c7b0a2aa7a5e0d8",
   "pdfs": [
     {
       "page_count": 315,
@@ -162,8 +162,8 @@
     }
   ],
   "repository": {
-    "branch": "copilot/production-readiness-20261130",
-    "commit_sha": "8d435c6cbfaed0804de35d153699eae44958f063",
+    "branch": "main",
+    "commit_sha": "d90dd779ff22fec28d91065b5b9dde18b49b8296",
     "dependencies": {
       "Pillow": "13.0.0",
       "pypdf": "6.14.2",

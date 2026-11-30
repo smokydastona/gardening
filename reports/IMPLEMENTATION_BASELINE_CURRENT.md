@@ -1,10 +1,10 @@
 # Current implementation baseline
 
-- **Generated:** 2026-11-30T14:48:43+00:00
-- **Commit:** `8d435c6cbfaed0804de35d153699eae44958f063` (copilot/production-readiness-20261130)
+- **Generated:** 2026-11-30T14:55:31+00:00
+- **Commit:** `d90dd779ff22fec28d91065b5b9dde18b49b8296` (main)
 - **Worktree dirty at inventory:** True
 - **Python:** `3.12.3`
-- **Inventory ID:** `c39948a3c03975f07d74bde46ac474cdd53f5d1a28d93d5ee667c6bf18122c21`
+- **Inventory ID:** `07141ce0349275815a68b4b4813fd073ea7409efe08212891c7b0a2aa7a5e0d8`
 - **Source SHA-256 manifest:** `reports/REPOSITORY_INVENTORY.json` (`source_files_sha256`)
 
 ## Scope and verification
