@@ -1,7 +1,7 @@
 # Final validation report
 
 Validation was performed against source commit
-`c4601d38f743d6a908d6f39e7b27878bf2132cd6`. The publication build and all
+`1043d9d46173bd1882f626bb83201f48383876cc`. The publication build and all
 generated reports were refreshed from that revision; page renders remain
 uninspected evidence, not approval.
 
@@ -11,7 +11,7 @@ uninspected evidence, not approval.
 | Pull requests | PASS | No open PRs; nine dependency PRs and PR #13 were closed after their unique changes were accounted for |
 | Historical illustration archive | PASS | Tag targets `c7bdbde9e5fc81c514a40decc7b9bfcdb1f00da5`; all 70 image hashes and Git blob IDs match |
 | Source integrity | PASS | Seven protected source hashes match `SOURCE_SHA256SUMS.txt`; 137 plant and 359 calendar records retained |
-| Test suite | PASS | 314 tests passed |
+| Test suite | PASS | 315 tests passed |
 | Locked dependencies | PASS | Combined updates installed; `pip check` reported no broken requirements |
 | Publication build | PASS | Five components and root handbook rebuilt; metadata, structure, bookmarks, and internal links validated |
 | PDF links | PASS | 459 handbook internal links; zero broken links across active publications |
@@ -23,7 +23,7 @@ uninspected evidence, not approval.
 | Fresh dependency bootstrap | PASS | A new Python 3.12 venv installed the lockfile, passed `pip check`, and passed all 312 tests |
 | Dependency graph | PASS | `reports/DEPENDENCY_GRAPH.json` records 3,421 nodes and Python, Markdown, and workflow references |
 | Duplicate audit | PASS | `reports/REDUNDANCY_AUDIT.json` identifies exact duplicate payload/documentation groups without deleting source or historical evidence |
-| Hosted CI | BLOCKED | Latest inspected runs on the prior pushed commit returned `action_required`; current source still requires an authorized hosted run after publication |
+| Hosted CI | BLOCKED | CPU CI run `46489072919`, Build Encyclopedia run `46489072897`, and Auto-rebuild run `46489073005` returned `action_required` on the prior pushed commit; the updated source requires a fresh authorized run |
 | Full target-directory migration | PARTIAL | Publication PDFs were organized; root source, editorial, data, and compatibility files remain in their current paths |
 
 ## Publication results

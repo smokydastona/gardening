@@ -1,26 +1,43 @@
 {
-  "schema_version": 1,
-  "commit_sha": "7fcd163f7092c055d412eb0b5b7437b3befd35f6",
-  "status": "action_required",
+  "branch": "main",
+  "head_sha": "d6e6e477d7a012a0b9a167c49f984989da4b0ee3",
+  "required_workflows": [
+    "CPU CI",
+    "Build Encyclopedia",
+    "Auto-rebuild deliverables"
+  ],
+  "ready": false,
   "workflows": {
     "CPU CI": {
-      "run_id": 46484776520,
-      "event": "push",
+      "run_id": 46489072919,
+      "head_sha": "d6e6e477d7a012a0b9a167c49f984989da4b0ee3",
       "status": "completed",
-      "conclusion": "action_required"
+      "conclusion": "action_required",
+      "job_count": 0,
+      "jobs": [],
+      "passed": false,
+      "reason": "A completed success conclusion and at least one successful job are required."
     },
     "Build Encyclopedia": {
-      "run_id": 46484776553,
-      "event": "push",
+      "run_id": 46489072897,
+      "head_sha": "d6e6e477d7a012a0b9a167c49f984989da4b0ee3",
       "status": "completed",
-      "conclusion": "action_required"
+      "conclusion": "action_required",
+      "job_count": 0,
+      "jobs": [],
+      "passed": false,
+      "reason": "A completed success conclusion and at least one successful job are required."
     },
     "Auto-rebuild deliverables": {
-      "run_id": 46484776670,
-      "event": "push",
+      "run_id": 46489073005,
+      "head_sha": "d6e6e477d7a012a0b9a167c49f984989da4b0ee3",
       "status": "completed",
-      "conclusion": "action_required"
+      "conclusion": "action_required",
+      "job_count": 0,
+      "jobs": [],
+      "passed": false,
+      "reason": "A completed success conclusion and at least one successful job are required."
     }
   },
-  "note": "GitHub did not execute the required checks because hosted Actions returned action_required; no successful run is attested."
+  "checked_at": "2026-11-30T18:52:48.688323+00:00"
 }
