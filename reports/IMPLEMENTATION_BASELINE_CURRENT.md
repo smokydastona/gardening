@@ -1,10 +1,10 @@
 # Current implementation baseline
 
-- **Generated:** 2026-11-30T14:17:36+00:00
-- **Commit:** `1fd57936de729305a9fe6eb33e2933ac5ec7d6f8` (main)
+- **Generated:** 2026-11-30T14:42:08+00:00
+- **Commit:** `51ea787e365279470ed845a1f112aada43263209` (copilot/production-readiness-20261130)
 - **Worktree dirty at inventory:** True
 - **Python:** `3.12.3`
-- **Inventory ID:** `ad5854f23c530461364a8e3c89bf63d4763f965729496a6cb0ec9bca5db6965a`
+- **Inventory ID:** `09a5e6f81e51e43c21afb6485c9a35f257c88e9abc4cea8d509cdc19203113dd`
 - **Source SHA-256 manifest:** `reports/REPOSITORY_INVENTORY.json` (`source_files_sha256`)
 
 ## Scope and verification
@@ -25,6 +25,8 @@
 ## PDF and visual-QA inventory
 
 **11 PDFs; 1970 pages total; 1970 pages have a current, hash-verified 300-DPI preview; 0 visually inspected; 0 approved.**
+
+AI-only anomaly screen: 1970 pages hash-bound to the current PDF and preview; 0 flagged for follow-up; 0 pages lack a valid AI screen. This does not count as human inspection or approval.
 
 A `rendered` flag without an existing preview, matching SHA-256, recorded dimensions, and print-scale resolution is not counted as successfully rendered.
 

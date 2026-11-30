@@ -3,11 +3,11 @@
 **Release decision: NOT_READY.** Automated build and render evidence do not imply
 scientific verification, rights clearance, or human visual approval.
 
-- Generated UTC: `2026-11-30T14:17:36+00:00`
-- Branch: `main`
-- Source commit: `1fd57936de729305a9fe6eb33e2933ac5ec7d6f8`
+- Generated UTC: `2026-11-30T14:42:08+00:00`
+- Branch: `copilot/production-readiness-20261130`
+- Source commit: `51ea787e365279470ed845a1f112aada43263209`
 - Worktree dirty when generated: `True`
-- Inventory ID: `ad5854f23c530461364a8e3c89bf63d4763f965729496a6cb0ec9bca5db6965a`
+- Inventory ID: `09a5e6f81e51e43c21afb6485c9a35f257c88e9abc4cea8d509cdc19203113dd`
 - Authoritative inventory: `reports/REPOSITORY_INVENTORY.json`
 
 ## Current scope and gates
@@ -19,7 +19,7 @@ scientific verification, rights clearance, or human visual approval.
 | Botanical artwork | 137 candidates; 0 approved | BLOCKED |
 | Educational figures | 36 figures; 0 approved | BLOCKED |
 | Historical-image rights | 70 records; 0 approved | BLOCKED |
-| PDF rendering and inspection | 1970 pages across 11 PDFs; 1970 hash-verified renders; 0 inspected; 0 approved | BLOCKED |
+| PDF rendering and inspection | 1970 pages across 11 PDFs; 1970 hash-verified renders; 0 human-inspected; 0 approved; 1970 AI-screened, 0 AI flags, 0 not AI-screened | BLOCKED |
 
 Calendar status counts are recorded as follows:
 
@@ -92,7 +92,7 @@ machine-readable inventory:
 - `educational_figures/FIG-036-native-pollinator.png` — SHA-256 `dd50fb810cf2733ea210593c5bbbcb4ee8ae400537db4df71cbb9bc8d60277b6`
 - `educational_figures/figure_manifest.csv` — SHA-256 `4db6b4e6c7b2190842d955461c87b4133932b8774b9a75a08f4a8fe968cc0b42`
 - `errington_calendar_entries.csv` — SHA-256 `27088264f5f16905a164fdb14495bfe37134d57ce139b0f3bf09eadf6a5aa8aa`
-- `generate_release_status.py` — SHA-256 `efac6f476f4cedf04fce954f5b5990f134de2de50eea454ff2bfd92d9927a9c4`
+- `generate_release_status.py` — SHA-256 `bf9af6f59a21d111ace6c2a078ab0d3f71b3d94dda8d1d992991da2d0cbfb508`
 - `plant_illustrations/concept_candidates/ALLIUM.png` — SHA-256 `d9d6e27d3a76e219a5b957b766e3cbb30acbad449acfbc393751d2cd0ca0ef14`
 - `plant_illustrations/concept_candidates/AMMI_MAJUS.png` — SHA-256 `2bfbe97b27cbea32a4a6b78d90ee19361fb570f8e102f571c66de7cddf9973c6`
 - `plant_illustrations/concept_candidates/ANEMONE.png` — SHA-256 `f7fdb1ae957886c6a7a61039e1d8d09864fdd694e4734ae29e1da3990ce9f66d`
@@ -235,11 +235,12 @@ machine-readable inventory:
 - `plant_registry.csv` — SHA-256 `5aba284b476990c144b568b7e5f829c2a11e622aa612f0016676f53e9a189f89`
 - `plant_verification_register.csv` — SHA-256 `c8c22849fd6ff3c6cafa6de61ac083f9c0227ddc80e02c170943097d854012a2`
 - `pyproject.toml` — SHA-256 `8304773b6e64465969c241b3f733a7f29bb75eb8f74612731b3d298c39bf5efe`
+- `reports/AI_PAGE_VISUAL_INSPECTION.csv` — SHA-256 `1d58f8a3353398ed1fe89f1b203c4b733b38240f8f87a32423ca495f59168057`
 - `reports/calendar_audit/CALENDAR_REVIEW_REGISTER.csv` — SHA-256 `dd33f5c6a1880f6d547f74a8f4aad1c5036e34926148479e621a9708b54001b9`
 - `reports/historical_review/REVIEW_MANIFEST.csv` — SHA-256 `662c0883ca60763dc8afbbdb1f9c6618fe181128f9dce91b4110f0048f4170cb`
 - `requirements.lock.txt` — SHA-256 `65400bd27f3a378eec80d3a5471f4f1a53ed891eeb23a473f44871858cccc339`
 - `src/gardening/reporting/project_reports.py` — SHA-256 `73116d57fed58972e172d7b9dc2815f0989bddca09565d570fda26df1ad2c1b0`
-- `src/gardening/reporting/repository_inventory.py` — SHA-256 `9198a91153d9a2764051b597ab1e7ca12d1618eeef204dce9fb0405eccfc02c3`
+- `src/gardening/reporting/repository_inventory.py` — SHA-256 `b0901266b6885b319540a6cf0f4b8e25cb20a4e33c21e6ec84a872f095a85509`
 - `src/gardening/validation/pipeline.py` — SHA-256 `e139af717505837b9296c3607bbd235813217a83dd510f27c3aa9e279ca0933d`
 - `src/gardening/validation/visual_qa.py` — SHA-256 `4687d63afc58bc1025097a817b7c88dabc1f04f0c9c514eac451857a6bbcc097`
 - `src/gardening/verification/engine.py` — SHA-256 `36429799b96403c0b5915fed91007cefd383cd0fcfec88e3233323197dfdfb6d`
