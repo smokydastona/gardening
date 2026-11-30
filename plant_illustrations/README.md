@@ -247,10 +247,12 @@ approval; obtain a new review rather than silently updating the hash. Legacy
 sidecars without this binding are withheld until re-reviewed. The hash detects
 changes but is not a digital signature or proof of reviewer identity.
 
-Ownership of some historical images does not establish ownership or publication
-rights for all 70. Resolve and document rights and botanical identity separately
-for each image before approval; repository presence or historical possession is
-not a blanket rights clearance. The approval command records a separate named
+On 2026-11-30 the repository owner stated, "all 70 Historical images are owned by
+me", referring to the historical branch images listed in
+`reports/historical_review/REVIEW_MANIFEST.csv`. This is an owner attestation,
+not a per-image identity or botanical review. Record creator, provenance, any
+third-party or processing terms, and the basis for the intended use separately
+for each image before approval. The approval command records a separate named
 rights review and its basis; neither that record nor its hash independently
 verifies that the claimed rights are valid.
 

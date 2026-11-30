@@ -23,12 +23,18 @@ approval state.
 ## Source and scientific review
 
 The current source URLs were discovered through search results. Direct page fetches failed
-in the production environment, so all source records are explicitly marked
+in the local production environment, so all source records are explicitly marked
 `search_result_only_fetch_blocked`; they are not complete evidence. Reviewers must open the
 source, confirm that it supports the stated claim and diagram, resolve limitations, and
 record a verbatim excerpt, exact page or section, reviewer and ISO review date before
 considering a candidate technically ready. These source records are separate from an
 independent scientific and editorial approval of the image and its metadata.
+
+The GitHub-hosted Research Relay workflow can retrieve source pages when local access is
+unavailable. The owner confirmed workflow-based access on 2026-11-30. Its `fetch-urls` job
+publishes raw responses to the repository; check redistribution rights before using it for
+any source. Retrieval alone does not establish that a page supports a claim or constitute
+review. See the preliminary [publisher rights screening](../reports/FIGURE_SOURCE_REDISTRIBUTION.md).
 
 Review the separate `Errington_Educational_Figure_Review.pdf`, which contains all rendered
 candidates, captions, stable IDs and source states. It is intentionally excluded from the
