@@ -31,6 +31,7 @@ CSV_INPUTS = (
     "educational_figures/figure_manifest.csv",
     "reports/historical_review/REVIEW_MANIFEST.csv",
     "reports/calendar_audit/CALENDAR_REVIEW_REGISTER.csv",
+    "reports/AI_PAGE_VISUAL_INSPECTION.csv",
 )
 HASH_INPUTS = (
     "SOURCE_SHA256SUMS.txt",
@@ -109,6 +110,45 @@ def _asset_hash_summary(root: Path, relative: str) -> dict[str, int]:
     }
 
 
+def _iso_date(value: str) -> bool:
+    try:
+        datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+    except ValueError:
+        return False
+    return bool(value.strip())
+
+
+def _valid_ai_visual_screen(
+    root: Path,
+    row: dict[str, str] | None,
+    *,
+    filename: str,
+    pdf_sha256: str,
+    page: dict,
+) -> bool:
+    if row is None:
+        return False
+    expected = {
+        "pdf_filename": filename,
+        "pdf_sha256": pdf_sha256,
+        "page_number": str(page.get("page")),
+        "preview_filename": str(page.get("preview") or ""),
+        "preview_sha256": str(page.get("preview_sha256") or ""),
+        "reviewer": "GitHub Copilot (AI)",
+        "publication_approval": "NOT_APPROVED",
+    }
+    if any((row.get(field) or "").strip() != value for field, value in expected.items()):
+        return False
+    if row.get("inspection_status") not in {
+        "PASS_NO_OBVIOUS_ANOMALIES",
+        "FAIL_NEEDS_VISUAL_REVIEW",
+    }:
+        return False
+    if not _iso_date(row.get("inspection_date") or ""):
+        return False
+    return visual_qa._preview_validation(root, page)[0]
+
+
 def build_inventory(root: Path) -> dict:
     csv_rows = {relative: _read_csv(root, relative) for relative in CSV_INPUTS}
     plants = csv_rows["plant_registry.csv"]
@@ -121,6 +161,11 @@ def build_inventory(root: Path) -> dict:
     figures = csv_rows["educational_figures/figure_manifest.csv"]
     historical = csv_rows["reports/historical_review/REVIEW_MANIFEST.csv"]
     calendar_review_path = root / "reports/calendar_audit/CALENDAR_REVIEW_REGISTER.csv"
+    ai_visual_rows = csv_rows["reports/AI_PAGE_VISUAL_INSPECTION.csv"]
+    ai_visual_index: dict[tuple[str, str], list[dict[str, str]]] = {}
+    for row in ai_visual_rows:
+        key = ((row.get("pdf_filename") or "").strip(), (row.get("page_number") or "").strip())
+        ai_visual_index.setdefault(key, []).append(row)
     calendar_review_audit = (
         calendar_audit.validate_review_register(root)
         if calendar_review_path.is_file()
@@ -137,6 +182,9 @@ def build_inventory(root: Path) -> dict:
     valid_renders = 0
     inspected_pages = 0
     approved_pages = 0
+    ai_screened_pages = 0
+    ai_flagged_pages = 0
+    ai_screening_evidence_basis = []
     visual_evidence_basis = []
     for title, relative, role in visual_qa.PUBLICATIONS:
         path = root / relative
@@ -173,6 +221,38 @@ def build_inventory(root: Path) -> dict:
             )
             valid_renders += int(valid)
             inspected_pages += int(attributed_inspection)
+            matching_ai_rows = ai_visual_index.get((relative, str(expected_page)), [])
+            ai_row = matching_ai_rows[0] if len(matching_ai_rows) == 1 else None
+            ai_screen_valid = (
+                valid
+                and _valid_ai_visual_screen(
+                    root,
+                    ai_row,
+                    filename=relative,
+                    pdf_sha256=record.get("sha256", ""),
+                    page=page,
+                )
+            )
+            ai_screened_pages += int(ai_screen_valid)
+            ai_flagged_pages += int(
+                ai_screen_valid
+                and ai_row is not None
+                and ai_row.get("inspection_status") == "FAIL_NEEDS_VISUAL_REVIEW"
+            )
+            ai_screening_evidence_basis.append(
+                {
+                    "pdf_filename": relative,
+                    "page": expected_page,
+                    "screen_valid_for_current_pdf_and_preview": ai_screen_valid,
+                    "inspection_status": (
+                        ai_row.get("inspection_status") if ai_screen_valid and ai_row else None
+                    ),
+                    "reviewer": ai_row.get("reviewer") if ai_screen_valid and ai_row else None,
+                    "inspection_date": (
+                        ai_row.get("inspection_date") if ai_screen_valid and ai_row else None
+                    ),
+                }
+            )
             approved_pages += int(
                 attributed_inspection
                 and page.get("inspection") == "PASS"
@@ -195,6 +275,10 @@ def build_inventory(root: Path) -> dict:
                     "resolution": page.get("resolution"),
                     "reviewer": page.get("reviewer"),
                     "review_date": page.get("review_date"),
+                    "ai_screening_status": (
+                        ai_row.get("inspection_status") if ai_screen_valid and ai_row else None
+                    ),
+                    "ai_screening_valid_for_current_pdf_and_preview": ai_screen_valid,
                 }
             )
         visual_evidence_basis.append(
@@ -237,6 +321,7 @@ def build_inventory(root: Path) -> dict:
         "source_sha256": dict(sorted(source_files.items())),
         "pdfs": [{key: value for key, value in item.items() if key in {"path", "status", "page_count", "sha256"}} for item in pdfs],
         "visual_evidence": visual_evidence_basis,
+        "ai_visual_screening_evidence": ai_screening_evidence_basis,
     }
     inventory_id = hashlib.sha256(
         json.dumps(inventory_basis, sort_keys=True, separators=(",", ":")).encode("utf-8")
@@ -295,6 +380,13 @@ def build_inventory(root: Path) -> dict:
             "pages_rendered_with_valid_preview": valid_renders,
             "pages_visually_inspected_with_valid_preview": inspected_pages,
             "pages_approved_with_valid_preview": approved_pages,
+            "pages_ai_screened_with_valid_preview": ai_screened_pages,
+            "pages_ai_flagged_with_valid_preview": ai_flagged_pages,
+            "pages_without_valid_ai_screen": max(0, total_pdf_pages - ai_screened_pages),
+            "ai_visual_screen_records": len(ai_visual_rows),
+            "ai_visual_screen_records_invalid_or_ambiguous": max(
+                0, len(ai_visual_rows) - ai_screened_pages
+            ),
         },
         "status_counts": {
             "plant_profiles": _counter(verification, "profile_status"),
@@ -311,6 +403,7 @@ def build_inventory(root: Path) -> dict:
             "historical_provenance": _counter(historical, "provenance_decision"),
             "historical_licence": _counter(historical, "licence_decision"),
             "historical_suitability": _counter(historical, "publication_suitability"),
+            "ai_page_visual_screening": _counter(ai_visual_rows, "inspection_status"),
         },
         "pdfs": pdfs,
         "test_results": {
@@ -356,6 +449,12 @@ def render_current_baseline(inventory: dict) -> str:
         f"{counts['pages_rendered_with_valid_preview']} pages have a current, hash-verified "
         f"300-DPI preview; {counts['pages_visually_inspected_with_valid_preview']} visually inspected; "
         f"{counts['pages_approved_with_valid_preview']} approved.**",
+        "",
+        f"AI-only anomaly screen: {counts['pages_ai_screened_with_valid_preview']} pages "
+        f"hash-bound to the current PDF and preview; "
+        f"{counts['pages_ai_flagged_with_valid_preview']} flagged for follow-up; "
+        f"{counts['pages_without_valid_ai_screen']} pages lack a valid AI screen. This does not "
+        "count as human inspection or approval.",
         "",
         "A `rendered` flag without an existing preview, matching SHA-256, recorded dimensions, and "
         "print-scale resolution is not counted as successfully rendered.",
@@ -428,7 +527,10 @@ def render_publication_qa_report(inventory: dict) -> str:
         f"| PDF rendering and inspection | {counts['pdf_pages']} pages across "
         f"{counts['pdf_files']} PDFs; {counts['pages_rendered_with_valid_preview']} "
         f"hash-verified renders; {counts['pages_visually_inspected_with_valid_preview']} "
-        f"inspected; {counts['pages_approved_with_valid_preview']} approved | BLOCKED |",
+        f"human-inspected; {counts['pages_approved_with_valid_preview']} approved; "
+        f"{counts['pages_ai_screened_with_valid_preview']} AI-screened, "
+        f"{counts['pages_ai_flagged_with_valid_preview']} AI flags, "
+        f"{counts['pages_without_valid_ai_screen']} not AI-screened | BLOCKED |",
         "",
         "Calendar status counts are recorded as follows:",
         "",

@@ -29,6 +29,10 @@ release-status, verification, publication-QA, project-status, and page-visual-QA
 Regenerate it directly with `.venv/bin/python -m gardening.reporting.repository_inventory`.
 The generated `reports/IMPLEMENTATION_BASELINE_CURRENT.md` is a human-readable snapshot from
 that inventory; the older implementation baseline retains its historical commit context.
+The inventory's `repository.commit_sha` identifies the source snapshot used to create its
+records, not the later Git commit that contains the generated inventory itself. That commit
+is the release-attestation commit. This one-way provenance avoids a self-referential
+inventory/commit cycle; verify both commits from Git history when preparing a release.
 
 `gardening calendar review-audit` creates the per-entry evidence register at
 `reports/calendar_audit/CALENDAR_REVIEW_REGISTER.csv` only if it does not exist, then
@@ -53,6 +57,11 @@ render claim; `--require-ready` enforces the review gate.
 `gardening render-visual-qa` produces 300-DPI JPEG previews for every inventoried page under
 ignored `build/pdf_qa/`. Rendering does not mark a page inspected or approved; a reviewer must
 visually inspect the exact rendered page and record hash-bound findings.
+The supplemental `reports/AI_PAGE_VISUAL_INSPECTION.csv` records the AI-only anomaly screen.
+The repository inventory counts an AI screen only when its PDF and preview hashes match the
+current page, its reviewer/date/status are valid, and its publication approval remains
+`NOT_APPROVED`. AI-screened pages remain separate from human-inspected and approved page
+counts; this mechanical screen does not replace print-scale human inspection.
 
 After committing all changes and waiting for GitHub Actions to finish on that exact `main`
 commit, run `gardening audit-hosted-ci --require-ready`. It checks the current commit's CPU

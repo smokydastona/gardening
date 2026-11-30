@@ -106,6 +106,87 @@ def test_repository_inventory_binds_render_and_inspection_to_current_pdf(tmp_pat
     assert unattributed["counts"]["pages_approved_with_valid_preview"] == 0
 
 
+def test_ai_page_screening_is_hash_bound_and_never_counts_as_human_approval(
+    tmp_path, monkeypatch
+):
+    pdf = tmp_path / "sample.pdf"
+    writer = PdfWriter()
+    writer.add_blank_page(width=72, height=72)
+    with pdf.open("wb") as stream:
+        writer.write(stream)
+    preview = tmp_path / "preview.png"
+    Image.new("RGB", (300, 300), "white").save(preview)
+    preview_hash = hashlib.sha256(preview.read_bytes()).hexdigest()
+    pdf_hash = hashlib.sha256(pdf.read_bytes()).hexdigest()
+    report_path = tmp_path / repository_inventory.visual_qa.OUT_PATH
+    report_path.parent.mkdir(parents=True)
+    report_path.write_text(
+        json.dumps(
+            {
+                "publications": {
+                    "sample.pdf": {
+                        "sha256": pdf_hash,
+                        "page_count": 1,
+                        "pages": [
+                            {
+                                "page": 1,
+                                "rendered": True,
+                                "render_scale_dpi": 300,
+                                "preview": "preview.png",
+                                "preview_sha256": preview_hash,
+                                "preview_width_px": 300,
+                                "preview_height_px": 300,
+                                "media_box": {"width_points": 72, "height_points": 72},
+                                "inspection": "NOT_INSPECTED",
+                                "final_qa": "NOT_VERIFIED",
+                                "resolution": "OPEN",
+                                "reviewer": "",
+                                "review_date": "",
+                            }
+                        ],
+                    }
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+    ai_report = tmp_path / "reports/AI_PAGE_VISUAL_INSPECTION.csv"
+    ai_report.parent.mkdir(parents=True, exist_ok=True)
+    row = (
+        "pdf_filename,pdf_sha256,page_number,preview_filename,preview_sha256,"
+        "reviewer,inspection_date,inspection_status,publication_approval\n"
+        f"sample.pdf,{pdf_hash},1,preview.png,{preview_hash},GitHub Copilot (AI),"
+        "2026-11-30T14:00:00+00:00,PASS_NO_OBVIOUS_ANOMALIES,NOT_APPROVED\n"
+    )
+    ai_report.write_text(row, encoding="utf-8")
+    monkeypatch.setattr(
+        repository_inventory.visual_qa,
+        "PUBLICATIONS",
+        (("Sample PDF", "sample.pdf", "test fixture"),),
+    )
+
+    screened = repository_inventory.build_inventory(tmp_path)
+    assert screened["counts"]["pages_ai_screened_with_valid_preview"] == 1
+    assert screened["counts"]["pages_ai_flagged_with_valid_preview"] == 0
+    assert screened["counts"]["pages_visually_inspected_with_valid_preview"] == 0
+    assert screened["counts"]["pages_approved_with_valid_preview"] == 0
+
+    ai_report.write_text(
+        row.replace("PASS_NO_OBVIOUS_ANOMALIES", "FAIL_NEEDS_VISUAL_REVIEW"),
+        encoding="utf-8",
+    )
+    flagged = repository_inventory.build_inventory(tmp_path)
+    assert flagged["counts"]["pages_ai_screened_with_valid_preview"] == 1
+    assert flagged["counts"]["pages_ai_flagged_with_valid_preview"] == 1
+    assert flagged["counts"]["pages_visually_inspected_with_valid_preview"] == 0
+    assert flagged["counts"]["pages_approved_with_valid_preview"] == 0
+
+    ai_report.write_text(row.replace(pdf_hash, "0" * 64), encoding="utf-8")
+    stale = repository_inventory.build_inventory(tmp_path)
+    assert stale["counts"]["pages_ai_screened_with_valid_preview"] == 0
+    assert stale["counts"]["pages_ai_flagged_with_valid_preview"] == 0
+
+
 def test_calendar_inventory_uses_review_register_dimensions(tmp_path, monkeypatch):
     review_path = tmp_path / "reports/calendar_audit/CALENDAR_REVIEW_REGISTER.csv"
     review_path.parent.mkdir(parents=True)

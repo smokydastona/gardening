@@ -92,6 +92,14 @@ the exact asset exists, its plant identity matches the stable ID, and its hash-b
 human-review sidecar passes validation. Builds preserve existing manifest entries; an
 orphaned ID or unexpected manifest columns cause an error rather than discarding review data.
 
+### `reports/AI_PAGE_VISUAL_INSPECTION.csv`
+
+One record per AI-screened PDF page, identifying the PDF hash, page number, preview path
+and hash, AI reviewer label, inspection date, anomaly-screen result, and explicit
+`NOT_APPROVED` publication decision. The inventory accepts a record only when it uniquely
+matches a current PDF page and its validated preview. This register is supplemental
+mechanical evidence: it must never increment the human-inspected or approved page counts.
+
 ## Generated files
 
 `plant_registry_enriched.csv`, `ERRINGTON_MONTHLY_REFERENCE.md`,
