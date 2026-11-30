@@ -38,12 +38,13 @@ The machine-readable current snapshot is [`reports/REPOSITORY_INVENTORY.json`](r
 the generated [current release status](reports/CURRENT_RELEASE_STATUS.md),
 [current publication QA report](PUBLICATION_QA_REPORT.md), and
 [current baseline](reports/IMPLEMENTATION_BASELINE_CURRENT.md) reference that inventory.
-At the last inventory generation, the repository contained 137 plants, 359 calendar
-entries, 36 figures, 70 historical-image review records, and 11 PDFs totalling 1,970 pages.
-All pages had hash-verified renders. An AI-only anomaly screen is tracked separately in
-[`reports/AI_PAGE_VISUAL_INSPECTION.csv`](reports/AI_PAGE_VISUAL_INSPECTION.csv); it does not
-count as human inspection or publication approval. No page was recorded as human-inspected
-or approved at that inventory generation.
+At the current inventory generation, the repository contains 137 plants, 359 calendar
+entries, 36 figures, 70 historical-image review records, and 11 PDFs totalling 1,978 pages.
+All pages have current hash-verified 300-DPI renders. An AI-only anomaly screen is tracked
+separately in [`reports/AI_PAGE_VISUAL_INSPECTION.csv`](reports/AI_PAGE_VISUAL_INSPECTION.csv).
+It does not count as human inspection or publication approval. Current AI screening is valid
+for 803 pages; 1,175 pages lack a valid current screen. No page is recorded as human-inspected
+or approved.
 Regenerate current counts with `.venv/bin/python -m gardening.reporting.repository_inventory`;
 the generated reports record their own inventory ID and source checksums. Historical audit
 and QA prose below is not the current release status.

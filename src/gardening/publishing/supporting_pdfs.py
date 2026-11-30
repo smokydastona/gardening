@@ -353,9 +353,10 @@ def build_directory_pdf(base_dir: Path) -> Path:
         plant_id = row["plant_id"]
         verification = verifications.get(plant_id, {})
         letter_group = row["display_name"][:1].upper()
+        letter_heading = None
         if letter_group != current_letter:
             current_letter = letter_group
-            story.append(Paragraph(f"{letter_group}", styles["h1"]))
+            letter_heading = Paragraph(f"{letter_group}", styles["h1"])
         profile_heading = Paragraph(
             escape(row["display_name"]),
             ParagraphStyle(
@@ -378,6 +379,8 @@ def build_directory_pdf(base_dir: Path) -> Path:
                 styles["body"],
             ),
         ]
+        if letter_heading is not None:
+            profile_items.insert(0, letter_heading)
         profile = profiles.get(plant_id)
         if profile:
             profile_items.append(Paragraph(

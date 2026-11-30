@@ -92,3 +92,35 @@ def test_committed_handbook_matches_committed_components() -> None:
                 f"Handbook is stale: {title} page {number} differs. Run 'gardening build all' and commit the PDFs."
             )
     assert next(pages, None) is None, "Handbook has pages beyond its components"
+
+
+def test_short_climate_list_stays_with_its_lead_in() -> None:
+    """Keep short lists from splitting immediately after their introductory sentence."""
+    from gardening.publishing.combined_pdf import BASE_DIR
+
+    encyclopedia = PdfReader(str(BASE_DIR / COMPONENT_PDFS[0][1]), strict=True)
+    pages = [" ".join((page.extract_text() or "").split()) for page in encyclopedia.pages]
+    relevant = [
+        page
+        for page in pages
+        if "supports a mixed seasonal strategy:" in page
+    ]
+
+    assert len(relevant) == 1
+    assert all(
+        phrase in relevant[0]
+        for phrase in (
+            "Some plants are started indoors before outdoor conditions are stable.",
+            "Some are direct sown once conditions allow.",
+            "Ornamentals are also managed through bloom and divide cycles",
+        )
+    )
+
+
+def test_directory_letter_heading_stays_with_its_first_profile() -> None:
+    from gardening.publishing.combined_pdf import BASE_DIR
+
+    directory = PdfReader(str(BASE_DIR / COMPONENT_PDFS[2][1]), strict=True)
+    pages = [" ".join((page.extract_text() or "").split()) for page in directory.pages]
+
+    assert any("C Cabbage" in page for page in pages)

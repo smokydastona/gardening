@@ -19,6 +19,7 @@ from reportlab.platypus import Image as RLImage
 from reportlab.platypus import (
     HRFlowable,
     Flowable,
+    KeepTogether,
     ListFlowable,
     ListItem,
     PageBreak,
@@ -760,6 +761,16 @@ def add_markdown_lines(
             spaceAfter=5,
         )
 
+    def token_text_length(token: dict) -> int:
+        raw = token.get("raw")
+        if isinstance(raw, str):
+            return len(raw)
+        return sum(
+            token_text_length(child)
+            for child in token.get("children", [])
+            if isinstance(child, dict)
+        )
+
     ast = MARKDOWN(text)
     note_index = 0
     heading_count = 0
@@ -820,7 +831,22 @@ def add_markdown_lines(
         elif kind == "block_text":
             story.append(paragraph(token.get("children", []), "Body"))
         elif kind == "list":
-            story.append(list_flowable(token))
+            flowable = list_flowable(token)
+            item_count = len(token.get("children", []))
+            text_length = token_text_length(token)
+            previous = story[-1] if story and isinstance(story[-1], Paragraph) else None
+            if (
+                item_count <= 3
+                and text_length <= 360
+                and previous is not None
+                and len(previous.getPlainText()) <= 700
+            ):
+                story.pop()
+                story.append(KeepTogether([previous, flowable]))
+            elif item_count <= 3 and text_length <= 360:
+                story.append(KeepTogether([flowable]))
+            else:
+                story.append(flowable)
         elif kind == "table":
             table_rows = []
             for row in token.get("children", []):

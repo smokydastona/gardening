@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 from data_model import read_csv
@@ -32,11 +33,15 @@ def test_historical_plan_reconciles_without_dropping_registry_records() -> None:
 
 def test_release_status_preserves_unverified_and_human_review_gates() -> None:
     report = generate_status()
+    inventory = json.loads((BASE_DIR / "reports" / "REPOSITORY_INVENTORY.json").read_text())
 
     assert "NOT READY FOR PUBLICATION" in report
     assert "123 distinct registry records" in report
     assert "14 are additional" in report
-    assert "AI-screened: 1970" in report
+    assert (
+        f"AI-screened: {inventory['counts']['pages_ai_screened_with_valid_preview']} ("
+        in report
+    )
     assert "AI screening is not human inspection or publication approval" in report
     assert "not run by this report" in report
     assert "qualified human" in report
