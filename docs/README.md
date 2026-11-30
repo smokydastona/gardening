@@ -8,6 +8,8 @@
   migration notes.
 - [Branch history and consolidation](BRANCH_HISTORY_AND_CONSOLIDATION.md) — branch tips,
   unique work, pull-request state, and archival decisions.
+- [Final validation report](../reports/FINAL_VALIDATION_REPORT.md) and
+  [outstanding blockers](../reports/OUTSTANDING_BLOCKERS.md)
 - [Contributing](CONTRIBUTING.md) — source-preserving contribution rules.
 
 ## Research and evidence

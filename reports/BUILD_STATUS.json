@@ -1,8 +1,8 @@
 {
-  "completed_at_utc": "2026-11-30T17:27:26+00:00",
+  "completed_at_utc": "2026-11-30T17:58:01+00:00",
   "handbook_sha256": "be0781b47e794bca280e5b6b05d9b68903ccec5e460427b685647e5828af3ad4",
-  "inventory_id": "bd3c78776604e302b644868b13d84afe1a1f582c61d4797dcdcdcce4a500ce83",
-  "source_commit": "82e8b0d26ab813a6047fca91638bbf5434e593a9",
+  "inventory_id": "2f13c69b61cf3c577bbd689fc16f285cd9809c23192ac27950f347614dd25456",
+  "source_commit": "78e38f62fb56960776ab3885da6e505c45fb479f",
   "status": "PASS",
   "worktree_dirty": true
 }

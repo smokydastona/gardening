@@ -3,11 +3,11 @@
 **Release decision: NOT_READY.** Automated build and render evidence do not imply
 scientific verification, rights clearance, or human visual approval.
 
-- Generated UTC: `2026-11-30T17:27:29+00:00`
+- Generated UTC: `2026-11-30T17:58:03+00:00`
 - Branch: `main`
-- Source commit: `82e8b0d26ab813a6047fca91638bbf5434e593a9`
+- Source commit: `78e38f62fb56960776ab3885da6e505c45fb479f`
 - Worktree dirty when generated: `True`
-- Inventory ID: `bd3c78776604e302b644868b13d84afe1a1f582c61d4797dcdcdcce4a500ce83`
+- Inventory ID: `2f13c69b61cf3c577bbd689fc16f285cd9809c23192ac27950f347614dd25456`
 - Authoritative inventory: `reports/REPOSITORY_INVENTORY.json`
 
 ## Current scope and gates

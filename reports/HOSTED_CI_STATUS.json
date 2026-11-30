@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "commit_sha": "78e38f62fb56960776ab3885da6e505c45fb479f",
+  "status": "action_required",
+  "workflows": {
+    "CPU CI": {
+      "run_id": 46478190014,
+      "event": "push",
+      "status": "completed",
+      "conclusion": "action_required"
+    },
+    "Build Encyclopedia": {
+      "run_id": 46478190078,
+      "event": "push",
+      "status": "completed",
+      "conclusion": "action_required"
+    },
+    "Auto-rebuild deliverables": {
+      "run_id": 46478190045,
+      "event": "push",
+      "status": "completed",
+      "conclusion": "action_required"
+    }
+  },
+  "note": "GitHub did not execute the required checks because hosted Actions returned action_required; no successful run is attested."
+}
