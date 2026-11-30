@@ -1,6 +1,6 @@
 {
   "branch": "main",
-  "head_sha": "6144b6572aaf2a2f8830fe54a6d110b0a75a0ecf",
+  "head_sha": "a5a648fb16ee25b0941253f4a2deb7c1fdb040d6",
   "required_workflows": [
     "CPU CI",
     "Build Encyclopedia",
@@ -9,8 +9,8 @@
   "ready": false,
   "workflows": {
     "CPU CI": {
-      "run_id": 46490140490,
-      "head_sha": "6144b6572aaf2a2f8830fe54a6d110b0a75a0ecf",
+      "run_id": 46493011694,
+      "head_sha": "a5a648fb16ee25b0941253f4a2deb7c1fdb040d6",
       "status": "completed",
       "conclusion": "action_required",
       "job_count": 0,
@@ -19,8 +19,8 @@
       "reason": "A completed success conclusion and at least one successful job are required."
     },
     "Build Encyclopedia": {
-      "run_id": 46490140566,
-      "head_sha": "6144b6572aaf2a2f8830fe54a6d110b0a75a0ecf",
+      "run_id": 46493011466,
+      "head_sha": "a5a648fb16ee25b0941253f4a2deb7c1fdb040d6",
       "status": "completed",
       "conclusion": "action_required",
       "job_count": 0,
@@ -29,8 +29,8 @@
       "reason": "A completed success conclusion and at least one successful job are required."
     },
     "Auto-rebuild deliverables": {
-      "run_id": 46490140507,
-      "head_sha": "6144b6572aaf2a2f8830fe54a6d110b0a75a0ecf",
+      "run_id": 46493011656,
+      "head_sha": "a5a648fb16ee25b0941253f4a2deb7c1fdb040d6",
       "status": "completed",
       "conclusion": "action_required",
       "job_count": 0,
@@ -39,5 +39,5 @@
       "reason": "A completed success conclusion and at least one successful job are required."
     }
   },
-  "checked_at": "2026-11-30T18:59:13.097039+00:00"
+  "checked_at": "2026-11-30T19:14:37.520500+00:00"
 }

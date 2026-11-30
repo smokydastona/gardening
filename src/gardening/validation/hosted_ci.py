@@ -106,7 +106,7 @@ def evaluate_workflows(
 
 
 def audit(root: Path) -> dict:
-    branch, head_sha, worktree_clean = _git_state(root)
+    branch, head_sha, worktree_clean = _git_state(root, ignore_status_report=True)
     if branch != "main":
         raise ValueError(f"Hosted release checks must run on main; current branch is {branch!r}.")
     if not worktree_clean:
