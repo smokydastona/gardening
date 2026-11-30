@@ -97,8 +97,8 @@ Being current is not the same as being publication-ready: the release decision i
 Source-attributed practical growing profiles are stored separately in
 `data/practical_plant_profiles.json` and appear in the plant field index and directory.
 They are editorial guidance, not claim verification or property-specific observations.
-The current profiles were drafted using search-result excerpts of the linked extension
-guides; the full guides could not be retrieved. AI-researched means drafted with cited
+The current profiles were drafted using search-result excerpts of the linked horticultural
+sources; the full guides could not be retrieved. AI-researched means drafted with cited
 sources. AI-reviewed additionally records an AI consistency and support check with
 `ai_review_date`; this is not a human expert sign-off. Owner-reviewed requires
 `owner_reviewer`, `owner_review_date`, and an `owner_attestation` that the owner checked

@@ -757,10 +757,10 @@
   ],
   "inputs_sha256": {
     "Errington_Botanical_Illustration_Collection.pdf": "5d655ada1828f9b65b7e65319e8ddf06ae1ff4eafe441dee4db763b483ea5b97",
-    "Errington_Complete_Gardening_Handbook.pdf": "6c117f88046dea4913aea4c80bedbca1792d6394cd466f535e2106a869a67372",
+    "Errington_Complete_Gardening_Handbook.pdf": "cd1ae032b09a4de62e286942e3a8ceadc8e74648bee7ef6be62fe1022ea51dde",
     "Errington_Educational_Figure_Collection.pdf": "184ef00e86d7494aa569f09076e4498d3c2b427402008f9a3401775956dc3eba",
-    "Errington_Gardening_Encyclopedia.pdf": "461854127078a3f9504ce6172f435ab72d41b4e952cbaa052c7444ca30357dd8",
-    "Errington_Illustrated_Plant_Directory.pdf": "c979e7ff050545b4de8b55cf29d83114f227b484b039bc90596de461c2b2d2db",
+    "Errington_Gardening_Encyclopedia.pdf": "d261b6eafe0c8a662f8db3c72d699ffcc92979caa0b35a85ee68a5b69a371584",
+    "Errington_Illustrated_Plant_Directory.pdf": "1d289ca2a2c396cce0b972ea7b024fe23a855d8c3e654299d5fd4dd30ed2d268",
     "Errington_Monthly_Gardening_Guide.pdf": "e7b28eaa8cb5263db06da37908dcb3e1abdde5fc41c0fb0b62ca24b0e5c6a27c",
     "SOURCE_SHA256SUMS.txt": "dae2566ddc34e5868c4b2345e32f243717bf91736ba38c4b20ce4befeb03082d",
     "calendar_actions.csv": "dcbda05d8f36a382638bee5cd3fc1bbeea5d1864cea2e36c834ed4bdf6321789",
@@ -3375,8 +3375,8 @@
         "internal_link_count": 459,
         "metadata_author": "Errington Gardening Encyclopedia Editorial Project",
         "page_dimensions": "441.0x666.0",
-        "pdf_bytes": 5243472,
-        "pdf_pages": 625
+        "pdf_bytes": 5454539,
+        "pdf_pages": 678
       },
       "Errington_Educational_Figure_Collection.pdf": {
         "bookmark_count": 38,
@@ -3393,8 +3393,8 @@
         "internal_link_count": 36,
         "metadata_author": "Errington Gardening Encyclopedia Editorial Project",
         "page_dimensions": "441.0x666.0",
-        "pdf_bytes": 4288687,
-        "pdf_pages": 272
+        "pdf_bytes": 4391723,
+        "pdf_pages": 297
       },
       "Errington_Illustrated_Plant_Directory.pdf": {
         "bookmark_count": 301,
@@ -3402,8 +3402,8 @@
         "internal_link_count": 412,
         "metadata_author": "Errington Gardening Encyclopedia Editorial Project",
         "page_dimensions": "441.0x666.0",
-        "pdf_bytes": 447175,
-        "pdf_pages": 128
+        "pdf_bytes": 547824,
+        "pdf_pages": 156
       },
       "Errington_Monthly_Gardening_Guide.pdf": {
         "bookmark_count": 16,

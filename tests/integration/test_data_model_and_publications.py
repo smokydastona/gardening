@@ -254,10 +254,13 @@ def test_practical_profiles_reference_registry_and_retain_food_safety() -> None:
     profiles = load_practical_profiles(Path("."))
     plant_ids = {row["plant_id"] for row in read_csv(Path("plant_registry.csv"))}
 
-    assert profiles.keys() <= plant_ids
+    assert profiles.keys() == plant_ids
     assert "leaves are toxic" in profiles["plant-rhubarb"]["watch"]
     assert "rash" in profiles["plant-parsnips"]["watch"]
     assert "glycoalkaloids" in profiles["plant-potatoes"]["watch"]
+    assert "poisonous" in profiles["plant-sweet-pea"]["watch"]
+    assert "poisonous" in profiles["plant-camassia"]["watch"].lower()
+    assert "previous season" in profiles["plant-clematis-montana"]["watch"]
 
 
 def test_review_labels_require_explicit_evidence(tmp_path: Path) -> None:

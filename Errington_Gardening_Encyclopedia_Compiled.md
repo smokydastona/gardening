@@ -3456,7 +3456,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Eruca vesicaria subsp. sativa\
 **Family as recorded (unverified):** Brassicaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Arugula grown for young leaves; botanical naming in the source registry remains unresolved.
+
+**Plant:** Make small successive sowings for a supply of leaves. Choose a well-prepared bed and protect young plants with row cover if flea beetles are troublesome.
+
+**Care:** Keep seedlings supplied with moisture and weed around them. Remove the cover when necessary for tending the bed.
+
+**Harvest:** Cut young leaves and allow the plants to regrow; several cuts may be possible.
+
+**Watch:** Check for flea beetle feeding on young leaves; identify damage before choosing a treatment.
+
+**Errington:** Use cool-season conditions in Errington and adapt successive sowings to your garden's weather, not a grouped calendar row.
+
+**Practical source:** [Gearing up to grow: Brassicas, University of Minnesota Extension](https://blog-fruit-vegetable-ipm.extension.umn.edu/2021/03/2021-considerations-brassica-bonanza.html)
 
 **Errington calendar source mentions**
 
@@ -3828,7 +3842,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Apium graveolens var. dulce\
 **Family as recorded (unverified):** Apiaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Stalk celery, Apium graveolens var. dulce; blanching methods vary by cultivar.
+
+**Plant:** Start seed indoors on the surface of moist compost, as it needs light. Harden off and transplant after frost when young plants will not be exposed to prolonged cold.
+
+**Care:** Choose fertile, moisture-retentive soil and water regularly; mulch to slow drying.
+
+**Harvest:** Cut usable stalks or harvest the whole plant when the stems reach the size you need.
+
+**Watch:** Dry soil can limit stem development. Young plants exposed to prolonged cold can bolt.
+
+**Errington:** In Errington, follow your own frost forecast and soil moisture; RHS sowing dates describe UK conditions.
+
+**Practical source:** [How to grow celery, Royal Horticultural Society](https://www.rhs.org.uk/vegetables/celery/grow-your-own)
 
 **Errington calendar source mentions**
 
@@ -4113,7 +4141,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Cucumis melo\
 **Family as recorded (unverified):** Cucurbitaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Muskmelons and related Cucumis melo cultivars.
+
+**Plant:** Choose a short-season variety and a hot, sunny site with fertile, well-drained soil. Sow or transplant only after soil reaches about 18°C and nights are warm.
+
+**Care:** Provide room for vines and steady moisture; handle transplants gently.
+
+**Harvest:** Use the cultivar's ripeness signs; different melon types do not ripen in the same way.
+
+**Watch:** Cold soil can stunt plants or encourage root disease. Avoid using fresh manure where fruit will grow.
+
+**Errington:** In Errington, choose your warmest site and check actual soil temperatures; Minnesota dates do not apply locally.
+
+**Practical source:** [Growing melons in the home garden, University of Minnesota Extension](https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-melons-in-the-home-garden)
 
 **Errington calendar source mentions**
 
@@ -4130,7 +4172,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Abelmoschus esculentus\
 **Family as recorded (unverified):** Malvaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Okra, Abelmoschus esculentus, a frost-tender warm-season vegetable.
+
+**Plant:** Choose full sun and well-drained soil. Sow when soil reaches at least 18°C or start indoors and transplant after frost.
+
+**Care:** Keep young plants weeded and water during prolonged hot, dry weather.
+
+**Harvest:** Cut pods young and tender, around 5–10 cm long, and harvest frequently before they become woody.
+
+**Watch:** Cold weather slows growth and frost injures plants; overmature pods reduce continued production.
+
+**Errington:** Okra needs considerable warmth; in Errington use a sheltered warm site and check soil temperature instead of assuming a sowing date.
+
+**Practical source:** [Growing okra in the home garden, North Carolina Cooperative Extension](https://union.ces.ncsu.edu/news/growing-okra-in-the-home-garden/)
 
 **Errington calendar source mentions**
 
@@ -4359,7 +4415,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Ipomoea batatas\
 **Family as recorded (unverified):** Convolvulaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Sweet potato, Ipomoea batatas, grown from rooted slips; it is not an ordinary potato.
+
+**Plant:** Use slips and choose your warmest sunny, well-drained site. Oregon State describes warming soil under clear plastic and setting slips through openings.
+
+**Care:** Keep the young slips watered as they establish. Protect frost-tender growth and monitor the soil beneath any covering.
+
+**Harvest:** Lift carefully in fall as temperatures cool, avoiding cuts and bruises. Cure promptly in a warm, humid place; Oregon State recommends 85–90°F for five to seven days.
+
+**Watch:** Sweet potato needs a long warm season; cool weather and frost can limit a crop. Remove soil-warming plastic responsibly after use.
+
+**Errington:** Oregon is an analogue, not an Errington trial; compare local spring warmth and season length before committing a large bed.
+
+**Practical source:** [How to grow sweet potatoes successfully in Oregon’s climate, Oregon State University Extension](https://extension.oregonstate.edu/news/how-grow-sweet-potatoes-successfully-oregons-climate)
 
 **Errington calendar source mentions**
 
@@ -5159,7 +5229,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Allium hollandicum\
 **Family as recorded (unverified):** Amaryllidaceae\
 **Life cycle as recorded (unverified):** Perennial; grown from a bulb, corm, or storage organ\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Ornamental onion, Allium hollandicum; not a recommendation to eat ornamental bulbs.
+
+**Plant:** Plant bulbs in fall in well-drained soil, ideally in full sun, about twice the bulb's depth and 15–20 cm apart.
+
+**Care:** Allow foliage to die back naturally and divide crowded bulbs when needed.
+
+**Harvest:** Enjoy flower heads in the border or as cut stems.
+
+**Watch:** Remove spent heads if unwanted self-seeding is a concern; do not identify edible onions solely by appearance.
+
+**Errington:** Choose a site with good winter drainage in Errington.
+
+**Practical source:** [Allium hollandicum, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/allium-hollandicum/)
 
 **Errington calendar source mentions**
 
@@ -5182,7 +5266,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Ammi majus\
 **Family as recorded (unverified):** Apiaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Bishop's flower, Ammi majus; confirm identification of this carrot-family ornamental.
+
+**Plant:** Use correctly identified seed and allow space for tall flowering stems.
+
+**Care:** Wear gloves and protective clothing when handling foliage and maintain plants within the garden.
+
+**Harvest:** Cut flower heads for arrangements, keeping them away from food and pets.
+
+**Watch:** Foliage can cause photosensitization, and the plant is toxic to pets and horses. Do not confuse it with wild carrot-family plants, some of which are dangerously poisonous.
+
+**Errington:** Prevent unwanted seeding and never collect unidentified lookalikes in the Errington area.
+
+**Practical source:** [Ammi majus, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/ammi-majus/)
 
 **Errington calendar source mentions**
 
@@ -5199,7 +5297,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Anemone coronaria\
 **Family as recorded (unverified):** Ranunculaceae\
 **Life cycle as recorded (unverified):** Perennial; grown from a bulb, corm, or storage organ\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Poppy anemone, Anemone coronaria; other anemones have different growing habits.
+
+**Plant:** Plant in amended, well-drained soil, about 5–8 cm deep and 10–15 cm apart.
+
+**Care:** Keep the site drained and allow foliage to complete growth after flowering. Wear gloves when handling the plant.
+
+**Harvest:** Cut flowers for arrangements, keeping them away from food and pets.
+
+**Watch:** All parts are poisonous if eaten, and fresh sap can blister or irritate skin.
+
+**Errington:** In Errington, protect dormant underground parts from prolonged wet soil and monitor winter conditions.
+
+**Practical source:** [Anemone coronaria, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/anemone-coronaria/)
 
 **Errington calendar source mentions**
 
@@ -5216,7 +5328,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Antirrhinum majus\
 **Family as recorded (unverified):** Plantaginaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Garden snapdragon, Antirrhinum majus; the Snapdragons directory entry describes the same species.
+
+**Plant:** Choose full sun to part sun and moist, rich, well-drained soil. Allow space appropriate to the cultivar.
+
+**Care:** Water at soil level rather than overhead; stake tall plants where needed.
+
+**Harvest:** Cut flower spikes for arrangements and remove faded stems.
+
+**Watch:** Plants have low drought tolerance and can languish in heat; monitor moisture without waterlogging the bed.
+
+**Errington:** In Errington, adapt planting to actual frost and soil conditions; the plant is often grown as an annual.
+
+**Practical source:** [Antirrhinum majus, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/antirrhinum-majus/)
 
 **Errington calendar source mentions**
 
@@ -5233,7 +5359,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Symphyotrichum novi-belgii\
 **Family as recorded (unverified):** Asteraceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** New York aster, Symphyotrichum novi-belgii; other asters differ.
+
+**Plant:** Choose a sunny position with moist, well-drained soil and room for mature growth.
+
+**Care:** Water during establishment and summer dry spells.
+
+**Harvest:** Enjoy late-season flowers and leave some seeds for birds.
+
+**Watch:** Check for leaf problems and crowding before choosing any treatment.
+
+**Errington:** This eastern North American species should not automatically be described as native to Errington.
+
+**Practical source:** [Symphyotrichum novi-belgii, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/symphyotrichum-novi-belgii/)
 
 **Errington calendar source mentions**
 
@@ -5253,7 +5393,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Astilbe × arendsii\
 **Family as recorded (unverified):** Saxifragaceae\
 **Life cycle as recorded (unverified):** Perennial or variable; species-level resolution required\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Hybrid astilbe, Astilbe × arendsii.
+
+**Plant:** Choose a partly shaded position with organically rich, moist, well-drained soil.
+
+**Care:** Keep soil consistently moist, particularly while plants establish and during dry weather.
+
+**Harvest:** Enjoy the flower plumes in the shade garden or cut a few for arrangements.
+
+**Watch:** Dry soil can stress this moisture-loving plant; check the soil rather than relying on a fixed watering schedule.
+
+**Errington:** Summer-dry periods in Errington may require watering even in shade; monitor your own soil.
+
+**Practical source:** [Hybrid astilbe, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/astilbe-x-arendsii/common-name/astilbe/)
 
 **Errington calendar source mentions**
 
@@ -5270,7 +5424,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Aubrieta deltoidea\
 **Family as recorded (unverified):** Brassicaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Aubrieta deltoidea, a low evergreen flowering perennial.
+
+**Plant:** Choose full sun or light shade and well-drained soil; a sunny slope, rock garden, or wall is suitable.
+
+**Care:** Water through establishment and avoid keeping the crown wet.
+
+**Harvest:** Enjoy the low mat of spring flowers at bed edges or over stone.
+
+**Watch:** Poor drainage is a concern; check the site before adding water.
+
+**Errington:** In Errington, choose a position that drains well during the wet season.
+
+**Practical source:** [Aubrieta deltoidea, Royal Horticultural Society](https://www.rhs.org.uk/plants/1909/aubrieta-deltoidea/details)
 
 **Errington calendar source mentions**
 
@@ -5287,7 +5455,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Rhododendron spp.\
 **Family as recorded (unverified):** Ericaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Azaleas are rhododendrons; evergreen and deciduous cultivars differ in habit and size.
+
+**Plant:** Choose a cultivar for the space and grow it in dappled shade with moist, acidic, well-drained soil.
+
+**Care:** Water during establishment and dry spells. Avoid waterlogging and excessive fertilizer.
+
+**Harvest:** Enjoy flowers on the shrub.
+
+**Watch:** Azaleas are toxic if eaten. Poor drainage can rot roots and intense afternoon sun can scorch foliage.
+
+**Errington:** Check drainage and summer moisture in your Errington garden and choose a cultivar for the actual exposure.
+
+**Practical source:** [Rhododendron and azalea, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/rhododendron/)
 
 **Errington calendar source mentions**
 
@@ -5305,7 +5487,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Borago officinalis\
 **Family as recorded (unverified):** Boraginaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Borage, Borago officinalis, grown here as an ornamental annual.
+
+**Plant:** Choose full sun or light shade and allow room for the mature plant.
+
+**Care:** Water while establishing; cut plants back by half in midsummer if fresh growth is desired.
+
+**Harvest:** Enjoy the blue star-shaped flowers in the garden.
+
+**Watch:** Borage can self-sow. Avoid medicinal use and do not assume all parts or quantities are safe to eat.
+
+**Errington:** Monitor actual soil moisture and remove unwanted seedlings in your Errington garden.
+
+**Practical source:** [Borago officinalis, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/borago-officinalis/)
 
 **Errington calendar source mentions**
 
@@ -5357,7 +5553,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Calendula officinalis\
 **Family as recorded (unverified):** Asteraceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Pot marigold, Calendula officinalis, distinct from Tagetes marigolds.
+
+**Plant:** Grow in a sunny bed with average, moderately fertile, well-drained soil.
+
+**Care:** Water during dry spells and remove faded blooms to encourage more flowers.
+
+**Harvest:** Petals may be used for color in food if the plant is correctly identified and grown without unsuitable pesticides.
+
+**Watch:** Check for unwanted seedlings if allowing flowers to set seed; do not assume similarly named marigolds are the same plant.
+
+**Errington:** Choose a sunny Errington site and adjust watering to local soil and rainfall.
+
+**Practical source:** [Calendula officinalis, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/calendula-officinalis/)
 
 **Errington calendar source mentions**
 
@@ -5377,7 +5587,22 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Camassia quamash\
 **Family as recorded (unverified):** Asparagaceae\
 **Life cycle as recorded (unverified):** Perennial; grown from a bulb, corm, or storage organ\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Common camas, Camassia quamash; the Camas entry refers to the same species when identification is confirmed.
+
+**Plant:** Use responsibly propagated bulbs in a meadow-like position moist during active growth and naturally drier in summer.
+
+**Care:** Let foliage complete its growth cycle. Avoid summer irrigation that leaves dormant bulbs wet.
+
+**Harvest:** Enjoy the flowers as a meadow and pollinator plant; do not dig or eat unidentified bulbs.
+
+**Watch:** Poisonous death camas can be confused with edible camas. Never identify bulbs by common name alone.
+
+**Errington:** Pacific Northwest habitat guidance is an analogue; match your Errington site's seasonal moisture to the plant.
+
+**Practical source:** [Camassia quamash, Oregon State University Extension](https://extension.oregonstate.edu/catalog/em-9487-camassia-quamash-common-or-small-camas)
+**Additional source:** https://extension.oregonstate.edu/catalog/pub/pnw104
 
 **Errington calendar source mentions**
 
@@ -5394,7 +5619,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Camellia japonica\
 **Family as recorded (unverified):** Theaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Japanese camellia, Camellia japonica; cultivar hardiness varies.
+
+**Plant:** Choose partial shade, shelter from drying winter winds, and moist, organic-rich, acidic, well-drained soil.
+
+**Care:** Water during establishment and prolonged dry spells; avoid waterlogging.
+
+**Harvest:** Enjoy flowers on the shrub and choose a cultivar for the available space.
+
+**Watch:** Excess sun, cold, or deep shade can reduce flowering; drought during bud development can affect the next display.
+
+**Errington:** Choose a cultivar for your Errington exposure and protect buds from drying winds and severe cold.
+
+**Practical source:** [Camellia japonica, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/camellia-japonica/)
 
 **Errington calendar source mentions**
 
@@ -5411,7 +5650,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Celosia argentea\
 **Family as recorded (unverified):** Amaranthaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Cockscomb or plumed celosia, Celosia argentea.
+
+**Plant:** Start seed indoors and plant out after frost in full sun and well-drained soil.
+
+**Care:** Water during establishment but avoid cold, waterlogged soil.
+
+**Harvest:** Cut colorful flower heads for arrangements.
+
+**Watch:** Plants prefer warmth and may reseed; remove spent heads if seedlings are unwanted.
+
+**Errington:** Errington's spring soil can stay cold and wet; wait for warmth before setting out tender plants.
+
+**Practical source:** [Celosia, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/celosia/)
 
 **Errington calendar source mentions**
 
@@ -5428,7 +5681,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Clematis spp. (pruning Group 3)\
 **Family as recorded (unverified):** Ranunculaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Late-flowering clematis confirmed as pruning group 3; not all clematis belong to this group.
+
+**Plant:** Install a suitable support and train young stems onto it.
+
+**Care:** In late winter or early spring, cut old stems to healthy buds about 15–30 cm above soil level. Some small-flowered types can instead be thinned to retain decorative seed heads.
+
+**Harvest:** Enjoy the flowers on the current season's growth and retain seed heads when appropriate.
+
+**Watch:** Confirm the cultivar's pruning group before cutting; hard pruning spring-flowering types can remove their flower display.
+
+**Errington:** Use bud development and weather in Errington to time pruning; RHS calendar dates are UK guidance.
+
+**Practical source:** [Clematis pruning group three, Royal Horticultural Society](https://www.rhs.org.uk/plants/clematis/group-three-pruning-guide)
 
 **Errington calendar source mentions**
 
@@ -5445,7 +5712,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Clematis montana\
 **Family as recorded (unverified):** Ranunculaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Clematis montana, a vigorous early-flowering group 1 clematis.
+
+**Plant:** Provide a sturdy support and enough room for vigorous climbing growth.
+
+**Care:** Regular pruning is not essential; if needed, trim immediately after flowering when frost danger has passed.
+
+**Harvest:** Enjoy the spring flowers and train stems over their support.
+
+**Watch:** Do not use the hard annual group 3 pruning routine: this plant flowers on growth from the previous season.
+
+**Errington:** Use your Errington plant's flowering and weather, not UK calendar dates, to time any pruning.
+
+**Practical source:** [Clematis pruning group one, Royal Horticultural Society](https://www.rhs.org.uk/plants/clematis/group-one-pruning-guide)
 
 **Errington calendar source mentions**
 
@@ -5462,7 +5743,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Cleome hassleriana\
 **Family as recorded (unverified):** Cleomaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Cleome or spider flower, Cleome hassleriana.
+
+**Plant:** Grow from seed in a well-drained bed with room for its tall growth.
+
+**Care:** Keep plants watered during establishment and check moisture during dry weather. Choose a sheltered site if stems need protection from wind.
+
+**Harvest:** Enjoy the flowers in the border; remove seed heads if self-sowing is unwanted.
+
+**Watch:** Stems may have short spines. Check foliage for aphids, spider mites, fungal leaf spots, or powdery mildew.
+
+**Errington:** Oklahoma guidance is not an Errington climate observation; watch your own frost and summer moisture conditions.
+
+**Practical source:** [Cleome, Oklahoma State University Extension](https://extension.okstate.edu/programs/plant-id/plant-profiles/cleome)
 
 **Errington calendar source mentions**
 
@@ -5482,7 +5777,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Centaurea cyanus\
 **Family as recorded (unverified):** Asteraceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Cornflower or bachelor's button, Centaurea cyanus.
+
+**Plant:** Grow in full sun to light shade and well-drained soil; excessive fertilizer is unnecessary.
+
+**Care:** Water during establishment and stake tall stems if needed.
+
+**Harvest:** Cut flowers for arrangements; leave some seed heads if birds are wanted.
+
+**Watch:** Plants self-seed readily. Deadhead to limit spread and remove seedlings where unwanted.
+
+**Errington:** Choose a sunny Errington site and monitor spread outside the garden bed.
+
+**Practical source:** [Centaurea cyanus, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/centaurea-cyanus/)
 
 **Errington calendar source mentions**
 
@@ -5499,7 +5808,22 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Cosmos bipinnatus\
 **Family as recorded (unverified):** Asteraceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Garden cosmos, Cosmos bipinnatus, a tender annual.
+
+**Plant:** Direct sow in a sunny, well-drained bed after frost danger passes and soil warms. Sow shallowly, keeping the seedbed moist for germination.
+
+**Care:** Avoid overwatering and heavy fertilizer, which can produce foliage at the expense of flowers. Support tall cultivars in windy positions.
+
+**Harvest:** Cut flowering stems for arrangements or remove faded blooms to encourage further flowering.
+
+**Watch:** Young plants are frost-sensitive; wait for suitable weather before sowing outdoors.
+
+**Errington:** In Errington, watch your local forecast and soil warmth rather than using a fixed sowing date.
+
+**Practical source:** [Cosmos, University of Illinois Extension](https://extension.illinois.edu/flowers/cosmos)
+**Additional source:** https://plants.ces.ncsu.edu/plants/cosmos-bipinnatus/
 
 **Errington calendar source mentions**
 
@@ -5663,7 +5987,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Delphinium elatum\
 **Family as recorded (unverified):** Ranunculaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Tall garden delphinium, Delphinium elatum; related larkspurs also require caution.
+
+**Plant:** Choose full sun and rich, well-drained soil. Place tall plants where flower spikes can be supported.
+
+**Care:** Stake stems and water during dry periods without waterlogging the crown.
+
+**Harvest:** Cut flower spikes for display; wash hands after handling and keep cut stems away from food.
+
+**Watch:** Delphiniums are poisonous if eaten and can irritate skin. Watch for slugs, crown rot, and mildew; identify the problem before treatment.
+
+**Errington:** Provide shelter from wind and good drainage in Errington, particularly during wet weather.
+
+**Practical source:** [Delphinium elatum, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/delphinium-elatum/)
 
 **Errington calendar source mentions**
 
@@ -5680,7 +6018,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Deutzia gracilis\
 **Family as recorded (unverified):** Hydrangeaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Slender deutzia, Deutzia gracilis.
+
+**Plant:** Choose sun to partial shade and moist, well-drained soil, allowing for the cultivar's mature size.
+
+**Care:** Prune immediately after flowering if shaping is needed; blooms develop on older wood.
+
+**Harvest:** Enjoy the clusters of spring flowers.
+
+**Watch:** Pruning before flowering removes buds. Check for dead or damaged stems before making larger cuts.
+
+**Errington:** Water during establishment according to your Errington soil and rainfall.
+
+**Practical source:** [Deutzia gracilis, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/deutzia-gracilis/)
 
 **Errington calendar source mentions**
 
@@ -5697,7 +6049,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Echinacea purpurea\
 **Family as recorded (unverified):** Asteraceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Purple coneflower, Echinacea purpurea; other species and cultivars can differ.
+
+**Plant:** Set plants in sun to partial shade and well-drained soil; leave room for their mature clumps.
+
+**Care:** Water during establishment. Once established, plants tolerate some drought, but check during extended dry spells.
+
+**Harvest:** Cut blooms for arrangements or leave some seed heads for garden interest.
+
+**Watch:** Plants can reseed; remove unwanted seedlings. Investigate distorted growth before assuming a cause.
+
+**Errington:** Use a free-draining site in Errington and monitor summer moisture and winter wetness at your own garden.
+
+**Practical source:** [Echinacea purpurea, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/echinacea-purpurea/)
 
 **Errington calendar source mentions**
 
@@ -5717,7 +6083,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Fern species / multiple genera\
 **Family as recorded (unverified):** Multiple families\
 **Life cycle as recorded (unverified):** Perennial or variable; species-level resolution required\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Ornamental ferns are multiple species with different sizes, light, and moisture needs.
+
+**Plant:** Identify the fern and choose a site suited to it; many woodland ferns prefer partial or dappled shade and organic-rich soil.
+
+**Care:** Water through establishment. Moisture needs vary: do not treat a drought-tolerant fern like a moisture-loving maidenhair fern.
+
+**Harvest:** Enjoy fronds as garden structure. Use nursery-propagated plants rather than digging from wild populations.
+
+**Watch:** Dense shade or dry soil can be unsuitable for some species; identify the plant before diagnosing decline.
+
+**Errington:** Choose species suited to your Errington site's shade and summer moisture; the separate sword fern entry covers one regional species.
+
+**Practical source:** [Ferns: a classic shade garden plant, South Dakota State University Extension](https://extension.sdstate.edu/ferns-classic-shade-garden-plant)
 
 **Errington calendar source mentions**
 
@@ -5734,7 +6114,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Forsythia × intermedia\
 **Family as recorded (unverified):** Oleaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Garden forsythia, including Forsythia × intermedia.
+
+**Plant:** Choose a position with room for the shrub's natural mature size rather than relying on repeated shearing.
+
+**Care:** If pruning is needed, prune soon after spring flowering so new growth has time to form next year's buds. Thin older stems rather than automatically shearing the whole shrub.
+
+**Harvest:** Enjoy the spring flowers and cut stems for arrangements.
+
+**Watch:** Pruning before the spring display removes flower buds. For an overgrown shrub, consider gradual renewal instead of a severe routine cut.
+
+**Errington:** Adjust watering for establishment to actual rainfall and soil moisture in your Errington garden.
+
+**Practical source:** [How to prune deciduous shrubs, Morton Arboretum](https://mortonarb.org/plant-and-protect/tree-plant-care/plant-care-resources/how-to-prune-deciduous-shrubs/)
 
 **Errington calendar source mentions**
 
@@ -5753,7 +6147,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Gaillardia aristata\
 **Family as recorded (unverified):** Asteraceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Blanketflower, Gaillardia aristata; garden hybrids may differ.
+
+**Plant:** Choose full sun and well-drained soil.
+
+**Care:** Water during establishment; established plants tolerate dry conditions. Avoid persistent wetness.
+
+**Harvest:** Enjoy flowers in the border and leave some seed heads for garden interest.
+
+**Watch:** Drainage matters more than frequent watering in wet weather.
+
+**Errington:** Use a free-draining Errington bed and check soil before watering.
+
+**Practical source:** [Gaillardia aristata, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/gaillardia-aristata/)
 
 **Errington calendar source mentions**
 
@@ -5770,7 +6178,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Quercus garryana\
 **Family as recorded (unverified):** Fagaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Garry oak, Quercus garryana, a long-lived native tree; allow for its eventual size.
+
+**Plant:** Choose a suitable open site with ample room and obtain locally appropriate seed or nursery stock. Check applicable local tree-protection bylaws.
+
+**Care:** Water young trees regularly during establishment. Protect the ground under the canopy and root zone from compaction, construction, and other disturbance.
+
+**Harvest:** Grow as a long-term landscape and habitat tree; leave acorns for wildlife or use them for propagation.
+
+**Watch:** Inspect trees for unusual leaf damage or decline and seek qualified arborist help for mature-tree hazards rather than making large cuts yourself.
+
+**Errington:** Garry oak ecosystems are a conservation concern on Vancouver Island. Avoid damaging existing trees and their associated habitat.
+
+**Practical source:** [Planting and caring for Garry oak trees, Garry Oak Ecosystems Recovery Team](https://goert.ca/gardeners-restoration/planting-caring-for-garry-oak-trees/)
 
 **Errington calendar source mentions**
 
@@ -5787,7 +6209,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Gladiolus × hortulanus\
 **Family as recorded (unverified):** Iridaceae\
 **Life cycle as recorded (unverified):** Perennial; grown from a bulb, corm, or storage organ\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Garden gladiolus hybrids grown from corms.
+
+**Plant:** Plant healthy corms in spring after soil warms, allowing for their mature flower spikes.
+
+**Care:** Water during active growth and support tall spikes where wind is a problem.
+
+**Harvest:** Cut flower spikes for arrangements and leave foliage to feed the developing corm.
+
+**Watch:** Corms can be damaged by freezing or wet storage. If lifting, dry unwashed corms in a ventilated place and remove the old corm after drying.
+
+**Errington:** Winter survival depends on local cold and drainage. Lifting and cool, dry indoor storage avoids leaving corms in saturated or freezing soil.
+
+**Practical source:** [Planting bulbs, tubers and rhizomes, University of Minnesota Extension](https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/planting-bulbs-tubers-and-rhizomes)
 
 **Errington calendar source mentions**
 
@@ -5804,7 +6240,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Helleborus orientalis\
 **Family as recorded (unverified):** Ranunculaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Lenten rose, Helleborus orientalis and related garden hellebores.
+
+**Plant:** Choose a shaded or partly shaded position with room for the mature clump.
+
+**Care:** Water during establishment and wear gloves when removing old foliage or handling sap.
+
+**Harvest:** Enjoy the winter and spring flowers as ornament; do not use the plant as food.
+
+**Watch:** Hellebores are poisonous if eaten and sap can irritate skin; keep children and pets from chewing them.
+
+**Errington:** Choose a suitable sheltered Errington site and check drainage and moisture rather than assuming property conditions.
+
+**Practical source:** [Helleborus orientalis, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/helleborus-orientalis/)
 
 **Errington calendar source mentions**
 
@@ -5823,7 +6273,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Heuchera sanguinea\
 **Family as recorded (unverified):** Saxifragaceae\
 **Life cycle as recorded (unverified):** Perennial or variable; species-level resolution required\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Coral bells, Heuchera sanguinea; leaf-color cultivars may have different sun tolerance.
+
+**Plant:** Choose sun to partial shade and organic-rich, well-drained soil; avoid poorly drained clay.
+
+**Care:** Water during dry periods and remove spent flower stems to encourage further flowering.
+
+**Harvest:** Enjoy foliage and airy flower stems as garden ornament.
+
+**Watch:** Check the moisture and drainage of the crown if the plant declines; different cultivars can react differently to full sun.
+
+**Errington:** In wet Errington winters, place crowns where water drains; monitor summer dryness in containers.
+
+**Practical source:** [Heuchera sanguinea, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/heuchera-sanguinea/)
 
 **Errington calendar source mentions**
 
@@ -5840,7 +6304,22 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Lonicera spp.\
 **Family as recorded (unverified):** Caprifoliaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Honeysuckle, Lonicera species, includes both shrubs and vines; identify the species before planting.
+
+**Plant:** Choose a locally appropriate, non-invasive species for the site's light and moisture; give climbing types a support.
+
+**Care:** Water during establishment and prune according to the particular species' flowering habit.
+
+**Harvest:** Enjoy flowers for their ornamental and pollinator value; do not eat berries unless the species is positively identified as an edible type.
+
+**Watch:** Some honeysuckles escape cultivation and can smother other vegetation; Japanese honeysuckle is invasive in parts of North America. Most species are not edible.
+
+**Errington:** Check current BC guidance and select species for your Errington site instead of assuming all honeysuckles are native.
+
+**Practical source:** [Lonicera, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/lonicera/)
+**Additional source:** https://plants.ces.ncsu.edu/plants/lonicera-japonica/common-name/honeysuckle/
 
 **Errington calendar source mentions**
 
@@ -5894,7 +6373,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Hyacinthus orientalis\
 **Family as recorded (unverified):** Asparagaceae\
 **Life cycle as recorded (unverified):** Perennial; grown from a bulb, corm, or storage organ\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Garden hyacinth, Hyacinthus orientalis; the Hyacinths entry covers the same species.
+
+**Plant:** Plant bulbs in organic-rich, well-drained soil in sun to partial shade; wear gloves.
+
+**Care:** Keep soil moist after planting to encourage roots, then reduce watering after flowers fade as bulbs enter dormancy.
+
+**Harvest:** Enjoy fragrant flowers in the garden or cut for indoor display.
+
+**Watch:** Bulbs and other parts are toxic if eaten, and bulb handling can irritate skin.
+
+**Errington:** In Errington, avoid sites that remain waterlogged during winter.
+
+**Practical source:** [Hyacinthus orientalis, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/hyacinthus-orientalis/)
 
 **Errington calendar source mentions**
 
@@ -5911,7 +6404,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Hyacinthus orientalis\
 **Family as recorded (unverified):** Asparagaceae\
 **Life cycle as recorded (unverified):** Perennial; grown from a bulb, corm, or storage organ\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Garden hyacinth, Hyacinthus orientalis; the Hyacinth entry covers the same species.
+
+**Plant:** Plant bulbs in organic-rich, well-drained soil in sun to partial shade; wear gloves.
+
+**Care:** Keep soil moist after planting to encourage roots, then reduce watering after flowers fade as bulbs enter dormancy.
+
+**Harvest:** Enjoy fragrant flowers in the garden or cut for indoor display.
+
+**Watch:** Bulbs and other parts are toxic if eaten, and bulb handling can irritate skin.
+
+**Errington:** In Errington, avoid sites that remain waterlogged during winter.
+
+**Practical source:** [Hyacinthus orientalis, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/hyacinthus-orientalis/)
 
 **Errington calendar source mentions**
 
@@ -5960,7 +6467,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Iberis sempervirens\
 **Family as recorded (unverified):** Brassicaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Evergreen candytuft, Iberis sempervirens, a low perennial.
+
+**Plant:** Choose full sun or light shade and well-drained soil; flowering is best in sun.
+
+**Care:** Water during establishment, then check soil before watering. Keep the crown out of standing water.
+
+**Harvest:** Enjoy the flowering mound at a bed edge or in a rock garden.
+
+**Watch:** Wet or poorly drained soil is unsuitable and can damage the plant.
+
+**Errington:** Choose a freely draining Errington site that does not remain saturated in winter.
+
+**Practical source:** [Iberis sempervirens, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/iberis-sempervirens/)
 
 **Errington calendar source mentions**
 
@@ -5977,7 +6498,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Impatiens walleriana\
 **Family as recorded (unverified):** Balsaminaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Common impatiens, Impatiens walleriana.
+
+**Plant:** Plant in partial to full shade in moist, organic-rich, well-drained soil.
+
+**Care:** Keep moisture steady without leaving soil saturated; water more frequently in hot, dry weather.
+
+**Harvest:** Use as seasonal color for shady beds or containers.
+
+**Watch:** Common impatiens can suffer from downy mildew; identify symptoms before treatment. Excess sun can scorch leaves and overwatering can cause rot.
+
+**Errington:** Protect tender plants from frost in Errington and monitor summer moisture even in shade.
+
+**Practical source:** [Impatiens walleriana, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/impatiens-walleriana/)
 
 **Errington calendar source mentions**
 
@@ -5995,7 +6530,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Iris × germanica\
 **Family as recorded (unverified):** Iridaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Bearded iris, Iris × germanica; water and bulb irises need different conditions.
+
+**Plant:** Choose a sunny, well-drained bed. Set rhizomes at soil level or only lightly covered, and do not bury them under mulch.
+
+**Care:** Avoid overwatering. Divide crowded rhizomes after flowering in mid- to late summer.
+
+**Harvest:** Remove faded blooms and enjoy the flowers in the border or as cut stems.
+
+**Watch:** Wet soil, deep planting, or mulch over the rhizomes encourages rot. Remove affected material and improve conditions.
+
+**Errington:** Errington's wet-season drainage matters especially; use a freely draining position rather than a persistently wet bed.
+
+**Practical source:** [Iris × germanica, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/iris-x-germanica/)
 
 **Errington calendar source mentions**
 
@@ -6017,7 +6566,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Kerria japonica\
 **Family as recorded (unverified):** Rosaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Japanese kerria, Kerria japonica, a suckering deciduous shrub.
+
+**Plant:** Choose a shaded position and well-drained loamy soil, leaving room for suckers.
+
+**Care:** Remove unwanted suckers and prune after flowering when needed; flowers develop on previous year's growth.
+
+**Harvest:** Enjoy the yellow flowers in the shade garden.
+
+**Watch:** Flowers fade in strong sun; avoid excess fertilizer and heavy, poorly drained soil.
+
+**Errington:** Monitor the shrub's spread and summer soil moisture at your Errington site.
+
+**Practical source:** [Kerria japonica, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/kerria-japonica/)
 
 **Errington calendar source mentions**
 
@@ -6035,7 +6598,22 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Consolida ajacis\
 **Family as recorded (unverified):** Ranunculaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Annual larkspur, Consolida ajacis, distinct from perennial delphiniums.
+
+**Plant:** Direct sow in cool, workable soil in a sunny, well-drained bed; larkspur dislikes root disturbance.
+
+**Care:** Thin crowded seedlings and support tall flowering stems where wind is a problem.
+
+**Harvest:** Cut flowers for arrangements, keeping them away from food, pets, and livestock.
+
+**Watch:** All parts, especially seeds, are poisonous to people and animals if eaten. Wear gloves and keep seed clearly labeled.
+
+**Errington:** Use cool-season conditions in Errington and avoid waterlogged beds; do not assume seed from a lookalike is safe.
+
+**Practical source:** [Consolida ajacis, Dallas County Master Gardeners Association](https://dallascountymastergardeners.org/consolida-ajacis-larkspur/)
+**Additional source:** https://plants.ces.ncsu.edu/plants/delphinium/common-name/larkspur/
 
 **Errington calendar source mentions**
 
@@ -6054,7 +6632,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Lavandula angustifolia\
 **Family as recorded (unverified):** Lamiaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** English lavender, Lavandula angustifolia; other lavenders vary in hardiness.
+
+**Plant:** Choose full sun and exceptionally well-drained soil. Use a container or another free-draining site if the garden soil stays wet.
+
+**Care:** Water while establishing, then check soil before watering. Trim spent flowers and maintain a compact shape without cutting heavily into bare old wood.
+
+**Harvest:** Cut flower stems for scent or drying.
+
+**Watch:** Wet, heavy clay and poor drainage can kill lavender; do not assume poor growth means it needs more water.
+
+**Errington:** A sunny Errington location with winter drainage is important; observe how your own soil drains after prolonged rain.
+
+**Practical source:** [Lavandula angustifolia, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/lavandula-angustifolia/)
 
 **Errington calendar source mentions**
 
@@ -6073,7 +6665,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Lobelia erinus\
 **Family as recorded (unverified):** Campanulaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Annual edging lobelia, Lobelia erinus; perennial lobelias have different habits.
+
+**Plant:** Choose sun to partial shade and organically rich, moist, well-drained soil.
+
+**Care:** Water consistently; plants do not tolerate drought. Monitor baskets and pots closely in warm weather.
+
+**Harvest:** Use low or trailing plants at bed edges or in containers.
+
+**Watch:** Dry containers can stress plants quickly; drainage is still needed even though soil should remain moist.
+
+**Errington:** Water according to the actual exposure of your Errington bed or container, especially during summer dry spells.
+
+**Practical source:** [Lobelia erinus, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/lobelia-erinus/)
 
 **Errington calendar source mentions**
 
@@ -6091,7 +6697,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Magnolia stellata\
 **Family as recorded (unverified):** Magnoliaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Star magnolia, Magnolia stellata, a deciduous shrub or small tree.
+
+**Plant:** Allow for mature size and select a sheltered site with sun to partial shade and moist, organic-rich, well-drained soil.
+
+**Care:** Maintain even moisture, mulch, and prune only when needed immediately after flowering.
+
+**Harvest:** Enjoy the early star-shaped flowers.
+
+**Watch:** Early blossoms can be damaged by frost; avoid exposed, windy positions and extremes of wet or dry soil.
+
+**Errington:** In Errington, select shelter based on your site's actual frost and wind exposure.
+
+**Practical source:** [Magnolia stellata, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/magnolia-stellata/)
 
 **Errington calendar source mentions**
 
@@ -6145,7 +6765,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Ipomoea purpurea\
 **Family as recorded (unverified):** Convolvulaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Common morning glory, Ipomoea purpurea, an ornamental climbing vine.
+
+**Plant:** Choose full sun and moderately fertile, moist, well-drained soil. Provide a trellis or other support.
+
+**Care:** Guide the vine onto its support and prune as needed to control size.
+
+**Harvest:** Enjoy the flowers; remove spent seed pods where unwanted reseeding is a concern.
+
+**Watch:** Seeds are poisonous if eaten. Keep them away from children and pets and remove unwanted seedlings.
+
+**Errington:** Protect tender growth from frost and monitor seed spread in your Errington garden.
+
+**Practical source:** [Ipomoea purpurea, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/ipomoea-purpurea/)
 
 **Errington calendar source mentions**
 
@@ -6167,7 +6801,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Muscari armeniacum\
 **Family as recorded (unverified):** Asparagaceae\
 **Life cycle as recorded (unverified):** Perennial; grown from a bulb, corm, or storage organ\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Grape hyacinth, Muscari armeniacum, distinct from garden hyacinth.
+
+**Plant:** Plant bulbs in sun to partial shade in well-drained soil, about 13 cm deep and 8–10 cm apart.
+
+**Care:** Keep soil moist during active growth; reduce watering as foliage dies back. Divide offsets every few years if crowded.
+
+**Harvest:** Enjoy the small spring flower spikes in place.
+
+**Watch:** Allow foliage to die back and monitor clumps so they do not spread where unwanted.
+
+**Errington:** Choose an Errington bed that drains through winter yet receives moisture in spring.
+
+**Practical source:** [Muscari armeniacum, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/muscari-armeniacum/)
 
 **Errington calendar source mentions**
 
@@ -6185,7 +6833,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Tropaeolum majus\
 **Family as recorded (unverified):** Tropaeolaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Garden nasturtium, Tropaeolum majus; choose trailing or compact varieties to fit the space.
+
+**Plant:** Grow in full sun or light afternoon shade and well-drained, average to lean soil. Give trailing varieties room or a support.
+
+**Care:** Water during dry spells, but avoid heavy feeding: excess fertilizer encourages leaves rather than flowers.
+
+**Harvest:** Leaves and flowers are edible when the plant is correctly identified and grown without unsuitable pesticides; do not eat the roots.
+
+**Watch:** Inspect leaves for pests and avoid using garden chemicals on flowers intended for food.
+
+**Errington:** Choose a sheltered, sunny Errington site and adjust watering to soil moisture and seasonal rainfall.
+
+**Practical source:** [Tropaeolum majus, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/tropaeolum-majus/)
 
 **Errington calendar source mentions**
 
@@ -6205,7 +6867,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Nicotiana alata\
 **Family as recorded (unverified):** Solanaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Flowering tobacco, Nicotiana alata, grown as an ornamental.
+
+**Plant:** Choose sun to partial shade and organic-rich, moist, well-drained soil.
+
+**Care:** Keep soil moist during dry weather; this plant has low drought tolerance.
+
+**Harvest:** Enjoy the flowers in the garden rather than consuming the plant.
+
+**Watch:** Nicotiana is not an edible garden crop; keep plants away from children and pets likely to chew them.
+
+**Errington:** Protect tender plants from frost in Errington and adjust watering to soil conditions.
+
+**Practical source:** [Nicotiana alata, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/nicotiana-alata/)
 
 **Errington calendar source mentions**
 
@@ -6225,7 +6901,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Nigella damascena\
 **Family as recorded (unverified):** Ranunculaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Love-in-a-mist, Nigella damascena, a cool-season annual.
+
+**Plant:** Direct sow in full sun and well-drained soil; this plant does not transplant well.
+
+**Care:** Maintain consistent moisture. Make further sowings when conditions are cool enough for a longer display.
+
+**Harvest:** Keep the decorative seed pods for dried arrangements, or deadhead for more flowers.
+
+**Watch:** Plants self-seed; remove unwanted seedlings or pods. Do not confuse ornamental Nigella with culinary seed species.
+
+**Errington:** Sow when Errington soil is workable, not waterlogged; North Carolina seasonal dates are not local evidence.
+
+**Practical source:** [Nigella damascena, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/nigella-damascena/)
 
 **Errington calendar source mentions**
 
@@ -6243,7 +6933,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Orlaya grandiflora\
 **Family as recorded (unverified):** Apiaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** White laceflower, Orlaya grandiflora, an annual carrot-family ornamental.
+
+**Plant:** Sow seed in a sunny, open position with well-drained or relatively poor soil.
+
+**Care:** Water young plants as they establish and give flowering stems room.
+
+**Harvest:** Cut the lacy flower heads for arrangements.
+
+**Watch:** Keep identified ornamental seed separate from edible seed. Do not collect unidentified wild carrot-family lookalikes.
+
+**Errington:** Use workable, well-drained soil and actual Errington weather when deciding when to sow.
+
+**Practical source:** [Orlaya grandiflora, Royal Horticultural Society](https://www.rhs.org.uk/plants/24959/orlaya-grandiflora/details)
 
 **Errington calendar source mentions**
 
@@ -6260,7 +6964,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Ornamental grass species / multiple genera\
 **Family as recorded (unverified):** Poaceae\
 **Life cycle as recorded (unverified):** Perennial or variable; species-level resolution required\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Ornamental grasses encompass many species; evergreen and deciduous types need different care.
+
+**Plant:** Choose a named species for the site's sun, moisture, mature size, and local spread risk.
+
+**Care:** Water while establishing. For deciduous grasses, remove dead growth before new growth begins; check species-specific advice before cutting evergreen foliage.
+
+**Harvest:** Leave attractive seed heads or foliage for seasonal structure when appropriate.
+
+**Watch:** Some grasses spread by seed or rhizomes. Avoid species known to escape locally and remove unwanted seedlings.
+
+**Errington:** Choose plants for Errington's actual exposure and drainage; cool- and warm-season grasses grow on different schedules.
+
+**Practical source:** [How to plant, grow, and maintain ornamental grasses, Proven Winners](https://www.provenwinners.com/learn/caring_for_ornamental_grasses)
 
 **Errington calendar source mentions**
 
@@ -6277,7 +6995,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Viola × wittrockiana\
 **Family as recorded (unverified):** Violaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Garden pansy, Viola × wittrockiana.
+
+**Plant:** Plant in sun to partial shade in humus-rich, consistently moist, well-drained soil.
+
+**Care:** Water when needed and deadhead spent flowers to prolong bloom.
+
+**Harvest:** Use for cool-season color in borders or containers.
+
+**Watch:** Pansies can decline in prolonged heat; replace plants when they no longer perform.
+
+**Errington:** Observe conditions in your Errington garden rather than transferring North Carolina planting dates.
+
+**Practical source:** [Viola × wittrockiana, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/viola-x-wittrockiana/)
 
 **Errington calendar source mentions**
 
@@ -6328,7 +7060,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Petunia × atkinsiana\
 **Family as recorded (unverified):** Solanaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Garden hybrid petunias; growth and deadheading needs vary by cultivar.
+
+**Plant:** Plant in full sun to partial shade in light, well-drained soil or a container with drainage.
+
+**Care:** Check containers frequently in dry weather and remove faded flowers where the cultivar benefits from deadheading.
+
+**Harvest:** Use for seasonal color in beds, baskets, or containers.
+
+**Watch:** Deep shade reduces flowering. Avoid leaving roots in waterlogged containers.
+
+**Errington:** Protect tender bedding plants from frost in Errington and adjust watering to exposure and rainfall.
+
+**Practical source:** [Garden petunia, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/petunia-x-hybrida/common-name/garden-petunia/)
 
 **Errington calendar source mentions**
 
@@ -6347,7 +7093,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Philadelphus coronarius\
 **Family as recorded (unverified):** Hydrangeaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Mock orange, Philadelphus coronarius; cultivars may vary in size and fragrance.
+
+**Plant:** Give this shrub space to reach its mature size.
+
+**Care:** If pruning is necessary, prune shortly after flowering. Thin older wood to encourage new stems rather than shearing off all the developing shoots.
+
+**Harvest:** Enjoy the flowers in the garden or cut a few stems for a vase.
+
+**Watch:** Pruning at the wrong time can remove developing flowers; first observe when the particular plant blooms.
+
+**Errington:** Water during establishment as needed for your Errington soil and weather; flowering time varies by cultivar and season.
+
+**Practical source:** [How to prune deciduous shrubs, Morton Arboretum](https://mortonarb.org/plant-and-protect/tree-plant-care/plant-care-resources/how-to-prune-deciduous-shrubs/)
 
 **Errington calendar source mentions**
 
@@ -6365,7 +7125,22 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Pieris japonica\
 **Family as recorded (unverified):** Ericaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Japanese pieris, Pieris japonica.
+
+**Plant:** Choose sun to partial shade and moist, acidic, organic-rich, well-drained soil.
+
+**Care:** Water during establishment and dry spells. If pruning, consider that flower buds develop on older growth.
+
+**Harvest:** Enjoy the drooping flower clusters on the shrub.
+
+**Watch:** Pieris is poisonous if eaten; keep it away from children and animals likely to chew foliage.
+
+**Errington:** Monitor summer moisture and winter drainage in Errington; protect exposed plants from drying winds.
+
+**Practical source:** [Pieris japonica, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/pieris-japonica/)
+**Additional source:** https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/pieris
 
 **Errington calendar source mentions**
 
@@ -6382,7 +7157,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Papaver rhoeas\
 **Family as recorded (unverified):** Papaveraceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Corn poppy, Papaver rhoeas; other poppies have different habits and safety considerations.
+
+**Plant:** Choose full sun and fertile, well-drained soil with moderate moisture.
+
+**Care:** Water young plants during dry periods and leave room for their growth.
+
+**Harvest:** Enjoy the flowers in place or use them as short-lived cut flowers.
+
+**Watch:** Do not assume ornamental poppies or their seed are edible based on their common name.
+
+**Errington:** Choose a drained site in Errington and monitor actual seasonal moisture.
+
+**Practical source:** [Papaver rhoeas, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/papaver-rhoeas/)
 
 **Errington calendar source mentions**
 
@@ -6400,7 +7189,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Primula vulgaris\
 **Family as recorded (unverified):** Primulaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Common primrose, Primula vulgaris; other primulas may need different sites.
+
+**Plant:** Choose sun to partial shade and humus-rich, moist, well-drained soil.
+
+**Care:** Keep moisture consistent and shelter plants from strong afternoon heat.
+
+**Harvest:** Enjoy the flowers in the bed or container.
+
+**Watch:** Check containers and exposed sites for drying during warm weather.
+
+**Errington:** In Errington, monitor summer moisture and avoid stagnant winter wetness.
+
+**Practical source:** [Primula vulgaris, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/primula-vulgaris/)
 
 **Errington calendar source mentions**
 
@@ -6417,7 +7220,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Rhododendron spp.\
 **Family as recorded (unverified):** Ericaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Rhododendrons as a broad group; cultivars vary considerably in size and exposure tolerance.
+
+**Plant:** Choose a site with dappled shade, protection from harsh afternoon sun, and moist, acidic, well-drained soil.
+
+**Care:** Water during establishment and dry spells; avoid overwatering and excessive fertilizer.
+
+**Harvest:** Grow for flowers and evergreen structure where suitable for the cultivar.
+
+**Watch:** Rhododendron foliage and other parts are toxic if eaten. Poor drainage can rot roots and intense sun can scorch foliage.
+
+**Errington:** Watch summer moisture and winter drainage at your Errington site; size and sun needs depend on the cultivar.
+
+**Practical source:** [Rhododendron, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/rhododendron/)
 
 **Errington calendar source mentions**
 
@@ -6435,7 +7252,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Rosa spp.\
 **Family as recorded (unverified):** Rosaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Garden roses, Rosa species and hybrids; climbing, shrub, and once-blooming types require different pruning.
+
+**Plant:** Choose a disease-resistant cultivar suited to your space and a sunny site with air movement.
+
+**Care:** Water at soil level during dry weather and prune according to the type; remove damaged or diseased canes.
+
+**Harvest:** Cut flowers for display and leave hips where desired and appropriate to the cultivar.
+
+**Watch:** Check for black spot, aphids, and sawfly damage. Identify the problem before treatment and remove diseased foliage.
+
+**Errington:** Wet Errington weather can favor leaf disease; choose resistant cultivars and observe your own site.
+
+**Practical source:** [Rose: identify and manage problems, University of Maryland Extension](https://stage.extension.umd.edu/resource/rose-identify-and-manage-problems)
 
 **Errington calendar source mentions**
 
@@ -6459,7 +7290,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Rudbeckia hirta\
 **Family as recorded (unverified):** Asteraceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Black-eyed Susan, Rudbeckia hirta; other Rudbeckia species may behave differently.
+
+**Plant:** Grow in sun to partial shade in moist, well-drained soil. Avoid excessive nitrogen.
+
+**Care:** Water plants as they establish and monitor soil moisture in dry spells.
+
+**Harvest:** Cut flowers for arrangements or leave some seed heads for birds.
+
+**Watch:** Life span and self-seeding vary across Rudbeckia; do not assume every plant is a long-lived perennial.
+
+**Errington:** In Errington, use a well-drained site and observe actual summer moisture.
+
+**Practical source:** [Rudbeckia hirta, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/rudbeckia-hirta/)
 
 **Errington calendar source mentions**
 
@@ -6481,7 +7326,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Salvia nemorosa\
 **Family as recorded (unverified):** Lamiaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Woodland sage, Salvia nemorosa, grown as an ornamental perennial.
+
+**Plant:** Choose sun to partial shade and average, well-drained soil.
+
+**Care:** Water while establishing. Once flowering stems turn brown, cut them back to the basal leaves to encourage another flush.
+
+**Harvest:** Enjoy the flower spikes in the border; they attract bees, butterflies, and hummingbirds.
+
+**Watch:** Avoid poorly drained sites; drought tolerance does not mean new plants can be neglected.
+
+**Errington:** Choose a free-draining Errington bed and monitor moisture through the first summer.
+
+**Practical source:** [Salvia nemorosa, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/salvia-nemorosa/)
 
 **Errington calendar source mentions**
 
@@ -6499,7 +7358,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Scabiosa atropurpurea\
 **Family as recorded (unverified):** Caprifoliaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Sweet scabiosa, Scabiosa atropurpurea; perennial pincushion flowers may differ.
+
+**Plant:** Choose full sun and rich, well-drained soil; avoid sites that remain wet.
+
+**Care:** Water while establishing and remove faded flowers when continued bloom is wanted.
+
+**Harvest:** Cut flowers for fresh or dried arrangements.
+
+**Watch:** This species is commonly grown as an annual in cool climates; do not assume it will reliably overwinter.
+
+**Errington:** Choose a well-drained Errington site and watch for wet-season crown damage.
+
+**Practical source:** [Scabiosa atropurpurea, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/scabiosa-atropurpurea/)
 
 **Errington calendar source mentions**
 
@@ -6516,7 +7389,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Hylotelephium telephium\
 **Family as recorded (unverified):** Crassulaceae\
 **Life cycle as recorded (unverified):** Perennial or variable; species-level resolution required\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Upright stonecrop, Hylotelephium telephium; other sedums differ in habit.
+
+**Plant:** Choose full sun and well-drained soil; a rock garden or drained container can suit it.
+
+**Care:** Water through establishment, then check soil before watering; established plants tolerate dry conditions.
+
+**Harvest:** Leave flower heads for seasonal structure or use stems in arrangements.
+
+**Watch:** Avoid standing water around the crown, particularly in winter.
+
+**Errington:** Observe drainage in Errington's wet season rather than assuming a sunny bed is dry below the surface.
+
+**Practical source:** [Hylotelephium telephium, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/hylotelephium-telephium/)
 
 **Errington calendar source mentions**
 
@@ -6535,7 +7422,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Antirrhinum majus\
 **Family as recorded (unverified):** Plantaginaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Garden snapdragon, Antirrhinum majus; the Antirrhinum directory entry describes the same species.
+
+**Plant:** Choose full sun to part sun and moist, rich, well-drained soil. Allow space appropriate to the cultivar.
+
+**Care:** Water at soil level rather than overhead; stake tall plants where needed.
+
+**Harvest:** Cut flower spikes for arrangements and remove faded stems.
+
+**Watch:** Plants have low drought tolerance and can languish in heat; monitor moisture without waterlogging the bed.
+
+**Errington:** In Errington, adapt planting to actual frost and soil conditions; the plant is often grown as an annual.
+
+**Practical source:** [Antirrhinum majus, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/antirrhinum-majus/)
 
 **Errington calendar source mentions**
 
@@ -6554,7 +7455,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Galanthus nivalis\
 **Family as recorded (unverified):** Amaryllidaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Common snowdrop, Galanthus nivalis.
+
+**Plant:** Plant bulbs in a well-drained, organic-rich site in sun or partial shade. Allow space for clumps to spread.
+
+**Care:** Keep the site reasonably moist during active growth and allow foliage to die back naturally.
+
+**Harvest:** Enjoy the early flowers in place.
+
+**Watch:** The bulbs are toxic if eaten; keep them separate from edible bulbs.
+
+**Errington:** Choose an Errington site with drainage even in the wet season; an occasionally moist site is suitable, not stagnant water.
+
+**Practical source:** [Galanthus nivalis, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/galanthus-nivalis/)
 
 **Errington calendar source mentions**
 
@@ -6574,7 +7489,22 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Spiraea japonica\
 **Family as recorded (unverified):** Rosaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Japanese spiraea, Spiraea japonica; other spiraeas can flower on different wood.
+
+**Plant:** Prefer a locally suitable, non-invasive alternative where spread is a concern. For existing shrubs, provide sun to partial shade and well-drained soil.
+
+**Care:** Japanese spiraea flowers on new growth; prune in late winter or early spring as needed and remove faded flowers.
+
+**Harvest:** Enjoy flowers in the garden.
+
+**Watch:** This species can spread by seed and suckers and is invasive in parts of the eastern United States; prevent escape and check local guidance.
+
+**Errington:** The eastern US listing is not a BC designation; assess local spread and remove unwanted seedlings in Errington.
+
+**Practical source:** [Spiraea japonica, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/spiraea-japonica/)
+**Additional source:** https://plants.ces.ncsu.edu/plants/spiraea-japonica-goldmound/
 
 **Errington calendar source mentions**
 
@@ -6591,7 +7521,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Limonium sinuatum\
 **Family as recorded (unverified):** Plumbaginaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Annual statice, Limonium sinuatum.
+
+**Plant:** Choose full sun and light, sandy, well-drained soil.
+
+**Care:** Water young plants as needed; avoid overwatering established plants.
+
+**Harvest:** Cut the papery flower stems for fresh or dried arrangements.
+
+**Watch:** Persistently wet soil encourages root and crown rot.
+
+**Errington:** Select an Errington position with good drainage, especially in wet weather.
+
+**Practical source:** [Limonium sinuatum, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/limonium-sinuatum/)
 
 **Errington calendar source mentions**
 
@@ -6609,7 +7553,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Matthiola incana\
 **Family as recorded (unverified):** Brassicaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Stock, Matthiola incana, a fragrant cool-season flower.
+
+**Plant:** Sow directly or start indoors in intervals for a longer display. Choose sun and consistently moist, well-drained soil.
+
+**Care:** Water during dry spells; stock performs poorly in strongly acidic soil and in hot conditions.
+
+**Harvest:** Cut fragrant stems for arrangements.
+
+**Watch:** Plants can decline in summer heat. Use a soil test before attempting to alter pH.
+
+**Errington:** Cool Errington conditions can suit stock, but actual soil and weather should guide sowing.
+
+**Practical source:** [Matthiola incana, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/matthiola-incana/)
 
 **Errington calendar source mentions**
 
@@ -6626,7 +7584,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Xerochrysum bracteatum\
 **Family as recorded (unverified):** Asteraceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Strawflower, Xerochrysum bracteatum, grown for papery flower heads.
+
+**Plant:** Choose full sun and a loamy, well-drained bed.
+
+**Care:** Water transplants while roots establish; reduce watering as established plants tolerate drier conditions.
+
+**Harvest:** Cut stems for fresh or dried arrangements; small bunches can be hung upside down in a dry, airy place.
+
+**Watch:** Container plants dry faster than garden beds, but excessive water can leave roots wet.
+
+**Errington:** Adjust watering to Errington soil and weather rather than copying Utah irrigation schedules.
+
+**Practical source:** [Strawflower cut flower production in Utah, Utah State University Extension](https://extension.usu.edu/productionhort/research/strawflower-cut-flower-production-in-utah)
 
 **Errington calendar source mentions**
 
@@ -6678,7 +7650,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Lathyrus odoratus\
 **Family as recorded (unverified):** Fabaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Ornamental annual sweet pea, Lathyrus odoratus, not an edible garden pea.
+
+**Plant:** Sow in a sunny position with fertile, well-drained soil; install support for climbing varieties.
+
+**Care:** Keep the soil moist rather than waterlogged and guide tendrils onto their support.
+
+**Harvest:** Cut fragrant stems for a vase and remove spent flowers before pods mature if continued bloom is wanted.
+
+**Watch:** Sweet pea pods and seeds are poisonous; do not eat them or confuse them with edible peas.
+
+**Errington:** Sweet peas prefer cool conditions; in Errington choose a sunny site with reliable moisture and shelter from strong wind.
+
+**Practical source:** [Lathyrus odoratus, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/lathyrus-odoratus/)
 
 **Errington calendar source mentions**
 
@@ -6736,7 +7722,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Erysimum cheiri\
 **Family as recorded (unverified):** Brassicaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Garden wallflower, Erysimum cheiri.
+
+**Plant:** Choose sun to partial shade and very well-drained soil; a rocky border can suit it.
+
+**Care:** Water young plants during establishment and avoid waterlogged soil.
+
+**Harvest:** Enjoy the fragrant flower clusters in the garden.
+
+**Watch:** Do not assume plants in a damp, heavy bed need more water simply because they decline.
+
+**Errington:** Good winter drainage is particularly useful in Errington's wet season.
+
+**Practical source:** [Erysimum × cheiri, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/erysimum-x-cheiri/)
 
 **Errington calendar source mentions**
 
@@ -6755,7 +7755,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Wisteria sinensis\
 **Family as recorded (unverified):** Fabaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Chinese wisteria, Wisteria sinensis, a vigorous woody vine.
+
+**Plant:** Prefer a locally suitable, non-invasive alternative where spread is a concern. Existing vines need a strong, durable support away from vulnerable trees and structures.
+
+**Care:** Prune regularly to keep growth contained, prevent the vine from smothering other plants, and maintain air circulation.
+
+**Harvest:** Enjoy the flowers without eating the plant.
+
+**Watch:** Seeds and pods are poisonous. Chinese wisteria is invasive in some regions; remove unwanted seedlings and prevent escape.
+
+**Errington:** An invasive designation elsewhere does not establish BC status; check local guidance and monitor spread in Errington.
+
+**Practical source:** [Wisteria sinensis, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/wisteria-sinensis/)
 
 **Errington calendar source mentions**
 
@@ -6772,7 +7786,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Hamamelis virginiana\
 **Family as recorded (unverified):** Hamamelidaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Common witch hazel, Hamamelis virginiana; ornamental hybrids can flower at other times.
+
+**Plant:** Choose sun to partial shade and moist, humus-rich, acidic, well-drained soil with room for its mature form.
+
+**Care:** Water during establishment and drought. Prune only as needed, remembering that flowers form on older growth.
+
+**Harvest:** Enjoy the shrub's seasonal flowers rather than using it medicinally.
+
+**Watch:** This species is intolerant of prolonged drought; check moisture during dry weather.
+
+**Errington:** Do not infer local native status from eastern North American references; choose an Errington site with suitable moisture.
+
+**Practical source:** [Hamamelis virginiana, North Carolina Extension Gardener Plant Toolbox](https://plants.ces.ncsu.edu/plants/hamamelis-virginiana/)
 
 **Errington calendar source mentions**
 
@@ -6880,7 +7908,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Errington:** Pacific Northwest habitat guidance is an analogue; confirm the species and your Errington site's moisture before planting.
 
 **Practical source:** [Common camas, Oregon State University Extension](https://extension.oregonstate.edu/catalog/em-9487-camassia-quamash-common-or-small-camas)
-**Additional source:** https://extension.oregonstate.edu/catalog/pub/pnw-104-meadow-deathcamas-pacific-northwest
+**Additional source:** https://extension.oregonstate.edu/catalog/pub/pnw104
 
 **Errington calendar source mentions**
 
