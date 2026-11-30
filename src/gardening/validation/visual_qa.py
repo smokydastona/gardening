@@ -98,8 +98,8 @@ def _preview_validation(root: Path, page: dict) -> tuple[bool, str]:
         if digest != page.get("preview_sha256"):
             return False, "rendered preview hash is missing or mismatched"
         with Image.open(preview_path) as image:
-            image.load()
             width, height = image.size
+            image.verify()
     except (OSError, UnidentifiedImageError) as error:
         return False, f"rendered preview is unreadable: {error}"
     if page.get("preview_width_px") != width or page.get("preview_height_px") != height:

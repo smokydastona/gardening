@@ -26,8 +26,8 @@
     "plants_profile_verified": 0,
     "plants_taxonomy_verified": 0
   },
-  "generated_at_utc": "2026-11-30T05:51:39+00:00",
-  "inventory_id": "3378a68a47628f177a160c78dd6d86fcd4773b041f8ffebd22e6d17bc2b2ed90",
+  "generated_at_utc": "2026-11-30T06:03:20+00:00",
+  "inventory_id": "cce7c58c08161a0bb8179e8a1d23c8fba6f6bc7121063091411ebbce4285c0b1",
   "pdfs": [
     {
       "page_count": 315,
@@ -153,7 +153,7 @@
   ],
   "repository": {
     "branch": "main",
-    "commit_sha": "868acc35e6cfc0e91d4a3927b230cb16db2f59b7",
+    "commit_sha": "80d8d1eda4b26872ca0d58abcb045e4e44950fff",
     "dependencies": {
       "Pillow": "13.0.0",
       "pypdf": "6.14.2",
@@ -359,7 +359,7 @@
     "src/gardening/reporting/project_reports.py": "ec5fc71adff23b9ddad0ba2adcd7ba1404dcca98e0d4f8d6934d946002631d3e",
     "src/gardening/reporting/repository_inventory.py": "4bb6ea05a6afa5fad07df864ec01069a540467d2d062c23032881e1b9cc2e807",
     "src/gardening/validation/pipeline.py": "e139af717505837b9296c3607bbd235813217a83dd510f27c3aa9e279ca0933d",
-    "src/gardening/validation/visual_qa.py": "f263e4157f5e1cbeb3f22b7abdcde9897bcb9111cb3266b7638b6876eddf0391",
+    "src/gardening/validation/visual_qa.py": "3618ff9dca78a193cd00e8333378c4a51a87de293a79f9043e89a67bd9ce4f58",
     "src/gardening/verification/engine.py": "36429799b96403c0b5915fed91007cefd383cd0fcfec88e3233323197dfdfb6d"
   },
   "status_counts": {
