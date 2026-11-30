@@ -23,6 +23,8 @@ def main() -> None:
     run(["build_encyclopedia_outputs.py"])
     run(["build_final_encyclopedia_pdf.py"])
     run(["build_publications.py"])
+    run(["-m", "gardening.cli", "audit-visual-qa"])
+    run(["build_project_reports.py"])
     run(["validate_pipeline.py", "--publication"])
     run(
         [

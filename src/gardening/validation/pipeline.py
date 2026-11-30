@@ -435,12 +435,16 @@ def _pdf_metrics(reader: PdfReader) -> dict[str, int | str]:
 def write_publication_qa_reports(
     base_dir: Path, results: dict[str, dict[str, int | str]]
 ) -> tuple[Path, Path]:
+    from gardening.reporting.repository_inventory import write_inventory
+
     output_dir = base_dir / "reports"
     output_dir.mkdir(parents=True, exist_ok=True)
     json_path = output_dir / "PUBLICATION_QA.json"
     markdown_path = output_dir / "PUBLICATION_QA.md"
+    inventory = write_inventory(base_dir)
     report = {
         "status": "PASS" if all(int(item.get("broken_link_count", 0)) == 0 for item in results.values()) else "FAIL",
+        "repository_inventory_id": inventory["inventory_id"],
         "publications": results,
     }
     json_path.write_text(
@@ -451,6 +455,8 @@ def write_publication_qa_reports(
         "# Publication QA",
         "",
         f"Overall navigation status: **{report['status']}**.",
+        f"Repository inventory: `reports/REPOSITORY_INVENTORY.json` "
+        f"(`{inventory['inventory_id']}`).",
         "",
         "| PDF | Pages | Dimensions (pt) | Bookmarks | Internal links | Broken links | Bytes |",
         "|---|---:|---|---:|---:|---:|---:|",

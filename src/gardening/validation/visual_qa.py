@@ -65,6 +65,7 @@ def _page_size(page) -> dict[str, float]:
         "height_points": round(height_points, 2),
         "width_inches": round(width_points / 72, 3),
         "height_inches": round(height_points / 72, 3),
+        "rotation_degrees": int(page.rotation) % 360,
     }
 
 
@@ -80,6 +81,39 @@ def _has_review_evidence(pages: list[dict]) -> bool:
         )
         for page in pages
     )
+
+
+def _preview_validation(root: Path, page: dict) -> tuple[bool, str]:
+    preview = str(page.get("preview") or "").strip()
+    preview_path = (root / preview).resolve() if preview else None
+    if preview_path is None or not preview_path.is_relative_to(root.resolve()):
+        return False, "preview path is missing or outside the repository"
+    if not preview_path.is_file():
+        return False, "rendered preview file is missing"
+    dpi = page.get("render_scale_dpi")
+    if not isinstance(dpi, (int, float)) or dpi < 300:
+        return False, "render scale is below 300 DPI or unrecorded"
+    try:
+        digest = _sha256(preview_path)
+        if digest != page.get("preview_sha256"):
+            return False, "rendered preview hash is missing or mismatched"
+        with Image.open(preview_path) as image:
+            image.load()
+            width, height = image.size
+    except (OSError, UnidentifiedImageError) as error:
+        return False, f"rendered preview is unreadable: {error}"
+    if page.get("preview_width_px") != width or page.get("preview_height_px") != height:
+        return False, "rendered preview dimensions are missing or mismatched"
+    media_box = page.get("media_box", {})
+    width_points = float(media_box.get("width_points", 0))
+    height_points = float(media_box.get("height_points", 0))
+    if int(media_box.get("rotation_degrees", 0)) % 180:
+        width_points, height_points = height_points, width_points
+    required_width = math.floor(width_points * dpi / 72)
+    required_height = math.floor(height_points * dpi / 72)
+    if width < required_width or height < required_height:
+        return False, "rendered preview is too small for its recorded print resolution"
+    return True, ""
 
 
 def _tracked_pdfs(root: Path) -> set[str]:
@@ -100,6 +134,7 @@ def build_report(root: Path) -> dict:
     previous = json.loads(previous_path.read_text(encoding="utf-8")) if previous_path.is_file() else {}
     previous_publications = previous.get("publications", {})
     superseded = list(previous.get("superseded_snapshots", []))
+    invalidated_render_evidence = list(previous.get("invalidated_render_evidence", []))
     publications = {}
     for title, filename, role in PUBLICATIONS:
         path = root / filename
@@ -114,6 +149,9 @@ def build_report(root: Path) -> dict:
                 "rendered": False,
                 "render_scale_dpi": None,
                 "preview": None,
+                "preview_sha256": None,
+                "preview_width_px": None,
+                "preview_height_px": None,
                 "inspection": "NOT_INSPECTED",
                 "issues": "Full print-size visual inspection pending.",
                 "resolution": "OPEN",
@@ -132,13 +170,36 @@ def build_report(root: Path) -> dict:
         )
         if same_snapshot:
             preserved_fields = (
-                "rendered", "render_scale_dpi", "preview", "inspection", "issues",
-                "resolution", "final_qa", "reviewer", "review_date",
+                "inspection", "issues", "resolution", "final_qa", "reviewer",
+                "review_date",
             )
             for page, prior_page in zip(pages, old_pages):
-                for field in preserved_fields:
-                    if field in prior_page:
-                        page[field] = prior_page[field]
+                valid_preview, reason = _preview_validation(root, prior_page)
+                if valid_preview:
+                    for field in (
+                        "rendered", "render_scale_dpi", "preview", "preview_sha256",
+                        "preview_width_px", "preview_height_px",
+                    ):
+                        if field in prior_page:
+                            page[field] = prior_page[field]
+                    for field in preserved_fields:
+                        if field in prior_page:
+                            page[field] = prior_page[field]
+                else:
+                    if prior_page.get("rendered") or prior_page.get("preview"):
+                        snapshot = {
+                            "filename": filename,
+                            "pdf_sha256": digest,
+                            "page": prior_page.get("page"),
+                            "preview": prior_page.get("preview"),
+                            "reason": reason,
+                        }
+                        if snapshot not in invalidated_render_evidence:
+                            invalidated_render_evidence.append(snapshot)
+                    if _has_review_evidence([prior_page]):
+                        for field in preserved_fields:
+                            if field in prior_page:
+                                page[field] = prior_page[field]
         elif old.get("sha256") and _has_review_evidence(old_pages):
             old_snapshot = {
                 "filename": filename,
@@ -185,6 +246,7 @@ def build_report(root: Path) -> dict:
             "rendered at readable print scale and inspected by a reviewer."
         ),
         "superseded_snapshots": superseded,
+        "invalidated_render_evidence": invalidated_render_evidence,
         "publications": publications,
     }
 
@@ -210,6 +272,7 @@ def validate_report(root: Path) -> dict:
         errors.append(f"Unexpected publication in visual QA inventory: {filename}")
 
     page_count = 0
+    rendered_count = 0
     inspected = 0
     all_approved = True
     for title, filename, _ in PUBLICATIONS:
@@ -235,36 +298,19 @@ def validate_report(root: Path) -> dict:
         page_count += actual_pages
         for page in pages:
             review_date = str(page.get("review_date") or "").strip()
-            preview = str(page.get("preview") or "").strip()
-            preview_path = (root / preview).resolve() if preview else None
-            preview_exists = (
-                preview_path is not None
-                and preview_path.is_relative_to(root.resolve())
-                and preview_path.is_file()
-            )
-            preview_suitable = False
-            if page.get("final_qa") == "APPROVED":
-                number = page.get("page")
-                if not preview_exists:
-                    errors.append(f"{filename} page {number}: rendered preview is missing or outside the repository")
-                elif not isinstance(number, int) or not 1 <= number <= actual_pages:
-                    errors.append(f"{filename}: invalid page number for rendered preview")
-                else:
-                    pdf_page = reader.pages[number - 1]
-                    width, height = float(pdf_page.mediabox.width), float(pdf_page.mediabox.height)
-                    if pdf_page.rotation % 180:
-                        width, height = height, width
-                    try:
-                        with Image.open(preview_path) as image:
-                            image.load()
-                            preview_suitable = (
-                                image.width >= math.floor(width * 300 / 72)
-                                and image.height >= math.floor(height * 300 / 72)
-                            )
-                    except (OSError, UnidentifiedImageError) as error:
-                        errors.append(f"{filename} page {number}: unreadable preview: {error}")
-                    if not preview_suitable:
-                        errors.append(f"{filename} page {number}: preview is too small for 300 DPI inspection")
+            preview_suitable, preview_error = _preview_validation(root, page)
+            has_render_record = bool(page.get("rendered") or page.get("preview"))
+            if has_render_record and (page.get("rendered") is not True or not preview_suitable):
+                errors.append(
+                    f"{filename} page {page.get('page')}: invalid rendered-preview evidence: "
+                    f"{preview_error or 'rendered flag is not true'}"
+                )
+            rendered_valid = page.get("rendered") is True and preview_suitable
+            rendered_count += int(rendered_valid)
+            if page.get("inspection") in {"PASS", "FAIL"} and not rendered_valid:
+                errors.append(
+                    f"{filename} page {page.get('page')}: inspection is not bound to a valid rendered preview"
+                )
             try:
                 date_valid = (
                     bool(review_date)
@@ -275,20 +321,18 @@ def validate_report(root: Path) -> dict:
             approved = (
                 page.get("final_qa") == "APPROVED"
                 and page.get("inspection") == "PASS"
-                and page.get("rendered") is True
-                and isinstance(page.get("render_scale_dpi"), (int, float))
-                and page.get("render_scale_dpi") >= 300
-                and preview_suitable
+                and rendered_valid
                 and str(page.get("resolution") or "").upper()
                 in {"RESOLVED", "CLOSED", "NONE"}
                 and bool(str(page.get("reviewer") or "").strip())
                 and date_valid
             )
-            inspected += int(page.get("inspection") in {"PASS", "FAIL"})
+            inspected += int(page.get("inspection") in {"PASS", "FAIL"} and rendered_valid)
             all_approved = all_approved and approved
     summary = {
         "publications": len(actual_names),
         "pages": page_count,
+        "pages_rendered": rendered_count,
         "pages_inspected": inspected,
         "ready": not errors and all_approved and page_count > 0,
     }
@@ -303,6 +347,14 @@ def write_report(root: Path) -> dict:
     report = build_report(root)
     destination = root / OUT_PATH
     destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(
+        json.dumps(report, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    from gardening.reporting.repository_inventory import write_inventory
+
+    inventory = write_inventory(root)
+    report["repository_inventory_id"] = inventory["inventory_id"]
     destination.write_text(
         json.dumps(report, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
@@ -344,6 +396,9 @@ def render_pages(root: Path, dpi: int = 300) -> dict:
                 record["rendered"] = True
                 record["render_scale_dpi"] = dpi
                 record["preview"] = relative_preview.as_posix()
+                record["preview_sha256"] = _sha256(preview_path)
+                record["preview_width_px"] = image.width
+                record["preview_height_px"] = image.height
                 rendered += 1
         finally:
             document.close()
@@ -351,4 +406,12 @@ def render_pages(root: Path, dpi: int = 300) -> dict:
             json.dumps(report, indent=2, ensure_ascii=False) + "\n",
             encoding="utf-8",
         )
+    from gardening.reporting.repository_inventory import write_inventory
+
+    inventory = write_inventory(root)
+    report["repository_inventory_id"] = inventory["inventory_id"]
+    report_path.write_text(
+        json.dumps(report, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
     return {"publications": len(PUBLICATIONS), "pages_rendered": rendered, "dpi": dpi}

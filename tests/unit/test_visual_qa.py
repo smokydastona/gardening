@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 from pathlib import Path
 
 import pytest
@@ -48,6 +49,7 @@ def test_visual_qa_inventory_binds_every_current_pdf_page_without_approving_it(t
     assert result["summary"] == {
         "publications": expected_count,
         "pages": expected_count,
+        "pages_rendered": 0,
         "pages_inspected": 0,
         "ready": False,
     }
@@ -112,6 +114,15 @@ def test_visual_qa_requires_existing_pdf_and_rendered_preview(tmp_path):
     Image.new("RGB", (10, 10), "white").save(tmp_path / "preview.png")
     assert not visual_qa.validate_report(tmp_path)["summary"]["ready"]
     Image.new("RGB", (2550, 3300), "white").save(tmp_path / "preview.png")
+    preview = tmp_path / "preview.png"
+    with Image.open(preview) as image:
+        width, height = image.size
+    digest = hashlib.sha256(preview.read_bytes()).hexdigest()
+    for publication in report["publications"].values():
+        publication["pages"][0].update(
+            preview_sha256=digest, preview_width_px=width, preview_height_px=height,
+        )
+    report_path.write_text(json.dumps(report), encoding="utf-8")
     assert visual_qa.validate_report(tmp_path)["summary"]["ready"]
     (tmp_path / visual_qa.PUBLICATIONS[0][1]).unlink()
     result = visual_qa.validate_report(tmp_path)
@@ -130,11 +141,16 @@ def test_visual_qa_refresh_preserves_matching_reviews_and_archives_reviewed_old_
     page.update(
         rendered=True,
         render_scale_dpi=300,
+        preview="preview.png",
         inspection="PASS",
         final_qa="APPROVED",
         reviewer="Qualified reviewer",
         review_date="2026-01-15",
     )
+    Image.new("RGB", (2550, 3300), "white").save(tmp_path / "preview.png")
+    page["preview_sha256"] = hashlib.sha256((tmp_path / "preview.png").read_bytes()).hexdigest()
+    page["preview_width_px"] = 2550
+    page["preview_height_px"] = 3300
     report_path.write_text(json.dumps(report), encoding="utf-8")
 
     refreshed = visual_qa.write_report(tmp_path)
@@ -185,10 +201,35 @@ def test_visual_qa_renders_print_scale_but_does_not_mark_pages_inspected(tmp_pat
     assert result == {"publications": 1, "pages_rendered": 1, "dpi": 300}
     assert page["rendered"] is True
     assert page["render_scale_dpi"] == 300
+    assert len(page["preview_sha256"]) == 64
+    assert page["preview_width_px"] >= 2550
+    assert page["preview_height_px"] >= 3300
     assert page["inspection"] == "NOT_INSPECTED"
     assert page["final_qa"] == "NOT_VERIFIED"
     with Image.open(preview) as image:
         assert image.width >= 2550 and image.height >= 3300
     audit = visual_qa.validate_report(tmp_path)
+    assert audit["summary"]["pages_rendered"] == 1
     assert audit["summary"]["pages_inspected"] == 0
     assert audit["summary"]["ready"] is False
+
+
+def test_visual_qa_rejects_stale_render_flags_and_clears_them_on_refresh(tmp_path):
+    for _, filename, _ in visual_qa.PUBLICATIONS:
+        _write_pdf(tmp_path / filename)
+    report = visual_qa.write_report(tmp_path)
+    filename = visual_qa.PUBLICATIONS[0][1]
+    page = report["publications"][filename]["pages"][0]
+    page.update(rendered=True, render_scale_dpi=300, preview="missing.jpg")
+    report_path = tmp_path / visual_qa.OUT_PATH
+    report_path.write_text(json.dumps(report), encoding="utf-8")
+
+    result = visual_qa.validate_report(tmp_path)
+    assert result["summary"]["pages_rendered"] == 0
+    assert any("invalid rendered-preview evidence" in error for error in result["errors"])
+
+    refreshed = visual_qa.write_report(tmp_path)
+    page = refreshed["publications"][filename]["pages"][0]
+    assert page["rendered"] is False
+    assert page["preview"] is None
+    assert refreshed["invalidated_render_evidence"][0]["page"] == 1

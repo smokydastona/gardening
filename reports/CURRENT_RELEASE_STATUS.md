@@ -3,6 +3,8 @@
 **Release decision: NOT READY FOR PUBLICATION.** This report reads current source, verification, asset, and PDF records. It does not treat populated fields or generated artwork as independent verification or approval.
 
 Regenerate with `python generate_release_status.py`.
+Repository inventory: `reports/REPOSITORY_INVENTORY.json` (ID `3378a68a47628f177a160c78dd6d86fcd4773b041f8ffebd22e6d17bc2b2ed90`, generated 2026-11-30T05:44:53+00:00; commit `868acc35e6cfc0e91d4a3927b230cb16db2f59b7`).
+Current scope inventory: 137 plants, 359 calendar entries, 36 educational figures, 70 historical images, 11 tracked publications and 1970 PDF pages. Valid current 300-DPI renders: 1970; visually inspected: 0.
 
 ## Source and scope
 
@@ -25,7 +27,7 @@ Regenerate with `python generate_release_status.py`.
 - Claim evidence extracts or source locations recorded: 19 of 21; current claim statuses: `{'CONFLICTING_EVIDENCE': 6, 'REQUIRES_HUMAN_REVIEW': 15}`.
 - Verification audit blockers: 26; structural errors: 0. See `reports/VERIFICATION_AUDIT.json`.
 - Calendar entry-level review register: 359 records; 0 verified, 0 corrected, 0 rejected, 359 unresolved, 0 approved for publication. Missing source evidence: 359; unverified plant identities: 359; release-ready: False.
-- Current PDF visual QA inventory: 11 publications and 1970 pages; 0 pages inspected. Hash/page snapshot errors: 0; release-ready: False.
+- Current PDF visual QA inventory: 11 publications and 1970 pages; 1970 rendered previews hash-verified; 0 pages inspected. Hash/page snapshot errors: 0; release-ready: False.
 
 ## Assets and publications
 

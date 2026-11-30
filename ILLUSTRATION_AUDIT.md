@@ -13,3 +13,6 @@ The stable-ID manifest at `plant_illustrations/illustration_manifest.csv` does n
 The candidate-generation workflow can use optional OpenAI or Gemini backends. No candidate was generated in this implementation run: neither `OPENAI_API_KEY` nor `GEMINI_API_KEY` was configured in the execution environment. A generated candidate would still require human botanical, attribution, and license review before publication.
 
 Before approval, retrieve the external assets under controlled review, check identity, anatomy, resolution, duplicates, attribution, and license, then record reviewer notes against the stable plant ID. Preserve originals when rejecting an image.
+
+
+Repository inventory: `reports/REPOSITORY_INVENTORY.json` (ID `3378a68a47628f177a160c78dd6d86fcd4773b041f8ffebd22e6d17bc2b2ed90`).

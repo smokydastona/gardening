@@ -24,6 +24,11 @@ reconciles all historical master-plan entries against the retained registry, che
 hashes and approval states, and reports the current PDF files and page counts. It writes
 `reports/CURRENT_RELEASE_STATUS.md` and `reports/PLANT_SCOPE_RECONCILIATION.csv`. It does
 not run tests or CI and does not infer scientific verification or human approval.
+`reports/REPOSITORY_INVENTORY.json` is the hash-bound machine-readable inventory used by the
+release-status, verification, publication-QA, project-status, and page-visual-QA reports.
+Regenerate it directly with `.venv/bin/python -m gardening.reporting.repository_inventory`.
+The generated `reports/IMPLEMENTATION_BASELINE_CURRENT.md` is a human-readable snapshot from
+that inventory; the older implementation baseline retains its historical commit context.
 
 `gardening calendar review-audit` creates the per-entry evidence register at
 `reports/calendar_audit/CALENDAR_REVIEW_REGISTER.csv` only if it does not exist, then
@@ -42,7 +47,9 @@ follow-up only and are not horticultural review or publication approval.
 hashes and page counts for every tracked PDF, including legacy/source PDFs and internal
 review artifacts. It fails if a tracked PDF has no explicit inventory role and records all
 pages as unverified until they have readable print-scale renders and human page-by-page
-review; `--require-ready` enforces that gate.
+review; render records require an existing preview, matching SHA-256, recorded pixel
+dimensions, and at least 300-DPI dimensions. Missing or changed previews invalidate the
+render claim; `--require-ready` enforces the review gate.
 `gardening render-visual-qa` produces 300-DPI JPEG previews for every inventoried page under
 ignored `build/pdf_qa/`. Rendering does not mark a page inspected or approved; a reviewer must
 visually inspect the exact rendered page and record hash-bound findings.

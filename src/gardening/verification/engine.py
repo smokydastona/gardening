@@ -164,6 +164,9 @@ def _finding(
 
 def build_verification_report(repository: Path) -> dict[str, Any]:
     repository = repository.resolve()
+    from gardening.reporting.repository_inventory import build_inventory
+
+    repository_inventory = build_inventory(repository)
     registry = _read_csv(
         repository / "plant_registry.csv",
         {"plant_id", "display_name"},
@@ -672,6 +675,7 @@ def build_verification_report(repository: Path) -> dict[str, Any]:
 
     return {
         "schema_version": "1.0",
+        "repository_inventory_id": repository_inventory["inventory_id"],
         "inputs_sha256": input_hashes,
         "scope": {
             "plants": len(registry),

@@ -482,6 +482,20 @@ def main() -> None:
     build_plant_register(registry, entries, approved_plant_ids)
     review_rows = read_csv("calendar_review.csv")
     build_status_reports(registry, entries, review_rows, len(approved_plant_ids))
+    from gardening.reporting.repository_inventory import write_inventory
+
+    inventory = write_inventory(BASE_DIR)
+    snapshot = (
+        "\nRepository inventory: `reports/REPOSITORY_INVENTORY.json` "
+        f"(ID `{inventory['inventory_id']}`).\n"
+    )
+    for relative in (
+        "PLANT_VERIFICATION_REPORT.md",
+        "CALENDAR_REVIEW_REPORT.md",
+        "ILLUSTRATION_AUDIT.md",
+    ):
+        path = BASE_DIR / relative
+        path.write_text(path.read_text(encoding="utf-8").rstrip() + "\n\n" + snapshot, encoding="utf-8")
     print(
         f"Built provenance registers for {len(registry)} plants and "
         f"{len(entries)} calendar transcriptions."

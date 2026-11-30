@@ -216,7 +216,10 @@ def _verification_audit_summary(base_dir: Path) -> tuple[str, dict[str, object] 
 
 def generate_status(base_dir: Path = BASE_DIR) -> str:
     from gardening.validation import calendar_audit, visual_qa
+    from gardening.reporting.repository_inventory import write_inventory
 
+    inventory = write_inventory(base_dir)
+    inventory_counts = inventory["counts"]
     registry = read_csv(base_dir / "plant_registry.csv")
     calendar = read_csv(base_dir / "errington_calendar_entries.csv")
     verification = read_csv(base_dir / "plant_verification_register.csv")
@@ -359,7 +362,8 @@ def generate_status(base_dir: Path = BASE_DIR) -> str:
         f"unverified plant identities: {calendar_review_summary.get('missing_plant_identity', 0)}; "
         f"release-ready: {calendar_review_summary['ready']}.",
         f"- Current PDF visual QA inventory: {visual_review_summary['publications']} publications and "
-        f"{visual_review_summary['pages']} pages; {visual_review_summary['pages_inspected']} pages inspected. "
+        f"{visual_review_summary['pages']} pages; {visual_review_summary.get('pages_rendered', 0)} "
+        f"rendered previews hash-verified; {visual_review_summary['pages_inspected']} pages inspected. "
         f"Hash/page snapshot errors: {len(visual_review['errors'])}; release-ready: "
         f"{visual_review_summary['ready']}.",
     ]
@@ -407,6 +411,17 @@ def generate_status(base_dir: Path = BASE_DIR) -> str:
             "artwork as independent verification or approval.",
             "",
             "Regenerate with `python generate_release_status.py`.",
+            f"Repository inventory: `reports/REPOSITORY_INVENTORY.json` "
+            f"(ID `{inventory['inventory_id']}`, generated {inventory['generated_at_utc']}; "
+            f"commit `{inventory['repository']['commit_sha']}`).",
+            f"Current scope inventory: {inventory_counts['plants']} plants, "
+            f"{inventory_counts['calendar_entries']} calendar entries, "
+            f"{inventory_counts['educational_figures']} educational figures, "
+            f"{inventory_counts['historical_images']} historical images, "
+            f"{inventory_counts['pdf_files']} tracked publications and "
+            f"{inventory_counts['pdf_pages']} PDF pages. Valid current 300-DPI renders: "
+            f"{inventory_counts['pages_rendered_with_valid_preview']}; visually inspected: "
+            f"{inventory_counts['pages_visually_inspected_with_valid_preview']}.",
             "",
             "## Source and scope",
             "",
