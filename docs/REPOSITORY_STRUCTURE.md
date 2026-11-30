@@ -1,27 +1,33 @@
 # Repository structure
 
-This describes the current layout, not a completed file migration. The
-[complete handbook](../Errington_Complete_Gardening_Handbook.pdf) is the primary working
-reader edition. [Publication guide](PUBLICATION_GUIDE.md) distinguishes components, source,
-and review PDFs.
+This document describes the current checked-in layout. It does not claim that every
+proposed migration has been completed. The root handbook location is intentional so readers
+can find and download the primary edition immediately.
 
 | Location | Current purpose |
 |---|---|
-| Root calendar PDF and chart PNGs | Supplied evidence; protected by `SOURCE_SHA256SUMS.txt` |
-| `plant_registry.csv`, `errington_calendar_entries.csv`, `ERRINGTON_CALENDAR_FULL_TEXT.md` | Protected registry and source transcription |
-| Root `ERRINGTON_*.md` | Editorial sources and derived manuscript material |
-| Root scripts | Build orchestration, tools, and compatibility entry points |
-| `src/gardening/`, `tests/` | Python package and automated tests |
-| `claims/`, `botanical_evidence/`, `research_evidence/`, `reference_tables/` | Research and source evidence, not automatic verification |
-| `plant_illustrations/` | Manifests, references, concept candidates and review records; approval is separately gated |
-| `educational_figures/` | Figure candidates, specifications and review records |
-| `data/`, root derived CSV and JSON files | Structured registers and derived data |
-| `field_journal/`, `fonts/`, `cover.png` | Publication design resources |
-| `build/`, `reports/` | Render evidence and generated or historical audit records |
-| `docs/`, `scripts/`, `.github/`, `comfyui/`, `notebooks/` | Guidance, tooling, workflows and supporting experiments |
+| `README.md`, `Errington_Complete_Gardening_Handbook.pdf` | Project landing page and primary working reader edition |
+| Root `ERRINGTON_*.md` and related manuscripts | Editorial source material and source transcription |
+| Root calendar PDF, chart images, CSV/JSON registers | Protected source artifacts and working authoritative records; checksums are in `SOURCE_SHA256SUMS.txt` |
+| `claims/`, `botanical_evidence/`, `research_evidence/`, `reference_tables/` | Claim sources and retained research evidence; not automatic verification |
+| `plant_illustrations/`, `educational_figures/` | Artwork candidates, manifests, provenance, and review state |
+| `publications/components/` | Five generated component PDFs used to assemble and validate the handbook |
+| `publications/review/`, `publications/historical/`, `publications/manifests/` | Internal review editions, legacy publications, and the machine-readable publication register |
+| `src/gardening/`, root Python wrappers, `build_all.py` | Python package, compatible entry points, and full build orchestration |
+| `scripts/`, `tests/` | Migration/validation tools and unit/integration tests |
+| `.github/workflows/` | CI and repository automation |
+| `docs/`, `reports/` | Current guidance, historical audits, generated release evidence, and review records |
+| `assets/`, `build/`, `data/` | Supplemental tracked assets, ignored build output, and structured supporting data |
 
-`reports/REPOSITORY_MIGRATION_MANIFEST.csv` and `reports/REPOSITORY_INVENTORY.csv` are
-historical migration baselines, not a list of completed moves or a live file inventory.
-The current release inventory is `reports/REPOSITORY_INVENTORY.json`. Source files must
-not move until their consumers, checksums, provenance, documentation, and tests are migrated
-together; see [architecture](architecture/REPOSITORY_ARCHITECTURE.md).
+Source artifacts and structured registers remain at the repository root where existing
+validators and provenance records use those repository-relative paths. Relocation must
+update those consumers together and preserve original checksums, stable identifiers, hashes,
+review decisions, and provenance. The generated
+[`reports/REPOSITORY_MIGRATION_MANIFEST.csv`](../reports/REPOSITORY_MIGRATION_MANIFEST.csv)
+is a historical baseline, not proof that its proposed destinations have been migrated.
+The live file and publication inventories are
+[`reports/REPOSITORY_INVENTORY.json`](../reports/REPOSITORY_INVENTORY.json) and
+[`publications/manifests/PUBLICATION_REGISTER.json`](../publications/manifests/PUBLICATION_REGISTER.json).
+
+Never infer scientific verification, artwork approval, or publication readiness from a
+successful build or from a file being present in a particular directory.

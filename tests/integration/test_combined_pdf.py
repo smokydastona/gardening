@@ -16,6 +16,7 @@ from gardening.validation.pipeline import validate_complete_reader_pdf
 
 
 def _write_component(path: Path, label: str, cover_image: Path | None = None) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
     pdf = canvas.Canvas(str(path), pagesize=(612, 792))
     pdf.setTitle(label)
     pdf.setAuthor("Test Publisher")

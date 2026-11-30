@@ -47,7 +47,17 @@ pdfmetrics.registerFont(TTFont(FONT_NAME, str(FONT_PATH)))
 class VolumeDocument(SimpleDocTemplate):
     """Shared book-page document: parchment chrome, running header and outline bookmarks for headings."""
 
-    def __init__(self, output: Path, volume_label: str, title: str, subject: str):
+    def __init__(
+        self,
+        output: Path,
+        volume_label: str,
+        title: str,
+        subject: str,
+        *,
+        repository_root: Path,
+    ):
+        output.parent.mkdir(parents=True, exist_ok=True)
+        self.repository_root = repository_root
         super().__init__(
             str(output), pagesize=design.BOOK_PAGE_SIZE, leftMargin=design.MARGIN_X, rightMargin=design.MARGIN_X,
             topMargin=design.MARGIN_TOP, bottomMargin=design.MARGIN_BOTTOM, title=title,
@@ -65,7 +75,7 @@ class VolumeDocument(SimpleDocTemplate):
             design.draw_book_cover(canvas, self._cover_title, design.SERIES_TITLE, self._cover_label)
 
         self.build(story, onFirstPage=cover, onLaterPages=self._chrome)
-        map_dir = Path(self.filename).parent / "reports" / "publication_page_maps"
+        map_dir = self.repository_root / "reports" / "publication_page_maps"
         map_dir.mkdir(parents=True, exist_ok=True)
         map_name = Path(self.filename).stem.lower().replace("errington_", "")
         (map_dir / f"{map_name}.json").write_text(
@@ -200,12 +210,13 @@ def build_monthly_pdf(base_dir: Path) -> Path:
             )
         for row in actions
     }
-    output = base_dir / "Errington_Monthly_Gardening_Guide.pdf"
+    output = base_dir / "publications/components/Errington_Monthly_Gardening_Guide.pdf"
     styles = publication_styles()
     cell_style = styles["cell"]
     header_style = styles["cell_head"]
     doc = VolumeDocument(output, "Volume II — Monthly Gardening Calendar", "Errington Monthly Gardening Guide",
-                         "Unverified source transcription; not a planting recommendation")
+                         "Unverified source transcription; not a planting recommendation",
+                         repository_root=base_dir)
     legend_rows = [[Paragraph(f"<b>{escape(glyph)}</b>", cell_style), Paragraph(escape(label), cell_style),
                     Paragraph(escape(meaning), cell_style)] for glyph, label, meaning in SOURCE_LEGEND]
     legend = Table([[Paragraph(h, header_style) for h in ("Source symbol", "Printed as", "Source legend meaning")]]
@@ -280,7 +291,7 @@ def build_directory_pdf(base_dir: Path) -> Path:
     verifications = {row["plant_id"]: row for row in read_csv(base_dir / "plant_verification_register.csv")}
     calendar_entries = read_csv(base_dir / "errington_calendar_entries.csv")
     illustrations = load_plant_illustrations(base_dir)
-    output = base_dir / "Errington_Illustrated_Plant_Directory.pdf"
+    output = base_dir / "publications/components/Errington_Illustrated_Plant_Directory.pdf"
     title = (
         "Errington Illustrated Plant Directory"
         if illustrations
@@ -289,7 +300,8 @@ def build_directory_pdf(base_dir: Path) -> Path:
     styles = publication_styles()
     doc = VolumeDocument(output, "Volume III — Illustrated Plant Directory", title,
                          f"Plant directory — {len(illustrations)} approved illustrations; "
-                         "botanical identities and profiles remain under review")
+                         "botanical identities and profiles remain under review",
+                         repository_root=base_dir)
     story: list = []
     _front_matter(
         story, "III", "Illustrated Plant Directory",
@@ -482,11 +494,12 @@ def build_directory_pdf(base_dir: Path) -> Path:
 def build_botanical_collection_pdf(base_dir: Path) -> Path:
     registry = read_csv(base_dir / "plant_registry.csv")
     illustrations = load_plant_illustrations(base_dir)
-    output = base_dir / "Errington_Botanical_Illustration_Collection.pdf"
+    output = base_dir / "publications/components/Errington_Botanical_Illustration_Collection.pdf"
     styles = publication_styles()
     doc = VolumeDocument(output, "Volume IV — Botanical Illustration Atlas",
                          "Errington Botanical Illustration Review Register",
-                         f"{len(illustrations)} approved illustrations; unapproved artwork is withheld")
+                         f"{len(illustrations)} approved illustrations; unapproved artwork is withheld",
+                         repository_root=base_dir)
     story = []
     _front_matter(
         story, "IV", "Botanical Illustration Atlas",
@@ -533,11 +546,12 @@ def build_botanical_collection_pdf(base_dir: Path) -> Path:
 def build_figure_collection_pdf(base_dir: Path) -> Path:
     manifest = base_dir / "educational_figures" / "figure_manifest.csv"
     figures = read_csv(manifest)
-    output = base_dir / "Errington_Educational_Figure_Collection.pdf"
+    output = base_dir / "publications/components/Errington_Educational_Figure_Collection.pdf"
     styles = publication_styles()
     doc = VolumeDocument(output, "Volume V — Educational Figures and Diagrams",
                          "Errington Educational Figure Collection",
-                         "36 educational concept figures pending source and human review")
+                         "36 educational concept figures pending source and human review",
+                         repository_root=base_dir)
     story = []
     _front_matter(
         story, "V", "Educational Figures and Diagrams",
@@ -573,13 +587,14 @@ def build_figure_collection_pdf(base_dir: Path) -> Path:
 def build_figure_review_pdf(base_dir: Path) -> Path:
     manifest = base_dir / "educational_figures" / "figure_manifest.csv"
     figures = read_csv(manifest)
-    output = base_dir / "Errington_Educational_Figure_Review.pdf"
+    output = base_dir / "publications/review/Errington_Educational_Figure_Review.pdf"
     styles = publication_styles()
     doc = VolumeDocument(
         output,
         "Review supplement — not for publication",
         "Educational Figure Candidate Review",
         "Source-tracked candidate diagrams requiring independent review",
+        repository_root=base_dir,
     )
     story = []
     _front_matter(

@@ -18,11 +18,11 @@ BASE_DIR = Path(__file__).resolve().parents[3]
 READER_NOTE_FONT = "ReenieBeanie"
 
 COMPONENT_PDFS = (
-    ("Errington Gardening Encyclopedia", "Errington_Gardening_Encyclopedia.pdf"),
-    ("Monthly Gardening Guide", "Errington_Monthly_Gardening_Guide.pdf"),
-    ("Illustrated Plant Directory", "Errington_Illustrated_Plant_Directory.pdf"),
-    ("Botanical Illustration Collection", "Errington_Botanical_Illustration_Collection.pdf"),
-    ("Educational Figure Collection", "Errington_Educational_Figure_Collection.pdf"),
+    ("Errington Gardening Encyclopedia", "publications/components/Errington_Gardening_Encyclopedia.pdf"),
+    ("Monthly Gardening Guide", "publications/components/Errington_Monthly_Gardening_Guide.pdf"),
+    ("Illustrated Plant Directory", "publications/components/Errington_Illustrated_Plant_Directory.pdf"),
+    ("Botanical Illustration Collection", "publications/components/Errington_Botanical_Illustration_Collection.pdf"),
+    ("Educational Figure Collection", "publications/components/Errington_Educational_Figure_Collection.pdf"),
 )
 PRIMARY_DELIVERABLE_PDF = "Errington_Complete_Gardening_Handbook.pdf"
 READER_EDITION_TITLE = "Errington Gardening Encyclopedia"

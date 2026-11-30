@@ -36,7 +36,7 @@ publishes raw responses to the repository; check redistribution rights before us
 any source. Retrieval alone does not establish that a page supports a claim or constitute
 review. See the preliminary [publisher rights screening](../reports/FIGURE_SOURCE_REDISTRIBUTION.md).
 
-Review the separate `Errington_Educational_Figure_Review.pdf`, which contains all rendered
+Review the separate `../publications/review/Errington_Educational_Figure_Review.pdf`, which contains all rendered
 candidates, captions, stable IDs and source states. It is intentionally excluded from the
 reader-facing five-volume PDF. Check spelling, labels, quantities, units, relationships,
 legibility at print size and the figure's fit to its intended chapter. Any approval must be

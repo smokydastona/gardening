@@ -24,6 +24,9 @@ def test_compiled_encyclopedia_includes_core_handbook(tmp_path: Path) -> None:
         path = tmp_path / file_name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(f"Content from {file_name}.", encoding="utf-8")
+    (tmp_path / "docs/SOURCE_POLICY.md").write_text(
+        "[Research library](RESEARCH_LIBRARY.md#access-review).", encoding="utf-8"
+    )
 
     sections = load_sections(tmp_path)
     compiled = compile_markdown(tmp_path, sections)
@@ -32,6 +35,7 @@ def test_compiled_encyclopedia_includes_core_handbook(tmp_path: Path) -> None:
     assert "Content from ERRINGTON_GARDENING_ENCYCLOPEDIA_MANUSCRIPT.md." in compiled
     assert "# Grower's Handbook" in compiled
     assert "Content from ERRINGTON_GROWER_HANDBOOK.md." in compiled
+    assert "[Research library](docs/RESEARCH_LIBRARY.md#access-review)." in compiled
     assert (tmp_path / OUTPUT_MD).read_text(encoding="utf-8") == compiled
 
 

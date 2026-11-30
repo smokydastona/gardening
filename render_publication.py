@@ -73,7 +73,12 @@ def main() -> None:
     parser.add_argument(
         "--pdf",
         type=Path,
-        default=Path(__file__).resolve().parent / "Errington_Gardening_Encyclopedia.pdf",
+        default=(
+            Path(__file__).resolve().parent
+            / "publications"
+            / "components"
+            / "Errington_Gardening_Encyclopedia.pdf"
+        ),
     )
     parser.add_argument(
         "--output-dir",

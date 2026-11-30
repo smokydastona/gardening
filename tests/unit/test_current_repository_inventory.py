@@ -41,6 +41,17 @@ def test_repository_inventory_is_hash_bound_and_generates_current_baseline(tmp_p
     assert f"Inventory ID: `{first['inventory_id']}`" in qa_report
     assert "plant_registry.csv` — SHA-256" in qa_report
     assert "| PDF | Role | Pages | SHA-256 |" in qa_report
+    status = (tmp_path / repository_inventory.PROJECT_STATUS_PATH).read_text()
+    assert "Latest successful build:** NOT VERIFIED" in status
+    assert "Human-inspected publication pages | 0 / 1 | PENDING" in status
+    register = json.loads(
+        (tmp_path / repository_inventory.PUBLICATION_REGISTER_PATH).read_text()
+    )
+    sample = register["publications"][0]
+    assert sample["filename"] == "sample.pdf"
+    assert sample["publication_approval_status"] == "NOT_APPROVED"
+    assert sample["human_inspection_status"] == "NOT_VERIFIED"
+    assert sample["page_count"] == 1
 
 
 def test_repository_inventory_binds_render_and_inspection_to_current_pdf(tmp_path, monkeypatch):

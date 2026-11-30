@@ -25,7 +25,7 @@ as a substitute for evidence.
 1. The supplied 89-page Errington calendar PDF, its derived text extraction in [ERRINGTON_CALENDAR_FULL_TEXT.md](ERRINGTON_CALENDAR_FULL_TEXT.md), and the crop and ornamental chart images in this repository. The PDF's source history is not established; the extraction is not independent confirmation.
 2. The 2017 *Selecting Plants for Pollinators: Eastern Vancouver Island* guide, cited in an earlier draft as the regional pollinator guide [1]. The guide is not checked into this repository and its cited content has not been rechecked for this build.
 3. The supplied *Encyclopedia of Plants and Flowers* ([Internet Archive item](https://archive.org/details/encyclopediaofplantsandflowers)), *Trees, Leaves, Flowers and Seeds: A Visual Encyclopedia of the Plant Kingdom* (DK, 2019; [Internet Archive item](https://archive.org/details/trees-leaves-flowers-and-seeds-a-visual-encyclopedia-of-the-plant-kingdom-dk-2019/mode/2up)), and *Illustrated Encyclopedia* ([Internet Archive item](https://archive.org/details/illustratedencyc00wrig/page/38/mode/2up)). Use these as references for supported plant facts; verify the exact edition and page before adding page-specific citations.
-4. The supplied [Reader's Digest gardening reference PDF](Vegetable_Gardening_Encyclopedia_With_Sp.pdf), used only for general gardening topics and not as an Errington timing authority.
+4. The supplied [Reader's Digest gardening reference PDF](publications/historical/Vegetable_Gardening_Encyclopedia_With_Sp.pdf), used only for general gardening topics and not as an Errington timing authority.
 
 ## 1. Welcome To Gardening In Errington
 
@@ -554,7 +554,7 @@ The current source set supports a clear operating model for the final book.
 [S1] Government of British Columbia, “Soil Nutrient Management,” including the “Management” section, https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/agricultural-land-and-environment/soil-nutrients/management. Provincial guidance; not a soil test or property-specific recommendation.
 [S2] Oregon State University Extension Service, *Raised Bed Gardening*, FS 270, https://extension.oregonstate.edu/catalog/fs-270-raised-bed-gardening. General bed-design guidance; regional recommendations must be adapted to the site.
 [S3] Oregon State University Extension Service, *Growing Vegetables in the Pacific Northwest Coastal Region*, EM 9695, https://extension.oregonstate.edu/catalog/em-9695-growing-vegetables-pacific-northwest-coastal-region. Coastal-region general guidance; not a local Errington calendar.
-[G1] Supplied Reader's Digest gardening reference, `Vegetable_Gardening_Encyclopedia_With_Sp.pdf`. The full title, edition, and page-level citations have not been established in this repository; summaries attributed to it require checking against the PDF before publication. It is not an Errington timing or food-safety authority.
+[G1] Supplied Reader's Digest gardening reference, `publications/historical/Vegetable_Gardening_Encyclopedia_With_Sp.pdf`. The full title, edition, and page-level citations have not been established in this repository; summaries attributed to it require checking against the PDF before publication. It is not an Errington timing or food-safety authority.
 
 The Internet Archive references listed in the editorial standard are source works, not text to be copied into this encyclopedia. Plant-level taxonomy, morphology, care, and timing still require traceable, plant-specific citations. A blank or unmatched registry field remains unverified rather than being filled by guesswork.
 
@@ -9410,7 +9410,7 @@ page or section where available, and a clear evidence type.
 | `ERRINGTON-CHART-IMAGES` | `Planting Calander-Crops.png`; `Planting Calander-Ornamentals.png` | Chart images visibly labeled Zone 8b. Their text and marks can be transcribed, but visual chart positions and color bands have not been independently reviewed plant by plant. |
 | `CALENDAR-TRANSCRIPTION` | `ERRINGTON_CALENDAR_FULL_TEXT.md`; `errington_calendar_entries.csv` | Text transcription attributed to the supplied calendar PDF. It is not independent corroboration of that PDF. |
 | `PROJECT-HANDOFF` | `ERRINGTON_ENCYCLOPEDIA_HANDOFF.md` | Project-scope and common-name inventory. Not a botanical authority. |
-| `GENERAL-GARDENING-REFERENCE` | `Vegetable_Gardening_Encyclopedia_With_Sp.pdf` | Supplied general reference. Not Errington timing authority; copyright and reuse limits apply. |
+| `GENERAL-GARDENING-REFERENCE` | `publications/historical/Vegetable_Gardening_Encyclopedia_With_Sp.pdf` | Supplied general reference. Not Errington timing authority; copyright and reuse limits apply. |
 | `USDA-HARDINESS-MAP` | <https://planthardiness.ars.usda.gov/> | Official U.S. hardiness-zone map; reference for the USDA system, not a local frost-date source. Accessed 2026-11-22. |
 | `NRCan-HARDINESS-SITE` | <https://planthardiness.gc.ca/index.php?lang=en&m=17> | Natural Resources Canada explanation of Canadian and USDA hardiness-zone systems; the Canadian system uses multiple climate variables. Accessed 2026-11-22. |
 
@@ -9420,7 +9420,7 @@ their statements as independently reverified here. Add a source artifact or a du
 author/organization, publication date, access date, page/section, and the supported claim
 before relying on them in a published profile.
 
-The [research and verification library](RESEARCH_LIBRARY.md) lists candidate external
+The [research and verification library](docs/RESEARCH_LIBRARY.md) lists candidate external
 resources, their audit limitations, and a claim-level verification matrix. Inclusion is not
 evidence that a source was accessed or that it supports a particular claim.
 

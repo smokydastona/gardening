@@ -12,15 +12,15 @@ from gardening.validation import visual_qa
 
 TRACKED_PDF_PATHS = {
     "Errington BC Zone 8a Planting Calendar.pdf",
-    "Errington_Botanical_Illustration_Collection.pdf",
     "Errington_Complete_Gardening_Handbook.pdf",
-    "Errington_Educational_Figure_Collection.pdf",
-    "Errington_Educational_Figure_Review.pdf",
-    "Errington_Gardening_Encyclopedia.pdf",
-    "Errington_Illustrated_Plant_Directory.pdf",
-    "Errington_Image_Review_Checklist.pdf",
-    "Errington_Monthly_Gardening_Guide.pdf",
-    "Vegetable_Gardening_Encyclopedia_With_Sp.pdf",
+    "publications/components/Errington_Botanical_Illustration_Collection.pdf",
+    "publications/components/Errington_Educational_Figure_Collection.pdf",
+    "publications/components/Errington_Gardening_Encyclopedia.pdf",
+    "publications/components/Errington_Illustrated_Plant_Directory.pdf",
+    "publications/components/Errington_Monthly_Gardening_Guide.pdf",
+    "publications/historical/Vegetable_Gardening_Encyclopedia_With_Sp.pdf",
+    "publications/review/Errington_Educational_Figure_Review.pdf",
+    "publications/review/Errington_Image_Review_Checklist.pdf",
     "reports/historical_review/CONTACT_SHEET.pdf",
 }
 ROOT = Path(__file__).resolve().parents[2]
@@ -57,11 +57,14 @@ def test_visual_qa_inventory_binds_every_current_pdf_page_without_approving_it(t
     assert handbook["intended_paper_size"] == "NOT_RECORDED"
     assert handbook["pages"][0]["media_box"]["width_inches"] == 8.5
     assert (
-        report["publications"]["Errington_Educational_Figure_Review.pdf"]["role"]
+        report["publications"]["publications/review/Errington_Educational_Figure_Review.pdf"]["role"]
         == "internal review artifact"
     )
     assert {item[1] for item in visual_qa.PUBLICATIONS} == TRACKED_PDF_PATHS
-    assert "Vegetable_Gardening_Encyclopedia_With_Sp.pdf" in report["publications"]
+    assert (
+        "publications/historical/Vegetable_Gardening_Encyclopedia_With_Sp.pdf"
+        in report["publications"]
+    )
     assert "Errington BC Zone 8a Planting Calendar.pdf" in report["publications"]
     assert "reports/historical_review/CONTACT_SHEET.pdf" in report["publications"]
 
@@ -176,6 +179,45 @@ def test_visual_qa_refresh_preserves_matching_reviews_and_archives_reviewed_old_
         if snapshot["filename"] == filename
     )
     assert archived["pages_with_review_evidence"][0]["reviewer"] == "Qualified reviewer"
+
+
+def test_visual_qa_migrates_matching_root_render_evidence_to_publication_folder(
+    tmp_path, monkeypatch
+):
+    root_filename = "sample.pdf"
+    moved_filename = "publications/components/sample.pdf"
+    _write_pdf(tmp_path / root_filename)
+    monkeypatch.setattr(
+        visual_qa, "PUBLICATIONS", (("Sample PDF", root_filename, "component"),)
+    )
+    report = visual_qa.write_report(tmp_path)
+    page = report["publications"][root_filename]["pages"][0]
+    preview = tmp_path / "preview.png"
+    Image.new("RGB", (2550, 3300), "white").save(preview)
+    page.update(
+        rendered=True,
+        render_scale_dpi=300,
+        preview=preview.name,
+        preview_sha256=hashlib.sha256(preview.read_bytes()).hexdigest(),
+        preview_width_px=2550,
+        preview_height_px=3300,
+    )
+    (tmp_path / visual_qa.OUT_PATH).write_text(
+        json.dumps(report), encoding="utf-8"
+    )
+
+    moved_path = tmp_path / moved_filename
+    moved_path.parent.mkdir(parents=True, exist_ok=True)
+    (tmp_path / root_filename).rename(moved_path)
+    monkeypatch.setattr(
+        visual_qa, "PUBLICATIONS", (("Sample PDF", moved_filename, "component"),)
+    )
+
+    migrated = visual_qa.write_report(tmp_path)
+
+    migrated_page = migrated["publications"][moved_filename]["pages"][0]
+    assert migrated_page["rendered"] is True
+    assert migrated_page["preview_sha256"] == hashlib.sha256(preview.read_bytes()).hexdigest()
 
 
 def test_visual_qa_does_not_archive_stale_pending_placeholders_as_reviews(tmp_path):

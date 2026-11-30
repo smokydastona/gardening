@@ -370,7 +370,12 @@ def test_volumes_share_one_portrait_page_and_calendar_is_complete(tmp_path: Path
         for page in reader.pages:
             assert (float(page.mediabox.width), float(page.mediabox.height)) == pytest.approx(design.BOOK_PAGE_SIZE, abs=0.5)
         assert reader.outline
-    text = " ".join(" ".join((p.extract_text() or "").split()) for p in PdfReader(str(tmp_path / "Errington_Monthly_Gardening_Guide.pdf")).pages)
+    text = " ".join(
+        " ".join((p.extract_text() or "").split())
+        for p in PdfReader(
+            str(tmp_path / "publications/components/Errington_Monthly_Gardening_Guide.pdf")
+        ).pages
+    )
     rows = list(csv.DictReader(open("errington_calendar_entries.csv", encoding="utf-8")))
     assert len(rows) == 359
     snowdrops = [r for r in rows if r["plant_text"].lower().startswith("snowdrop")]

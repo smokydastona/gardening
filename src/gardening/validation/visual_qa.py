@@ -22,7 +22,7 @@ PUBLICATIONS = tuple((title, filename, "component") for title, filename in COMPO
     ("Complete Gardening Handbook", PRIMARY_DELIVERABLE_PDF, "primary reader edition"),
     (
         "Educational Figure Review Package",
-        "Errington_Educational_Figure_Review.pdf",
+        "publications/review/Errington_Educational_Figure_Review.pdf",
         "internal review artifact",
     ),
     (
@@ -32,12 +32,12 @@ PUBLICATIONS = tuple((title, filename, "component") for title, filename in COMPO
     ),
     (
         "Errington Image Review Checklist",
-        "Errington_Image_Review_Checklist.pdf",
+        "publications/review/Errington_Image_Review_Checklist.pdf",
         "internal review artifact",
     ),
     (
         "Vegetable Gardening Encyclopedia (legacy/alternate edition)",
-        "Vegetable_Gardening_Encyclopedia_With_Sp.pdf",
+        "publications/historical/Vegetable_Gardening_Encyclopedia_With_Sp.pdf",
         "legacy/alternate publication; current publication status unresolved",
     ),
     (
@@ -172,7 +172,10 @@ def build_report(root: Path) -> dict:
             }
             for number, page in enumerate(reader.pages, 1)
         ]
-        old = previous_publications.get(filename, {})
+        old = previous_publications.get(filename)
+        if old is None and "/" in filename:
+            old = previous_publications.get(Path(filename).name)
+        old = old or {}
         old_pages = old.get("pages", [])
         same_snapshot = (
             old.get("sha256") == digest

@@ -27,7 +27,7 @@ Relevant checked-in files:
 1. [ERRINGTON_CALENDAR_FULL_TEXT.md](ERRINGTON_CALENDAR_FULL_TEXT.md), a text extraction whose original 89-page calendar PDF is not checked into this workspace.
 2. [Planting Calander-Crops.png](Planting%20Calander-Crops.png)
 3. [Planting Calander-Ornamentals.png](Planting%20Calander-Ornamentals.png)
-4. [Vegetable_Gardening_Encyclopedia_With_Sp.pdf](Vegetable_Gardening_Encyclopedia_With_Sp.pdf), the supplied Reader's Digest reference PDF.
+4. [Vegetable_Gardening_Encyclopedia_With_Sp.pdf](publications/historical/Vegetable_Gardening_Encyclopedia_With_Sp.pdf), the supplied Reader's Digest reference PDF.
 5. The session-provided `E.Vancouver.Isl.2017.ver6.pdf`, *Selecting Plants for Pollinators: Eastern Vancouver Island*; it is not checked into the repository.
 
 The user also supplied three Internet Archive plant-reference books. Their source links and intended use are recorded in [ERRINGTON_GARDENING_ENCYCLOPEDIA_MANUSCRIPT.md](ERRINGTON_GARDENING_ENCYCLOPEDIA_MANUSCRIPT.md). Use them for attributed factual synthesis, not copied prose or illustrations.
@@ -439,4 +439,4 @@ Use the following prompt with another AI assistant:
 
 ## Current Status
 
-This workspace now contains the compiled handoff, generated source extracts, reader-facing markdown volumes, and a book-style PDF edition at Errington_Gardening_Encyclopedia.pdf.
+This workspace now contains the compiled handoff, generated source extracts, reader-facing markdown volumes, and a book-style PDF edition at publications/components/Errington_Gardening_Encyclopedia.pdf.

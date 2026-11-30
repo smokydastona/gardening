@@ -37,7 +37,7 @@ Keep each claim attributed to its source. Use frost dates as approximate plannin
 1. [ERRINGTON_CALENDAR_FULL_TEXT.md](ERRINGTON_CALENDAR_FULL_TEXT.md) and the checked-in crop and ornamental calendar images.
 2. The session-provided 2017 *Selecting Plants for Pollinators: Eastern Vancouver Island* PDF for regional pollinator habitat context only.
 3. User-provided plant references: [Encyclopedia of Plants and Flowers](https://archive.org/details/encyclopediaofplantsandflowers), [Trees, Leaves, Flowers and Seeds: A Visual Encyclopedia of the Plant Kingdom](https://archive.org/details/trees-leaves-flowers-and-seeds-a-visual-encyclopedia-of-the-plant-kingdom-dk-2019/mode/2up), and [Illustrated Encyclopedia](https://archive.org/details/illustratedencyc00wrig/page/38/mode/2up).
-4. [Vegetable_Gardening_Encyclopedia_With_Sp.pdf](Vegetable_Gardening_Encyclopedia_With_Sp.pdf), the supplied Reader's Digest gardening reference for general topics.
+4. [Vegetable_Gardening_Encyclopedia_With_Sp.pdf](publications/historical/Vegetable_Gardening_Encyclopedia_With_Sp.pdf), the supplied Reader's Digest gardening reference for general topics.
 
 ### Botanical Verification Sources
 

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import html
+import posixpath
 from pathlib import Path
 import re
 from urllib.parse import urlsplit
@@ -41,7 +42,7 @@ TITLE = "Errington Gardening Encyclopedia"
 SUBTITLE = "Source transcriptions and working plant registry for Errington, BC"
 VERSION = "0.2.0"
 PUBLICATION_DATE = "2026-11-22"
-OUTPUT_PDF = "Errington_Gardening_Encyclopedia.pdf"
+OUTPUT_PDF = "publications/components/Errington_Gardening_Encyclopedia.pdf"
 OUTPUT_MD = "Errington_Gardening_Encyclopedia_Compiled.md"
 COVER_IMAGE = "cover.png"
 PLANT_ILLUSTRATIONS_DIR = "plant_illustrations"
@@ -203,10 +204,28 @@ def normalize_key(text: str) -> str:
     return re.sub(r"[^A-Z0-9]+", "_", text.upper()).strip("_")
 
 
+def _rebase_source_links(text: str, source_path: str) -> str:
+    source_directory = Path(source_path).parent
+    if source_directory == Path("."):
+        return text
+
+    def replace(match: re.Match[str]) -> str:
+        target = match.group("target")
+        parsed = urlsplit(target)
+        if parsed.scheme or parsed.netloc or not parsed.path:
+            return match.group(0)
+        path = posixpath.normpath((source_directory / parsed.path).as_posix())
+        rebased = parsed._replace(path=path).geturl()
+        return f"]({rebased}"
+
+    return re.sub(r"\]\((?P<target>[^)\s]+)", replace, text)
+
+
 def load_sections(base_dir: Path) -> list[dict[str, str]]:
     sections: list[dict[str, str]] = []
     for title, file_name, deck in SOURCE_FILES:
         text = sanitize((base_dir / file_name).read_text(encoding="utf-8"))
+        text = _rebase_source_links(text, file_name)
         sections.append({"title": title, "file_name": file_name, "deck": deck, "text": text})
     return sections
 
@@ -958,6 +977,7 @@ def build_pdf(base_dir: Path) -> Path:
     compile_markdown(base_dir, sections)
     plant_illustrations = load_plant_illustrations(base_dir)
     output_path = base_dir / OUTPUT_PDF
+    output_path.parent.mkdir(parents=True, exist_ok=True)
     doc = EncyclopediaDocument(
         str(output_path),
         pagesize=BOOK_PAGE_SIZE,

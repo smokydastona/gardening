@@ -25,7 +25,7 @@ INVENTORY_COLUMNS = (
 MIGRATION_COLUMNS = (
     "path",
     "main_present",
-    "illustration_branch_present",
+    "historical_archive_present",
     "main_sha256",
     "illustration_branch_sha256",
     "comparison",
@@ -34,7 +34,7 @@ MIGRATION_COLUMNS = (
     "human_review_required",
 )
 MAIN_REF = "main"
-ILLUSTRATION_REF = "origin/illustration-assets"
+ILLUSTRATION_REF = "tags/archive/illustration-assets-c7bdbde"
 SOURCE_FILES = {
     "Errington BC Zone 8a Planting Calendar.pdf",
     "Planting Calander-Crops.png",
@@ -344,7 +344,7 @@ def _write_migration_manifest(
             {
                 "path": path,
                 "main_present": str(in_main).lower(),
-                "illustration_branch_present": str(in_old).lower(),
+                "historical_archive_present": str(in_old).lower(),
                 "main_sha256": main_hash.get(path, ""),
                 "illustration_branch_sha256": historical_hash.get(path, ""),
                 "comparison": comparison,
@@ -399,14 +399,15 @@ def _write_audit(refs: list[str], trees: dict[str, dict[str, dict[str, str]]]) -
         "# Repository restructuring baseline",
         "",
         f"- Main head: `{main_head}`.",
-        f"- Illustration branch head: `{illustration_head}`.",
+        f"- Historical illustration archive commit: `{illustration_head}`.",
         f"- Merge base: `{merge_base}`.",
-        f"- Main-only commits since merge base: {left}; illustration-branch-only commits: {right}.",
+        f"- Main-only commits since merge base: {left}; archive-only commits: {right}.",
         f"- Available tags: {len(tags)} (`{', '.join(tags) if tags else 'none'}`).",
-        "- Pull request audit: PR #1 was the only pre-existing pull request found; it is merged into `main`.",
-        f"- Main tree: {len(trees[MAIN_REF])} tracked files; illustration branch tree: "
+        "- Pull request state is maintained in `docs/BRANCH_HISTORY_AND_CONSOLIDATION.md`; "
+        "this local inventory does not query GitHub.",
+        f"- Main tree: {len(trees[MAIN_REF])} tracked files; archive tree: "
         f"{len(branch_tree)} tracked files.",
-        f"- Historical plant-image branch: {len(plant_images)} image files, "
+        f"- Historical plant-image archive: {len(plant_images)} image files, "
         f"{len(image_hashes)} distinct SHA-256 payloads.",
         "- The inventory includes inferred tracked directories, Git blob IDs, file sizes, "
         "SHA-256 hashes, duplicate-path candidates, and last modification dates visible "
@@ -423,13 +424,12 @@ def _write_audit(refs: list[str], trees: dict[str, dict[str, dict[str, str]]]) -
         "",
         "## Branch decision",
         "",
-        "`main` is the canonical implementation and is materially newer. The older "
-        "`illustration-assets` branch diverges from the common ancestor and lacks current "
-        "validation, evidence, and publication safeguards. It is not safe to merge wholesale.",
-        "Its 70 plant images remain on that branch. Existing per-image review records identify "
+        "`main` is the canonical implementation. The historical illustration commit is "
+        "preserved by an annotated archive tag; its artwork is not safe to merge wholesale.",
+        "Its 70 plant images remain recoverable from the tagged Git objects. Existing per-image review records identify "
         "68 unique payloads, duplicate pairs, nine filename/registry mismatches, and "
         "cross-plant labels. Because the image set is approximately 249 MB and remains "
-        "unapproved, binary import is deferred; the branch and checksummed migration manifest "
+        "unapproved, binary import is deferred; the tag and checksummed migration manifest "
         "preserve access without bloating `main` or bypassing review.",
         "",
         "## Migration files",
@@ -441,8 +441,8 @@ def _write_audit(refs: list[str], trees: dict[str, dict[str, dict[str, str]]]) -
         "- `reports/ILLUSTRATION_SIMILARITY_AUDIT.csv` — per-image perceptual hash and "
         "near-duplicate candidates for human inspection.",
         "",
-        "The local repository was unshallowed before computing ancestry. No branch or tag was "
-        "deleted, rebased, force-pushed, or rewritten.",
+        "The local repository was unshallowed before computing ancestry. The archive tag points "
+        "to the verified historical commit and preserves access if its source branch is retired.",
         "",
     ]
     (ROOT / "reports" / "RESTRUCTURE_AUDIT.md").write_text(

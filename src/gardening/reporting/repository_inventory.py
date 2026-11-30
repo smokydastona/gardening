@@ -8,6 +8,7 @@ import json
 import platform
 import subprocess
 import sys
+import tomllib
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -20,6 +21,10 @@ from gardening.validation import calendar_audit, visual_qa
 INVENTORY_PATH = Path("reports/REPOSITORY_INVENTORY.json")
 CURRENT_BASELINE_PATH = Path("reports/IMPLEMENTATION_BASELINE_CURRENT.md")
 PUBLICATION_QA_PATH = Path("PUBLICATION_QA_REPORT.md")
+PROJECT_STATUS_PATH = Path("docs/project/PROJECT_STATUS.md")
+PUBLICATION_REGISTER_PATH = Path("publications/manifests/PUBLICATION_REGISTER.json")
+BUILD_STATUS_PATH = Path("reports/BUILD_STATUS.json")
+HOSTED_CI_STATUS_PATH = Path("reports/HOSTED_CI_STATUS.json")
 CSV_INPUTS = (
     "plant_registry.csv",
     "errington_calendar_entries.csv",
@@ -576,6 +581,235 @@ def render_publication_qa_report(inventory: dict) -> str:
     return "\n".join(lines)
 
 
+def _read_json(root: Path, relative: Path) -> dict:
+    path = root / relative
+    if not path.is_file():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _project_version(root: Path) -> str:
+    if not (root / "pyproject.toml").is_file():
+        return "UNVERSIONED"
+    with (root / "pyproject.toml").open("rb") as handle:
+        return tomllib.load(handle)["project"]["version"]
+
+
+def render_publication_register(root: Path, inventory: dict) -> dict:
+    """Render a publication register without inferring human or editorial approval."""
+    visual_report = _read_json(root, visual_qa.OUT_PATH)
+    visual_publications = visual_report.get("publications", {})
+    qa_report = _read_json(root, Path("reports/PUBLICATION_QA.json"))
+    qa_publications = qa_report.get("publications", {})
+    version = _project_version(root)
+    build_status = _read_json(root, BUILD_STATUS_PATH)
+    source_commit = inventory["repository"]["commit_sha"]
+    build_matches = (
+        build_status.get("status") == "PASS"
+        and build_status.get("source_commit") == source_commit
+        and build_status.get("inventory_id") == inventory["inventory_id"]
+    )
+    build_date = (
+        build_status.get("completed_at_utc")
+        if build_matches
+        else inventory["generated_at_utc"]
+    )
+    publications = []
+    for pdf in inventory["pdfs"]:
+        relative = pdf["path"]
+        visual = visual_publications.get(relative, {})
+        pages = visual.get("pages", [])
+        snapshot_matches = (
+            visual.get("sha256") == pdf.get("sha256")
+            and visual.get("page_count") == pdf.get("page_count")
+            and len(pages) == pdf.get("page_count")
+        )
+        valid_renders = 0
+        human_inspections = 0
+        approved_pages = 0
+        if snapshot_matches:
+            for page in pages:
+                rendered, _reason = visual_qa._preview_validation(root, page)
+                rendered = rendered and page.get("rendered") is True
+                valid_renders += int(rendered)
+                inspected = (
+                    rendered
+                    and visual_qa._review_attribution_valid(page)
+                    and page.get("inspection") in {"PASS", "FAIL"}
+                )
+                human_inspections += int(inspected)
+                approved_pages += int(
+                    inspected
+                    and page.get("inspection") == "PASS"
+                    and page.get("final_qa") == "APPROVED"
+                    and str(page.get("resolution") or "").upper()
+                    in {"RESOLVED", "CLOSED", "NONE"}
+                )
+        page_count = pdf.get("page_count", 0)
+        role = pdf["role"]
+        publication_qa = qa_publications.get(
+            relative, qa_publications.get(Path(relative).name, {})
+        )
+        structural_valid = (
+            pdf.get("status") == "PRESENT"
+            and pdf.get("page_count_matches_register") is True
+            and publication_qa.get("broken_link_count", 0) == 0
+        )
+        generated_publication = role in {
+            "component",
+            "primary reader edition",
+            "internal review artifact",
+        } and not relative.startswith("reports/")
+        metadata_valid = False
+        if pdf.get("status") == "PRESENT" and generated_publication:
+            metadata = PdfReader(str(root / relative), strict=True).metadata
+            metadata_valid = bool(metadata and metadata.title and metadata.author)
+        publications.append(
+            {
+                "filename": relative,
+                "role": role,
+                "version": version if generated_publication else "UNVERSIONED",
+                "build_date_utc": build_date if generated_publication else None,
+                "source_commit": source_commit if generated_publication else None,
+                "sha256": pdf.get("sha256"),
+                "page_count": page_count,
+                "pdf_metadata_validation": (
+                    "PASS"
+                    if metadata_valid
+                    else "FAIL"
+                    if generated_publication and pdf.get("status") == "PRESENT"
+                    else "NOT_APPLICABLE"
+                ),
+                "structural_validation": (
+                    "PASS" if structural_valid else "FAIL"
+                ),
+                "visual_qa_status": (
+                    "PASS"
+                    if page_count and valid_renders == page_count
+                    else "PENDING"
+                    if valid_renders
+                    else "NOT_VERIFIED"
+                ),
+                "rendered_pages": valid_renders,
+                "human_inspection_status": (
+                    "PASS"
+                    if page_count and human_inspections == page_count
+                    else "PENDING"
+                    if human_inspections
+                    else "NOT_VERIFIED"
+                ),
+                "human_inspected_pages": human_inspections,
+                "publication_approval_status": (
+                    "APPROVED"
+                    if page_count and approved_pages == page_count
+                    else "NOT_APPROVED"
+                ),
+            }
+        )
+    return {
+        "schema_version": 1,
+        "generated_at_utc": inventory["generated_at_utc"],
+        "source_commit": source_commit,
+        "inventory_id": inventory["inventory_id"],
+        "publications": publications,
+    }
+
+
+def render_project_status(root: Path, inventory: dict) -> str:
+    counts = inventory["counts"]
+    repository = inventory["repository"]
+    build_status = _read_json(root, BUILD_STATUS_PATH)
+    hosted_ci = _read_json(root, HOSTED_CI_STATUS_PATH)
+    source_commit = repository["commit_sha"]
+    build_is_current = (
+        build_status.get("status") == "PASS"
+        and build_status.get("source_commit") == source_commit
+        and build_status.get("inventory_id") == inventory["inventory_id"]
+    )
+    ci_is_current = hosted_ci.get("commit_sha") == source_commit
+    blockers = [
+        ("Botanical profile and taxonomy verification", counts["plants_profile_verified"] < counts["plants"]),
+        ("Calendar review and recommendation resolution", counts["calendar_entries_unresolved"] > 0),
+        ("Botanical illustration review and approval", counts["botanical_asset_approved"] == 0),
+        ("Educational figure review and approval", counts["educational_figures_approved"] == 0),
+        ("Human inspection of publication pages", counts["pages_visually_inspected_with_valid_preview"] < counts["pdf_pages"]),
+        ("Successful hosted CI on this commit", not (ci_is_current and hosted_ci.get("status") == "PASS")),
+    ]
+    latest_build = (
+        f"PASS — {build_status.get('completed_at_utc')} on `{source_commit}`"
+        if build_is_current
+        else "NOT VERIFIED — no successful build attestation matches this source commit and inventory"
+    )
+    latest_ci = (
+        f"{hosted_ci.get('status')} — commit `{source_commit}`"
+        if ci_is_current
+        else "NOT VERIFIED — no hosted CI attestation matches this source commit"
+    )
+    handbook = next(
+        (pdf for pdf in inventory["pdfs"] if pdf["path"] == "Errington_Complete_Gardening_Handbook.pdf"),
+        {},
+    )
+    lines = [
+        "# Project status",
+        "",
+        "This dashboard is generated from `reports/REPOSITORY_INVENTORY.json`, the build and hosted-CI attestations,",
+        "and the current source registers. Regenerate it with `python3.12 build_all.py`.",
+        "",
+        f"- **Branch / source commit:** `{repository['branch']}` / `{source_commit}`",
+        f"- **Inventory generated:** `{inventory['generated_at_utc']}`",
+        f"- **Latest successful build:** {latest_build}",
+        f"- **Latest hosted CI:** {latest_ci}",
+        f"- **Handbook:** `{handbook.get('path', 'NOT FOUND')}` — {handbook.get('page_count', 'NOT VERIFIED')} pages,",
+        f"  SHA-256 `{handbook.get('sha256', 'NOT VERIFIED')}`; version `{_project_version(root)}`",
+        "",
+        "## Evidence and publication state",
+        "",
+        "| Measure | Count | Status |",
+        "|---|---:|---|",
+        f"| Plant records | {counts['plants']} | PASS — records retained |",
+        f"| Verified plant profiles | {counts['plants_profile_verified']} / {counts['plants']} | "
+        f"{'PASS' if counts['plants_profile_verified'] == counts['plants'] else 'PENDING'} |",
+        f"| Calendar entries | {counts['calendar_entries']} | PASS — source records retained |",
+        f"| Resolved calendar entries | {counts['calendar_entries'] - counts['calendar_entries_unresolved']} / "
+        f"{counts['calendar_entries']} | "
+        f"{'PASS' if counts['calendar_entries_unresolved'] == 0 else 'PENDING'} |",
+        f"| Approved botanical illustrations | {counts['botanical_asset_approved']} / "
+        f"{counts['botanical_asset_manifest_records']} | "
+        f"{'PASS' if counts['botanical_asset_approved'] else 'NOT APPROVED'} |",
+        f"| Educational figures | {counts['educational_figures']} | PASS — records retained |",
+        f"| Approved educational figures | {counts['educational_figures_approved']} / "
+        f"{counts['educational_figures']} | "
+        f"{'PASS' if counts['educational_figures_approved'] else 'NOT APPROVED'} |",
+        f"| Historical image records | {counts['historical_images']} | PASS — review records retained |",
+        f"| Human-inspected publication pages | {counts['pages_visually_inspected_with_valid_preview']} / "
+        f"{counts['pdf_pages']} | "
+        f"{'PASS' if counts['pages_visually_inspected_with_valid_preview'] == counts['pdf_pages'] else 'PENDING'} |",
+        f"| Current hash-verified renders | {counts['pages_rendered_with_valid_preview']} / "
+        f"{counts['pdf_pages']} | "
+        f"{'PASS' if counts['pages_rendered_with_valid_preview'] == counts['pdf_pages'] else 'PENDING'} |",
+        "",
+        "## Outstanding blockers",
+        "",
+        f"**{sum(is_open for _, is_open in blockers)} outstanding blocker categories.**",
+        "",
+    ]
+    lines.extend(
+        f"- **{'PENDING' if is_open else 'PASS'}:** {label}"
+        for label, is_open in blockers
+    )
+    lines.extend(
+        [
+            "",
+            "A build or structural PDF validation does not establish scientific accuracy, rights clearance, human visual",
+            "inspection, or publication approval. AI screening and rendered previews are not human review.",
+            "",
+            f"Machine-readable publication register: `{PUBLICATION_REGISTER_PATH.as_posix()}`.",
+            "",
+        ]
+    )
+    return "\n".join(lines)
+
+
 def write_inventory(root: Path) -> dict:
     inventory = build_inventory(root)
     output = root / INVENTORY_PATH
@@ -585,7 +819,57 @@ def write_inventory(root: Path) -> dict:
     (root / PUBLICATION_QA_PATH).write_text(
         render_publication_qa_report(inventory), encoding="utf-8"
     )
+    status_path = root / PROJECT_STATUS_PATH
+    status_path.parent.mkdir(parents=True, exist_ok=True)
+    status_path.write_text(render_project_status(root, inventory), encoding="utf-8")
+    register = render_publication_register(root, inventory)
+    register_path = root / PUBLICATION_REGISTER_PATH
+    register_path.parent.mkdir(parents=True, exist_ok=True)
+    register_path.write_text(
+        json.dumps(register, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
     return inventory
+
+
+def record_successful_build(root: Path) -> dict:
+    """Record a successful full build after all build steps have completed."""
+    inventory = _read_json(root, INVENTORY_PATH)
+    if not inventory:
+        raise FileNotFoundError(root / INVENTORY_PATH)
+    handbook = next(
+        (
+            pdf
+            for pdf in inventory["pdfs"]
+            if pdf["path"] == "Errington_Complete_Gardening_Handbook.pdf"
+        ),
+        None,
+    )
+    if handbook is None or handbook.get("status") != "PRESENT":
+        raise ValueError("A successful build must include the complete handbook.")
+    status = {
+        "status": "PASS",
+        "completed_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "source_commit": _git(root, "rev-parse", "HEAD") or "UNAVAILABLE",
+        "worktree_dirty": bool(_git(root, "status", "--porcelain")),
+        "inventory_id": inventory["inventory_id"],
+        "handbook_sha256": handbook["sha256"],
+    }
+    (root / BUILD_STATUS_PATH).write_text(
+        json.dumps(status, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    (root / PROJECT_STATUS_PATH).write_text(
+        render_project_status(root, inventory), encoding="utf-8"
+    )
+    register = render_publication_register(root, inventory)
+    register_path = root / PUBLICATION_REGISTER_PATH
+    register_path.parent.mkdir(parents=True, exist_ok=True)
+    register_path.write_text(
+        json.dumps(register, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    return status
 
 
 def main() -> None:

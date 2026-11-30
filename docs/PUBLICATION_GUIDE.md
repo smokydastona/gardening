@@ -1,14 +1,16 @@
 # Publication guide
 
-The [complete handbook](../Errington_Complete_Gardening_Handbook.pdf) at the repository root
-is the primary working reader edition. It is not approved for publication. Its current
-page count, hash, and source-snapshot provenance are recorded in the
-[release status](../reports/CURRENT_RELEASE_STATUS.md) and
-[inventory](../reports/REPOSITORY_INVENTORY.json).
+The [complete handbook](../Errington_Complete_Gardening_Handbook.pdf) at the repository
+root is the primary all-in-one working reader edition. It is not approved for publication.
+The [project status dashboard](project/PROJECT_STATUS.md),
+[publication register](../publications/manifests/PUBLICATION_REGISTER.json), and
+[repository inventory](../reports/REPOSITORY_INVENTORY.json) record its current hash,
+page count, and review state.
 
-## Current PDF roles
+## Reader edition and components
 
-The five root-level component PDFs are build inputs, not independent approved editions:
+The five generated component PDFs are build and QA inputs. They are stored under
+`publications/components/`:
 
 - `Errington_Gardening_Encyclopedia.pdf`
 - `Errington_Monthly_Gardening_Guide.pdf`
@@ -16,13 +18,22 @@ The five root-level component PDFs are build inputs, not independent approved ed
 - `Errington_Botanical_Illustration_Collection.pdf`
 - `Errington_Educational_Figure_Collection.pdf`
 
-`Errington_Educational_Figure_Review.pdf`, `Errington_Image_Review_Checklist.pdf`, and
-`reports/historical_review/CONTACT_SHEET.pdf` are internal review materials, not approved
-reader editions. `Errington BC Zone 8a Planting Calendar.pdf` is supplied historical source
-material; `Vegetable_Gardening_Encyclopedia_With_Sp.pdf` is a legacy or alternate publication
-whose current publication status is unresolved. Neither is an approved Errington recommendation.
+They are not separate approved reader editions. The handbook combines these components and
+adds master navigation.
 
-These are actual locations, not the proposed `publications/` layout. Moving a PDF requires
-migrating its builder, validation, inventory, links, and hash-bound page-review records together.
-See [build and release](BUILD_AND_RELEASE.md). Rendering or AI screening is not human review;
+## Review and historical editions
+
+Internal review PDFs are stored under `publications/review/`. In particular,
+`Errington_Educational_Figure_Review.pdf` contains candidate figures and
+`Errington_Image_Review_Checklist.pdf` is an internal review aid. They are not approved
+reader editions. The historical or alternate
+`publications/historical/Vegetable_Gardening_Encyclopedia_With_Sp.pdf` has unresolved
+publication status and is not an Errington timing authority.
+
+`Errington BC Zone 8a Planting Calendar.pdf` remains a supplied source document at the
+repository root; it is not a current recommendation. The historical illustration contact
+sheet remains with its review evidence in `reports/historical_review/`.
+
+The publication register distinguishes structural PDF checks, rendered pages, human
+inspection, and publication approval. Rendering or AI screening is not human review;
 unapproved illustration candidates must remain out of reader-facing publications.

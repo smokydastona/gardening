@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools==80.9.0"]
+requires = ["setuptools==84.2.1"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,18 +8,18 @@ version = "0.1.0"
 description = "Source-led gardening encyclopedia tools for Errington and Central Vancouver Island"
 requires-python = ">=3.12"
 dependencies = [
-    "pypdf==6.14.2",
+    "pypdf==7.1.1",
     "rapidocr-onnxruntime==1.4.4",
     "opencv-python==5.1.0.95",
     "numpy==2.5.5",
     "Pillow==13.0.0",
-    "reportlab==5.0.0",
+    "reportlab==5.1.2",
     "mistune==3.1.3",
     "pypdfium2==5.15.2",
 ]
 
 [project.optional-dependencies]
-test = ["pytest==9.0.3"]
+test = ["pytest==9.2.0"]
 
 [project.scripts]
 gardening = "gardening.cli:main"

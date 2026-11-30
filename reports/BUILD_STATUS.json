@@ -1,0 +1,8 @@
+{
+  "completed_at_utc": "2026-11-30T17:27:26+00:00",
+  "handbook_sha256": "be0781b47e794bca280e5b6b05d9b68903ccec5e460427b685647e5828af3ad4",
+  "inventory_id": "bd3c78776604e302b644868b13d84afe1a1f582c61d4797dcdcdcce4a500ce83",
+  "source_commit": "82e8b0d26ab813a6047fca91638bbf5434e593a9",
+  "status": "PASS",
+  "worktree_dirty": true
+}

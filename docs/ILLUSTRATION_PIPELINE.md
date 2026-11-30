@@ -65,7 +65,7 @@ Source URLs currently have search-result-only support because direct source-page
 failed in this environment. A listed URL does not make `sources_complete` true:
 source completeness requires page-level review, and no render or automated check approves
 a figure. `build_publications.py` creates the separate
-`Errington_Educational_Figure_Review.pdf`; it is not included in the five-volume reader
+`../publications/review/Errington_Educational_Figure_Review.pdf`; it is not included in the five-volume reader
 edition. The reader-facing figure collection continues to withhold candidate artwork until
 source-backed scientific review and hash-bound human approval are recorded. See
 [figure production and review](FIGURE_PRODUCTION.md).

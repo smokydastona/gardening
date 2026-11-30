@@ -57,7 +57,7 @@ verified.
 
 ## Other supplied material
 
-- `Vegetable_Gardening_Encyclopedia_With_Sp.pdf` is a general reference. It is not a local
+- `publications/historical/Vegetable_Gardening_Encyclopedia_With_Sp.pdf` is a general reference. It is not a local
   planting-time authority. Its text or artwork is not copied into the generated book.
 - The Eastern Vancouver Island pollinator guide and web references mentioned in older notes
   are not checked into this repository; their contents have not been independently

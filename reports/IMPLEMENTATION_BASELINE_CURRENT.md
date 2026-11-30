@@ -1,10 +1,10 @@
 # Current implementation baseline
 
-- **Generated:** 2026-11-30T16:18:48+00:00
-- **Commit:** `b5b7c654e69e057cd31f87ede589e01716e589a8` (main)
+- **Generated:** 2026-11-30T17:27:29+00:00
+- **Commit:** `82e8b0d26ab813a6047fca91638bbf5434e593a9` (main)
 - **Worktree dirty at inventory:** True
 - **Python:** `3.12.3`
-- **Inventory ID:** `68f6dffbdb75265f12ec0b7df55c050a4ba9ffb81fc66a354059c7d77095df18`
+- **Inventory ID:** `bd3c78776604e302b644868b13d84afe1a1f582c61d4797dcdcdcce4a500ce83`
 - **Source SHA-256 manifest:** `reports/REPOSITORY_INVENTORY.json` (`source_files_sha256`)
 
 ## Scope and verification
@@ -26,22 +26,22 @@
 
 **11 PDFs; 1978 pages total; 1978 pages have a current, hash-verified 300-DPI preview; 0 visually inspected; 0 approved.**
 
-AI-only anomaly screen: 803 pages hash-bound to the current PDF and preview; 0 flagged for follow-up; 1175 pages lack a valid AI screen. This does not count as human inspection or approval.
+AI-only anomaly screen: 106 pages hash-bound to the current PDF and preview; 0 flagged for follow-up; 1872 pages lack a valid AI screen. This does not count as human inspection or approval.
 
 A `rendered` flag without an existing preview, matching SHA-256, recorded dimensions, and print-scale resolution is not counted as successfully rendered.
 
 | PDF | Role | Pages | SHA-256 |
 |---|---|---:|---|
-| `Errington_Gardening_Encyclopedia.pdf` | component | 318 | `fb4bbed8a236067feeb561aa9414c5a9d739b827f634925576fc09b6d0e36d0e` |
-| `Errington_Monthly_Gardening_Guide.pdf` | component | 44 | `e7b28eaa8cb5263db06da37908dcb3e1abdde5fc41c0fb0b62ca24b0e5c6a27c` |
-| `Errington_Illustrated_Plant_Directory.pdf` | component | 157 | `3ef1cf62d2d3e915e0fa3cdb1452d4f508470ad7fac694c1d6d37217e0f3f3cf` |
-| `Errington_Botanical_Illustration_Collection.pdf` | component | 140 | `5d655ada1828f9b65b7e65319e8ddf06ae1ff4eafe441dee4db763b483ea5b97` |
-| `Errington_Educational_Figure_Collection.pdf` | component | 39 | `6bb1f77a5119b375f848e552107d38fc30c41b284d889dc18bc8eef143bd248e` |
-| `Errington_Complete_Gardening_Handbook.pdf` | primary reader edition | 700 | `1a3b824632a151cd722c351c42d874a79436965302bc0fa021f7c1233f38ca41` |
-| `Errington_Educational_Figure_Review.pdf` | internal review artifact | 39 | `ff41145f542c6c7762b128ee245c9e3408e9250de8e7632943065911ec558152` |
+| `publications/components/Errington_Gardening_Encyclopedia.pdf` | component | 318 | `8f36e4f75129a7d6e9d8ac5b04773d478dd9acbd28aa05f4dd22d6b0b3700f66` |
+| `publications/components/Errington_Monthly_Gardening_Guide.pdf` | component | 44 | `e7b28eaa8cb5263db06da37908dcb3e1abdde5fc41c0fb0b62ca24b0e5c6a27c` |
+| `publications/components/Errington_Illustrated_Plant_Directory.pdf` | component | 157 | `3ef1cf62d2d3e915e0fa3cdb1452d4f508470ad7fac694c1d6d37217e0f3f3cf` |
+| `publications/components/Errington_Botanical_Illustration_Collection.pdf` | component | 140 | `5d655ada1828f9b65b7e65319e8ddf06ae1ff4eafe441dee4db763b483ea5b97` |
+| `publications/components/Errington_Educational_Figure_Collection.pdf` | component | 39 | `6bb1f77a5119b375f848e552107d38fc30c41b284d889dc18bc8eef143bd248e` |
+| `Errington_Complete_Gardening_Handbook.pdf` | primary reader edition | 700 | `be0781b47e794bca280e5b6b05d9b68903ccec5e460427b685647e5828af3ad4` |
+| `publications/review/Errington_Educational_Figure_Review.pdf` | internal review artifact | 39 | `ff41145f542c6c7762b128ee245c9e3408e9250de8e7632943065911ec558152` |
 | `Errington BC Zone 8a Planting Calendar.pdf` | historical source document; not a current recommendation | 89 | `12c570c5f225fa9dcfeba3af7f9b01a655acf86961341a58e8b89778d9860ca7` |
-| `Errington_Image_Review_Checklist.pdf` | internal review artifact | 174 | `0c708b210931f0e20d0cf4742e7c9eb37f18783e92492fe4c8d0a010fbbe20e0` |
-| `Vegetable_Gardening_Encyclopedia_With_Sp.pdf` | legacy/alternate publication; current publication status unresolved | 261 | `35aa5f9e536f0751da9850dce0e276f5c5205252627fbfe9109ebaf36acc23d9` |
+| `publications/review/Errington_Image_Review_Checklist.pdf` | internal review artifact | 174 | `0c708b210931f0e20d0cf4742e7c9eb37f18783e92492fe4c8d0a010fbbe20e0` |
+| `publications/historical/Vegetable_Gardening_Encyclopedia_With_Sp.pdf` | legacy/alternate publication; current publication status unresolved | 261 | `35aa5f9e536f0751da9850dce0e276f5c5205252627fbfe9109ebaf36acc23d9` |
 | `reports/historical_review/CONTACT_SHEET.pdf` | internal review artifact | 17 | `0798f2f6a09156c9dda4c834831acb7250e29c54467acf61d82366a595dc747d` |
 
 ## Prior page-count discrepancy

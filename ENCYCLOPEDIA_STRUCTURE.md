@@ -25,7 +25,7 @@ This file maps the intended Errington encyclopedia chapters to the currently ava
 
 ### Generic Structural Source
 
-1. [Vegetable_Gardening_Encyclopedia_With_Sp.pdf](Vegetable_Gardening_Encyclopedia_With_Sp.pdf)
+1. [Vegetable_Gardening_Encyclopedia_With_Sp.pdf](publications/historical/Vegetable_Gardening_Encyclopedia_With_Sp.pdf)
 
 ### Regional Ecological Source
 

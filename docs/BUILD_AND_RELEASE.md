@@ -12,10 +12,11 @@ python3.12 -m venv .venv
 ```
 
 `build_all.py` validates source counts, rebuilds calendar and registry outputs, regenerates the
-five component PDFs, assembles `Errington_Complete_Gardening_Handbook.pdf` with one master
+five component PDFs under `publications/components/`, assembles
+`Errington_Complete_Gardening_Handbook.pdf` at the repository root with one master
 contents page and section bookmarks, and validates all six generated PDFs. The complete reader
 edition is the sole all-in-one publication deliverable; component PDFs remain build and QA
-inputs. It also generates `Errington_Educational_Figure_Review.pdf` as a separate review
+inputs. It also generates `publications/review/Errington_Educational_Figure_Review.pdf` as a separate review
 artifact; that candidate packet is not included in the reader edition or the five-volume
 publication set. The build fails on source, build, or publication validation errors.
 
@@ -26,7 +27,11 @@ hashes and approval states, and reports the current PDF files and page counts. I
 not run tests or CI and does not infer scientific verification or human approval.
 `reports/REPOSITORY_INVENTORY.json` is the hash-bound machine-readable inventory used by the
 release-status, verification, publication-QA, project-status, and page-visual-QA reports.
-Regenerate it directly with `.venv/bin/python -m gardening.reporting.repository_inventory`.
+The build also writes `reports/BUILD_STATUS.json`,
+`docs/project/PROJECT_STATUS.md`, and
+`publications/manifests/PUBLICATION_REGISTER.json`; the latter two are generated from the
+inventory and review evidence without inferring approval. Regenerate the inventory directly
+with `.venv/bin/python -m gardening.reporting.repository_inventory`.
 The generated `reports/IMPLEMENTATION_BASELINE_CURRENT.md` is a human-readable snapshot from
 that inventory; the older implementation baseline retains its historical commit context.
 The inventory's `repository.commit_sha` identifies the source snapshot used to create its
@@ -76,9 +81,9 @@ after another commit. CPU CI runs on pushes to `main` as well as pull requests.
 - `Errington_Complete_Gardening_Handbook.pdf` combines all five validated components, preserves
   their pages and internal navigation, and adds a linked master contents page and PDF bookmarks.
 
-The five source PDFs remain generated and structurally validated as component build outputs:
-`Errington_Gardening_Encyclopedia.pdf`, `Errington_Monthly_Gardening_Guide.pdf`,
-`Errington_Illustrated_Plant_Directory.pdf`,
+The five source PDFs remain generated and structurally validated as component build outputs
+under `publications/components/`: `Errington_Gardening_Encyclopedia.pdf`,
+`Errington_Monthly_Gardening_Guide.pdf`, `Errington_Illustrated_Plant_Directory.pdf`,
 `Errington_Botanical_Illustration_Collection.pdf`, and
 `Errington_Educational_Figure_Collection.pdf`.
 

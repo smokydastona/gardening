@@ -25,7 +25,7 @@ page or section where available, and a clear evidence type.
 | `ERRINGTON-CHART-IMAGES` | `Planting Calander-Crops.png`; `Planting Calander-Ornamentals.png` | Chart images visibly labeled Zone 8b. Their text and marks can be transcribed, but visual chart positions and color bands have not been independently reviewed plant by plant. |
 | `CALENDAR-TRANSCRIPTION` | `ERRINGTON_CALENDAR_FULL_TEXT.md`; `errington_calendar_entries.csv` | Text transcription attributed to the supplied calendar PDF. It is not independent corroboration of that PDF. |
 | `PROJECT-HANDOFF` | `ERRINGTON_ENCYCLOPEDIA_HANDOFF.md` | Project-scope and common-name inventory. Not a botanical authority. |
-| `GENERAL-GARDENING-REFERENCE` | `Vegetable_Gardening_Encyclopedia_With_Sp.pdf` | Supplied general reference. Not Errington timing authority; copyright and reuse limits apply. |
+| `GENERAL-GARDENING-REFERENCE` | `publications/historical/Vegetable_Gardening_Encyclopedia_With_Sp.pdf` | Supplied general reference. Not Errington timing authority; copyright and reuse limits apply. |
 | `USDA-HARDINESS-MAP` | <https://planthardiness.ars.usda.gov/> | Official U.S. hardiness-zone map; reference for the USDA system, not a local frost-date source. Accessed 2026-11-22. |
 | `NRCan-HARDINESS-SITE` | <https://planthardiness.gc.ca/index.php?lang=en&m=17> | Natural Resources Canada explanation of Canadian and USDA hardiness-zone systems; the Canadian system uses multiple climate variables. Accessed 2026-11-22. |
 

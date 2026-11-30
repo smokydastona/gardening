@@ -1,7 +1,10 @@
 # Historical image review package
 
-Source: `recovered/illustration-assets-c7bdbde` (commit `c7bdbde9e5fc81c514a40decc7b9bfcdb1f00da5`), the immutable
-source of 70 candidate PNGs. Images are read from git objects; they are never copied, edited or approved here.
+Source: `archive/illustration-assets-c7bdbde` (annotated tag at commit
+`c7bdbde9e5fc81c514a40decc7b9bfcdb1f00da5`), the immutable source of 70 candidate PNGs.
+The [archive manifest](../reports/historical_review/ARCHIVE_MANIFEST.json) records its
+checksums and retrieval commands. Images are read from git objects; they are never copied,
+edited, or approved here.
 
 Build or validate: `gardening illustrations references historical-review [--check]`
 (fetches the commit by SHA if it is missing locally).

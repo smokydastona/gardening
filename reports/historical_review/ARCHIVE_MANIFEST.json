@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "archive_tag": "archive/illustration-assets-c7bdbde",
+  "target_commit": "c7bdbde9e5fc81c514a40decc7b9bfcdb1f00da5",
+  "historical_branch": "recovered/illustration-assets-c7bdbde",
+  "historical_branch_tip_is_ancestor_of_main": true,
+  "image_manifest": "reports/historical_review/REVIEW_MANIFEST.csv",
+  "image_record_count": 70,
+  "distinct_sha256_payloads": 68,
+  "exact_duplicate_groups": [
+    "DUP-1",
+    "DUP-2"
+  ],
+  "near_duplicate_candidate_records": 7,
+  "verified_against_original_commit": {
+    "sha256_hashes": 70,
+    "git_blob_ids": 70,
+    "mismatches": 0
+  },
+  "identity_rights_and_publication_status": "UNRESOLVED",
+  "approved_images": 0,
+  "retrieval": {
+    "inspect_commit": "git show archive/illustration-assets-c7bdbde:plant_illustrations/<path>",
+    "list_images": "git ls-tree -r --name-only archive/illustration-assets-c7bdbde -- plant_illustrations/",
+    "checkout_history": "git switch --detach archive/illustration-assets-c7bdbde"
+  }
+}

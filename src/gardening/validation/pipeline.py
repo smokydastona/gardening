@@ -294,7 +294,7 @@ def validate_annotation_theme(reader: PdfReader) -> None:
 
 
 def validate_publication(base_dir: Path) -> dict[str, int | str]:
-    pdf_path = base_dir / "Errington_Gardening_Encyclopedia.pdf"
+    pdf_path = base_dir / COMPONENT_PDFS[0][1]
     if not pdf_path.is_file():
         raise ValueError(f"Expected publication PDF was not generated: {pdf_path.name}")
 
@@ -483,7 +483,7 @@ def write_publication_qa_reports(
 def validate_publication_set(base_dir: Path) -> dict[str, dict[str, int | str]]:
     results: dict[str, dict[str, int | str]] = {}
     for filename in RELEASE_PDFS:
-        if filename == "Errington_Gardening_Encyclopedia.pdf":
+        if filename == COMPONENT_PDFS[0][1]:
             results[filename] = validate_publication(base_dir)
             continue
         path = base_dir / filename
