@@ -1,0 +1,47 @@
+{
+  "asset_id": "FIG-029",
+  "figure_id": "FIG-029",
+  "file": "FIG-029-vertical.png",
+  "image_sha256": "49b92a35807b29f71a341f9e9f31821e8e9901e31e225e659e9c3facdd9fb10c",
+  "spec_sha256": "3d69faaef691a3a193dbc3198468e02c790ec15f52da4891943b447e74b15f8c",
+  "generator": "gardening.figures.diagrams (deterministic)",
+  "creator": "Errington Gardening Encyclopedia technical illustration pipeline",
+  "generation_provider": "local_deterministic_renderer",
+  "model_identifier": null,
+  "prompt_version": null,
+  "rights_basis": "Programmatically drawn schematic; no third-party image input used.",
+  "alt_text": "A climbing stem grows beside a trellis and is secured with loose ties at intervals, leaving space for growth.",
+  "caption": "A schematic trellis shows a support structure and loose ties; plant habit and support strength determine the suitable system.",
+  "chapter": "Planning and garden layout",
+  "sources": [
+    {
+      "title": "Growing Your Own",
+      "url": "https://extension.oregonstate.edu/catalog/pub/em-9027-growing-your-own",
+      "claim": "Garden layout and crop support should suit the plant and site.",
+      "review_status": "search_result_only_fetch_blocked"
+    }
+  ],
+  "sources_complete": false,
+  "source_review_status": "search_result_only_or_pending",
+  "status": "candidate-pending-review",
+  "approval_status": "not-approved",
+  "publication_eligible": false,
+  "reviewer": null,
+  "review_date": null,
+  "review_notes": null,
+  "art_direction": {
+    "style_id": "edwardian-watercolour",
+    "style_version": "1.0.0",
+    "configuration_sha256": "85dcca9bff5f3e417848afadca6b7e174cfbde3f4a49470a1065316c9b9fb628"
+  },
+  "pixel_dimensions": [
+    2400,
+    1600
+  ],
+  "file_format": "PNG",
+  "dpi_metadata": [
+    300,
+    300
+  ],
+  "note": "Diagram is a technical candidate. Scientific source content and visual accuracy require independent review; this render does not approve it."
+}

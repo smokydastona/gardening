@@ -1,0 +1,47 @@
+{
+  "asset_id": "FIG-027",
+  "figure_id": "FIG-027",
+  "file": "FIG-027-companion.png",
+  "image_sha256": "374555dba538976915d2a0cca83d674fa7480718b7dd2bd7ed4838a687eebad1",
+  "spec_sha256": "4a0b1f1518532d7cc86efff3e1e1f4784227f35b5cb402614880a743c412a5a5",
+  "generator": "gardening.figures.diagrams (deterministic)",
+  "creator": "Errington Gardening Encyclopedia technical illustration pipeline",
+  "generation_provider": "local_deterministic_renderer",
+  "model_identifier": null,
+  "prompt_version": null,
+  "rights_basis": "Programmatically drawn schematic; no third-party image input used.",
+  "alt_text": "A garden pairing is evaluated through a proposed mechanism, local conditions, comparison plot and observed outcome.",
+  "caption": "Potential plant interactions depend on species and context; treat a pairing as a testable hypothesis, not a guaranteed benefit.",
+  "chapter": "Planning and garden layout",
+  "sources": [
+    {
+      "title": "Push-pull Technology and Companion Planting",
+      "url": "https://ask.ifas.ufl.edu/publication/HS1486",
+      "claim": "Some companion-planting effects are studied in specific crop systems; findings should not be generalized without evidence.",
+      "review_status": "search_result_only_fetch_blocked"
+    }
+  ],
+  "sources_complete": false,
+  "source_review_status": "search_result_only_or_pending",
+  "status": "candidate-pending-review",
+  "approval_status": "not-approved",
+  "publication_eligible": false,
+  "reviewer": null,
+  "review_date": null,
+  "review_notes": null,
+  "art_direction": {
+    "style_id": "edwardian-watercolour",
+    "style_version": "1.0.0",
+    "configuration_sha256": "85dcca9bff5f3e417848afadca6b7e174cfbde3f4a49470a1065316c9b9fb628"
+  },
+  "pixel_dimensions": [
+    2400,
+    1600
+  ],
+  "file_format": "PNG",
+  "dpi_metadata": [
+    300,
+    300
+  ],
+  "note": "Diagram is a technical candidate. Scientific source content and visual accuracy require independent review; this render does not approve it."
+}

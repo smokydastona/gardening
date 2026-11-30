@@ -1,0 +1,47 @@
+{
+  "asset_id": "FIG-007",
+  "figure_id": "FIG-007",
+  "file": "FIG-007-storage-organs.png",
+  "image_sha256": "fc2985fcd07de1730da2d5139693d3f93fd9edca225f1f2377d21b1f1dac217c",
+  "spec_sha256": "a5179772bc825e020ff35462ee0186001053e4937d2586d346ddfc74c51e34a0",
+  "generator": "gardening.figures.diagrams (deterministic)",
+  "creator": "Errington Gardening Encyclopedia technical illustration pipeline",
+  "generation_provider": "local_deterministic_renderer",
+  "model_identifier": null,
+  "prompt_version": null,
+  "rights_basis": "Programmatically drawn schematic; no third-party image input used.",
+  "alt_text": "Four cutaway sketches distinguish a layered bulb, solid corm, bud-bearing tuber and horizontal rhizome.",
+  "caption": "Schematic distinctions: bulbs have layered storage leaves, corms are solid swollen stems, tubers are swollen stems or roots, and rhizomes are horizontal stems.",
+  "chapter": "Plant structure",
+  "sources": [
+    {
+      "title": "Botany, Extension Gardener Handbook",
+      "url": "https://content.ces.ncsu.edu/extension-gardener-handbook/3-botany",
+      "claim": "Vegetative structures and storage organs differ in origin and form.",
+      "review_status": "search_result_only_fetch_blocked"
+    }
+  ],
+  "sources_complete": false,
+  "source_review_status": "search_result_only_or_pending",
+  "status": "candidate-pending-review",
+  "approval_status": "not-approved",
+  "publication_eligible": false,
+  "reviewer": null,
+  "review_date": null,
+  "review_notes": null,
+  "art_direction": {
+    "style_id": "edwardian-watercolour",
+    "style_version": "1.0.0",
+    "configuration_sha256": "85dcca9bff5f3e417848afadca6b7e174cfbde3f4a49470a1065316c9b9fb628"
+  },
+  "pixel_dimensions": [
+    2400,
+    1600
+  ],
+  "file_format": "PNG",
+  "dpi_metadata": [
+    300,
+    300
+  ],
+  "note": "Diagram is a technical candidate. Scientific source content and visual accuracy require independent review; this render does not approve it."
+}

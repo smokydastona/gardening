@@ -1,0 +1,47 @@
+{
+  "asset_id": "FIG-024",
+  "figure_id": "FIG-024",
+  "file": "FIG-024-spacing.png",
+  "image_sha256": "c4468bd3bdeb694dcc3fb7e6b7bbec82a081e60aa692958f0dbee67b31d0a11e",
+  "spec_sha256": "eafcad747eaba217c726aad842db3d442f5c91d107925c48a3f6d829ef4e5458",
+  "generator": "gardening.figures.diagrams (deterministic)",
+  "creator": "Errington Gardening Encyclopedia technical illustration pipeline",
+  "generation_provider": "local_deterministic_renderer",
+  "model_identifier": null,
+  "prompt_version": null,
+  "rights_basis": "Programmatically drawn schematic; no third-party image input used.",
+  "alt_text": "A 1.2-metre line has marks every 0.3 metres, creating four intervals and five endpoint-inclusive positions.",
+  "caption": "Example: 1.2 m divided by 0.3 m gives four intervals; using both endpoints yields up to five positions. Edge clearance and crop guidance may change the layout.",
+  "chapter": "Planning and garden layout",
+  "sources": [
+    {
+      "title": "Growing Your Own",
+      "url": "https://extension.oregonstate.edu/catalog/pub/em-9027-growing-your-own",
+      "claim": "Spacing is crop- and bed-specific; this figure illustrates interval arithmetic, not a crop recommendation.",
+      "review_status": "search_result_only_fetch_blocked"
+    }
+  ],
+  "sources_complete": false,
+  "source_review_status": "search_result_only_or_pending",
+  "status": "candidate-pending-review",
+  "approval_status": "not-approved",
+  "publication_eligible": false,
+  "reviewer": null,
+  "review_date": null,
+  "review_notes": null,
+  "art_direction": {
+    "style_id": "edwardian-watercolour",
+    "style_version": "1.0.0",
+    "configuration_sha256": "85dcca9bff5f3e417848afadca6b7e174cfbde3f4a49470a1065316c9b9fb628"
+  },
+  "pixel_dimensions": [
+    2400,
+    1600
+  ],
+  "file_format": "PNG",
+  "dpi_metadata": [
+    300,
+    300
+  ],
+  "note": "Diagram is a technical candidate. Scientific source content and visual accuracy require independent review; this render does not approve it."
+}

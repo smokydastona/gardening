@@ -1,0 +1,47 @@
+{
+  "asset_id": "FIG-009",
+  "figure_id": "FIG-009",
+  "file": "FIG-009-fern-reproduction.png",
+  "image_sha256": "d1360dce44c380a6b3df2a505c94bedfe63cb3794ccea219186286f8bb464b44",
+  "spec_sha256": "2e243a9f10866bb63af598ec1a510239326b460d997fe1bcd96a073450275c38",
+  "generator": "gardening.figures.diagrams (deterministic)",
+  "creator": "Errington Gardening Encyclopedia technical illustration pipeline",
+  "generation_provider": "local_deterministic_renderer",
+  "model_identifier": null,
+  "prompt_version": null,
+  "rights_basis": "Programmatically drawn schematic; no third-party image input used.",
+  "alt_text": "A cycle links a mature fern, sori and spores, a small gametophyte, fertilization, and a young sporophyte.",
+  "caption": "Simplified fern alternation of generations. Moisture is needed for motile sperm to reach an egg in many ferns; details vary among taxa.",
+  "chapter": "Plant structure",
+  "sources": [
+    {
+      "title": "Botany, Extension Gardener Handbook",
+      "url": "https://content.ces.ncsu.edu/extension-gardener-handbook/3-botany",
+      "claim": "Ferns reproduce by spores rather than seeds.",
+      "review_status": "search_result_only_fetch_blocked"
+    }
+  ],
+  "sources_complete": false,
+  "source_review_status": "search_result_only_or_pending",
+  "status": "candidate-pending-review",
+  "approval_status": "not-approved",
+  "publication_eligible": false,
+  "reviewer": null,
+  "review_date": null,
+  "review_notes": null,
+  "art_direction": {
+    "style_id": "edwardian-watercolour",
+    "style_version": "1.0.0",
+    "configuration_sha256": "85dcca9bff5f3e417848afadca6b7e174cfbde3f4a49470a1065316c9b9fb628"
+  },
+  "pixel_dimensions": [
+    2400,
+    1600
+  ],
+  "file_format": "PNG",
+  "dpi_metadata": [
+    300,
+    300
+  ],
+  "note": "Diagram is a technical candidate. Scientific source content and visual accuracy require independent review; this render does not approve it."
+}

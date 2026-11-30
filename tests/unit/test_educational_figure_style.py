@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 import pytest
 from PIL import Image
@@ -12,8 +13,20 @@ def fixture_spec():
         "title": "Synthetic sequence",
         "caption": "Test-only diagram content.",
         "alt_text": "Two synthetic stages connected in sequence.",
+        "chapter": "Test chapter",
         "kind": "sequence",
-        "items": [{"label": "Stage A"}, {"label": "Stage B"}],
+        "items": [
+            {"label": "Stage A", "detail": "First test stage."},
+            {"label": "Stage B", "detail": "Second test stage."},
+        ],
+        "sources": [
+            {
+                "title": "Test source",
+                "url": "https://example.org/source",
+                "claim": "This fixture is not a scientific source.",
+                "review_status": "search_result_only_fetch_blocked",
+            }
+        ],
     }
 
 
@@ -23,15 +36,39 @@ def test_educational_figure_uses_shared_art_direction_and_print_metadata(tmp_pat
 
     assert sidecar["status"] == "candidate-pending-review"
     assert sidecar["sources_complete"] is False
+    assert sidecar["source_review_status"] == "search_result_only_or_pending"
     assert sidecar["art_direction"]["style_id"] == "victorian-engraving"
     assert sidecar["art_direction"]["configuration_sha256"]
     assert sidecar["dpi_metadata"] == [300, 300]
     with Image.open(output) as image:
         assert image.getpixel((0, 0)) == (240, 230, 210)
         assert image.info["dpi"][0] == pytest.approx(300, abs=1)
+        assert image.size == (2400, 1600)
     assert json.loads(output.with_suffix(".json").read_text())["image_sha256"] == sidecar["image_sha256"]
 
 
 def test_educational_figure_rejects_unknown_style(tmp_path):
     with pytest.raises(ValueError, match="Unknown illustration style"):
         render(fixture_spec(), tmp_path / "figure.png", "modern")
+
+
+def test_source_cannot_be_marked_reviewed_without_evidence_and_reviewer():
+    spec = fixture_spec()
+    spec["sources"][0]["review_status"] = "reviewed"
+    from gardening.figures.diagrams import validate
+
+    with pytest.raises(DiagramError, match="verbatim evidence, reviewer and review date"):
+        validate(spec)
+
+
+def test_complete_figure_inventory_has_valid_candidate_specs():
+    from gardening.figures.diagrams import validate
+
+    spec_path = Path("educational_figures/diagrams/specs/production_specs.json")
+    specs = json.loads(spec_path.read_text(encoding="utf-8"))["figures"]
+    assert len(specs) == 36
+    assert [spec["figure_id"] for spec in specs] == [
+        f"FIG-{number:03d}" for number in range(1, 37)
+    ]
+    for spec in specs:
+        validate(spec)

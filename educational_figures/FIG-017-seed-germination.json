@@ -1,0 +1,47 @@
+{
+  "asset_id": "FIG-017",
+  "figure_id": "FIG-017",
+  "file": "FIG-017-seed-germination.png",
+  "image_sha256": "23094e4712dc15ae10b1c2717b6561ef202d895fe1e0a136290690574393364e",
+  "spec_sha256": "2c3792434c77cc3815d15914204781c158571bfa437f19cc1e9e89dec7e0c9e8",
+  "generator": "gardening.figures.diagrams (deterministic)",
+  "creator": "Errington Gardening Encyclopedia technical illustration pipeline",
+  "generation_provider": "local_deterministic_renderer",
+  "model_identifier": null,
+  "prompt_version": null,
+  "rights_basis": "Programmatically drawn schematic; no third-party image input used.",
+  "alt_text": "Four seed cross-sections show water uptake, radicle emergence, upward shoot growth and a young seedling.",
+  "caption": "A simplified sequence: a seed takes up water, the radicle emerges, then shoot and seed leaves develop when conditions suit the species.",
+  "chapter": "Starting and propagating plants",
+  "sources": [
+    {
+      "title": "Botany, Extension Gardener Handbook",
+      "url": "https://content.ces.ncsu.edu/extension-gardener-handbook/3-botany",
+      "claim": "Water uptake precedes radicle emergence and seedling development.",
+      "review_status": "search_result_only_fetch_blocked"
+    }
+  ],
+  "sources_complete": false,
+  "source_review_status": "search_result_only_or_pending",
+  "status": "candidate-pending-review",
+  "approval_status": "not-approved",
+  "publication_eligible": false,
+  "reviewer": null,
+  "review_date": null,
+  "review_notes": null,
+  "art_direction": {
+    "style_id": "edwardian-watercolour",
+    "style_version": "1.0.0",
+    "configuration_sha256": "85dcca9bff5f3e417848afadca6b7e174cfbde3f4a49470a1065316c9b9fb628"
+  },
+  "pixel_dimensions": [
+    2400,
+    1600
+  ],
+  "file_format": "PNG",
+  "dpi_metadata": [
+    300,
+    300
+  ],
+  "note": "Diagram is a technical candidate. Scientific source content and visual accuracy require independent review; this render does not approve it."
+}

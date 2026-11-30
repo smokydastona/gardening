@@ -1,0 +1,47 @@
+{
+  "asset_id": "FIG-028",
+  "figure_id": "FIG-028",
+  "file": "FIG-028-container.png",
+  "image_sha256": "a88793903ead873e7d092124309d493c1fc8d11ea194ae3f790c1e43ca3692f4",
+  "spec_sha256": "de749242af1ec56c51c6ef8227ef70547a53405b2f3dc1f233fec882e9db3ad2",
+  "generator": "gardening.figures.diagrams (deterministic)",
+  "creator": "Errington Gardening Encyclopedia technical illustration pipeline",
+  "generation_provider": "local_deterministic_renderer",
+  "model_identifier": null,
+  "prompt_version": null,
+  "rights_basis": "Programmatically drawn schematic; no third-party image input used.",
+  "alt_text": "A container cutaway shows plant roots in growing medium, an open drainage hole and water leaving the base.",
+  "caption": "A container needs drainage openings, suitable growing medium and room for roots; watering frequency changes with plant, container and weather.",
+  "chapter": "Planning and garden layout",
+  "sources": [
+    {
+      "title": "Growing Your Own",
+      "url": "https://extension.oregonstate.edu/catalog/pub/em-9027-growing-your-own",
+      "claim": "Container and root-zone conditions influence watering and growth.",
+      "review_status": "search_result_only_fetch_blocked"
+    }
+  ],
+  "sources_complete": false,
+  "source_review_status": "search_result_only_or_pending",
+  "status": "candidate-pending-review",
+  "approval_status": "not-approved",
+  "publication_eligible": false,
+  "reviewer": null,
+  "review_date": null,
+  "review_notes": null,
+  "art_direction": {
+    "style_id": "edwardian-watercolour",
+    "style_version": "1.0.0",
+    "configuration_sha256": "85dcca9bff5f3e417848afadca6b7e174cfbde3f4a49470a1065316c9b9fb628"
+  },
+  "pixel_dimensions": [
+    2400,
+    1600
+  ],
+  "file_format": "PNG",
+  "dpi_metadata": [
+    300,
+    300
+  ],
+  "note": "Diagram is a technical candidate. Scientific source content and visual accuracy require independent review; this render does not approve it."
+}

@@ -1,0 +1,47 @@
+{
+  "asset_id": "FIG-016",
+  "figure_id": "FIG-016",
+  "file": "FIG-016-root-moisture.png",
+  "image_sha256": "3bb10996464f53f02e89b1b8a0e68a1d830c3d6964ea6c2fdd41836275d82ad8",
+  "spec_sha256": "abef936b4bdde855cff999779f615611d5bac8fbc742197f8e3882fd8590be31",
+  "generator": "gardening.figures.diagrams (deterministic)",
+  "creator": "Errington Gardening Encyclopedia technical illustration pipeline",
+  "generation_provider": "local_deterministic_renderer",
+  "model_identifier": null,
+  "prompt_version": null,
+  "rights_basis": "Programmatically drawn schematic; no third-party image input used.",
+  "alt_text": "Three soil columns compare dry, moist and saturated root zones and show roots in each.",
+  "caption": "A conceptual comparison of dry, adequately moist and saturated soil; plant needs and acceptable moisture differ by species and soil.",
+  "chapter": "Soil and site",
+  "sources": [
+    {
+      "title": "Growing Your Own",
+      "url": "https://extension.oregonstate.edu/catalog/pub/em-9027-growing-your-own",
+      "claim": "Water management should target the rooting zone and account for plant and soil conditions.",
+      "review_status": "search_result_only_fetch_blocked"
+    }
+  ],
+  "sources_complete": false,
+  "source_review_status": "search_result_only_or_pending",
+  "status": "candidate-pending-review",
+  "approval_status": "not-approved",
+  "publication_eligible": false,
+  "reviewer": null,
+  "review_date": null,
+  "review_notes": null,
+  "art_direction": {
+    "style_id": "edwardian-watercolour",
+    "style_version": "1.0.0",
+    "configuration_sha256": "85dcca9bff5f3e417848afadca6b7e174cfbde3f4a49470a1065316c9b9fb628"
+  },
+  "pixel_dimensions": [
+    2400,
+    1600
+  ],
+  "file_format": "PNG",
+  "dpi_metadata": [
+    300,
+    300
+  ],
+  "note": "Diagram is a technical candidate. Scientific source content and visual accuracy require independent review; this render does not approve it."
+}

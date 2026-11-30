@@ -54,13 +54,21 @@ separately and remain pending review.
 
 ## Educational figures
 
-`gardening figures render` draws technical diagrams deterministically from
-`educational_figures/diagrams/specs/*.json`. Output lands in `educational_figures/diagrams/`
-as `candidate-pending-review`; `sources_complete` is true only when sources are listed.
-Rendered diagrams use the shared historical paper/ink/accent palette, style configuration
-version and 300-DPI metadata. Select a treatment with `--style`; figures still require
-source-backed review and are never approved by rendering. The original 36 concept figures
-and their manifest are unchanged and remain unapproved.
+The 36 concept-specific technical diagram candidates are specified in
+`educational_figures/diagrams/specs/production_specs.json`. `gardening figures render`
+renders them deterministically into `educational_figures/diagrams/`; the publication-asset
+build renders the same specs into `educational_figures/` and refreshes the stable manifest.
+Each candidate has a SHA-256 sidecar, 2400 × 1600 PNG master, 300-DPI metadata, alt text,
+chapter location and structured source references.
+
+Source URLs currently have search-result-only support because direct source-page fetches
+failed in this environment. A listed URL does not make `sources_complete` true:
+source completeness requires page-level review, and no render or automated check approves
+a figure. `build_publications.py` creates the separate
+`Errington_Educational_Figure_Review.pdf`; it is not included in the five-volume reader
+edition. The reader-facing figure collection continues to withhold candidate artwork until
+source-backed scientific review and hash-bound human approval are recorded. See
+[figure production and review](FIGURE_PRODUCTION.md).
 
 ## Tests
 

@@ -82,7 +82,8 @@ def test_audit_reports_each_plant_and_keeps_project_unverified():
     assert report["structural_validation"]["plant_asset_audit"]["approved"] == 0
     assert report["structural_validation"]["figure_asset_audit"][
         "without_source_references"
-    ] == 36
+    ] == 0
+    assert report["structural_validation"]["figure_asset_audit"]["approved"] == 0
 
     arugula = next(plant for plant in report["plants"] if plant["plant_id"] == "plant-arugula")
     assert arugula["dimensions"]["taxonomy"] == "CONFLICTING_EVIDENCE"

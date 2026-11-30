@@ -42,11 +42,11 @@ are migrated.
 | Frost anchors | April 15 and October 15 are provisional planning dates, not verified frost probabilities |
 | Core handbook | Expanded foundations on climate risk, microclimates, planning, soil, raised beds, seed starting, watering, and plant-health diagnosis; plant-specific research remains pending |
 | Grower's handbook | Working skills chapters, standardized plant-profile template, seasonal worksheets, calculations, and garden logs; external sources still need direct review |
-| Illustrations | 0 approved; owner-confirmed 70-image branch set includes exact duplicates and visibly mismatched labels; taxonomic and anatomical review remains pending |
+| Illustrations | 0 approved; 70 historical branch images inventoried with duplicates and visibly mismatched labels; taxonomic, anatomical, provenance, and license review remains pending |
 | PDF pipeline | One reproducible build command generates a single complete reader edition from five validated component PDFs; only approved plant artwork is embedded |
 | Encyclopedia design | Pre-owned-book styling with editorial handwritten-style notes in multiple fonts and ink colors; automated theme gate and human visual review are mandatory |
 | Encyclopedia field index | 137 plant records are alphabetized within recorded categories and cross-referenced to verbatim calendar mentions and available claim research; growing profiles, taxonomy, and timing remain unverified |
-| Learning aids | 18 practical worked examples and 36 figure concepts are included in the encyclopedia; unreviewed figure artwork is withheld |
+| Learning aids | 18 practical worked examples and 36 source-tracked diagram candidates are generated; page-level source review and independent approval remain pending |
 | Publication approval | `IN_PROGRESS`; see [publication QA](PUBLICATION_QA_REPORT.md) |
 
 ## Key deliverables
@@ -54,9 +54,10 @@ are migrated.
 - [Complete Gardening Handbook PDF](Errington_Complete_Gardening_Handbook.pdf) — the single reader-facing edition combining all five publication volumes, with a master contents page, clickable section links, and PDF bookmarks.
 - The complete edition brings together the working encyclopedia, monthly source calendar, illustrated plant directory, botanical illustration review register, and educational figure collection. Each component retains its own pages and navigation; the five component PDFs remain generated for build validation but are not separate reader-facing deliverables.
 - The encyclopedia includes the gardener-facing handbook, all 12 months of calendar transcriptions, the 137-plant index with calendar source cross-references, available claim research, and practical examples. Technical build files, audit records, raw evidence, and unapproved artwork remain separate so they are not mistaken for gardening advice.
-- The current encyclopedia includes its cover image only. All 137 plant concept plates and 36 educational figure concepts are withheld from PDFs until independently reviewed and approved.
+- The current reader edition includes its cover image only. All 137 plant concept plates and the 36 educational figure candidates are withheld from reader-facing PDFs until their evidence and independent review are complete. A separate figure review packet contains actual rendered diagram candidates; its source links were identified from search results but could not be opened for page-level review in this environment.
 - Component PDFs retained as build/QA inputs: `Errington_Gardening_Encyclopedia.pdf`, `Errington_Monthly_Gardening_Guide.pdf`, `Errington_Illustrated_Plant_Directory.pdf`, `Errington_Botanical_Illustration_Collection.pdf`, and `Errington_Educational_Figure_Collection.pdf`.
 - [Plant field index, figure concepts, and worked examples](ERRINGTON_COMPLETE_SUPPLEMENT.md)
+- [Separate 36-figure candidate review packet](Errington_Educational_Figure_Review.pdf) — not part of the reader edition; every figure remains unapproved.
 - [Editorial manuscript](ERRINGTON_GARDENING_ENCYCLOPEDIA_MANUSCRIPT.md)
 - [Grower's handbook and field reference](ERRINGTON_GROWER_HANDBOOK.md)
 - [Monthly source calendar](ERRINGTON_MONTHLY_REFERENCE.md)
@@ -69,6 +70,7 @@ are migrated.
 - [Publication quality report](PUBLICATION_QA_REPORT.md)
 - [Implementation register](reports/IMPLEMENTATION_REGISTER.md)
 - [Current generated release status](reports/CURRENT_RELEASE_STATUS.md)
+- [Illustration inventory and requirement traceability](reports/ILLUSTRATION_TRACEABILITY.md)
 - [Machine-readable verification audit](reports/VERIFICATION_AUDIT.json)
 - [125-entry plan to 137-record registry reconciliation](reports/PLANT_SCOPE_RECONCILIATION.csv)
 - [Repository restructuring baseline](reports/RESTRUCTURE_AUDIT.md)

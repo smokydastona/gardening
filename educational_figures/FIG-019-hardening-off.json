@@ -1,0 +1,47 @@
+{
+  "asset_id": "FIG-019",
+  "figure_id": "FIG-019",
+  "file": "FIG-019-hardening-off.png",
+  "image_sha256": "c14759a18ede4f1931e98d3017bfba920ee9728810ba2b7df29f914d53813aac",
+  "spec_sha256": "9edfc15e3d2aed7d111efd5dc54bb7140e4d34dff1e9aa5aba3aeb9f94a91866",
+  "generator": "gardening.figures.diagrams (deterministic)",
+  "creator": "Errington Gardening Encyclopedia technical illustration pipeline",
+  "generation_provider": "local_deterministic_renderer",
+  "model_identifier": null,
+  "prompt_version": null,
+  "rights_basis": "Programmatically drawn schematic; no third-party image input used.",
+  "alt_text": "A flexible timeline moves a seedling from sheltered shade to longer, brighter outdoor exposure before transplanting.",
+  "caption": "Gradually acclimate indoor-grown plants to outdoor light, wind and temperature; duration depends on plant and weather, so this is not a fixed seven-day schedule.",
+  "chapter": "Starting and propagating plants",
+  "sources": [
+    {
+      "title": "Starting seeds indoors",
+      "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/starting-seeds-indoors",
+      "claim": "Gradual outdoor acclimation is recommended; the cited guidance describes a two-week process.",
+      "review_status": "search_result_only_fetch_blocked"
+    }
+  ],
+  "sources_complete": false,
+  "source_review_status": "search_result_only_or_pending",
+  "status": "candidate-pending-review",
+  "approval_status": "not-approved",
+  "publication_eligible": false,
+  "reviewer": null,
+  "review_date": null,
+  "review_notes": null,
+  "art_direction": {
+    "style_id": "edwardian-watercolour",
+    "style_version": "1.0.0",
+    "configuration_sha256": "85dcca9bff5f3e417848afadca6b7e174cfbde3f4a49470a1065316c9b9fb628"
+  },
+  "pixel_dimensions": [
+    2400,
+    1600
+  ],
+  "file_format": "PNG",
+  "dpi_metadata": [
+    300,
+    300
+  ],
+  "note": "Diagram is a technical candidate. Scientific source content and visual accuracy require independent review; this render does not approve it."
+}

@@ -1,0 +1,47 @@
+{
+  "asset_id": "FIG-004",
+  "figure_id": "FIG-004",
+  "file": "FIG-004-flower-anatomy.png",
+  "image_sha256": "ad5ec4a137c6f0426be0b3a0b7fafba01edd5e1be9c4b626acddc6a16062729a",
+  "spec_sha256": "5504e0892e7ae7ab9ab848eebdebfad18d977b948f16c22e769da0bbfb281f86",
+  "generator": "gardening.figures.diagrams (deterministic)",
+  "creator": "Errington Gardening Encyclopedia technical illustration pipeline",
+  "generation_provider": "local_deterministic_renderer",
+  "model_identifier": null,
+  "prompt_version": null,
+  "rights_basis": "Programmatically drawn schematic; no third-party image input used.",
+  "alt_text": "A schematic flower labels sepals, petals, anthers, filament, stigma, style, ovary and ovules.",
+  "caption": "Generalized flower anatomy. Flowers may lack, modify or separate these parts; this diagram is not a universal template.",
+  "chapter": "Plant structure",
+  "sources": [
+    {
+      "title": "Reproductive plant parts",
+      "url": "https://extension.oregonstate.edu/catalog/em-9900-reproductive-plant-parts",
+      "claim": "A typical flower may include sepals, petals, stamens and pistils; flower structures vary.",
+      "review_status": "search_result_only_fetch_blocked"
+    }
+  ],
+  "sources_complete": false,
+  "source_review_status": "search_result_only_or_pending",
+  "status": "candidate-pending-review",
+  "approval_status": "not-approved",
+  "publication_eligible": false,
+  "reviewer": null,
+  "review_date": null,
+  "review_notes": null,
+  "art_direction": {
+    "style_id": "edwardian-watercolour",
+    "style_version": "1.0.0",
+    "configuration_sha256": "85dcca9bff5f3e417848afadca6b7e174cfbde3f4a49470a1065316c9b9fb628"
+  },
+  "pixel_dimensions": [
+    2400,
+    1600
+  ],
+  "file_format": "PNG",
+  "dpi_metadata": [
+    300,
+    300
+  ],
+  "note": "Diagram is a technical candidate. Scientific source content and visual accuracy require independent review; this render does not approve it."
+}

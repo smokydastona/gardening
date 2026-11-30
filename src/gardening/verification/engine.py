@@ -496,8 +496,6 @@ def build_verification_report(repository: Path) -> dict[str, Any]:
     figure_assets = audit_assets(repository, "figure")
     for kind, asset_audit in (("plant", plant_assets), ("educational figure", figure_assets)):
         for message in asset_audit.errors:
-            if kind == "educational figure" and "lack source references" in message:
-                continue
             findings.append(
                 _finding(
                     "ASSET_AUDIT_ERROR",

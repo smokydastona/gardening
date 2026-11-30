@@ -15,7 +15,9 @@ python3.12 -m venv .venv
 five component PDFs, assembles `Errington_Complete_Gardening_Handbook.pdf` with one master
 contents page and section bookmarks, and validates all six generated PDFs. The complete reader
 edition is the sole all-in-one publication deliverable; component PDFs remain build and QA
-inputs. The build fails on source, build, or publication validation errors.
+inputs. It also generates `Errington_Educational_Figure_Review.pdf` as a separate review
+artifact; that candidate packet is not included in the reader edition or the five-volume
+publication set. The build fails on source, build, or publication validation errors.
 
 `generate_release_status.py` validates source checksums and the authoritative registry,
 reconciles all historical master-plan entries against the retained registry, checks asset

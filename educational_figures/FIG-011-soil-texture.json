@@ -1,0 +1,47 @@
+{
+  "asset_id": "FIG-011",
+  "figure_id": "FIG-011",
+  "file": "FIG-011-soil-texture.png",
+  "image_sha256": "7d0ab99f41f70719d01c44bb16d4d1f2e72406ea8c975dcf1b6934abe80db527",
+  "spec_sha256": "bf89ca86b3e5acb526a51960e3eb194c655d9c3c35467b06334ff2f15a7affc2",
+  "generator": "gardening.figures.diagrams (deterministic)",
+  "creator": "Errington Gardening Encyclopedia technical illustration pipeline",
+  "generation_provider": "local_deterministic_renderer",
+  "model_identifier": null,
+  "prompt_version": null,
+  "rights_basis": "Programmatically drawn schematic; no third-party image input used.",
+  "alt_text": "A ternary triangle has sand, silt and clay vertices and guide lines; no unverified texture-class boundaries or sample point is shown.",
+  "caption": "The triangle represents mixtures whose sand, silt and clay fractions sum to 100%; use the official NRCS boundaries to classify a measured sample.",
+  "chapter": "Soil and site",
+  "sources": [
+    {
+      "title": "Soil Texture Calculator",
+      "url": "https://www.nrcs.usda.gov/resources/data-and-reports/soil-texture-calculator",
+      "claim": "Texture classes are classified from sand, silt and clay percentages.",
+      "review_status": "search_result_only_fetch_blocked"
+    }
+  ],
+  "sources_complete": false,
+  "source_review_status": "search_result_only_or_pending",
+  "status": "candidate-pending-review",
+  "approval_status": "not-approved",
+  "publication_eligible": false,
+  "reviewer": null,
+  "review_date": null,
+  "review_notes": null,
+  "art_direction": {
+    "style_id": "edwardian-watercolour",
+    "style_version": "1.0.0",
+    "configuration_sha256": "85dcca9bff5f3e417848afadca6b7e174cfbde3f4a49470a1065316c9b9fb628"
+  },
+  "pixel_dimensions": [
+    2400,
+    1600
+  ],
+  "file_format": "PNG",
+  "dpi_metadata": [
+    300,
+    300
+  ],
+  "note": "Diagram is a technical candidate. Scientific source content and visual accuracy require independent review; this render does not approve it."
+}

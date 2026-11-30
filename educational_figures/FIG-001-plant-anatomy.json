@@ -1,0 +1,47 @@
+{
+  "asset_id": "FIG-001",
+  "figure_id": "FIG-001",
+  "file": "FIG-001-plant-anatomy.png",
+  "image_sha256": "dad763b8bb8f191c3e4c3deb958bbce17402399c79af85eff240746c0646b477",
+  "spec_sha256": "956b880cd525ccf2ce2109a4eb92ece788ae571e9bf99dfa3bd7f1d6ec70e1e4",
+  "generator": "gardening.figures.diagrams (deterministic)",
+  "creator": "Errington Gardening Encyclopedia technical illustration pipeline",
+  "generation_provider": "local_deterministic_renderer",
+  "model_identifier": null,
+  "prompt_version": null,
+  "rights_basis": "Programmatically drawn schematic; no third-party image input used.",
+  "alt_text": "A schematic flowering plant labels roots, stem, leaves, flower, fruit and seeds.",
+  "caption": "A generalized flowering-plant plan; individual species differ and not every structure is present at every life stage.",
+  "chapter": "Plant structure",
+  "sources": [
+    {
+      "title": "Botany, Extension Gardener Handbook",
+      "url": "https://content.ces.ncsu.edu/extension-gardener-handbook/3-botany",
+      "claim": "Plant organs include roots, stems, leaves, flowers, fruits and seeds.",
+      "review_status": "search_result_only_fetch_blocked"
+    }
+  ],
+  "sources_complete": false,
+  "source_review_status": "search_result_only_or_pending",
+  "status": "candidate-pending-review",
+  "approval_status": "not-approved",
+  "publication_eligible": false,
+  "reviewer": null,
+  "review_date": null,
+  "review_notes": null,
+  "art_direction": {
+    "style_id": "edwardian-watercolour",
+    "style_version": "1.0.0",
+    "configuration_sha256": "85dcca9bff5f3e417848afadca6b7e174cfbde3f4a49470a1065316c9b9fb628"
+  },
+  "pixel_dimensions": [
+    2400,
+    1600
+  ],
+  "file_format": "PNG",
+  "dpi_metadata": [
+    300,
+    300
+  ],
+  "note": "Diagram is a technical candidate. Scientific source content and visual accuracy require independent review; this render does not approve it."
+}

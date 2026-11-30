@@ -1,0 +1,47 @@
+{
+  "asset_id": "FIG-032",
+  "figure_id": "FIG-032",
+  "file": "FIG-032-diagnostic.png",
+  "image_sha256": "f3b6d12b0249319dc221a29a383056c809217537d4df8abb47825e5335cc9081",
+  "spec_sha256": "e2340bddf731a05f8fcaa201b0a115ff0e96dfe2f62146e8eca2db81302da0c3",
+  "generator": "gardening.figures.diagrams (deterministic)",
+  "creator": "Errington Gardening Encyclopedia technical illustration pipeline",
+  "generation_provider": "local_deterministic_renderer",
+  "model_identifier": null,
+  "prompt_version": null,
+  "rights_basis": "Programmatically drawn schematic; no third-party image input used.",
+  "alt_text": "A decision path moves from observed symptoms to checks of water, roots, pests, disease signs and site conditions before choosing an action.",
+  "caption": "Symptoms are clues, not diagnoses. Compare affected and healthy growth, inspect roots and site conditions, then seek a reliable identification.",
+  "chapter": "Plant health",
+  "sources": [
+    {
+      "title": "The PAMS approach to integrated pest management",
+      "url": "https://extension.oregonstate.edu/catalog/em-9653-pams-approach-integrated-pest-management",
+      "claim": "Monitoring and identification precede appropriate management decisions.",
+      "review_status": "search_result_only_fetch_blocked"
+    }
+  ],
+  "sources_complete": false,
+  "source_review_status": "search_result_only_or_pending",
+  "status": "candidate-pending-review",
+  "approval_status": "not-approved",
+  "publication_eligible": false,
+  "reviewer": null,
+  "review_date": null,
+  "review_notes": null,
+  "art_direction": {
+    "style_id": "edwardian-watercolour",
+    "style_version": "1.0.0",
+    "configuration_sha256": "85dcca9bff5f3e417848afadca6b7e174cfbde3f4a49470a1065316c9b9fb628"
+  },
+  "pixel_dimensions": [
+    2400,
+    1600
+  ],
+  "file_format": "PNG",
+  "dpi_metadata": [
+    300,
+    300
+  ],
+  "note": "Diagram is a technical candidate. Scientific source content and visual accuracy require independent review; this render does not approve it."
+}

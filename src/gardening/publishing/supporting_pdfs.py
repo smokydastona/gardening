@@ -567,6 +567,81 @@ def build_figure_collection_pdf(base_dir: Path) -> Path:
     return output
 
 
+def build_figure_review_pdf(base_dir: Path) -> Path:
+    manifest = base_dir / "educational_figures" / "figure_manifest.csv"
+    figures = read_csv(manifest)
+    output = base_dir / "Errington_Educational_Figure_Review.pdf"
+    styles = publication_styles()
+    doc = VolumeDocument(
+        output,
+        "Review supplement — not for publication",
+        "Educational Figure Candidate Review",
+        "Source-tracked candidate diagrams requiring independent review",
+    )
+    story = []
+    _front_matter(
+        story,
+        "Review",
+        "Educational Figure Candidate Review",
+        "A separate working review packet. These candidates are not included in the reader edition.",
+        styles,
+    )
+    for row in figures:
+        image_path = base_dir / "educational_figures" / row["filename"]
+        if not image_path.is_file():
+            raise FileNotFoundError(f"Figure candidate is missing: {image_path.name}")
+        source_rows = json.loads(row["source_references"])
+        story.extend(
+            [
+                PageBreak(),
+                Paragraph(escape(row["title"]), styles["h1"]),
+                Paragraph(escape(row["caption"]), styles["body"]),
+            ]
+        )
+        reader = ImageReader(str(image_path))
+        iw, ih = reader.getSize()
+        scale = min(4.8 * inch / iw, 3.2 * inch / ih)
+        image = Image(str(image_path), width=iw * scale, height=ih * scale)
+        image.hAlign = "CENTER"
+        story.extend(
+            [
+                Spacer(1, 4),
+                image,
+                Paragraph(
+                    f"Accessibility text: {escape(row['accessibility_text'])}",
+                    styles["small"],
+                ),
+                Paragraph(
+                    f"Figure ID: {escape(row['figure_id'])}; "
+                    f"status: {escape(row['approval_status'])}. "
+                    "Candidate only — not scientifically reviewed or approved.",
+                    styles["small"],
+                ),
+                Paragraph("Source references (search results only; page-level review pending):", styles["h2"]),
+            ]
+        )
+        for source in source_rows:
+            title = escape(source["title"])
+            url = escape(source["url"], {'"': "&quot;"})
+            claim = escape(source["claim"])
+            review_status = escape(source["review_status"])
+            story.append(
+                Paragraph(
+                    f'<link href="{url}">{title}</link> ({review_status})<br/>{claim}',
+                    styles["small"],
+                )
+            )
+        story.append(
+            Paragraph(
+                "Review against the cited source text, check labels and relationships, "
+                "record the reviewer and decision, and bind any approval to this image hash.",
+                styles["small"],
+            )
+        )
+    doc.build_volume(story)
+    return output
+
+
 def main() -> None:
     from gardening.validation.data_model import validate_authoritative_registry
     validate_authoritative_registry(BASE_DIR)
@@ -574,6 +649,7 @@ def main() -> None:
     print(build_directory_pdf(BASE_DIR).name)
     print(build_botanical_collection_pdf(BASE_DIR).name)
     print(build_figure_collection_pdf(BASE_DIR).name)
+    print(build_figure_review_pdf(BASE_DIR).name)
     print(build_combined_pdf(BASE_DIR).name)
 
 

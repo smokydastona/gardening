@@ -1,0 +1,47 @@
+{
+  "asset_id": "FIG-010",
+  "figure_id": "FIG-010",
+  "file": "FIG-010-soil-horizons.png",
+  "image_sha256": "2f0b20edb966ae7844434a8cd9a428b82c339511b7553e440cde51ecdbb7bd24",
+  "spec_sha256": "9ffd7ebe1ae75960b3b6d08206136cbc1422ccb0cab3aad767815665bf823413",
+  "generator": "gardening.figures.diagrams (deterministic)",
+  "creator": "Errington Gardening Encyclopedia technical illustration pipeline",
+  "generation_provider": "local_deterministic_renderer",
+  "model_identifier": null,
+  "prompt_version": null,
+  "rights_basis": "Programmatically drawn schematic; no third-party image input used.",
+  "alt_text": "A soil cutaway labels organic surface material, topsoil, subsoil, parent material and bedrock context.",
+  "caption": "A conceptual sequence of common soil horizons; actual profiles may omit, combine or add horizons.",
+  "chapter": "Soil and site",
+  "sources": [
+    {
+      "title": "Soil Survey Manual",
+      "url": "https://www.nrcs.usda.gov/resources/guides-and-instructions/soil-survey-manual",
+      "claim": "Soil profiles are described by horizons; actual horizon sequences vary.",
+      "review_status": "search_result_only_fetch_blocked"
+    }
+  ],
+  "sources_complete": false,
+  "source_review_status": "search_result_only_or_pending",
+  "status": "candidate-pending-review",
+  "approval_status": "not-approved",
+  "publication_eligible": false,
+  "reviewer": null,
+  "review_date": null,
+  "review_notes": null,
+  "art_direction": {
+    "style_id": "edwardian-watercolour",
+    "style_version": "1.0.0",
+    "configuration_sha256": "85dcca9bff5f3e417848afadca6b7e174cfbde3f4a49470a1065316c9b9fb628"
+  },
+  "pixel_dimensions": [
+    2400,
+    1600
+  ],
+  "file_format": "PNG",
+  "dpi_metadata": [
+    300,
+    300
+  ],
+  "note": "Diagram is a technical candidate. Scientific source content and visual accuracy require independent review; this render does not approve it."
+}

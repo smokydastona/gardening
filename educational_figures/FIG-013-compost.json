@@ -1,0 +1,47 @@
+{
+  "asset_id": "FIG-013",
+  "figure_id": "FIG-013",
+  "file": "FIG-013-compost.png",
+  "image_sha256": "349cf6b23b57356dead04a47e02066175a907e97effef6261bf7b59870925656",
+  "spec_sha256": "9b7a2c3b9161f66111e6b7c29382665f8c26972e2821a872db803f2740169c84",
+  "generator": "gardening.figures.diagrams (deterministic)",
+  "creator": "Errington Gardening Encyclopedia technical illustration pipeline",
+  "generation_provider": "local_deterministic_renderer",
+  "model_identifier": null,
+  "prompt_version": null,
+  "rights_basis": "Programmatically drawn schematic; no third-party image input used.",
+  "alt_text": "Brown and green organic inputs, water and air enter a compost pile; decomposition leads to finished compost.",
+  "caption": "A managed compost process needs suitable organic inputs, moisture and air; finished compost is not a substitute for mineral soil in a raised bed.",
+  "chapter": "Soil and site",
+  "sources": [
+    {
+      "title": "How to use compost in gardens and landscapes",
+      "url": "https://extension.oregonstate.edu/pub/em-9308",
+      "claim": "Compost is used as an amendment; raised beds should not be filled with compost alone.",
+      "review_status": "search_result_only_fetch_blocked"
+    }
+  ],
+  "sources_complete": false,
+  "source_review_status": "search_result_only_or_pending",
+  "status": "candidate-pending-review",
+  "approval_status": "not-approved",
+  "publication_eligible": false,
+  "reviewer": null,
+  "review_date": null,
+  "review_notes": null,
+  "art_direction": {
+    "style_id": "edwardian-watercolour",
+    "style_version": "1.0.0",
+    "configuration_sha256": "85dcca9bff5f3e417848afadca6b7e174cfbde3f4a49470a1065316c9b9fb628"
+  },
+  "pixel_dimensions": [
+    2400,
+    1600
+  ],
+  "file_format": "PNG",
+  "dpi_metadata": [
+    300,
+    300
+  ],
+  "note": "Diagram is a technical candidate. Scientific source content and visual accuracy require independent review; this render does not approve it."
+}

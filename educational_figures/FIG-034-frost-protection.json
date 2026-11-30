@@ -1,0 +1,47 @@
+{
+  "asset_id": "FIG-034",
+  "figure_id": "FIG-034",
+  "file": "FIG-034-frost-protection.png",
+  "image_sha256": "155c6ed5e94600d281939d29bb0fc7167aba13d0965bab29163c498b0221e8f1",
+  "spec_sha256": "01a403137098914c9e4ad1b4578fa07551878b68e89b7bb506ff9b9c7c60a085",
+  "generator": "gardening.figures.diagrams (deterministic)",
+  "creator": "Errington Gardening Encyclopedia technical illustration pipeline",
+  "generation_provider": "local_deterministic_renderer",
+  "model_identifier": null,
+  "prompt_version": null,
+  "rights_basis": "Programmatically drawn schematic; no third-party image input used.",
+  "alt_text": "A fabric cover arches over a crop on supports, is anchored at the edges and leaves space above foliage.",
+  "caption": "A supported cover can buffer conditions; avoid fabric touching tender foliage, anchor edges, ventilate when needed and uncover insect-pollinated crops for bloom.",
+  "chapter": "Seasonal planning",
+  "sources": [
+    {
+      "title": "Frost Protection and Extending the Growing Season",
+      "url": "https://extension.colostate.edu/resource/frost-protection-and-extending-the-growing-season/",
+      "claim": "Row covers can provide frost buffering; material and handling affect results.",
+      "review_status": "search_result_only_fetch_blocked"
+    }
+  ],
+  "sources_complete": false,
+  "source_review_status": "search_result_only_or_pending",
+  "status": "candidate-pending-review",
+  "approval_status": "not-approved",
+  "publication_eligible": false,
+  "reviewer": null,
+  "review_date": null,
+  "review_notes": null,
+  "art_direction": {
+    "style_id": "edwardian-watercolour",
+    "style_version": "1.0.0",
+    "configuration_sha256": "85dcca9bff5f3e417848afadca6b7e174cfbde3f4a49470a1065316c9b9fb628"
+  },
+  "pixel_dimensions": [
+    2400,
+    1600
+  ],
+  "file_format": "PNG",
+  "dpi_metadata": [
+    300,
+    300
+  ],
+  "note": "Diagram is a technical candidate. Scientific source content and visual accuracy require independent review; this render does not approve it."
+}

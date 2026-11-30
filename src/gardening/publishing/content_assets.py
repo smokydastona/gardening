@@ -204,56 +204,50 @@ FIGURES = [
 def produce_figures() -> list[dict]:
     root = BASE / "educational_figures"
     root.mkdir(parents=True, exist_ok=True)
+    from gardening.figures.diagrams import render
+
+    spec_path = root / "diagrams" / "specs" / "production_specs.json"
+    payload = json.loads(spec_path.read_text(encoding="utf-8"))
+    specs = payload.get("figures", [])
+    expected_slugs = [slug for slug, _, _ in FIGURES]
+    actual_slugs = [spec.get("slug") for spec in specs]
+    if actual_slugs != expected_slugs:
+        raise ValueError("Figure production specs do not match the stable concept inventory.")
+
     records = []
-    for number, (figid, title, description) in enumerate(FIGURES, 1):
-        path = root / f"FIG-{number:03d}-{figid}.png"
-        image = Image.new("RGB", (1200, 850), PAPER)
-        draw = ImageDraw.Draw(image)
-        draw.rectangle((32, 32, 1168, 818), outline=GREEN, width=5)
-        draw.text((65, 68), f"FIGURE {number:03d}", font=font(30), fill=TERRACOTTA)
-        draw.text((65, 112), title, font=font(46), fill=INK)
-        draw.text((65, 170), description, font=font(26), fill=GREEN)
-
-        # Reusable explanatory visual panel
-        panel = (65, 230, 1135, 690)
-        draw.rounded_rectangle(panel, radius=18, outline=OCHRE, width=4, fill="#fbf7ec")
-        cx, cy = 600, 460
-        draw.ellipse((cx - 150, cy - 150, cx + 150, cy + 150), outline=GREEN, width=8)
-        draw.line((cx - 320, cy, cx + 320, cy), fill=GREEN, width=5)
-        draw.line((cx, cy - 300, cx, cy + 300), fill=GREEN, width=5)
-        for angle in range(0, 360, 45):
-            import math
-            x = cx + int(250 * math.cos(math.radians(angle)))
-            y = cy + int(250 * math.sin(math.radians(angle)))
-            draw.ellipse((x - 18, y - 18, x + 18, y + 18), fill=TERRACOTTA if angle % 90 else OCHRE)
-
-        draw.text((65, 720), f"Accessibility: {description}", font=font(22), fill=INK)
-        draw.text((65, 765), "Source status: educational concept; source references remain to be attached.", font=font(20), fill=TERRACOTTA)
-        image.save(path, format="PNG", dpi=(300, 300))
-
-        record = {
-            "figure_id": f"FIG-{number:03d}",
-            "slug": figid,
-            "title": title,
-            "description": description,
-            "caption": f"Figure {number:03d}. {title}. {description}",
-            "accessibility_text": f"{title}: {description}",
-            "filename": path.name,
-            "sha256": sha256(path),
-            "publication_location": "Errington Gardening Encyclopedia",
-            "source_references": "",
-            "approval_status": "CONCEPT_PENDING_REVIEW",
-        }
-        records.append(record)
+    for spec in specs:
+        filename = f"{spec['figure_id']}-{spec['slug']}.png"
+        path = root / filename
+        sidecar = render(spec, path)
+        records.append({
+            "figure_id": spec["figure_id"],
+            "slug": spec["slug"],
+            "title": spec["title"],
+            "description": spec["caption"],
+            "caption": f"{spec['figure_id']}. {spec['title']}. {spec['caption']}",
+            "accessibility_text": spec["alt_text"],
+            "filename": filename,
+            "sha256": sidecar["image_sha256"],
+            "publication_location": spec["chapter"],
+            "source_references": json.dumps(spec["sources"], ensure_ascii=False),
+            "approval_status": "CANDIDATE_SOURCE_REVIEW_PENDING",
+        })
     with (root / "figure_manifest.csv").open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(records[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(records)
 
     with (root / "README.md").open("w", encoding="utf-8") as handle:
-        handle.write("# Educational Figure Library\n\n")
+        handle.write(
+            "# Educational Figure Candidates\n\n"
+            "These are rendered technical candidates, not scientifically reviewed or approved "
+            "figures. See `diagrams/specs/production_specs.json` and the separate review PDF.\n\n"
+        )
         for record in records:
-            handle.write(f"- **{record['caption']}**  \n  `{record['filename']}`  \n")
+            handle.write(
+                f"- **{record['caption']}**  \n  `{record['filename']}` — "
+                f"{record['approval_status']}\n"
+            )
     return records
 
 

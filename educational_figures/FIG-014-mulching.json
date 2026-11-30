@@ -1,0 +1,47 @@
+{
+  "asset_id": "FIG-014",
+  "figure_id": "FIG-014",
+  "file": "FIG-014-mulching.png",
+  "image_sha256": "7987b5aa04986ec2ec3e188acc2f3d3ebabebce17f2db9dfe49b838d374291a9",
+  "spec_sha256": "f5c904870582e268c87f5e91e10691e1f27eeac32fdc5371e08d6257376db0bd",
+  "generator": "gardening.figures.diagrams (deterministic)",
+  "creator": "Errington Gardening Encyclopedia technical illustration pipeline",
+  "generation_provider": "local_deterministic_renderer",
+  "model_identifier": null,
+  "prompt_version": null,
+  "rights_basis": "Programmatically drawn schematic; no third-party image input used.",
+  "alt_text": "A soil section shows a mulch layer over the root zone with a visible gap around the plant stem.",
+  "caption": "Apply mulch over soil while leaving a clear gap around stems and crowns; suitable material and depth depend on the garden context.",
+  "chapter": "Soil and site",
+  "sources": [
+    {
+      "title": "Growing Your Own",
+      "url": "https://extension.oregonstate.edu/catalog/pub/em-9027-growing-your-own",
+      "claim": "Garden soil and water management should account for crop rooting zones and conditions.",
+      "review_status": "search_result_only_fetch_blocked"
+    }
+  ],
+  "sources_complete": false,
+  "source_review_status": "search_result_only_or_pending",
+  "status": "candidate-pending-review",
+  "approval_status": "not-approved",
+  "publication_eligible": false,
+  "reviewer": null,
+  "review_date": null,
+  "review_notes": null,
+  "art_direction": {
+    "style_id": "edwardian-watercolour",
+    "style_version": "1.0.0",
+    "configuration_sha256": "85dcca9bff5f3e417848afadca6b7e174cfbde3f4a49470a1065316c9b9fb628"
+  },
+  "pixel_dimensions": [
+    2400,
+    1600
+  ],
+  "file_format": "PNG",
+  "dpi_metadata": [
+    300,
+    300
+  ],
+  "note": "Diagram is a technical candidate. Scientific source content and visual accuracy require independent review; this render does not approve it."
+}

@@ -1,0 +1,47 @@
+{
+  "asset_id": "FIG-030",
+  "figure_id": "FIG-030",
+  "file": "FIG-030-beneficial-insects.png",
+  "image_sha256": "02ddd0fe48f704632274a50c79d85e5fa29c94ffe0e43c582152ce05b267491d",
+  "spec_sha256": "423e5b7e80059f02106c3ad059062c1af26ed9431f7b1987ab5ded20295faab2",
+  "generator": "gardening.figures.diagrams (deterministic)",
+  "creator": "Errington Gardening Encyclopedia technical illustration pipeline",
+  "generation_provider": "local_deterministic_renderer",
+  "model_identifier": null,
+  "prompt_version": null,
+  "rights_basis": "Programmatically drawn schematic; no third-party image input used.",
+  "alt_text": "Four simplified insect silhouettes are labeled lady beetle, lacewing, hoverfly and bee, with a reminder to verify identification.",
+  "caption": "Example groups include lady beetles, lacewings, hoverflies and bees; identification should use regional guides and multiple features.",
+  "chapter": "Plant health",
+  "sources": [
+    {
+      "title": "Yard and garden insects",
+      "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/yard-and-garden-insects",
+      "claim": "Garden insect identification should distinguish pests and beneficial insects.",
+      "review_status": "search_result_only_fetch_blocked"
+    }
+  ],
+  "sources_complete": false,
+  "source_review_status": "search_result_only_or_pending",
+  "status": "candidate-pending-review",
+  "approval_status": "not-approved",
+  "publication_eligible": false,
+  "reviewer": null,
+  "review_date": null,
+  "review_notes": null,
+  "art_direction": {
+    "style_id": "edwardian-watercolour",
+    "style_version": "1.0.0",
+    "configuration_sha256": "85dcca9bff5f3e417848afadca6b7e174cfbde3f4a49470a1065316c9b9fb628"
+  },
+  "pixel_dimensions": [
+    2400,
+    1600
+  ],
+  "file_format": "PNG",
+  "dpi_metadata": [
+    300,
+    300
+  ],
+  "note": "Diagram is a technical candidate. Scientific source content and visual accuracy require independent review; this render does not approve it."
+}

@@ -4625,257 +4625,257 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 These are figure concepts, not reviewed teaching diagrams. Their source references
 are incomplete and their artwork is intentionally withheld from the encyclopedia.
 
-## Figure 001. Flowering Plant Anatomy. Whole plant, leaves, stem, flowers, fruit and roots.
+## FIG-001. Flowering Plant Anatomy. A generalized flowering-plant plan; individual species differ and not every structure is present at every life stage.
 
 **Figure ID:** `FIG-001`
-**Description:** Whole plant, leaves, stem, flowers, fruit and roots.
-**Accessibility text:** Flowering Plant Anatomy: Whole plant, leaves, stem, flowers, fruit and roots.
-**Status:** CONCEPT_PENDING_REVIEW
+**Description:** A generalized flowering-plant plan; individual species differ and not every structure is present at every life stage.
+**Accessibility text:** A schematic flowering plant labels roots, stem, leaves, flower, fruit and seeds.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
 
-## Figure 002. Taproot and Fibrous Root Comparison. Conceptual comparison; exact species varies.
+## FIG-002. Taproot and Fibrous Root Systems. Schematic comparison of two common root-system patterns; actual roots vary with species and growing conditions.
 
 **Figure ID:** `FIG-002`
-**Description:** Conceptual comparison; exact species varies.
-**Accessibility text:** Taproot and Fibrous Root Comparison: Conceptual comparison; exact species varies.
-**Status:** CONCEPT_PENDING_REVIEW
+**Description:** Schematic comparison of two common root-system patterns; actual roots vary with species and growing conditions.
+**Accessibility text:** Two soil profiles compare a dominant primary taproot with a branching fibrous root system.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
 
-## Figure 003. Leaf Arrangement. Alternate, opposite and whorled attachment patterns.
+## FIG-003. Leaf Arrangement at the Stem. Alternate, opposite and whorled patterns describe how leaves attach at stem nodes; verify the pattern on the plant being identified.
 
 **Figure ID:** `FIG-003`
-**Description:** Alternate, opposite and whorled attachment patterns.
-**Accessibility text:** Leaf Arrangement: Alternate, opposite and whorled attachment patterns.
-**Status:** CONCEPT_PENDING_REVIEW
+**Description:** Alternate, opposite and whorled patterns describe how leaves attach at stem nodes; verify the pattern on the plant being identified.
+**Accessibility text:** Three stems show alternate leaves at successive nodes, opposite pairs, and three or more leaves at a node.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
 
-## Figure 004. Flower Anatomy. Sepals, petals, stamens and pistil.
+## FIG-004. Parts of a Typical Flower. Generalized flower anatomy. Flowers may lack, modify or separate these parts; this diagram is not a universal template.
 
 **Figure ID:** `FIG-004`
-**Description:** Sepals, petals, stamens and pistil.
-**Accessibility text:** Flower Anatomy: Sepals, petals, stamens and pistil.
-**Status:** CONCEPT_PENDING_REVIEW
+**Description:** Generalized flower anatomy. Flowers may lack, modify or separate these parts; this diagram is not a universal template.
+**Accessibility text:** A schematic flower labels sepals, petals, anthers, filament, stigma, style, ovary and ovules.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
 
-## Figure 005. Pollination. Flower, pollen transfer, pollinator and resulting fruit.
+## FIG-005. Pollination and Fruit Formation. One possible flowering-plant pathway: pollen reaches a receptive stigma; successful fertilization may be followed by seed and fruit development.
 
 **Figure ID:** `FIG-005`
-**Description:** Flower, pollen transfer, pollinator and resulting fruit.
-**Accessibility text:** Pollination: Flower, pollen transfer, pollinator and resulting fruit.
-**Status:** CONCEPT_PENDING_REVIEW
+**Description:** One possible flowering-plant pathway: pollen reaches a receptive stigma; successful fertilization may be followed by seed and fruit development.
+**Accessibility text:** A sequence shows pollen moving from an anther to a stigma, then possible fertilization and fruit development.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
 
-## Figure 006. Seed and Fruit Development. Flower, fertilization, fruit and seed sequence.
+## FIG-006. From Flower to Seed and Fruit. Generalized flowering-plant sequence; fruit type and development differ among plant groups.
 
 **Figure ID:** `FIG-006`
-**Description:** Flower, fertilization, fruit and seed sequence.
-**Accessibility text:** Seed and Fruit Development: Flower, fertilization, fruit and seed sequence.
-**Status:** CONCEPT_PENDING_REVIEW
+**Description:** Generalized flowering-plant sequence; fruit type and development differ among plant groups.
+**Accessibility text:** Four stages show flower, pollination and fertilization, developing ovary, and mature fruit containing seeds.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
 
-## Figure 007. Bulbs, Corms, Tubers and Rhizomes. Four storage organs distinguished.
+## FIG-007. Bulbs, Corms, Tubers and Rhizomes. Schematic distinctions: bulbs have layered storage leaves, corms are solid swollen stems, tubers are swollen stems or roots, and rhizomes are horizontal stems.
 
 **Figure ID:** `FIG-007`
-**Description:** Four storage organs distinguished.
-**Accessibility text:** Bulbs, Corms, Tubers and Rhizomes: Four storage organs distinguished.
-**Status:** CONCEPT_PENDING_REVIEW
+**Description:** Schematic distinctions: bulbs have layered storage leaves, corms are solid swollen stems, tubers are swollen stems or roots, and rhizomes are horizontal stems.
+**Accessibility text:** Four cutaway sketches distinguish a layered bulb, solid corm, bud-bearing tuber and horizontal rhizome.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
 
-## Figure 008. Monocot and Dicot Comparison. General contrasts with botanical qualifications.
+## FIG-008. Monocot and Eudicot Tendencies. Common identifying tendencies, not rules: exceptions occur, and these traits alone do not verify a plant's identity.
 
 **Figure ID:** `FIG-008`
-**Description:** General contrasts with botanical qualifications.
-**Accessibility text:** Monocot and Dicot Comparison: General contrasts with botanical qualifications.
-**Status:** CONCEPT_PENDING_REVIEW
+**Description:** Common identifying tendencies, not rules: exceptions occur, and these traits alone do not verify a plant's identity.
+**Accessibility text:** Two columns compare typical parallel or netted leaf veins, flower-part patterns and early root forms, with an exceptions note.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
 
-## Figure 009. Fern Reproduction. Frond, sori, spores and gametophyte sequence.
+## FIG-009. Fern Reproduction: A Simplified Cycle. Simplified fern alternation of generations. Moisture is needed for motile sperm to reach an egg in many ferns; details vary among taxa.
 
 **Figure ID:** `FIG-009`
-**Description:** Frond, sori, spores and gametophyte sequence.
-**Accessibility text:** Fern Reproduction: Frond, sori, spores and gametophyte sequence.
-**Status:** CONCEPT_PENDING_REVIEW
+**Description:** Simplified fern alternation of generations. Moisture is needed for motile sperm to reach an egg in many ferns; details vary among taxa.
+**Accessibility text:** A cycle links a mature fern, sori and spores, a small gametophyte, fertilization, and a young sporophyte.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
 
-## Figure 010. Soil Horizons. O, A, B, C and bedrock context.
+## FIG-010. A Simplified Soil Profile. A conceptual sequence of common soil horizons; actual profiles may omit, combine or add horizons.
 
 **Figure ID:** `FIG-010`
-**Description:** O, A, B, C and bedrock context.
-**Accessibility text:** Soil Horizons: O, A, B, C and bedrock context.
-**Status:** CONCEPT_PENDING_REVIEW
+**Description:** A conceptual sequence of common soil horizons; actual profiles may omit, combine or add horizons.
+**Accessibility text:** A soil cutaway labels organic surface material, topsoil, subsoil, parent material and bedrock context.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
 
-## Figure 011. Soil Texture Triangle. Sand, silt and clay texture classes.
+## FIG-011. Sand, Silt and Clay: Texture Triangle. The triangle represents mixtures whose sand, silt and clay fractions sum to 100%; use the official NRCS boundaries to classify a measured sample.
 
 **Figure ID:** `FIG-011`
-**Description:** Sand, silt and clay texture classes.
-**Accessibility text:** Soil Texture Triangle: Sand, silt and clay texture classes.
-**Status:** CONCEPT_PENDING_REVIEW
+**Description:** The triangle represents mixtures whose sand, silt and clay fractions sum to 100%; use the official NRCS boundaries to classify a measured sample.
+**Accessibility text:** A ternary triangle has sand, silt and clay vertices and guide lines; no unverified texture-class boundaries or sample point is shown.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
 
-## Figure 012. Drainage and Compaction. Percolation, pore space and a compacted layer.
+## FIG-012. Pore Space, Infiltration and Compaction. Conceptual comparison: connected pores support air and water movement; compaction can reduce pore space and impede movement.
 
 **Figure ID:** `FIG-012`
-**Description:** Percolation, pore space and a compacted layer.
-**Accessibility text:** Drainage and Compaction: Percolation, pore space and a compacted layer.
-**Status:** CONCEPT_PENDING_REVIEW
+**Description:** Conceptual comparison: connected pores support air and water movement; compaction can reduce pore space and impede movement.
+**Accessibility text:** Two soil blocks compare open connected pores and compacted soil with fewer, smaller visible pores.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
 
-## Figure 013. Compost Development. Green, brown, air and moisture inputs.
+## FIG-013. Compost Inputs and Transformation. A managed compost process needs suitable organic inputs, moisture and air; finished compost is not a substitute for mineral soil in a raised bed.
 
 **Figure ID:** `FIG-013`
-**Description:** Green, brown, air and moisture inputs.
-**Accessibility text:** Compost Development: Green, brown, air and moisture inputs.
-**Status:** CONCEPT_PENDING_REVIEW
+**Description:** A managed compost process needs suitable organic inputs, moisture and air; finished compost is not a substitute for mineral soil in a raised bed.
+**Accessibility text:** Brown and green organic inputs, water and air enter a compost pile; decomposition leads to finished compost.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
 
-## Figure 014. Mulch Management. Organic mulch, gap at stems, and moisture retention.
+## FIG-014. Mulch Placement Around Plants. Apply mulch over soil while leaving a clear gap around stems and crowns; suitable material and depth depend on the garden context.
 
 **Figure ID:** `FIG-014`
-**Description:** Organic mulch, gap at stems, and moisture retention.
-**Accessibility text:** Mulch Management: Organic mulch, gap at stems, and moisture retention.
-**Status:** CONCEPT_PENDING_REVIEW
+**Description:** Apply mulch over soil while leaving a clear gap around stems and crowns; suitable material and depth depend on the garden context.
+**Accessibility text:** A soil section shows a mulch layer over the root zone with a visible gap around the plant stem.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
 
-## Figure 015. Raised-Bed Construction. Retaining sides, soil depth and drainage.
+## FIG-015. Raised-Bed Cross-Section. A raised bed is a planting zone over native soil; depth and construction depend on crops, site and access needs.
 
 **Figure ID:** `FIG-015`
-**Description:** Retaining sides, soil depth and drainage.
-**Accessibility text:** Raised-Bed Construction: Retaining sides, soil depth and drainage.
-**Status:** CONCEPT_PENDING_REVIEW
+**Description:** A raised bed is a planting zone over native soil; depth and construction depend on crops, site and access needs.
+**Accessibility text:** A cutaway shows bed sides, growing mix, underlying native soil, plant roots and water moving through the bed.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
 
-## Figure 016. Root-Zone Moisture. Dry, ideal and waterlogged zones.
+## FIG-016. Checking Moisture in the Root Zone. A conceptual comparison of dry, adequately moist and saturated soil; plant needs and acceptable moisture differ by species and soil.
 
 **Figure ID:** `FIG-016`
-**Description:** Dry, ideal and waterlogged zones.
-**Accessibility text:** Root-Zone Moisture: Dry, ideal and waterlogged zones.
-**Status:** CONCEPT_PENDING_REVIEW
+**Description:** A conceptual comparison of dry, adequately moist and saturated soil; plant needs and acceptable moisture differ by species and soil.
+**Accessibility text:** Three soil columns compare dry, moist and saturated root zones and show roots in each.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
 
-## Figure 017. Germination Sequence. Imbibition, radicle, shoot and cotyledons.
+## FIG-017. Seed Germination Sequence. A simplified sequence: a seed takes up water, the radicle emerges, then shoot and seed leaves develop when conditions suit the species.
 
 **Figure ID:** `FIG-017`
-**Description:** Imbibition, radicle, shoot and cotyledons.
-**Accessibility text:** Germination Sequence: Imbibition, radicle, shoot and cotyledons.
-**Status:** CONCEPT_PENDING_REVIEW
+**Description:** A simplified sequence: a seed takes up water, the radicle emerges, then shoot and seed leaves develop when conditions suit the species.
+**Accessibility text:** Four seed cross-sections show water uptake, radicle emergence, upward shoot growth and a young seedling.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
 
-## Figure 018. Indoor Seed Starting. Tray, sterile medium, light and labels.
+## FIG-018. Setting Up an Indoor Seed Tray. Use clean containers, appropriate seed-starting medium, labels, adequate light and moisture; species-specific sowing directions take precedence.
 
 **Figure ID:** `FIG-018`
-**Description:** Tray, sterile medium, light and labels.
-**Accessibility text:** Indoor Seed Starting: Tray, sterile medium, light and labels.
-**Status:** CONCEPT_PENDING_REVIEW
+**Description:** Use clean containers, appropriate seed-starting medium, labels, adequate light and moisture; species-specific sowing directions take precedence.
+**Accessibility text:** A labeled tray shows individual cells, seed-starting medium, seedlings, light above and water below.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
 
-## Figure 019. Hardening-Off Sequence. Seven-day staged outdoor exposure.
+## FIG-019. Gradual Hardening-Off. Gradually acclimate indoor-grown plants to outdoor light, wind and temperature; duration depends on plant and weather, so this is not a fixed seven-day schedule.
 
 **Figure ID:** `FIG-019`
-**Description:** Seven-day staged outdoor exposure.
-**Accessibility text:** Hardening-Off Sequence: Seven-day staged outdoor exposure.
-**Status:** CONCEPT_PENDING_REVIEW
+**Description:** Gradually acclimate indoor-grown plants to outdoor light, wind and temperature; duration depends on plant and weather, so this is not a fixed seven-day schedule.
+**Accessibility text:** A flexible timeline moves a seedling from sheltered shade to longer, brighter outdoor exposure before transplanting.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
 
-## Figure 020. Transplanting Seedlings. Hole depth, set, backfill and water.
+## FIG-020. Transplanting a Seedling. Loosen the root ball, set the plant at an appropriate depth, backfill and water; species-specific planting depth takes precedence.
 
 **Figure ID:** `FIG-020`
-**Description:** Hole depth, set, backfill and water.
-**Accessibility text:** Transplanting Seedlings: Hole depth, set, backfill and water.
-**Status:** CONCEPT_PENDING_REVIEW
+**Description:** Loosen the root ball, set the plant at an appropriate depth, backfill and water; species-specific planting depth takes precedence.
+**Accessibility text:** A sequence shows a planting hole, intact root ball at soil level, backfilled soil and water settling the roots.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
 
-## Figure 021. Stem Cuttings. Cut below a node, remove lower leaves, medium.
+## FIG-021. A Stem-Cutting Propagation Sketch. A generic stem-cutting sequence: choose healthy material, cut below a node, remove lower foliage and insert the basal end into suitable medium; success varies by species.
 
 **Figure ID:** `FIG-021`
-**Description:** Cut below a node, remove lower leaves, medium.
-**Accessibility text:** Stem Cuttings: Cut below a node, remove lower leaves, medium.
-**Status:** CONCEPT_PENDING_REVIEW
+**Description:** A generic stem-cutting sequence: choose healthy material, cut below a node, remove lower foliage and insert the basal end into suitable medium; success varies by species.
+**Accessibility text:** A labeled stem shows nodes, a cut below a node, removed lower leaves and the basal end inserted in medium.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
 
-## Figure 022. Perennial Division. Lift, separate, replant and water.
+## FIG-022. Dividing a Perennial. A general division sequence for suitable established perennials; not every plant can or should be divided in the same way or season.
 
 **Figure ID:** `FIG-022`
-**Description:** Lift, separate, replant and water.
-**Accessibility text:** Perennial Division: Lift, separate, replant and water.
-**Status:** CONCEPT_PENDING_REVIEW
+**Description:** A general division sequence for suitable established perennials; not every plant can or should be divided in the same way or season.
+**Accessibility text:** A root clump is lifted, separated into viable sections, replanted and watered.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
 
-## Figure 023. Raised-Bed Layout. Four-by-four sample layout and access paths.
+## FIG-023. A Schematic 4 by 4 Bed Layout. An illustrative grid of sixteen planting positions with reachable edges; dimensions, spacing and access depend on the actual site and crop.
 
 **Figure ID:** `FIG-023`
-**Description:** Four-by-four sample layout and access paths.
-**Accessibility text:** Raised-Bed Layout: Four-by-four sample layout and access paths.
-**Status:** CONCEPT_PENDING_REVIEW
+**Description:** An illustrative grid of sixteen planting positions with reachable edges; dimensions, spacing and access depend on the actual site and crop.
+**Accessibility text:** A four-by-four grid of planting positions is surrounded by access paths; the drawing is schematic and not to scale.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
 
-## Figure 024. Spacing Calculation. Length divided by spacing yields plant positions.
+## FIG-024. Plant Spacing: Intervals and Positions. Example: 1.2 m divided by 0.3 m gives four intervals; using both endpoints yields up to five positions. Edge clearance and crop guidance may change the layout.
 
 **Figure ID:** `FIG-024`
-**Description:** Length divided by spacing yields plant positions.
-**Accessibility text:** Spacing Calculation: Length divided by spacing yields plant positions.
-**Status:** CONCEPT_PENDING_REVIEW
+**Description:** Example: 1.2 m divided by 0.3 m gives four intervals; using both endpoints yields up to five positions. Edge clearance and crop guidance may change the layout.
+**Accessibility text:** A 1.2-metre line has marks every 0.3 metres, creating four intervals and five endpoint-inclusive positions.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
 
-## Figure 025. Succession Planting. Three staggered sowing blocks.
+## FIG-025. Staggered Succession Sowing. Three sowings shown as an example of staggered planting; crop, interval and local season determine a useful schedule.
 
 **Figure ID:** `FIG-025`
-**Description:** Three staggered sowing blocks.
-**Accessibility text:** Succession Planting: Three staggered sowing blocks.
-**Status:** CONCEPT_PENDING_REVIEW
+**Description:** Three sowings shown as an example of staggered planting; crop, interval and local season determine a useful schedule.
+**Accessibility text:** Three sowing blocks are staggered along a timeline, followed by separate harvest windows.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
 
-## Figure 026. Crop-Rotation Families. Four-season rotation cycle.
+## FIG-026. Crop Rotation: Track Plant Families. A planning aid to move related crops where practical and track disease history; no fixed four-year interval or crop-group order is universal.
 
 **Figure ID:** `FIG-026`
-**Description:** Four-season rotation cycle.
-**Accessibility text:** Crop-Rotation Families: Four-season rotation cycle.
-**Status:** CONCEPT_PENDING_REVIEW
+**Description:** A planning aid to move related crops where practical and track disease history; no fixed four-year interval or crop-group order is universal.
+**Accessibility text:** Four beds show crop-family records moving between locations over successive seasons, with a note to adapt rotation to pest and disease history.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
 
-## Figure 027. Companion Planting Qualifications. Benefits vary; avoid unsupported certainty.
+## FIG-027. Companion Planting: Check the Evidence. Potential plant interactions depend on species and context; treat a pairing as a testable hypothesis, not a guaranteed benefit.
 
 **Figure ID:** `FIG-027`
-**Description:** Benefits vary; avoid unsupported certainty.
-**Accessibility text:** Companion Planting Qualifications: Benefits vary; avoid unsupported certainty.
-**Status:** CONCEPT_PENDING_REVIEW
+**Description:** Potential plant interactions depend on species and context; treat a pairing as a testable hypothesis, not a guaranteed benefit.
+**Accessibility text:** A garden pairing is evaluated through a proposed mechanism, local conditions, comparison plot and observed outcome.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
 
-## Figure 028. Container Layout. Drainage, root volume and watering.
+## FIG-028. Container Drainage and Root Space. A container needs drainage openings, suitable growing medium and room for roots; watering frequency changes with plant, container and weather.
 
 **Figure ID:** `FIG-028`
-**Description:** Drainage, root volume and watering.
-**Accessibility text:** Container Layout: Drainage, root volume and watering.
-**Status:** CONCEPT_PENDING_REVIEW
+**Description:** A container needs drainage openings, suitable growing medium and room for roots; watering frequency changes with plant, container and weather.
+**Accessibility text:** A container cutaway shows plant roots in growing medium, an open drainage hole and water leaving the base.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
 
-## Figure 029. Vertical Growing. Trellis, tie points and airflow.
+## FIG-029. Supporting a Climbing Plant. A schematic trellis shows a support structure and loose ties; plant habit and support strength determine the suitable system.
 
 **Figure ID:** `FIG-029`
-**Description:** Trellis, tie points and airflow.
-**Accessibility text:** Vertical Growing: Trellis, tie points and airflow.
-**Status:** CONCEPT_PENDING_REVIEW
+**Description:** A schematic trellis shows a support structure and loose ties; plant habit and support strength determine the suitable system.
+**Accessibility text:** A climbing stem grows beside a trellis and is secured with loose ties at intervals, leaving space for growth.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
 
-## Figure 030. Beneficial Insects. Lady beetle, lacewing, hoverfly and bee.
+## FIG-030. Beneficial Insects: Observe Before Acting. Example groups include lady beetles, lacewings, hoverflies and bees; identification should use regional guides and multiple features.
 
 **Figure ID:** `FIG-030`
-**Description:** Lady beetle, lacewing, hoverfly and bee.
-**Accessibility text:** Beneficial Insects: Lady beetle, lacewing, hoverfly and bee.
-**Status:** CONCEPT_PENDING_REVIEW
+**Description:** Example groups include lady beetles, lacewings, hoverflies and bees; identification should use regional guides and multiple features.
+**Accessibility text:** Four simplified insect silhouettes are labeled lady beetle, lacewing, hoverfly and bee, with a reminder to verify identification.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
 
-## Figure 031. Integrated Pest Management. Prevent, monitor, identify, act, evaluate.
+## FIG-031. Integrated Pest Management: A Decision Loop. Prevent, monitor, identify and choose proportionate actions; evaluate results and protect beneficial organisms.
 
 **Figure ID:** `FIG-031`
-**Description:** Prevent, monitor, identify, act, evaluate.
-**Accessibility text:** Integrated Pest Management: Prevent, monitor, identify, act, evaluate.
-**Status:** CONCEPT_PENDING_REVIEW
+**Description:** Prevent, monitor, identify and choose proportionate actions; evaluate results and protect beneficial organisms.
+**Accessibility text:** A loop links prevention, monitoring, correct identification, proportionate action and evaluation.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
 
-## Figure 032. Plant-Problem Decision Tree. Symptoms to water, pests, disease or nutrients.
+## FIG-032. A Plant-Problem Investigation. Symptoms are clues, not diagnoses. Compare affected and healthy growth, inspect roots and site conditions, then seek a reliable identification.
 
 **Figure ID:** `FIG-032`
-**Description:** Symptoms to water, pests, disease or nutrients.
-**Accessibility text:** Plant-Problem Decision Tree: Symptoms to water, pests, disease or nutrients.
-**Status:** CONCEPT_PENDING_REVIEW
+**Description:** Symptoms are clues, not diagnoses. Compare affected and healthy growth, inspect roots and site conditions, then seek a reliable identification.
+**Accessibility text:** A decision path moves from observed symptoms to checks of water, roots, pests, disease signs and site conditions before choosing an action.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
 
-## Figure 033. Annual Growing Cycle. Prepare, sow, grow, harvest and preserve.
+## FIG-033. A Garden Year: Plan, Grow and Reflect. A flexible gardening cycle; local timing depends on crop, weather, site and current regional guidance.
 
 **Figure ID:** `FIG-033`
-**Description:** Prepare, sow, grow, harvest and preserve.
-**Accessibility text:** Annual Growing Cycle: Prepare, sow, grow, harvest and preserve.
-**Status:** CONCEPT_PENDING_REVIEW
+**Description:** A flexible gardening cycle; local timing depends on crop, weather, site and current regional guidance.
+**Accessibility text:** A circular sequence connects planning, soil preparation, sowing, growth, harvest and record keeping.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
 
-## Figure 034. Frost Protection. Cover, anchor and remove in morning.
+## FIG-034. Row-Cover Frost Protection. A supported cover can buffer conditions; avoid fabric touching tender foliage, anchor edges, ventilate when needed and uncover insect-pollinated crops for bloom.
 
 **Figure ID:** `FIG-034`
-**Description:** Cover, anchor and remove in morning.
-**Accessibility text:** Frost Protection: Cover, anchor and remove in morning.
-**Status:** CONCEPT_PENDING_REVIEW
+**Description:** A supported cover can buffer conditions; avoid fabric touching tender foliage, anchor edges, ventilate when needed and uncover insect-pollinated crops for bloom.
+**Accessibility text:** A fabric cover arches over a crop on supports, is anchored at the edges and leaves space above foliage.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
 
-## Figure 035. Harvest Maturity Checks. Colour, size, firmness and time of day.
+## FIG-035. Harvest Maturity: Crop-Specific Checks. Use the crop's own maturity cues; colour, size and firmness are not universal indicators. Timing of day is a separate harvest-quality consideration.
 
 **Figure ID:** `FIG-035`
-**Description:** Colour, size, firmness and time of day.
-**Accessibility text:** Harvest Maturity Checks: Colour, size, firmness and time of day.
-**Status:** CONCEPT_PENDING_REVIEW
+**Description:** Use the crop's own maturity cues; colour, size and firmness are not universal indicators. Timing of day is a separate harvest-quality consideration.
+**Accessibility text:** A checklist shows crop-specific colour, size, firmness and days-to-maturity cues, with a note to confirm against a crop guide.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
 
-## Figure 036. Native-Pollinator Habitat. Nectar, host plants, water and shelter.
+## FIG-036. Elements of Pollinator Habitat. Provide season-long forage, nesting places and shelter; choose plant species appropriate to the local ecology and site.
 
 **Figure ID:** `FIG-036`
-**Description:** Nectar, host plants, water and shelter.
-**Accessibility text:** Native-Pollinator Habitat: Nectar, host plants, water and shelter.
-**Status:** CONCEPT_PENDING_REVIEW
+**Description:** Provide season-long forage, nesting places and shelter; choose plant species appropriate to the local ecology and site.
+**Accessibility text:** A garden habitat diagram connects flowering plants, nesting areas, shelter and water to pollinator needs.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
 
 # Practical worked examples
 

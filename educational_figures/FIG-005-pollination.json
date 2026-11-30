@@ -1,0 +1,47 @@
+{
+  "asset_id": "FIG-005",
+  "figure_id": "FIG-005",
+  "file": "FIG-005-pollination.png",
+  "image_sha256": "c13c9283e230d957cd0091c2785fef207adb07a383b91bf6010178b3460a75f1",
+  "spec_sha256": "71a51e9655ddf56d720f93925d169e4f28690aee2a6e6b51f20d9cb3710560f4",
+  "generator": "gardening.figures.diagrams (deterministic)",
+  "creator": "Errington Gardening Encyclopedia technical illustration pipeline",
+  "generation_provider": "local_deterministic_renderer",
+  "model_identifier": null,
+  "prompt_version": null,
+  "rights_basis": "Programmatically drawn schematic; no third-party image input used.",
+  "alt_text": "A sequence shows pollen moving from an anther to a stigma, then possible fertilization and fruit development.",
+  "caption": "One possible flowering-plant pathway: pollen reaches a receptive stigma; successful fertilization may be followed by seed and fruit development.",
+  "chapter": "Plant structure",
+  "sources": [
+    {
+      "title": "Reproductive plant parts",
+      "url": "https://extension.oregonstate.edu/catalog/em-9900-reproductive-plant-parts",
+      "claim": "Successful pollination and fertilization precede seed development in flowering plants.",
+      "review_status": "search_result_only_fetch_blocked"
+    }
+  ],
+  "sources_complete": false,
+  "source_review_status": "search_result_only_or_pending",
+  "status": "candidate-pending-review",
+  "approval_status": "not-approved",
+  "publication_eligible": false,
+  "reviewer": null,
+  "review_date": null,
+  "review_notes": null,
+  "art_direction": {
+    "style_id": "edwardian-watercolour",
+    "style_version": "1.0.0",
+    "configuration_sha256": "85dcca9bff5f3e417848afadca6b7e174cfbde3f4a49470a1065316c9b9fb628"
+  },
+  "pixel_dimensions": [
+    2400,
+    1600
+  ],
+  "file_format": "PNG",
+  "dpi_metadata": [
+    300,
+    300
+  ],
+  "note": "Diagram is a technical candidate. Scientific source content and visual accuracy require independent review; this render does not approve it."
+}

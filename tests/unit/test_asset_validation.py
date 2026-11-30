@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import json
 from pathlib import Path
 
 from gardening.assets import audit_assets
@@ -69,3 +70,54 @@ def test_figure_audit_fails_missing_sources_and_checksum_mismatch(tmp_path: Path
     assert result.exit_code == 1
     assert any("lack source references" in error for error in result.errors)
     assert any("checksum mismatch" in error for error in result.errors)
+
+
+def test_figure_audit_keeps_search_result_sources_explicitly_unreviewed(tmp_path: Path) -> None:
+    figure_dir = tmp_path / "educational_figures"
+    figure_dir.mkdir()
+    image = figure_dir / "figure.png"
+    sources = [
+        {
+            "title": "Extension source",
+            "url": "https://example.org/extension",
+            "claim": "A claim requiring page-level review.",
+            "review_status": "search_result_only_fetch_blocked",
+        }
+    ]
+    from gardening.figures.diagrams import render
+
+    sidecar = render(
+        {
+            "figure_id": "FIG-001",
+            "title": "Test figure",
+            "caption": "A test diagram.",
+            "alt_text": "Two stages in sequence.",
+            "chapter": "Test chapter",
+            "kind": "sequence",
+            "items": [
+                {"label": "Stage A", "detail": "First test stage."},
+                {"label": "Stage B", "detail": "Second test stage."},
+            ],
+            "sources": sources,
+        },
+        image,
+    )
+    _write_csv(
+        figure_dir / "figure_manifest.csv",
+        ["figure_id", "filename", "sha256", "source_references", "approval_status"],
+        [
+            {
+                "figure_id": "FIG-001",
+                "filename": image.name,
+                "sha256": sidecar["image_sha256"],
+                "source_references": json.dumps(sources),
+                "approval_status": "CANDIDATE_SOURCE_REVIEW_PENDING",
+            }
+        ],
+    )
+
+    result = audit_assets(tmp_path, "figure")
+
+    assert result.errors == []
+    assert result.approved_count == 0
+    assert any("page-level source review" in warning for warning in result.warnings)

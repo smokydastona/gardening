@@ -476,9 +476,18 @@ def _render_figures(args: argparse.Namespace) -> int:
     status = 0
     for spec_path in specs:
         try:
-            spec = json.loads(Path(spec_path).read_text(encoding="utf-8"))
-            sidecar = render(spec, output / f"{spec['figure_id']}.png", args.style)
-            print(f"Rendered {sidecar['file']} (sources_complete={sidecar['sources_complete']}; unapproved)")
+            payload = json.loads(Path(spec_path).read_text(encoding="utf-8"))
+            if isinstance(payload, dict) and isinstance(payload.get("figures"), list):
+                figure_specs = payload["figures"]
+            else:
+                figure_specs = payload if isinstance(payload, list) else [payload]
+            for spec in figure_specs:
+                filename = f"{spec['figure_id']}.png"
+                sidecar = render(spec, output / filename, args.style)
+                print(
+                    f"Rendered {sidecar['file']} "
+                    f"(sources_complete={sidecar['sources_complete']}; unapproved)"
+                )
         except (DiagramError, OSError, ValueError, KeyError) as error:
             LOGGER.error("%s: %s", spec_path, error)
             status = 2

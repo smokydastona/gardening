@@ -1,0 +1,47 @@
+{
+  "asset_id": "FIG-008",
+  "figure_id": "FIG-008",
+  "file": "FIG-008-monocot-dicot.png",
+  "image_sha256": "6db6c061737d9e3005fde65d1c1930e644fba12ed082a135b4282cf9a1fdc9c3",
+  "spec_sha256": "5690d706f52374e61fd44e9835a1b001b757f20df48ab62e44113a41993f7435",
+  "generator": "gardening.figures.diagrams (deterministic)",
+  "creator": "Errington Gardening Encyclopedia technical illustration pipeline",
+  "generation_provider": "local_deterministic_renderer",
+  "model_identifier": null,
+  "prompt_version": null,
+  "rights_basis": "Programmatically drawn schematic; no third-party image input used.",
+  "alt_text": "Two columns compare typical parallel or netted leaf veins, flower-part patterns and early root forms, with an exceptions note.",
+  "caption": "Common identifying tendencies, not rules: exceptions occur, and these traits alone do not verify a plant's identity.",
+  "chapter": "Plant structure",
+  "sources": [
+    {
+      "title": "Botany, Extension Gardener Handbook",
+      "url": "https://content.ces.ncsu.edu/extension-gardener-handbook/3-botany",
+      "claim": "Seed embryo and leaf traits support broad monocot/eudicot distinctions.",
+      "review_status": "search_result_only_fetch_blocked"
+    }
+  ],
+  "sources_complete": false,
+  "source_review_status": "search_result_only_or_pending",
+  "status": "candidate-pending-review",
+  "approval_status": "not-approved",
+  "publication_eligible": false,
+  "reviewer": null,
+  "review_date": null,
+  "review_notes": null,
+  "art_direction": {
+    "style_id": "edwardian-watercolour",
+    "style_version": "1.0.0",
+    "configuration_sha256": "85dcca9bff5f3e417848afadca6b7e174cfbde3f4a49470a1065316c9b9fb628"
+  },
+  "pixel_dimensions": [
+    2400,
+    1600
+  ],
+  "file_format": "PNG",
+  "dpi_metadata": [
+    300,
+    300
+  ],
+  "note": "Diagram is a technical candidate. Scientific source content and visual accuracy require independent review; this render does not approve it."
+}

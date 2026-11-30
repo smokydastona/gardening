@@ -1,0 +1,47 @@
+{
+  "asset_id": "FIG-021",
+  "figure_id": "FIG-021",
+  "file": "FIG-021-stem-cuttings.png",
+  "image_sha256": "1a7b20e4c25dc072ff5fc04a4c2ba8e667fdc42601d25cbf1cbc841464f3acd9",
+  "spec_sha256": "09fa1cc3bdf0ef68c2a789cbc44afc5349231178f0bd52c6c0f007897cc83485",
+  "generator": "gardening.figures.diagrams (deterministic)",
+  "creator": "Errington Gardening Encyclopedia technical illustration pipeline",
+  "generation_provider": "local_deterministic_renderer",
+  "model_identifier": null,
+  "prompt_version": null,
+  "rights_basis": "Programmatically drawn schematic; no third-party image input used.",
+  "alt_text": "A labeled stem shows nodes, a cut below a node, removed lower leaves and the basal end inserted in medium.",
+  "caption": "A generic stem-cutting sequence: choose healthy material, cut below a node, remove lower foliage and insert the basal end into suitable medium; success varies by species.",
+  "chapter": "Starting and propagating plants",
+  "sources": [
+    {
+      "title": "Propagating Shrubs, Vines, and Trees from Stem Cuttings",
+      "url": "https://extension.oregonstate.edu/catalog/pub/pnw152",
+      "claim": "Stem cuttings are a propagation method; preparation and success vary among plants.",
+      "review_status": "search_result_only_fetch_blocked"
+    }
+  ],
+  "sources_complete": false,
+  "source_review_status": "search_result_only_or_pending",
+  "status": "candidate-pending-review",
+  "approval_status": "not-approved",
+  "publication_eligible": false,
+  "reviewer": null,
+  "review_date": null,
+  "review_notes": null,
+  "art_direction": {
+    "style_id": "edwardian-watercolour",
+    "style_version": "1.0.0",
+    "configuration_sha256": "85dcca9bff5f3e417848afadca6b7e174cfbde3f4a49470a1065316c9b9fb628"
+  },
+  "pixel_dimensions": [
+    2400,
+    1600
+  ],
+  "file_format": "PNG",
+  "dpi_metadata": [
+    300,
+    300
+  ],
+  "note": "Diagram is a technical candidate. Scientific source content and visual accuracy require independent review; this render does not approve it."
+}

@@ -9,43 +9,43 @@
   },
   "bm10": {
     "page": 12,
-    "title": "Fern Reproduction"
+    "title": "Fern Reproduction: A Simplified Cycle"
   },
   "bm11": {
     "page": 13,
-    "title": "Soil Horizons"
+    "title": "A Simplified Soil Profile"
   },
   "bm12": {
     "page": 14,
-    "title": "Soil Texture Triangle"
+    "title": "Sand, Silt and Clay: Texture Triangle"
   },
   "bm13": {
     "page": 15,
-    "title": "Drainage and Compaction"
+    "title": "Pore Space, Infiltration and Compaction"
   },
   "bm14": {
     "page": 16,
-    "title": "Compost Development"
+    "title": "Compost Inputs and Transformation"
   },
   "bm15": {
     "page": 17,
-    "title": "Mulch Management"
+    "title": "Mulch Placement Around Plants"
   },
   "bm16": {
     "page": 18,
-    "title": "Raised-Bed Construction"
+    "title": "Raised-Bed Cross-Section"
   },
   "bm17": {
     "page": 19,
-    "title": "Root-Zone Moisture"
+    "title": "Checking Moisture in the Root Zone"
   },
   "bm18": {
     "page": 20,
-    "title": "Germination Sequence"
+    "title": "Seed Germination Sequence"
   },
   "bm19": {
     "page": 21,
-    "title": "Indoor Seed Starting"
+    "title": "Setting Up an Indoor Seed Tray"
   },
   "bm2": {
     "page": 4,
@@ -53,95 +53,95 @@
   },
   "bm20": {
     "page": 22,
-    "title": "Hardening-Off Sequence"
+    "title": "Gradual Hardening-Off"
   },
   "bm21": {
     "page": 23,
-    "title": "Transplanting Seedlings"
+    "title": "Transplanting a Seedling"
   },
   "bm22": {
     "page": 24,
-    "title": "Stem Cuttings"
+    "title": "A Stem-Cutting Propagation Sketch"
   },
   "bm23": {
     "page": 25,
-    "title": "Perennial Division"
+    "title": "Dividing a Perennial"
   },
   "bm24": {
     "page": 26,
-    "title": "Raised-Bed Layout"
+    "title": "A Schematic 4 by 4 Bed Layout"
   },
   "bm25": {
     "page": 27,
-    "title": "Spacing Calculation"
+    "title": "Plant Spacing: Intervals and Positions"
   },
   "bm26": {
     "page": 28,
-    "title": "Succession Planting"
+    "title": "Staggered Succession Sowing"
   },
   "bm27": {
     "page": 29,
-    "title": "Crop-Rotation Families"
+    "title": "Crop Rotation: Track Plant Families"
   },
   "bm28": {
     "page": 30,
-    "title": "Companion Planting Qualifications"
+    "title": "Companion Planting: Check the Evidence"
   },
   "bm29": {
     "page": 31,
-    "title": "Container Layout"
+    "title": "Container Drainage and Root Space"
   },
   "bm3": {
     "page": 5,
-    "title": "Taproot and Fibrous Root Comparison"
+    "title": "Taproot and Fibrous Root Systems"
   },
   "bm30": {
     "page": 32,
-    "title": "Vertical Growing"
+    "title": "Supporting a Climbing Plant"
   },
   "bm31": {
     "page": 33,
-    "title": "Beneficial Insects"
+    "title": "Beneficial Insects: Observe Before Acting"
   },
   "bm32": {
     "page": 34,
-    "title": "Integrated Pest Management"
+    "title": "Integrated Pest Management: A Decision Loop"
   },
   "bm33": {
     "page": 35,
-    "title": "Plant-Problem Decision Tree"
+    "title": "A Plant-Problem Investigation"
   },
   "bm34": {
     "page": 36,
-    "title": "Annual Growing Cycle"
+    "title": "A Garden Year: Plan, Grow and Reflect"
   },
   "bm35": {
     "page": 37,
-    "title": "Frost Protection"
+    "title": "Row-Cover Frost Protection"
   },
   "bm36": {
     "page": 38,
-    "title": "Harvest Maturity Checks"
+    "title": "Harvest Maturity: Crop-Specific Checks"
   },
   "bm37": {
     "page": 39,
-    "title": "Native-Pollinator Habitat"
+    "title": "Elements of Pollinator Habitat"
   },
   "bm4": {
     "page": 6,
-    "title": "Leaf Arrangement"
+    "title": "Leaf Arrangement at the Stem"
   },
   "bm5": {
     "page": 7,
-    "title": "Flower Anatomy"
+    "title": "Parts of a Typical Flower"
   },
   "bm6": {
     "page": 8,
-    "title": "Pollination"
+    "title": "Pollination and Fruit Formation"
   },
   "bm7": {
     "page": 9,
-    "title": "Seed and Fruit Development"
+    "title": "From Flower to Seed and Fruit"
   },
   "bm8": {
     "page": 10,
@@ -149,6 +149,6 @@
   },
   "bm9": {
     "page": 11,
-    "title": "Monocot and Dicot Comparison"
+    "title": "Monocot and Eudicot Tendencies"
   }
 }

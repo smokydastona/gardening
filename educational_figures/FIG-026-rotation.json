@@ -1,0 +1,47 @@
+{
+  "asset_id": "FIG-026",
+  "figure_id": "FIG-026",
+  "file": "FIG-026-rotation.png",
+  "image_sha256": "c528a8a4a817dfe5c2d2a452392bf36e5c3b7fdd3fecac6ec682027d1b794f36",
+  "spec_sha256": "9a75943faa64e681b3d03bfaac81100851d72cf13ca10e1b6474466cc8dc6d96",
+  "generator": "gardening.figures.diagrams (deterministic)",
+  "creator": "Errington Gardening Encyclopedia technical illustration pipeline",
+  "generation_provider": "local_deterministic_renderer",
+  "model_identifier": null,
+  "prompt_version": null,
+  "rights_basis": "Programmatically drawn schematic; no third-party image input used.",
+  "alt_text": "Four beds show crop-family records moving between locations over successive seasons, with a note to adapt rotation to pest and disease history.",
+  "caption": "A planning aid to move related crops where practical and track disease history; no fixed four-year interval or crop-group order is universal.",
+  "chapter": "Planning and garden layout",
+  "sources": [
+    {
+      "title": "Crop Rotation for the Home Vegetable Garden",
+      "url": "https://extension.psu.edu/crop-rotation-for-the-home-vegetable-garden",
+      "claim": "Rotation planning should account for related crops and recurring pests or diseases.",
+      "review_status": "search_result_only_fetch_blocked"
+    }
+  ],
+  "sources_complete": false,
+  "source_review_status": "search_result_only_or_pending",
+  "status": "candidate-pending-review",
+  "approval_status": "not-approved",
+  "publication_eligible": false,
+  "reviewer": null,
+  "review_date": null,
+  "review_notes": null,
+  "art_direction": {
+    "style_id": "edwardian-watercolour",
+    "style_version": "1.0.0",
+    "configuration_sha256": "85dcca9bff5f3e417848afadca6b7e174cfbde3f4a49470a1065316c9b9fb628"
+  },
+  "pixel_dimensions": [
+    2400,
+    1600
+  ],
+  "file_format": "PNG",
+  "dpi_metadata": [
+    300,
+    300
+  ],
+  "note": "Diagram is a technical candidate. Scientific source content and visual accuracy require independent review; this render does not approve it."
+}

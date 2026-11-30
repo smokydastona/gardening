@@ -1,0 +1,47 @@
+{
+  "asset_id": "FIG-012",
+  "figure_id": "FIG-012",
+  "file": "FIG-012-drainage.png",
+  "image_sha256": "0f4c94acf1f193d7ecdc5e3694b31f9555dffb1bc3554f698467d2cb1cc440dd",
+  "spec_sha256": "9eaaebd9aaef4a7dcf4615b84813ad4dddd6c235fcddbc058f7215afdb229a53",
+  "generator": "gardening.figures.diagrams (deterministic)",
+  "creator": "Errington Gardening Encyclopedia technical illustration pipeline",
+  "generation_provider": "local_deterministic_renderer",
+  "model_identifier": null,
+  "prompt_version": null,
+  "rights_basis": "Programmatically drawn schematic; no third-party image input used.",
+  "alt_text": "Two soil blocks compare open connected pores and compacted soil with fewer, smaller visible pores.",
+  "caption": "Conceptual comparison: connected pores support air and water movement; compaction can reduce pore space and impede movement.",
+  "chapter": "Soil and site",
+  "sources": [
+    {
+      "title": "Improving garden soils with organic matter",
+      "url": "https://extension.oregonstate.edu/catalog/ec-1561-improving-garden-soils-organic-matter",
+      "claim": "Compaction can hinder root penetration and water and air movement.",
+      "review_status": "search_result_only_fetch_blocked"
+    }
+  ],
+  "sources_complete": false,
+  "source_review_status": "search_result_only_or_pending",
+  "status": "candidate-pending-review",
+  "approval_status": "not-approved",
+  "publication_eligible": false,
+  "reviewer": null,
+  "review_date": null,
+  "review_notes": null,
+  "art_direction": {
+    "style_id": "edwardian-watercolour",
+    "style_version": "1.0.0",
+    "configuration_sha256": "85dcca9bff5f3e417848afadca6b7e174cfbde3f4a49470a1065316c9b9fb628"
+  },
+  "pixel_dimensions": [
+    2400,
+    1600
+  ],
+  "file_format": "PNG",
+  "dpi_metadata": [
+    300,
+    300
+  ],
+  "note": "Diagram is a technical candidate. Scientific source content and visual accuracy require independent review; this render does not approve it."
+}

@@ -1,0 +1,47 @@
+{
+  "asset_id": "FIG-002",
+  "figure_id": "FIG-002",
+  "file": "FIG-002-root-comparison.png",
+  "image_sha256": "6b6dc102224429a3bc5aa88ef26ea1e52509b0dba549d3ce38cc1c585a86dd65",
+  "spec_sha256": "88b0054bd1c5319d201a3541ac3d7d641818e4aac74f9b209caf6d2ef3ad94d5",
+  "generator": "gardening.figures.diagrams (deterministic)",
+  "creator": "Errington Gardening Encyclopedia technical illustration pipeline",
+  "generation_provider": "local_deterministic_renderer",
+  "model_identifier": null,
+  "prompt_version": null,
+  "rights_basis": "Programmatically drawn schematic; no third-party image input used.",
+  "alt_text": "Two soil profiles compare a dominant primary taproot with a branching fibrous root system.",
+  "caption": "Schematic comparison of two common root-system patterns; actual roots vary with species and growing conditions.",
+  "chapter": "Plant structure",
+  "sources": [
+    {
+      "title": "Botany, Extension Gardener Handbook",
+      "url": "https://content.ces.ncsu.edu/extension-gardener-handbook/3-botany",
+      "claim": "Plants commonly have taproot or fibrous root systems.",
+      "review_status": "search_result_only_fetch_blocked"
+    }
+  ],
+  "sources_complete": false,
+  "source_review_status": "search_result_only_or_pending",
+  "status": "candidate-pending-review",
+  "approval_status": "not-approved",
+  "publication_eligible": false,
+  "reviewer": null,
+  "review_date": null,
+  "review_notes": null,
+  "art_direction": {
+    "style_id": "edwardian-watercolour",
+    "style_version": "1.0.0",
+    "configuration_sha256": "85dcca9bff5f3e417848afadca6b7e174cfbde3f4a49470a1065316c9b9fb628"
+  },
+  "pixel_dimensions": [
+    2400,
+    1600
+  ],
+  "file_format": "PNG",
+  "dpi_metadata": [
+    300,
+    300
+  ],
+  "note": "Diagram is a technical candidate. Scientific source content and visual accuracy require independent review; this render does not approve it."
+}

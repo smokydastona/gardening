@@ -1,0 +1,47 @@
+{
+  "asset_id": "FIG-018",
+  "figure_id": "FIG-018",
+  "file": "FIG-018-indoor-starting.png",
+  "image_sha256": "b7a18a1cb5641f388363cc69d563e57379ebb6664ebfaf344abd3c306a071755",
+  "spec_sha256": "c1cc5cd9d54bb5fc42afa4914d53d8918f4dbd0c47a6e97b3479e1c183d66a9d",
+  "generator": "gardening.figures.diagrams (deterministic)",
+  "creator": "Errington Gardening Encyclopedia technical illustration pipeline",
+  "generation_provider": "local_deterministic_renderer",
+  "model_identifier": null,
+  "prompt_version": null,
+  "rights_basis": "Programmatically drawn schematic; no third-party image input used.",
+  "alt_text": "A labeled tray shows individual cells, seed-starting medium, seedlings, light above and water below.",
+  "caption": "Use clean containers, appropriate seed-starting medium, labels, adequate light and moisture; species-specific sowing directions take precedence.",
+  "chapter": "Starting and propagating plants",
+  "sources": [
+    {
+      "title": "Starting seeds indoors",
+      "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/starting-seeds-indoors",
+      "claim": "Use appropriately sized individual containers, labels and species-specific sowing instructions.",
+      "review_status": "search_result_only_fetch_blocked"
+    }
+  ],
+  "sources_complete": false,
+  "source_review_status": "search_result_only_or_pending",
+  "status": "candidate-pending-review",
+  "approval_status": "not-approved",
+  "publication_eligible": false,
+  "reviewer": null,
+  "review_date": null,
+  "review_notes": null,
+  "art_direction": {
+    "style_id": "edwardian-watercolour",
+    "style_version": "1.0.0",
+    "configuration_sha256": "85dcca9bff5f3e417848afadca6b7e174cfbde3f4a49470a1065316c9b9fb628"
+  },
+  "pixel_dimensions": [
+    2400,
+    1600
+  ],
+  "file_format": "PNG",
+  "dpi_metadata": [
+    300,
+    300
+  ],
+  "note": "Diagram is a technical candidate. Scientific source content and visual accuracy require independent review; this render does not approve it."
+}

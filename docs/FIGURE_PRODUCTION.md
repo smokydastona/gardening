@@ -1,0 +1,51 @@
+# Educational figure production and review
+
+The repository retains 36 stable educational figure IDs. Each concept has a deterministic
+diagram specification in `educational_figures/diagrams/specs/production_specs.json`.
+Specifications define the intended chapter, explanatory purpose, labels, caveats, diagram
+type and source records. The records are candidates, not verified claims.
+
+## Render candidates
+
+```sh
+.venv/bin/gardening figures render
+.venv/bin/gardening figures validate
+.venv/bin/python produce_publication_assets.py
+.venv/bin/python build_publications.py
+```
+
+The renderer creates 2400 × 1600 PNGs with 300-DPI metadata and a JSON sidecar containing
+the exact image and specification hashes, source records, intended chapter and style
+configuration. The asset build writes matching images and hashes to
+`educational_figures/figure_manifest.csv`. Rendering is deterministic and never changes an
+approval state.
+
+## Source and scientific review
+
+The current source URLs were discovered through search results. Direct page fetches failed
+in the production environment, so all source records are explicitly marked
+`search_result_only_fetch_blocked`; they are not complete evidence. Reviewers must open the
+source, confirm that it supports the stated claim and diagram, resolve limitations, and
+record the reviewed source evidence before considering a candidate technically ready.
+
+Review the separate `Errington_Educational_Figure_Review.pdf`, which contains all rendered
+candidates, captions, stable IDs and source states. It is intentionally excluded from the
+reader-facing five-volume PDF. Check spelling, labels, quantities, units, relationships,
+legibility at print size and the figure's fit to its intended chapter. Any approval must be
+made by a real reviewer and bound to the exact image hash; this renderer cannot provide that
+approval.
+
+Several concepts were qualified to avoid overstating general rules:
+
+- The hardening-off visual no longer implies a universal seven-day schedule; the cited
+  search result describes a two-week approach, and timing still depends on conditions.
+- Crop rotation is presented as a flexible record-and-plan cycle, not a universal four-year
+  sequence.
+- The spacing example distinguishes intervals from endpoint-inclusive planting positions.
+- Flower anatomy, monocot/eudicot traits, pollination, root forms, harvest cues and pollinator
+  habitat are explicitly generalized or qualified where species and local conditions vary.
+- Soil texture classes are not placed on approximate triangle boundaries; the figure
+  points reviewers to the official NRCS class boundaries instead.
+
+These are editorial safeguards, not substitutes for direct source review. No educational
+figure is currently approved or eligible for publication.

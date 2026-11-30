@@ -1,0 +1,47 @@
+{
+  "asset_id": "FIG-031",
+  "figure_id": "FIG-031",
+  "file": "FIG-031-ipm.png",
+  "image_sha256": "ddbccf117ead40e77a95aa0d850bbff71394b5395adb01ba6dab3b605f485c95",
+  "spec_sha256": "8cd919d92b73de57e01d66482b60c7221c6ea71ab227273bd4a416c80c1c1893",
+  "generator": "gardening.figures.diagrams (deterministic)",
+  "creator": "Errington Gardening Encyclopedia technical illustration pipeline",
+  "generation_provider": "local_deterministic_renderer",
+  "model_identifier": null,
+  "prompt_version": null,
+  "rights_basis": "Programmatically drawn schematic; no third-party image input used.",
+  "alt_text": "A loop links prevention, monitoring, correct identification, proportionate action and evaluation.",
+  "caption": "Prevent, monitor, identify and choose proportionate actions; evaluate results and protect beneficial organisms.",
+  "chapter": "Plant health",
+  "sources": [
+    {
+      "title": "The PAMS approach to integrated pest management",
+      "url": "https://extension.oregonstate.edu/catalog/em-9653-pams-approach-integrated-pest-management",
+      "claim": "IPM includes prevention, avoidance, monitoring and suppression.",
+      "review_status": "search_result_only_fetch_blocked"
+    }
+  ],
+  "sources_complete": false,
+  "source_review_status": "search_result_only_or_pending",
+  "status": "candidate-pending-review",
+  "approval_status": "not-approved",
+  "publication_eligible": false,
+  "reviewer": null,
+  "review_date": null,
+  "review_notes": null,
+  "art_direction": {
+    "style_id": "edwardian-watercolour",
+    "style_version": "1.0.0",
+    "configuration_sha256": "85dcca9bff5f3e417848afadca6b7e174cfbde3f4a49470a1065316c9b9fb628"
+  },
+  "pixel_dimensions": [
+    2400,
+    1600
+  ],
+  "file_format": "PNG",
+  "dpi_metadata": [
+    300,
+    300
+  ],
+  "note": "Diagram is a technical candidate. Scientific source content and visual accuracy require independent review; this render does not approve it."
+}

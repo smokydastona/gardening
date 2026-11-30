@@ -23,7 +23,7 @@ Regenerate with `python generate_release_status.py`.
 - Climate zone and frost anchors remain disputed/unverified; external sources require direct review and local measurements/proxy limitations remain unresolved.
 - Deterministic verification snapshot: **CURRENT**; decision **NOT_READY** for 137 plants and 359 calendar entries.
 - Claim evidence extracts or source locations recorded: 19 of 21; current claim statuses: `{'CONFLICTING_EVIDENCE': 6, 'REQUIRES_HUMAN_REVIEW': 15}`.
-- Verification audit blockers: 27; structural errors: 0. See `reports/VERIFICATION_AUDIT.json`.
+- Verification audit blockers: 26; structural errors: 0. See `reports/VERIFICATION_AUDIT.json`.
 
 ## Assets and publications
 
@@ -31,19 +31,19 @@ Regenerate with `python generate_release_status.py`.
 - Plant artwork manifest: 137 expected asset files are marked missing; 137 registry entries lack an approved illustration.
 - Plant illustration assets explicitly marked approved in the asset manifest: 0.
 - Educational figures: 36 manifest rows; 36 hashes match; 0 missing or mismatched files/hashes; 0 repeated file hashes; 0 marked approved.
-- Educational figures without recorded source references: 36.
+- Educational figures without recorded source references: 0.
 - Export-format completeness beyond the PNG files declared by current manifests is not assessable; required per-asset export formats are not recorded.
 
 PDF publication-set structural validation: **PASS** (The complete reader edition and 5 component PDFs passed structural and metadata checks.)
 
 | PDF role | Current file check |
 |---|---|
-| Validated component / build input | `Errington_Gardening_Encyclopedia.pdf` — Present; 297 pages |
+| Validated component / build input | `Errington_Gardening_Encyclopedia.pdf` — Present; 300 pages |
 | Validated component / build input | `Errington_Monthly_Gardening_Guide.pdf` — Present; 44 pages |
 | Validated component / build input | `Errington_Illustrated_Plant_Directory.pdf` — Present; 156 pages |
 | Validated component / build input | `Errington_Botanical_Illustration_Collection.pdf` — Present; 140 pages |
 | Validated component / build input | `Errington_Educational_Figure_Collection.pdf` — Present; 39 pages |
-| Primary reader-facing edition | `Errington_Complete_Gardening_Handbook.pdf` — Present; 678 pages |
+| Primary reader-facing edition | `Errington_Complete_Gardening_Handbook.pdf` — Present; 681 pages |
 
 ## Outstanding release gates
 

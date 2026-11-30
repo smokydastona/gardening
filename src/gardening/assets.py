@@ -2,10 +2,13 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import json
 import re
 from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
+
+from PIL import Image, UnidentifiedImageError
 
 
 @dataclass
@@ -141,14 +144,111 @@ def audit_assets(repository: Path, kind: str) -> AssetAudit:
         except (OSError, UnicodeError, csv.Error) as error:
             audit.errors.append(f"Cannot read plant illustration approval manifest: {error}")
     else:
-        missing_sources = [
-            row.get(id_field, "")
-            for row in rows
-            if not row.get("source_references", "").strip()
-        ]
+        missing_sources = []
+        unreviewed_sources = []
+        for row in rows:
+            figure_id = row.get(id_field, "")
+            references = row.get("source_references", "").strip()
+            if not references:
+                missing_sources.append(figure_id)
+                continue
+            try:
+                sources = json.loads(references)
+            except json.JSONDecodeError:
+                audit.errors.append(f"{figure_id}: source references are not valid JSON")
+                continue
+            if not isinstance(sources, list) or not sources:
+                audit.errors.append(f"{figure_id}: source references must be a non-empty list")
+                continue
+            for source in sources:
+                if not isinstance(source, dict) or not all(
+                    source.get(key)
+                    for key in ("title", "url", "claim", "review_status")
+                ):
+                    audit.errors.append(
+                        f"{figure_id}: source record needs title, URL, claim and review status"
+                    )
+                    continue
+                if not source["url"].startswith("https://"):
+                    audit.errors.append(f"{figure_id}: source URL must use HTTPS")
+                if source["review_status"] == "reviewed" and not all(
+                    source.get(key)
+                    for key in ("verbatim_evidence", "reviewed_by", "reviewed_on")
+                ):
+                    audit.errors.append(
+                        f"{figure_id}: reviewed source lacks evidence, reviewer or date"
+                    )
+                if source["review_status"] != "reviewed":
+                    unreviewed_sources.append(figure_id)
+            filename = row.get("filename", "").strip()
+            if not filename or Path(filename).name != filename or "\\" in filename:
+                continue
+            image_path = manifest_path.parent / filename
+            try:
+                with Image.open(image_path) as image:
+                    image.verify()
+                with Image.open(image_path) as image:
+                    image_format = image.format
+                    image_size = list(image.size)
+                    image_dpi = image.info.get("dpi", (0, 0))
+            except (OSError, UnidentifiedImageError) as error:
+                audit.errors.append(f"{figure_id}: invalid or unreadable image: {error}")
+                continue
+            if image_format != "PNG":
+                audit.errors.append(f"{figure_id}: expected PNG, got {image_format}")
+            if image_size != [2400, 1600]:
+                audit.errors.append(
+                    f"{figure_id}: expected 2400x1600 pixels, got {image_size}"
+                )
+            if len(image_dpi) != 2 or min(image_dpi) < 299:
+                audit.errors.append(f"{figure_id}: missing 300-DPI image metadata")
+
+            sidecar_path = image_path.with_suffix(".json")
+            try:
+                sidecar = json.loads(sidecar_path.read_text(encoding="utf-8"))
+            except (OSError, UnicodeError, json.JSONDecodeError) as error:
+                audit.errors.append(f"{figure_id}: missing or invalid metadata sidecar: {error}")
+                continue
+            if sidecar.get("figure_id") != figure_id:
+                audit.errors.append(f"{figure_id}: sidecar stable ID does not match manifest")
+            if sidecar.get("image_sha256", "").lower() != row.get("sha256", "").lower():
+                audit.errors.append(f"{figure_id}: sidecar image hash does not match manifest")
+            if sidecar.get("sources") != sources:
+                audit.errors.append(f"{figure_id}: sidecar sources do not match manifest")
+            if sidecar.get("pixel_dimensions") != image_size:
+                audit.errors.append(f"{figure_id}: sidecar dimensions do not match image")
+            required_metadata = (
+                "asset_id",
+                "spec_sha256",
+                "generator",
+                "creator",
+                "generation_provider",
+                "alt_text",
+                "caption",
+                "chapter",
+                "file_format",
+                "rights_basis",
+                "approval_status",
+                "source_review_status",
+                "art_direction",
+                "dpi_metadata",
+            )
+            missing_metadata = [key for key in required_metadata if not sidecar.get(key)]
+            if missing_metadata:
+                audit.errors.append(
+                    f"{figure_id}: missing sidecar metadata: {', '.join(missing_metadata)}"
+                )
+            if sidecar.get("publication_eligible") is not False:
+                audit.errors.append(f"{figure_id}: candidate must not be publication-eligible")
+            if sidecar.get("status") != "candidate-pending-review":
+                audit.errors.append(f"{figure_id}: candidate review state is invalid")
         if missing_sources:
             audit.errors.append(
                 f"{len(missing_sources)} figure(s) lack source references"
+            )
+        if unreviewed_sources:
+            audit.warnings.append(
+                f"{len(set(unreviewed_sources))} figure(s) have references awaiting page-level source review"
             )
         audit.approved_count = sum(
             row.get("approval_status", "").strip().casefold() == "approved"

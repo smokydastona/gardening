@@ -1,0 +1,47 @@
+{
+  "asset_id": "FIG-020",
+  "figure_id": "FIG-020",
+  "file": "FIG-020-transplanting.png",
+  "image_sha256": "8c20cf3670be687ae1640166e4033cdf1bd71a57a0085d3fb736f288cfd88fef",
+  "spec_sha256": "4d073ab157f24ffc22a6e33158b849d979b15b1287397ef67e3de644642c4f1b",
+  "generator": "gardening.figures.diagrams (deterministic)",
+  "creator": "Errington Gardening Encyclopedia technical illustration pipeline",
+  "generation_provider": "local_deterministic_renderer",
+  "model_identifier": null,
+  "prompt_version": null,
+  "rights_basis": "Programmatically drawn schematic; no third-party image input used.",
+  "alt_text": "A sequence shows a planting hole, intact root ball at soil level, backfilled soil and water settling the roots.",
+  "caption": "Loosen the root ball, set the plant at an appropriate depth, backfill and water; species-specific planting depth takes precedence.",
+  "chapter": "Starting and propagating plants",
+  "sources": [
+    {
+      "title": "Starting seeds indoors",
+      "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/starting-seeds-indoors",
+      "claim": "Hardened seedlings can be transplanted; transplanting conditions matter.",
+      "review_status": "search_result_only_fetch_blocked"
+    }
+  ],
+  "sources_complete": false,
+  "source_review_status": "search_result_only_or_pending",
+  "status": "candidate-pending-review",
+  "approval_status": "not-approved",
+  "publication_eligible": false,
+  "reviewer": null,
+  "review_date": null,
+  "review_notes": null,
+  "art_direction": {
+    "style_id": "edwardian-watercolour",
+    "style_version": "1.0.0",
+    "configuration_sha256": "85dcca9bff5f3e417848afadca6b7e174cfbde3f4a49470a1065316c9b9fb628"
+  },
+  "pixel_dimensions": [
+    2400,
+    1600
+  ],
+  "file_format": "PNG",
+  "dpi_metadata": [
+    300,
+    300
+  ],
+  "note": "Diagram is a technical candidate. Scientific source content and visual accuracy require independent review; this render does not approve it."
+}

@@ -1,0 +1,47 @@
+{
+  "asset_id": "FIG-025",
+  "figure_id": "FIG-025",
+  "file": "FIG-025-succession.png",
+  "image_sha256": "974c2f9dabfcbe4291002554ec8b8e640bba09fe41fcaa3aee3e5f52af30b469",
+  "spec_sha256": "3144f1c6e4620a75eb3569a7581d03c78e736875941fee01da4604e5478e618f",
+  "generator": "gardening.figures.diagrams (deterministic)",
+  "creator": "Errington Gardening Encyclopedia technical illustration pipeline",
+  "generation_provider": "local_deterministic_renderer",
+  "model_identifier": null,
+  "prompt_version": null,
+  "rights_basis": "Programmatically drawn schematic; no third-party image input used.",
+  "alt_text": "Three sowing blocks are staggered along a timeline, followed by separate harvest windows.",
+  "caption": "Three sowings shown as an example of staggered planting; crop, interval and local season determine a useful schedule.",
+  "chapter": "Planning and garden layout",
+  "sources": [
+    {
+      "title": "Vegetables Production and Harvesting",
+      "url": "https://extension.psu.edu/forage-and-food-crops/vegetables/production-and-harvesting?vegetable=Melons--Cucumbers",
+      "claim": "Succession planting is one way to use garden space; crop schedules are context-specific.",
+      "review_status": "search_result_only_fetch_blocked"
+    }
+  ],
+  "sources_complete": false,
+  "source_review_status": "search_result_only_or_pending",
+  "status": "candidate-pending-review",
+  "approval_status": "not-approved",
+  "publication_eligible": false,
+  "reviewer": null,
+  "review_date": null,
+  "review_notes": null,
+  "art_direction": {
+    "style_id": "edwardian-watercolour",
+    "style_version": "1.0.0",
+    "configuration_sha256": "85dcca9bff5f3e417848afadca6b7e174cfbde3f4a49470a1065316c9b9fb628"
+  },
+  "pixel_dimensions": [
+    2400,
+    1600
+  ],
+  "file_format": "PNG",
+  "dpi_metadata": [
+    300,
+    300
+  ],
+  "note": "Diagram is a technical candidate. Scientific source content and visual accuracy require independent review; this render does not approve it."
+}
