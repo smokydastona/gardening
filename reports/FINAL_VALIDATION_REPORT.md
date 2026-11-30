@@ -23,7 +23,7 @@ uninspected evidence, not approval.
 | Fresh dependency bootstrap | PASS | A new Python 3.12 venv installed the lockfile, passed `pip check`, and passed all 312 tests |
 | Dependency graph | PASS | `reports/DEPENDENCY_GRAPH.json` records 3,421 nodes and Python, Markdown, and workflow references |
 | Duplicate audit | PASS | `reports/REDUNDANCY_AUDIT.json` identifies exact duplicate payload/documentation groups without deleting source or historical evidence |
-| Hosted CI | BLOCKED | CPU CI run `46489072919`, Build Encyclopedia run `46489072897`, and Auto-rebuild run `46489073005` returned `action_required` on the prior pushed commit; the updated source requires a fresh authorized run |
+| Hosted CI | BLOCKED | CPU CI run `46490053257`, Build Encyclopedia run `46490053363`, and Auto-rebuild run `46490053326` returned `action_required` on commit `2a3fa67fc058b0f4e017d6829584448af3074850`; no successful hosted run is attested |
 | Full target-directory migration | PARTIAL | Publication PDFs were organized; root source, editorial, data, and compatibility files remain in their current paths |
 
 ## Publication results
