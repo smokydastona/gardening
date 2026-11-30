@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -57,6 +58,33 @@ MONTHS = (
 FONT_NAME = "ReenieBeanie"
 FONT_PATH = BASE_DIR / "fonts" / "ReenieBeanie.ttf"
 pdfmetrics.registerFont(TTFont(FONT_NAME, str(FONT_PATH)))
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def load_plant_candidates(base_dir: Path) -> dict[str, tuple[Path, dict[str, str]]]:
+    manifest = base_dir / "plant_illustrations" / "concept_candidates" / "candidate_manifest.csv"
+    if not manifest.is_file():
+        return {}
+    candidates: dict[str, tuple[Path, dict[str, str]]] = {}
+    with manifest.open("r", encoding="utf-8-sig", newline="") as handle:
+        for row in csv.DictReader(handle):
+            plant_id = (row.get("plant_id") or "").strip()
+            filename = (row.get("filename") or "").strip()
+            if not plant_id or not filename:
+                continue
+            path = manifest.parent / filename
+            expected = (row.get("sha256") or "").strip().lower()
+            if not path.is_file() or len(expected) != 64 or sha256_file(path) != expected:
+                continue
+            candidates[plant_id] = (path, row)
+    return candidates
 
 
 class VolumeDocument(SimpleDocTemplate):
@@ -398,11 +426,16 @@ def build_directory_pdf(base_dir: Path) -> Path:
     }
     calendar_entries = read_csv(base_dir / "errington_calendar_entries.csv")
     illustrations = load_plant_illustrations(base_dir)
+    candidates = load_plant_candidates(base_dir)
     output = base_dir / "publications/components/Errington_Illustrated_Plant_Directory.pdf"
     title = (
         "Errington Illustrated Plant Directory"
         if illustrations
-        else "Errington Plant Directory — Verified Illustrations Pending"
+        else (
+            "Errington Plant Directory — Review Candidates Included"
+            if candidates
+            else "Errington Plant Directory — Verified Illustrations Pending"
+        )
     )
     styles = publication_styles()
     doc = VolumeDocument(
@@ -426,7 +459,8 @@ def build_directory_pdf(base_dir: Path) -> Path:
             Paragraph(title, styles["title"]),
             Paragraph(
                 f"{len(illustrations)} of {len(registry)} records have approved illustrations. "
-                "Unapproved concept art is withheld. Botanical names and profiles remain "
+                f"{len(candidates)} hash-verified candidate plates are shown for review; they "
+                "are not approved botanical illustrations. Botanical names and profiles remain "
                 "unverified unless noted. Practical guidance is drafted from extension search "
                 "excerpts; the full sources have not yet been reviewed.",
                 styles["body"],
@@ -641,12 +675,37 @@ def build_directory_pdf(base_dir: Path) -> Path:
             image.hAlign = "CENTER"
             story.extend([Spacer(1, 6), image])
         else:
-            story.append(
-                Paragraph(
-                    "No illustration included; awaiting independent botanical and rights review.",
-                    styles["body"],
+            candidate = candidates.get(plant_id)
+            if candidate:
+                candidate_path, candidate_row = candidate
+                reader = ImageReader(str(candidate_path))
+                image_width, image_height = reader.getSize()
+                scale = min(2.4 * inch / image_width, 3.6 * inch / image_height)
+                image = Image(
+                    str(candidate_path),
+                    width=image_width * scale,
+                    height=image_height * scale,
                 )
-            )
+                image.hAlign = "CENTER"
+                story.extend(
+                    [
+                        Spacer(1, 6),
+                        image,
+                        Paragraph(
+                            "Candidate generated plate — "
+                            f"{escape(candidate_row.get('review_status', 'REVIEW_PENDING'))}; "
+                            "not scientifically reviewed, rights-cleared, or approved.",
+                            styles["small"],
+                        ),
+                    ]
+                )
+            else:
+                story.append(
+                    Paragraph(
+                        "No candidate plate or approved illustration available.",
+                        styles["body"],
+                    )
+                )
         story.append(Spacer(1, 6))
     doc.build_volume(story)
     return output
@@ -655,6 +714,7 @@ def build_directory_pdf(base_dir: Path) -> Path:
 def build_botanical_collection_pdf(base_dir: Path) -> Path:
     registry = read_csv(base_dir / "plant_registry.csv")
     illustrations = load_plant_illustrations(base_dir)
+    candidates = load_plant_candidates(base_dir)
     output = base_dir / "publications/components/Errington_Botanical_Illustration_Collection.pdf"
     styles = publication_styles()
     doc = VolumeDocument(
@@ -677,8 +737,13 @@ def build_botanical_collection_pdf(base_dir: Path) -> Path:
             Paragraph("Errington Botanical Illustration Review Register", styles["title"]),
             Paragraph(
                 f"{len(illustrations)} approved illustrations for {len(registry)} registry records. "
-                "Unapproved generated or branch artwork is withheld from this publication.",
+                f"{len(candidates)} hash-verified candidate plates are included for review only.",
                 styles["body"],
+            ),
+            Paragraph(
+                "Candidate plates are not approved botanical images. Do not use one to establish "
+                "identity, morphology, range, cultivar, provenance, licensing, or horticultural suitability.",
+                styles["small"],
             ),
         ]
     )
@@ -705,12 +770,33 @@ def build_botanical_collection_pdf(base_dir: Path) -> Path:
             story.extend([Spacer(1, 8), image])
             story.append(Paragraph("Approved botanical illustration.", styles["body"]))
         else:
-            story.append(
-                Paragraph(
-                    "No illustration included; awaiting independent botanical and rights review.",
-                    styles["body"],
+            candidate = candidates.get(row["plant_id"])
+            if candidate:
+                candidate_path, candidate_row = candidate
+                reader = ImageReader(str(candidate_path))
+                iw, ih = reader.getSize()
+                scale = min(4.6 * inch / iw, 6.0 * inch / ih)
+                image = Image(str(candidate_path), width=iw * scale, height=ih * scale)
+                image.hAlign = "CENTER"
+                story.extend(
+                    [
+                        Spacer(1, 8),
+                        image,
+                        Paragraph(
+                            "Candidate generated plate — "
+                            f"{escape(candidate_row.get('review_status', 'REVIEW_PENDING'))}; "
+                            "not scientifically reviewed, rights-cleared, or approved.",
+                            styles["body"],
+                        ),
+                    ]
                 )
-            )
+            else:
+                story.append(
+                    Paragraph(
+                        "No candidate plate or approved illustration available.",
+                        styles["body"],
+                    )
+                )
     doc.build_volume(story)
     return output
 
@@ -740,7 +826,8 @@ def build_figure_collection_pdf(base_dir: Path) -> Path:
             Paragraph("Errington Educational Figure Collection", styles["title"]),
             Paragraph(
                 f"{len(figures)} stable educational figures. Captions and accessibility text are "
-                "included; source references and final human review remain pending.",
+                "included, and rendered candidates are shown for review. Source references and "
+                "final human review remain pending.",
                 styles["body"],
             ),
         ]
@@ -751,17 +838,35 @@ def build_figure_collection_pdf(base_dir: Path) -> Path:
                 PageBreak(),
                 Paragraph(escape(row["title"]), styles["h1"]),
                 Paragraph(escape(row["caption"]), styles["body"]),
+                Paragraph(
+                    "Candidate figure — source and human review pending; not a reviewed teaching diagram.",
+                    styles["small"],
+                ),
             ]
         )
+        image_path = base_dir / "educational_figures" / row["filename"]
+        if not image_path.is_file():
+            raise FileNotFoundError(f"Figure candidate is missing: {row['filename']}")
+        expected = (row.get("sha256") or "").strip().lower()
+        if len(expected) != 64 or sha256_file(image_path) != expected:
+            raise ValueError(f"Figure candidate hash mismatch: {row['filename']}")
+        reader = ImageReader(str(image_path))
+        iw, ih = reader.getSize()
+        scale = min(4.8 * inch / iw, 3.2 * inch / ih)
+        image = Image(str(image_path), width=iw * scale, height=ih * scale)
+        image.hAlign = "CENTER"
         story.extend(
             [
+                Spacer(1, 4),
+                image,
                 Paragraph(
-                    f"Accessibility text: {escape(row['accessibility_text'])}", styles["body"]
+                    f"Accessibility text: {escape(row['accessibility_text'])}", styles["small"]
                 ),
                 Paragraph(
-                    f"Figure ID: {row['figure_id']}; {row['approval_status']}. "
-                    "Artwork withheld pending source verification and expert review.",
-                    styles["body"],
+                    f"Figure ID: {escape(row['figure_id'])}; "
+                    f"{escape(row['approval_status'])}. "
+                    "Candidate only — not scientifically reviewed or approved.",
+                    styles["small"],
                 ),
             ]
         )

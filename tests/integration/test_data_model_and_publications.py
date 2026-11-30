@@ -78,6 +78,10 @@ def test_three_publication_pdf_set(tmp_path: Path) -> None:
         "plant_illustrations/illustration_manifest.csv",
         tmp_path / "plant_illustrations",
     )
+    shutil.copytree(
+        "plant_illustrations/concept_candidates",
+        tmp_path / "plant_illustrations" / "concept_candidates",
+    )
     monthly = build_monthly_pdf(tmp_path)
     directory = build_directory_pdf(tmp_path)
     monthly_reader = PdfReader(str(monthly))
@@ -93,11 +97,12 @@ def test_three_publication_pdf_set(tmp_path: Path) -> None:
     assert "Direct sowing" in monthly_text
     reader = PdfReader(str(directory))
     assert reader.pages
-    assert reader.metadata["/Title"] == "Errington Plant Directory — Verified Illustrations Pending"
+    assert reader.metadata["/Title"] == "Errington Plant Directory — Review Candidates Included"
     directory_text = " ".join(
         " ".join((page.extract_text() or "").split()) for page in reader.pages
     )
-    assert "Unapproved concept art is withheld" in directory_text
+    assert "Candidate generated plate" in directory_text
+    assert "not scientifically reviewed" in directory_text
     assert "Common-name index" in directory_text
     assert "Recorded scientific-name index" in directory_text
     assert "Subject index — registry categories" in directory_text
@@ -124,7 +129,7 @@ def test_three_publication_pdf_set(tmp_path: Path) -> None:
         )
         >= 137
     )
-    assert sum(len(page.images) for page in reader.pages) == 0
+    assert sum(len(page.images) for page in reader.pages) == 137
 
 
 def test_approved_illustration_is_embedded_in_directory(tmp_path: Path) -> None:
@@ -363,8 +368,8 @@ def test_generated_collection_pdfs_exist(tmp_path: Path) -> None:
     assert len(PdfReader(str(botanical)).pages) >= 138
     assert len(PdfReader(str(figures)).pages) == 39
     assert len(PdfReader(str(review)).pages) == 39
-    assert sum(len(page.images) for page in PdfReader(str(botanical)).pages) == 0
-    assert sum(len(page.images) for page in PdfReader(str(figures)).pages) == 0
+    assert sum(len(page.images) for page in PdfReader(str(botanical)).pages) == 137
+    assert sum(len(page.images) for page in PdfReader(str(figures)).pages) == 36
     assert sum(len(page.images) for page in PdfReader(str(review)).pages) == 36
     review_text = " ".join(page.extract_text() or "" for page in PdfReader(str(review)).pages)
     assert "search results only" in review_text
@@ -387,6 +392,11 @@ def test_volumes_share_one_portrait_page_and_calendar_is_complete(tmp_path: Path
     shutil.copy("plant_illustrations/illustration_manifest.csv", tmp_path / "plant_illustrations")
     (tmp_path / "educational_figures").mkdir()
     shutil.copy("educational_figures/figure_manifest.csv", tmp_path / "educational_figures")
+    shutil.copytree(
+        "educational_figures",
+        tmp_path / "educational_figures",
+        dirs_exist_ok=True,
+    )
     for build in (build_monthly_pdf, build_botanical_collection_pdf, build_figure_collection_pdf):
         reader = PdfReader(str(build(tmp_path)))
         for page in reader.pages:
