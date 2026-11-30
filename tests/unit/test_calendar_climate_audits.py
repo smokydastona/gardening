@@ -3,6 +3,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import shutil
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -36,6 +37,59 @@ def test_calendar_audit_splits_grouped_rows_and_rejects_misalignment(tmp_path):
     (tmp_path / "calendar_actions.csv").write_text("\n".join(lines[:-1]) + "\n", encoding="utf-8")
     with pytest.raises(ValueError):
         calendar_audit.audit(tmp_path)
+
+
+def test_calendar_review_register_is_complete_but_never_promotes_unreviewed_entries():
+    summary = calendar_audit.write(ROOT)
+    result = calendar_audit.validate_review_register(ROOT)
+    assert summary["entries"] == 359
+    assert result["errors"] == []
+    assert result["summary"]["entries"] == 359
+    assert result["summary"]["unresolved"] == 359
+    assert result["summary"]["verified"] == 0
+    assert result["summary"]["approved_for_publication"] == 0
+    assert result["summary"]["missing_source_evidence"] == 359
+    assert result["summary"]["ready"] is False
+    register = list(csv.DictReader(
+        (ROOT / calendar_audit.OUT_DIR / "CALENDAR_REVIEW_REGISTER.csv").open(encoding="utf-8")
+    ))
+    assert len(register) == 359
+    assert {row["reviewer_status"] for row in register} == {"PENDING"}
+    assert {row["publication_status"] for row in register} == {"WITHHELD_UNVERIFIED"}
+
+
+def test_calendar_review_register_detects_duplicates_invalid_dates_and_unsupported_approval(tmp_path):
+    for name in ("errington_calendar_entries.csv", "calendar_actions.csv", "plant_registry.csv"):
+        shutil.copyfile(ROOT / name, tmp_path / name)
+    calendar_audit.write(tmp_path)
+    path = tmp_path / calendar_audit.OUT_DIR / "CALENDAR_REVIEW_REGISTER.csv"
+    with path.open(newline="", encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+        fields = rows[0].keys()
+    rows[0]["recommended_date_start"] = "2025-02-31"
+    rows[0]["decision"] = "APPROVED"
+    rows[0]["publication_status"] = "APPROVED"
+    rows[0]["reviewer_status"] = "REVIEWED"
+    rows[0]["reviewer_identity"] = "Example Reviewer"
+    rows[0]["review_date"] = "2025-01-02"
+    with path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+
+    result = calendar_audit.validate_review_register(tmp_path)
+    joined = "\n".join(result["errors"])
+    assert "recommended_date_start must be a valid ISO date" in joined
+    assert "publication requires explicit source-supported claims" in joined
+    assert result["summary"]["ready"] is False
+    rows[1]["calendar_entry_id"] = rows[0]["calendar_entry_id"]
+    with path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+    assert "Duplicate calendar_entry_id" in "\n".join(
+        calendar_audit.validate_review_register(tmp_path)["errors"]
+    )
 
 
 def _write_daily(relay: Path, request: str, climate_id: str, rows: list[dict]) -> None:

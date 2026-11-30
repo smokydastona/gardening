@@ -11,7 +11,9 @@ from __future__ import annotations
 import csv
 import re
 from collections import Counter
+from datetime import date
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from gardening.validation.plan_reconciliation import normalise
 
@@ -41,6 +43,16 @@ LAYER_FIELDS = (
     "layer3_verified_recommendation", "layer4_errington_recommendation", "reviewer", "review_date",
 )
 MEMBER_FIELDS = ("entry_id", "month", "section", "member_text", "registry_candidates", "status")
+REVIEW_FIELDS = (
+    "calendar_entry_id", "source_id", "original_text", "original_page_or_section",
+    "original_symbol_or_marker", "plant_ids", "plant_identity_status", "action_type",
+    "recommended_month", "recommended_date_start", "recommended_date_end",
+    "recommended_conditions", "source_claims", "source_urls", "source_passages_or_sections",
+    "source_access_status", "regional_applicability", "errington_applicability",
+    "weather_dependency", "soil_dependency", "reviewer_status", "reviewer_identity",
+    "reviewer_qualification", "review_date", "decision", "decision_rationale",
+    "publication_status",
+)
 
 
 def _read(path: Path) -> list[dict[str, str]]:
@@ -119,13 +131,195 @@ def audit(root: Path) -> dict:
                 "status": "member of a grouped source row; not an individual recommendation; unreviewed",
             })
     flag_counts = Counter(f.split(":")[0] for row in layers for f in row["mechanical_flags"].split(" | ") if f)
+    review_rows = _build_review_register(entries, actions)
     return {"layers": layers, "members": member_rows, "summary": {
         "entries": len(layers), "months": len({r["month"] for r in layers}),
         "grouped_rows": sum(r["grouped_row"] == "true" for r in layers), "members": len(member_rows),
         "members_without_registry_match": sum(not m["registry_candidates"] for m in member_rows),
         "flag_counts": dict(sorted(flag_counts.items())),
         "entries_with_any_flag": sum(bool(r["mechanical_flags"]) for r in layers),
-        "reviewed": 0, "verified": 0}}
+        "reviewed": 0, "verified": 0}, "review_register": review_rows}
+
+
+def _build_review_register(
+    entries: list[dict[str, str]], actions: list[dict[str, str]]
+) -> list[dict[str, str]]:
+    rows = []
+    for number, (entry, action) in enumerate(zip(entries, actions), 1):
+        grouped = action["grouped_plant_text"].lower() == "true"
+        plant_id = action["plant_id"].strip()
+        symbols = sorted({symbol for symbol in LEGEND if symbol in entry["row_text"]})
+        rows.append({
+            "calendar_entry_id": f"CAL-{number:04d}",
+            "source_id": SOURCE_ID,
+            "original_text": entry["row_text"],
+            "original_page_or_section": f"page {entry['page_number']}; {entry['month']}; {entry['section']}",
+            "original_symbol_or_marker": " ".join(symbols),
+            "plant_ids": plant_id,
+            "plant_identity_status": (
+                "GROUPED_UNRESOLVED" if grouped else
+                "CANDIDATE_UNVERIFIED" if plant_id else "UNRESOLVED"
+            ),
+            "action_type": action["action_types"],
+            "recommended_month": entry["month"],
+            "recommended_date_start": "",
+            "recommended_date_end": "",
+            "recommended_conditions": "",
+            "source_claims": "",
+            "source_urls": "",
+            "source_passages_or_sections": "",
+            "source_access_status": "TRANSCRIPTION_ONLY",
+            "regional_applicability": "NOT_ASSESSED",
+            "errington_applicability": "NOT_ASSESSED",
+            "weather_dependency": "NOT_ASSESSED",
+            "soil_dependency": "NOT_ASSESSED",
+            "reviewer_status": "PENDING",
+            "reviewer_identity": "",
+            "reviewer_qualification": "",
+            "review_date": "",
+            "decision": "UNRESOLVED",
+            "decision_rationale": "No claim-level source review and independent local assessment are recorded.",
+            "publication_status": "WITHHELD_UNVERIFIED",
+        })
+    return rows
+
+
+def validate_review_register(root: Path) -> dict:
+    path = root / OUT_DIR / "CALENDAR_REVIEW_REGISTER.csv"
+    if not path.is_file():
+        return {
+            "errors": [f"Missing calendar review register: {path.relative_to(root)}"],
+            "summary": {"entries": 0, "verified": 0, "corrected": 0, "rejected": 0,
+                        "unresolved": 0, "approved_for_publication": 0, "ready": False},
+        }
+    with path.open(newline="", encoding="utf-8") as handle:
+        reader = csv.DictReader(handle)
+        missing_fields = sorted(set(REVIEW_FIELDS) - set(reader.fieldnames or ()))
+        rows = list(reader)
+    errors = [f"Missing required field: {field}" for field in missing_fields]
+    ids = [row.get("calendar_entry_id", "").strip() for row in rows]
+    errors.extend(
+        f"Duplicate calendar_entry_id: {entry_id}"
+        for entry_id, count in sorted(Counter(ids).items())
+        if entry_id and count > 1
+    )
+    expected = audit(root)["review_register"]
+    expected_by_id = {row["calendar_entry_id"]: row for row in expected}
+    actual_by_id = {row.get("calendar_entry_id", "").strip(): row for row in rows}
+    for missing_id in sorted(set(expected_by_id) - set(actual_by_id)):
+        errors.append(f"Missing review record: {missing_id}")
+    for unexpected_id in sorted(set(actual_by_id) - set(expected_by_id)):
+        errors.append(f"Unknown calendar entry ID: {unexpected_id}")
+
+    approved_decisions = {"VERIFIED", "CORRECTED", "APPROVED"}
+    published_states = {"APPROVED", "PUBLISHED"}
+    immutable_source_fields = (
+        "source_id", "original_text", "original_page_or_section",
+        "original_symbol_or_marker", "recommended_month",
+    )
+    missing_sources = 0
+    missing_plant_identity = 0
+    unsupported_claims = 0
+    incomplete_reviews = 0
+    for entry_id, row in actual_by_id.items():
+        if entry_id not in expected_by_id:
+            continue
+        for field in immutable_source_fields:
+            if row.get(field, "") != expected_by_id[entry_id][field]:
+                errors.append(f"{entry_id}: {field} differs from source record")
+        for field in ("recommended_date_start", "recommended_date_end", "review_date"):
+            value = row.get(field, "").strip()
+            if value:
+                try:
+                    parsed = date.fromisoformat(value)
+                except ValueError:
+                    errors.append(f"{entry_id}: {field} must be a valid ISO date")
+                    continue
+                if parsed.isoformat() != value:
+                    errors.append(f"{entry_id}: {field} must use YYYY-MM-DD")
+        start = row.get("recommended_date_start", "").strip()
+        end = row.get("recommended_date_end", "").strip()
+        if start and end:
+            try:
+                if date.fromisoformat(start) > date.fromisoformat(end):
+                    errors.append(f"{entry_id}: recommended date range starts after it ends")
+            except ValueError:
+                pass
+        decision = row.get("decision", "").strip().upper()
+        publication = row.get("publication_status", "").strip().upper()
+        has_sources = bool(
+            row.get("source_urls", "").strip()
+            and row.get("source_passages_or_sections", "").strip()
+            and row.get("source_access_status", "").strip().upper() == "CONTENT_REVIEWED"
+        )
+        if not has_sources and decision != "REJECTED":
+            missing_sources += 1
+        if (
+            row.get("plant_identity_status", "").strip().upper() != "VERIFIED"
+            and decision != "REJECTED"
+        ):
+            missing_plant_identity += 1
+        if row.get("source_claims", "").strip() and not has_sources:
+            unsupported_claims += 1
+        urls = [url.strip() for url in row.get("source_urls", "").split(";") if url.strip()]
+        for url in urls:
+            parsed_url = urlsplit(url)
+            if parsed_url.scheme != "https" or not parsed_url.netloc:
+                errors.append(f"{entry_id}: source URLs must use a valid https URL")
+        if row.get("reviewer_status", "").strip().upper() != "REVIEWED" or decision in {"", "UNRESOLVED"}:
+            incomplete_reviews += 1
+        if decision in approved_decisions or publication in published_states:
+            if not row.get("plant_ids", "").strip() or row.get("plant_identity_status", "").upper() != "VERIFIED":
+                errors.append(f"{entry_id}: publication requires verified plant identity")
+            if not row.get("source_claims", "").strip():
+                errors.append(f"{entry_id}: publication requires explicit source-supported claims")
+            if not row.get("source_urls", "").strip() or not row.get("source_passages_or_sections", "").strip():
+                errors.append(f"{entry_id}: publication requires source URLs and reviewed passages")
+            if row.get("source_access_status", "").upper() != "CONTENT_REVIEWED":
+                errors.append(f"{entry_id}: cited source content has not been reviewed")
+            if row.get("reviewer_status", "").upper() != "REVIEWED":
+                errors.append(f"{entry_id}: publication requires completed review")
+            if not row.get("reviewer_identity", "").strip() or not row.get("review_date", "").strip():
+                errors.append(f"{entry_id}: publication requires reviewer identity and date")
+            if not row.get("reviewer_qualification", "").strip():
+                errors.append(f"{entry_id}: publication requires reviewer qualification")
+            if row.get("regional_applicability", "").upper() not in {"SUPPORTED", "CONDITIONAL"}:
+                errors.append(f"{entry_id}: regional applicability is not established")
+            if row.get("errington_applicability", "").upper() not in {"SUPPORTED", "CONDITIONAL"}:
+                errors.append(f"{entry_id}: Errington applicability is not established")
+            if not row.get("recommended_conditions", "").strip() and not (
+                row.get("recommended_date_start", "").strip()
+                and row.get("recommended_date_end", "").strip()
+            ):
+                errors.append(f"{entry_id}: publication requires a date window or conditions")
+            if row.get("weather_dependency", "").upper() == "NOT_ASSESSED":
+                errors.append(f"{entry_id}: weather dependency has not been assessed")
+            if row.get("soil_dependency", "").upper() == "NOT_ASSESSED":
+                errors.append(f"{entry_id}: soil dependency has not been assessed")
+        if publication in published_states and decision not in approved_decisions:
+            errors.append(f"{entry_id}: published status conflicts with unresolved decision")
+        if row.get("reviewer_status", "").upper() == "REVIEWED":
+            if not row.get("reviewer_identity", "").strip() or not row.get("review_date", "").strip():
+                errors.append(f"{entry_id}: reviewed status requires reviewer identity and date")
+
+    decisions = [row.get("decision", "").strip().upper() for row in rows]
+    counts = Counter(decisions)
+    completed_decisions = {"VERIFIED", "CORRECTED", "REJECTED", "APPROVED"}
+    approved_count = sum(row.get("publication_status", "").strip().upper() in published_states for row in rows)
+    summary = {
+        "entries": len(rows),
+        "verified": counts["VERIFIED"],
+        "corrected": counts["CORRECTED"],
+        "rejected": counts["REJECTED"],
+        "unresolved": sum(decision not in completed_decisions for decision in decisions),
+        "approved_for_publication": approved_count,
+        "missing_source_evidence": missing_sources,
+        "missing_plant_identity": missing_plant_identity,
+        "unsupported_claims": unsupported_claims,
+        "incomplete_reviews": incomplete_reviews,
+        "ready": not errors and len(rows) == len(expected) and approved_count == len(expected),
+    }
+    return {"errors": errors, "summary": summary}
 
 
 def _markdown(summary: dict) -> str:
@@ -160,11 +354,15 @@ Status: `IN_PROGRESS`. This is not a horticultural review. The verbatim transcri
 3. Independently verified recommendation: `NOT_VERIFIED` for every entry.
 4. Errington-specific recommendation: `NOT_ESTABLISHED` for every entry.
 
+The per-entry evidence and decision fields are in `CALENDAR_REVIEW_REGISTER.csv`. Missing source review,
+unresolved plant identity, unsupported claims, and incomplete reviewer states remain explicit; they are not
+treated as passed checks.
+
 ## Open source ambiguities
 
 - The legend uses 🌍 for indoor sowing and inside the transplant pair 🌍→🌍, so a lone 🌍 is ambiguous.
-- Zone 8a (calendar PDF) versus 8b (both chart images) and the April 15 / October 15 frost anchors are
-  unresolved; see `docs/CLIMATE_EVIDENCE.md`.
+- The original calendar and chart conflict on hardiness-zone labels, and its April 15 / October 15 frost anchors
+  are not verified safe dates; see `docs/CLIMATE_EVIDENCE.md` and `docs/CLIMATE_PUBLICATION_DECISIONS.md`.
 - Symbol-column mismatches may be transcription column-parsing errors or genuine source layout; each needs a check
   against the source page image.
 """
@@ -175,7 +373,8 @@ def write(root: Path) -> dict:
     out = root / OUT_DIR
     out.mkdir(parents=True, exist_ok=True)
     for name, fields, rows in (("CALENDAR_LAYERS.csv", LAYER_FIELDS, result["layers"]),
-                               ("CALENDAR_GROUPED_MEMBERS.csv", MEMBER_FIELDS, result["members"])):
+                               ("CALENDAR_GROUPED_MEMBERS.csv", MEMBER_FIELDS, result["members"]),
+                               ("CALENDAR_REVIEW_REGISTER.csv", REVIEW_FIELDS, result["review_register"])):
         with (out / name).open("w", newline="", encoding="utf-8") as handle:
             writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
             writer.writeheader()

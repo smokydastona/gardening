@@ -179,6 +179,18 @@ def build_parser() -> argparse.ArgumentParser:
     commands.add_parser(
         "audit-climate", help="Compute station frost and climate statistics from retrieved ECCC data (report only)"
     ).set_defaults(handler=_audit_climate)
+    visual_qa = commands.add_parser(
+        "audit-visual-qa",
+        help="Refresh the current PDF page inventory and validate hash-bound review records",
+    )
+    visual_qa.add_argument(
+        "--require-ready",
+        action="store_true",
+        help="Exit non-zero unless every page has complete print-size human approval",
+    )
+    visual_qa.set_defaults(
+        handler=lambda args: _audit_visual_qa(args.repo, args.require_ready)
+    )
     test = commands.add_parser("test", help="Run the repository test suite")
     _external_command(test, ("-m", "pytest"), forward_args=True)
 
@@ -281,6 +293,17 @@ def build_parser() -> argparse.ArgumentParser:
         calendar_commands.add_parser("validate", help="Validate calendar source records"),
         ("validate_pipeline.py",),
         forward_args=True,
+    )
+    calendar_review = calendar_commands.add_parser(
+        "review-audit", help="Generate and validate the per-entry calendar evidence register"
+    )
+    calendar_review.add_argument(
+        "--require-ready",
+        action="store_true",
+        help="Exit non-zero unless every entry has complete evidence and publication approval",
+    )
+    calendar_review.set_defaults(
+        handler=lambda args: _audit_calendar_review_register(args.repo, args.require_ready)
     )
 
     illustrations = commands.add_parser("illustrations", help="Illustration workflow")
@@ -590,6 +613,61 @@ def _audit_calendar(args: argparse.Namespace) -> int:
         f"{summary['entries_with_any_flag']} flagged, {summary['reviewed']} reviewed, {summary['verified']} verified. "
         f"Report: {calendar_audit.OUT_DIR / 'CALENDAR_AUDIT.md'}"
     )
+    return 0
+
+
+def _audit_calendar_review_register(repository: Path, require_ready: bool) -> int:
+    from gardening.validation import calendar_audit
+
+    try:
+        calendar_audit.write(repository)
+        result = calendar_audit.validate_review_register(repository)
+    except (OSError, ValueError, KeyError) as error:
+        LOGGER.error("Calendar review register validation failed: %s", error)
+        return 2
+    summary = result["summary"]
+    print(
+        "Calendar review register: "
+        f"{summary['entries']} entries; {summary['verified']} verified; "
+        f"{summary['corrected']} corrected; {summary['rejected']} rejected; "
+        f"{summary['unresolved']} unresolved; "
+        f"{summary['approved_for_publication']} approved for publication; "
+        f"{summary['missing_source_evidence']} missing source evidence; "
+        f"{summary['missing_plant_identity']} unresolved plant identities; "
+        f"{summary['unsupported_claims']} unsupported claims; "
+        f"{summary['incomplete_reviews']} incomplete reviews."
+    )
+    for error in result["errors"]:
+        print(f"ERROR: {error}", file=sys.stderr)
+    if result["errors"]:
+        return 2
+    if require_ready and not summary["ready"]:
+        LOGGER.error("Calendar evidence and approval requirements remain unmet.")
+        return 1
+    return 0
+
+
+def _audit_visual_qa(repository: Path, require_ready: bool) -> int:
+    from gardening.validation import visual_qa
+
+    try:
+        visual_qa.write_report(repository)
+        result = visual_qa.validate_report(repository)
+    except (OSError, ValueError) as error:
+        LOGGER.error("PDF visual QA inventory failed: %s", error)
+        return 2
+    summary = result["summary"]
+    print(
+        f"PDF visual QA inventory: {summary['publications']} publications, "
+        f"{summary['pages']} pages, {summary['pages_inspected']} inspected."
+    )
+    for error in result["errors"]:
+        print(f"ERROR: {error}", file=sys.stderr)
+    if result["errors"]:
+        return 2
+    if require_ready and not summary["ready"]:
+        LOGGER.error("Print-size page inspection and approval remain incomplete.")
+        return 1
     return 0
 
 

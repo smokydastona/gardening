@@ -25,6 +25,14 @@ hashes and approval states, and reports the current PDF files and page counts. I
 `reports/CURRENT_RELEASE_STATUS.md` and `reports/PLANT_SCOPE_RECONCILIATION.csv`. It does
 not run tests or CI and does not infer scientific verification or human approval.
 
+`gardening calendar review-audit` writes and validates the per-entry calendar evidence
+register at `reports/calendar_audit/CALENDAR_REVIEW_REGISTER.csv`. Its `--require-ready`
+option fails until every recommendation has source-backed review and publication approval.
+`gardening audit-visual-qa` refreshes `reports/PAGE_VISUAL_QA.json` against the current PDF
+hashes and page counts for the six reader PDFs and the internal figure-review package. It
+records all pages as unverified until they have readable print-scale renders and human
+page-by-page review; `--require-ready` enforces that gate.
+
 ## Reader-facing deliverable
 
 - `Errington_Complete_Gardening_Handbook.pdf` combines all five validated components, preserves

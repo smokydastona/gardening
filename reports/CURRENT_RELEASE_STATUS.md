@@ -20,10 +20,12 @@ Regenerate with `python generate_release_status.py`.
 - Plant verification records: 137; profile states: `{'pending-verification': 137}`; taxonomy states: `{'pending-verification': 122, 'requires-resolution': 15}`; timing states: `{'pending-verification': 94, 'source-record-exists-not-reviewed': 43}`.
 - Records explicitly marked verified in the plant register: 0 profiles, 0 taxonomies, and 0 local timings.
 - Claim-source rows: 21; evidence states: `{'conflicting-evidence': 6, 'source-transcribed': 15}`. A source row is not a verified profile.
-- Climate zone and frost anchors remain disputed/unverified; external sources require direct review and local measurements/proxy limitations remain unresolved.
+- Canadian Plant Hardiness Zone 8a is documented as the provisional regional planning baseline; ECCC 1991–2020 normals, property-level conditions, and safe frost-date recommendations remain unverified. See `docs/CLIMATE_PUBLICATION_DECISIONS.md`.
 - Deterministic verification snapshot: **CURRENT**; decision **NOT_READY** for 137 plants and 359 calendar entries.
 - Claim evidence extracts or source locations recorded: 19 of 21; current claim statuses: `{'CONFLICTING_EVIDENCE': 6, 'REQUIRES_HUMAN_REVIEW': 15}`.
 - Verification audit blockers: 26; structural errors: 0. See `reports/VERIFICATION_AUDIT.json`.
+- Calendar entry-level review register: 359 records; 0 verified, 0 corrected, 0 rejected, 359 unresolved, 0 approved for publication. Missing source evidence: 359; unverified plant identities: 359; release-ready: False.
+- Current PDF visual QA inventory: 7 publications and 1399 pages; 0 pages inspected. Hash/page snapshot errors: 0; release-ready: False.
 
 ## Assets and publications
 

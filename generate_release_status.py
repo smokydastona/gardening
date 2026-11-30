@@ -215,6 +215,8 @@ def _verification_audit_summary(base_dir: Path) -> tuple[str, dict[str, object] 
 
 
 def generate_status(base_dir: Path = BASE_DIR) -> str:
+    from gardening.validation import calendar_audit, visual_qa
+
     registry = read_csv(base_dir / "plant_registry.csv")
     calendar = read_csv(base_dir / "errington_calendar_entries.csv")
     verification = read_csv(base_dir / "plant_verification_register.csv")
@@ -338,6 +340,23 @@ def generate_status(base_dir: Path = BASE_DIR) -> str:
         row.get("taxonomy_status", "").strip().casefold() == "requires-resolution"
         for row in verification
     )
+    calendar_review = calendar_audit.validate_review_register(base_dir)
+    calendar_review_summary = calendar_review["summary"]
+    visual_review = visual_qa.validate_report(base_dir)
+    visual_review_summary = visual_review["summary"]
+    review_lines = [
+        f"- Calendar entry-level review register: {calendar_review_summary['entries']} records; "
+        f"{calendar_review_summary['verified']} verified, {calendar_review_summary['corrected']} corrected, "
+        f"{calendar_review_summary['rejected']} rejected, {calendar_review_summary['unresolved']} unresolved, "
+        f"{calendar_review_summary['approved_for_publication']} approved for publication. "
+        f"Missing source evidence: {calendar_review_summary.get('missing_source_evidence', 0)}; "
+        f"unverified plant identities: {calendar_review_summary.get('missing_plant_identity', 0)}; "
+        f"release-ready: {calendar_review_summary['ready']}.",
+        f"- Current PDF visual QA inventory: {visual_review_summary['publications']} publications and "
+        f"{visual_review_summary['pages']} pages; {visual_review_summary['pages_inspected']} pages inspected. "
+        f"Hash/page snapshot errors: {len(visual_review['errors'])}; release-ready: "
+        f"{visual_review_summary['ready']}.",
+    ]
 
     publication_validation = "PASS"
     publication_validation_details = ""
@@ -413,9 +432,11 @@ def generate_status(base_dir: Path = BASE_DIR) -> str:
             f"{_verified_count(verification, 'timing_status')} local timings.",
             f"- Claim-source rows: {len(claims)}; evidence states: `{dict(claim_statuses)}`. "
             "A source row is not a verified profile.",
-            "- Climate zone and frost anchors remain disputed/unverified; external sources "
-            "require direct review and local measurements/proxy limitations remain unresolved.",
+            "- Canadian Plant Hardiness Zone 8a is documented as the provisional regional planning baseline; "
+            "ECCC 1991–2020 normals, property-level conditions, and safe frost-date recommendations remain "
+            "unverified. See `docs/CLIMATE_PUBLICATION_DECISIONS.md`.",
             *verification_lines,
+            *review_lines,
             "",
             "## Assets and publications",
             "",

@@ -65,3 +65,27 @@ Initial discrepancies:
 - Frost dates and 183-day frost-free period were not independently established.
 - 70 separate-branch images lack verified subject, license, attribution, and review history.
 - Human visual sign-off for every PDF page is still external.
+
+## Publication-readiness implementation baseline — 2026-11-30
+
+Before the current publication-readiness changes:
+
+- Commit: `f7b3805f27fc5cc4a73bb9a2d5307fb927ae50c7` (`main`, matching `origin/main`); worktree clean.
+- Repository inventory: 1,408 tracked files, 19 workflow files, and 26 test files.
+- Scope: 137 plants, 359 calendar entries, 36 educational figures, 137 plant illustration concepts, and 70 historical illustration files.
+- Approval state: 0 plants/taxonomies independently verified, 0 figures approved, 0 plant plates approved, 0 historical asset decisions resolved, and 0 calendar entries verified.
+- The previous visual-QA register had 1,039 `NOT_VERIFIED` pages and stale PDF hashes/page counts for five of six reader PDFs. No PDF had complete human page-by-page print approval.
+- Last known full local test result was 288 passed on the parent revision; it was not rerun at `f7b3805`.
+- Latest hosted Auto-rebuild and Build Encyclopedia runs on this commit were completed with `action_required` and zero jobs (runs `46339763963` and `46339763966`).
+- Ten pull requests were open at inspection: dependency updates #4-#12 and CPU-CI path-filter test #13. Main branch protection was reported disabled.
+
+| Reader PDF at baseline | Pages | SHA-256 |
+|---|---:|---|
+| `Errington_Complete_Gardening_Handbook.pdf` | 681 | `db0dfb1ea3783ed9544e6f42a45041d438015986b1b5f8c7d6f9e835523f5eee` |
+| `Errington_Gardening_Encyclopedia.pdf` | 300 | `27cf5a4c1a29a41dc8d7d751231ae9d4c4de61c31aa226ecc92c13f21a9cfddc` |
+| `Errington_Monthly_Gardening_Guide.pdf` | 44 | `e7b28eaa8cb5263db06da37908dcb3e1abdde5fc41c0fb0b62ca24b0e5c6a27c` |
+| `Errington_Illustrated_Plant_Directory.pdf` | 156 | `8d54ad34eee98f131cd95be44770fc7706b1a61168486c6c702d1fc969b18ed0` |
+| `Errington_Botanical_Illustration_Collection.pdf` | 140 | `5d655ada1828f9b65b7e65319e8ddf06ae1ff4eafe441dee4db763b483ea5b97` |
+| `Errington_Educational_Figure_Collection.pdf` | 39 | `6bb1f77a5119b375f848e552107d38fc30c41b284d889dc18bc8eef143bd248e` |
+
+`Errington_Educational_Figure_Review.pdf` was an internal review artifact rather than a reader PDF; its baseline SHA-256 was `84d768ccd92f90faadfdf6610615a2b508607c19b4d9f3396475119951830dee`.

@@ -31,10 +31,14 @@ Status: `IN_PROGRESS`. This is not a horticultural review. The verbatim transcri
 3. Independently verified recommendation: `NOT_VERIFIED` for every entry.
 4. Errington-specific recommendation: `NOT_ESTABLISHED` for every entry.
 
+The per-entry evidence and decision fields are in `CALENDAR_REVIEW_REGISTER.csv`. Missing source review,
+unresolved plant identity, unsupported claims, and incomplete reviewer states remain explicit; they are not
+treated as passed checks.
+
 ## Open source ambiguities
 
 - The legend uses 🌍 for indoor sowing and inside the transplant pair 🌍→🌍, so a lone 🌍 is ambiguous.
-- Zone 8a (calendar PDF) versus 8b (both chart images) and the April 15 / October 15 frost anchors are
-  unresolved; see `docs/CLIMATE_EVIDENCE.md`.
+- The original calendar and chart conflict on hardiness-zone labels, and its April 15 / October 15 frost anchors
+  are not verified safe dates; see `docs/CLIMATE_EVIDENCE.md` and `docs/CLIMATE_PUBLICATION_DECISIONS.md`.
 - Symbol-column mismatches may be transcription column-parsing errors or genuine source layout; each needs a check
   against the source page image.

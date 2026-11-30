@@ -81,6 +81,20 @@ def test_reviewed_source_requires_location_and_iso_date():
     validate(spec)
 
 
+def test_mulch_candidate_shows_material_in_contact_with_soil(tmp_path):
+    spec_path = Path("educational_figures/diagrams/specs/production_specs.json")
+    spec = next(
+        figure
+        for figure in json.loads(spec_path.read_text(encoding="utf-8"))["figures"]
+        if figure["figure_id"] == "FIG-014"
+    )
+    output = tmp_path / "FIG-014.png"
+    render(spec, output)
+    with Image.open(output) as image:
+        assert image.getpixel((500, 895)) == (211, 183, 132)
+        assert image.getpixel((500, 905)) == (177, 143, 103)
+
+
 def test_complete_figure_inventory_has_valid_candidate_specs():
     from gardening.figures.diagrams import validate
 

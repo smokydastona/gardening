@@ -355,8 +355,12 @@ def _draw_cross_section(spec, draw, fonts, colours, fill):
         draw.ellipse((x, 980 + (x % 60), x + 12, 992 + (x % 60)), fill=(125, 98, 68))
 
     if spec["slug"] == "mulching":
-        draw.rectangle((360, 770, 1000, 835), fill=(211, 183, 132), outline=soil, width=3)
-        draw.rectangle((1400, 770, 2040, 835), fill=(211, 183, 132), outline=soil, width=3)
+        draw.rectangle(
+            (360, ground - 65, 1000, ground), fill=(211, 183, 132), outline=soil, width=3
+        )
+        draw.rectangle(
+            (1400, ground - 65, 2040, ground), fill=(211, 183, 132), outline=soil, width=3
+        )
         draw.line((1200, 530, 1200, ground), fill=green, width=14)
         for side, y in ((-1, 620), (1, 700)):
             draw.ellipse((1200 + side * 160 - 100, y - 55, 1200 + side * 160 + 100, y + 55), fill=(183, 202, 145), outline=green, width=5)
