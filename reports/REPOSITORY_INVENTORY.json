@@ -31,8 +31,8 @@
     "plants_profile_verified": 0,
     "plants_taxonomy_verified": 0
   },
-  "generated_at_utc": "2026-11-30T06:31:52+00:00",
-  "inventory_id": "91285192523b97af51062a6d94b3f4e2695a93f0edbd045abd53ce54143100ee",
+  "generated_at_utc": "2026-11-30T06:35:14+00:00",
+  "inventory_id": "77cd53d0e5a5cf6bcc534fc50b2e61bba02d89dbce3994b358130321760ea4d3",
   "pdfs": [
     {
       "page_count": 315,
@@ -158,7 +158,7 @@
   ],
   "repository": {
     "branch": "main",
-    "commit_sha": "031d9b0a20e0d302e99bf1ee6310838a2260d5bd",
+    "commit_sha": "0d0c0da933cc4c3157748dead1a27907f9851b23",
     "dependencies": {
       "Pillow": "13.0.0",
       "pypdf": "6.14.2",
