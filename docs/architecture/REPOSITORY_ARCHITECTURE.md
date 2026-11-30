@@ -2,9 +2,10 @@
 
 ## Current authoritative state
 
-`main` is the canonical implementation branch. The current restructuring work is being
-developed on `copilot/repository-restructure`; it is intended for review through a pull
-request, not a direct write to `main`.
+`main` is the canonical implementation branch. The initial package restructuring from
+`copilot/repository-restructure` was merged in pull request #2; the proposed file moves
+below have not all been implemented. See [repository structure](../REPOSITORY_STRUCTURE.md)
+and [branch decisions](../BRANCH_HISTORY_AND_CONSOLIDATION.md) for the current state.
 
 The immutable source layer remains at the repository root for now because checksums,
 transcriptions, scripts, tests, and publication builders currently refer to those paths.

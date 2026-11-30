@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Prominently linked the working complete handbook and documented current publication roles,
+  repository structure, and a branch-audit snapshot without changing approval states.
 - Added one complete reader-facing PDF combining the five validated publication volumes,
   with a linked master contents page and section bookmarks; component PDFs remain build
   and QA inputs.

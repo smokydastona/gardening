@@ -1,5 +1,14 @@
 # Errington Gardening Encyclopedia
 
+## [Download the Complete Gardening Handbook (PDF)](Errington_Complete_Gardening_Handbook.pdf)
+
+**700 pages · 5.56 MB · working reader edition · not approved for publication.**
+The handbook combines five gardening volumes for Errington and Central Vancouver Island.
+The [current inventory](reports/REPOSITORY_INVENTORY.json) records its generation date,
+source snapshot and the handbook's SHA-256.
+Botanical and calendar verification, rights review, and page-by-page human inspection remain
+outstanding; see the [release status](reports/CURRENT_RELEASE_STATUS.md).
+
 A source-led gardening reference for Errington, British Columbia, on Vancouver Island. The
 repository preserves a supplied planting calendar, a plant inventory, editorial material,
 and a reproducible PDF build. It is a working project and is **not approved for publication**:
@@ -93,6 +102,8 @@ and QA prose below is not the current release status.
 - [Historical illustration similarity candidates](reports/ILLUSTRATION_SIMILARITY_AUDIT.csv)
 - [Source policy](docs/SOURCE_POLICY.md) and [data dictionary](docs/DATA_DICTIONARY.md)
 - [Research and verification library](docs/RESEARCH_LIBRARY.md)
+- [Publication guide](docs/PUBLICATION_GUIDE.md) and [repository structure](docs/REPOSITORY_STRUCTURE.md)
+- [Branch audit and consolidation decisions](docs/BRANCH_HISTORY_AND_CONSOLIDATION.md)
 
 The encyclopedia's plant field index preserves recorded names, exact matched calendar
 transcriptions, and available claim-level research while retaining verification status.

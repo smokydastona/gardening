@@ -53,4 +53,5 @@ test pass is not botanical, rights, or publication approval. Include the current
 and known review requirements in the pull-request description.
 
 See [repository architecture](docs/architecture/REPOSITORY_ARCHITECTURE.md) and
-[build and release](docs/BUILD_AND_RELEASE.md) for ownership and publication gates.
+[repository structure](docs/REPOSITORY_STRUCTURE.md), [publication guide](docs/PUBLICATION_GUIDE.md),
+and [build and release](docs/BUILD_AND_RELEASE.md) for ownership and publication gates.
