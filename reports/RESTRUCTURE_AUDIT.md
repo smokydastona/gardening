@@ -1,12 +1,12 @@
 # Repository restructuring baseline
 
-- Main head: `78e38f62fb56960776ab3885da6e505c45fb479f`.
+- Main head: `ef79757ae0b1f40002b46751b7f7d42af4c30749`.
 - Historical illustration archive commit: `ce47f59b06520c3008ecded93926f2cca5a2f0cb`.
 - Merge base: `c7bdbde9e5fc81c514a40decc7b9bfcdb1f00da5`.
-- Main-only commits since merge base: 164; archive-only commits: 0.
+- Main-only commits since merge base: 165; archive-only commits: 0.
 - Available tags: 1 (`tags/archive/illustration-assets-c7bdbde`).
 - Pull request state is maintained in `docs/BRANCH_HISTORY_AND_CONSOLIDATION.md`; this local inventory does not query GitHub.
-- Main tree: 3412 tracked files; archive tree: 122 tracked files.
+- Main tree: 3415 tracked files; archive tree: 122 tracked files.
 - Historical plant-image archive: 70 image files, 68 distinct SHA-256 payloads.
 - The inventory includes inferred tracked directories, Git blob IDs, file sizes, SHA-256 hashes, duplicate-path candidates, and last modification dates visible in the locally fetched Git history. It excludes untracked files and ignored environments/build outputs.
 - Perceptual-hash screening found 3 possible near-duplicate pairs at Hamming distance ≤5; these are not identity findings.
