@@ -1,9 +1,9 @@
 # Final validation report
 
 Validation was performed against source commit
-`b45c7ba39fe95573271451d2e0ba0403a9f03f19`. Generated publication outputs were
-rebuilt from that revision. The report and render-evidence refresh are subsequent
-documentation and generated-artifact changes.
+`c4601d38f743d6a908d6f39e7b27878bf2132cd6`. The publication build and all
+generated reports were refreshed from that revision; page renders remain
+uninspected evidence, not approval.
 
 | Area | Result | Evidence |
 |---|---|---|

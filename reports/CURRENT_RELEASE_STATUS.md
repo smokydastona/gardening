@@ -3,8 +3,8 @@
 **Release decision: NOT READY FOR PUBLICATION.** This report reads current source, verification, asset, and PDF records. It does not treat populated fields or generated artwork as independent verification or approval.
 
 Regenerate with `python generate_release_status.py`.
-Repository inventory: `reports/REPOSITORY_INVENTORY.json` (ID `86544a889255fdb9277e38d4baf62955bb383a84d7bd91670b7d656d892cb772`, generated 2026-11-30T18:45:38+00:00; branch `main`; source commit `b45c7ba39fe95573271451d2e0ba0403a9f03f19`). Source SHA-256 values are listed in the machine-readable inventory.
-Current scope inventory: 137 plants, 359 calendar entries, 36 educational figures, 70 historical images, 11 tracked publications and 1970 PDF pages. Valid current 300-DPI renders: 960; human-inspected: 0; AI-screened: 106 (0 flagged; 1864 without valid AI screening). AI screening is not human inspection or publication approval.
+Repository inventory: `reports/REPOSITORY_INVENTORY.json` (ID `e7e2c37a6d6a0899d70750b1a593ccfe546592df9cee05e4cc25234f650a1f79`, generated 2026-11-30T18:51:48+00:00; branch `main`; source commit `c4601d38f743d6a908d6f39e7b27878bf2132cd6`). Source SHA-256 values are listed in the machine-readable inventory.
+Current scope inventory: 137 plants, 359 calendar entries, 36 educational figures, 70 historical images, 11 tracked publications and 1970 PDF pages. Valid current 300-DPI renders: 1970; human-inspected: 0; AI-screened: 106 (0 flagged; 1864 without valid AI screening). AI screening is not human inspection or publication approval.
 
 ## Source and scope
 
@@ -27,7 +27,7 @@ Current scope inventory: 137 plants, 359 calendar entries, 36 educational figure
 - Claim evidence extracts or source locations recorded: 19 of 21; current claim statuses: `{'CONFLICTING_EVIDENCE': 6, 'REQUIRES_HUMAN_REVIEW': 15}`.
 - Verification audit blockers: 26; structural errors: 0. See `reports/VERIFICATION_AUDIT.json`.
 - Calendar entry-level review register: 359 records; 0 verified, 0 corrected, 0 rejected, 359 unresolved, 0 approved for publication. Missing source evidence: 359; unverified plant identities: 359; release-ready: False.
-- Current PDF visual QA inventory: 11 publications and 1970 pages; 960 rendered previews hash-verified; 0 pages inspected. Hash/page snapshot errors: 0; release-ready: False.
+- Current PDF visual QA inventory: 11 publications and 1970 pages; 1970 rendered previews hash-verified; 0 pages inspected. Hash/page snapshot errors: 0; release-ready: False.
 
 ## Assets and publications
 
