@@ -592,3 +592,278 @@ line-by-line and must not be counted as independent corroboration. Kew POWO, USD
 RHS remain candidate resources whose relevant records or pages were not retrieved in that
 user-reported audit. None of these access classifications changes claim or plant verification
 statuses.
+
+## Appendix: Gardening-resource directory
+
+This directory organizes the resource leads supplied for this handbook. Reported access
+statuses below are attributed to the supplied access snapshot; they are not current
+availability checks, source-quality assessments, or confirmation that a resource supports a
+particular gardening claim. Follow the cited source to review the relevant page or record
+before relying on it.
+
+### Project records and general botany
+
+- **Errington Master Plan** ([repository file](ERRINGTON_MASTER_PLAN.md)) — project scope and
+  source hierarchy; not independent botanical or climate evidence.
+- **Errington full calendar transcription** ([repository file](ERRINGTON_CALENDAR_FULL_TEXT.md))
+  — transcription of the supplied local calendar; not independent confirmation of its
+  planting or climate claims.
+- **Botany Illustrated: Introduction to Plants, Major Groups, Flowering Plant Families,
+  2nd edition** (user-provided OneDrive PDF:
+  <https://onedrive.live.com?cid=870D0757124A49BA&id=870D0757124A49BA%21sebc6f82381d8400abed32cd56da45dad&EntityRepresentationId=490e7404-5a2f-4f9b-b604-18b10c2c0690>)
+  — general botany and classification. The supplied snapshot reports that the PDF was
+  opened and its contents and bibliography reviewed; cite the relevant page and confirm
+  bibliographic details before use.
+
+### Regional planting and climate references
+
+- **“When to Plant Vegetables in BC,” AgriPure** —
+  <https://agripure.org/articles/when-to-plant-vegetables-in-bc>. Reported reachable in the
+  supplied snapshot; a secondary planting-timing lead requiring review for Central Vancouver
+  Island applicability.
+- **“British Columbia Hardiness Zones,” PlantMaps** —
+  <https://www.plantmaps.com/en/ca/c/hz/province/british-columbia/plant-hardiness-zones>.
+  Reported reachable in the supplied snapshot and described there as presenting NRCan
+  1991–2020 data; compare with the official Canadian dataset and methodology.
+- **“Gardening & Growing Food on Vancouver Island,” Island Paradise** —
+  <https://islandparadise.ca/gardening-growing-food-vancouver-island>. Reported reachable in
+  the supplied snapshot; regional secondary guidance whose individual claims and geography
+  require review.
+- **Alternate Island Paradise URL** —
+  <https://islandparadise.ca/gardening-growing-food-vancouver-island.html>. The supplied
+  snapshot says it may mirror the preceding page, but reports no line-by-line comparison.
+  Do not count it as independent corroboration unless duplication and provenance are assessed.
+
+### Taxonomy and horticultural research leads
+
+- **Kew Plants of the World Online** — <https://powo.science.kew.org/>. The supplied
+  snapshot reports that it was not retrieved; consult a relevant taxon record rather than
+  treating the homepage as evidence.
+- **USDA GRIN Taxonomy** —
+  <https://npgsweb.ars-grin.gov/gringlobal/taxon/taxonomysearch>. The supplied snapshot
+  reports that it was not retrieved; a taxon-level record is needed.
+- **Royal Horticultural Society** — <https://www.rhs.org.uk/>. The supplied snapshot reports
+  that it was not retrieved; locate and assess a relevant topic or plant page before use.
+
+### Access and reuse
+
+The supplied material does not establish that any linked work is public domain or openly
+licensed, nor does reported reachability or educational use establish permission to reproduce
+it. Treat access, educational purpose, and reuse rights as separate questions. No passages
+from these works are reproduced here; check the specific work's terms before copying or
+redistributing any material.
+
+### Supplemental direct-URL bibliography
+
+The following links and short descriptions come from the supplied resource lists. They are
+catalog entries, not reports of pages or files checked during this update. Titles and
+summaries are included only where identifiable from the supplied material. URLs are retained
+as supplied; the incomplete link below is deliberately not repaired.
+
+**Inspection coverage (2026-11-30):** No PDF body was inspected and no PDF-derived gardening
+advice was added. A browser navigation to
+<https://goert.ca/wp/wp-content/uploads/GOERT-Gardeners-Handbook-2011.pdf> failed with
+`net::ERR_BLOCKED_BY_CLIENT`; a direct web fetch and an ordinary `curl --head --location`
+retry then failed DNS resolution (`No address associated with hostname` /
+`curl: (6) Could not resolve host: goert.ca`). A separate direct web fetch of
+<https://extension.oregonstate.edu/sites/extd8/files/catalog/auto/EM9034.pdf> also failed
+DNS resolution (`No address associated with hostname`). A public search index returned only
+a short cached excerpt for the GOERT PDF; it is not a substitute for inspecting the PDF and
+was not used as a basis for gardening recommendations. Direct fetch attempts for the GOERT and
+Oregon State PDFs failed before any PDF bytes were retrieved. A normal DNS-resolution check
+for all 59 unique hosts associated with the 67 complete resource URLs and one truncated URL
+also failed (`No address associated with hostname`). None of the 67 complete source PDFs has
+been inspected. The repository relay was not used: its workflow commits fetched response
+bodies to `main`, and reuse terms for these sources are unverified. No workflow was registered
+in this session. Catalog descriptions and rights notes below are from the supplied material
+only.
+
+#### Regional gardening, seed, soil, greenhouse, and breeding references
+
+- **The Garry Oak Gardener's Handbook** — Garry Oak Ecosystems Recovery Team; a coastal
+  British Columbia native-plant and site-care guide. [PDF](https://goert.ca/wp/wp-content/uploads/GOERT-Gardeners-Handbook-2011.pdf)
+- **Basic Gardening Manual for Northern Manitoba** — Manitoba government; short-season
+  vegetable gardening and storage. [PDF](https://www.gov.mb.ca/inr/pdf/pubs/mafri-gmnm.pdf)
+- **Manual of Gardening** — Liberty Hyde Bailey (1910); an early general North American
+  horticulture manual. The supplied list labels it public domain; that status has not been
+  independently checked. [Supplied copy](https://acervo.ler.app.br/livros/design-e-arquitetura/44511.pdf)
+- **A Seed Saving Guide for Gardeners and Farmers** — Organic Seed Alliance; seed selection,
+  isolation, collection, and germination testing.
+  [PDF](https://seedalliance.org/wp-content/uploads/2010/04/seed_saving_guide.pdf)
+- **Basic Seed Saving** — Seeds of Diversity Canada; Canadian seed drying, storage, and
+  biennial-crop considerations. [PDF](https://seeds.ca/d/?n=print/SeedSaving/Basic-Seed-Saving.pdf)
+- **Seed Saving for the Backyard Gardener** — University of Arizona Extension; self- and
+  cross-pollination and wet-seed collection.
+  [PDF](https://extension.arizona.edu/sites/default/files/attachment/SeedSaving-BackyardGardener-Sep2020.pdf)
+- **Introduction to Soil Science** — Amber Anderson, Iowa State University; the supplied
+  description identifies a CC BY 4.0 edition and a direct PDF copy. The copy and edition at
+  this link have not been checked. [PDF](https://files.znu.edu.ua/files/Bibliobooks/Inshi75/0056311.pdf)
+- **Greenhouses for Homeowners and Gardeners (NRAES-137)** — John W. Bartok, Jr.; greenhouse
+  structures, glazing, ventilation, and environmental control.
+  [PDF](https://bpb-us-w2.wpmucdn.com/u.osu.edu/dist/9/24091/files/2016/10/NRAES-137_Web-1eiwt4v.pdf)
+- **Greenhouse Construction** — L. R. Taft; a historical greenhouse and hotbed construction
+  manual. The supplied list describes it as public domain; that status has not been
+  independently checked. [Wikimedia Commons PDF](https://upload.wikimedia.org/wikipedia/commons/1/18/Greenhouse_construction%3B_a_complete_manual_on_the_building%2C_heating%2C_ventilating_and_arrangement_of_greenhouses%2C_and_the_construction_of_hotbeds%2C_frames_and_plant_pits_%28IA_0170GREE%29.pdf)
+- **Fundamentals of Plant Breeding** — RLBCAU; university teaching material on breeding
+  methods. [PDF](https://rlbcau.ac.in/wp-content/uploads/2024/09/Fundamentals-of-Plant-Breeding.pdf)
+
+#### Composting, hydroponics, pests, and mushrooms
+
+- **Handbook for Composting and Compost Use in Organic Horticulture** — COST Action
+  BioGreenhouse; compost processes and use.
+  [PDF](https://orgprints.org/30598/1/2016-BioGreenhouse_Compost.pdf)
+- **NRCS Chapter 2: Composting** — USDA Natural Resources Conservation Service; compost
+  systems and operating conditions.
+  [PDF](https://directives.nrcs.usda.gov/sites/default/files2/1720464003/Chapter%202%20-%20Composting.pdf)
+- **Manure Composting Manual** — Alberta Agriculture; manure pile management.
+  [PDF](https://www1.agric.gov.ab.ca/$department/deptdocs.nsf/all/agdex8875/$file/400_27-1.pdf?OpenElement)
+- **Home Hydroponics** — University of Illinois Extension; home hydroponic systems and
+  growing media. [PDF](https://extension.illinois.edu/sites/default/files/illinois_extension_hydroponics_handouts.pdf)
+- **Hydroponic Farming** — University of Missouri Extension; controlled-environment
+  hydroponic systems. [PDF](https://extension.missouri.edu/sites/default/files/legacy_media/wysiwyg/Extensiondata/Pub/pdf/agguides/hort/g06986.pdf)
+- **Complete Guide for Growing Plants Hydroponically** — the supplied list identifies a
+  ResearchGate-hosted copy and describes nutrient formulation and recirculating systems.
+  [PDF link](https://www.researchgate.net/profile/Arvind-Singh-21/post/Hydroponics-for-Radish/attachment/5ed08b130294e50001c34553/AS%3A896381426360321%401590725394972/download/1.pdf)
+- **Home & Garden Pest Management Guide for British Columbia: Pests of Vegetables** — BC
+  Ministry of Agriculture; regional vegetable-pest identification and management.
+  [PDF](https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/agriculture-and-seafood/animal-and-crops/plant-health/gardenguide-15-vegetables.pdf)
+- **Field Guide to Common Garden Pests and Diseases** — Durham Integrated Growers; Canadian
+  garden pest and disease identification.
+  [PDF](https://www.durhamdigs.ca/wp-content/uploads/2024/06/DIGField-Guide-to-Common-Garden-Pests-and-DiseasesBook-DEREK-CHUNG.pdf)
+- **Vegetable Insect Identification (E-65-W)** — Purdue University Extension; illustrated
+  vegetable-insect reference. [PDF](https://extension.entm.purdue.edu/publications/E-65.pdf)
+- **Small-Scale Mushroom Cultivation 2 (Agrodok 41)** — Agromisa Foundation; mushroom
+  substrate and cultivation. The supplied list calls it free-use; no license was verified.
+  [PDF](https://ubblab.weebly.com/uploads/4/7/4/6/47469791/41-small_scale_mushroom_cultivation-2.pdf)
+
+#### Rainwater, grafting, and native-plant propagation
+
+- **Texas Manual on Rainwater Harvesting, 3rd edition** — Texas Water Development Board;
+  collection, storage, filtration, and water-balance design.
+  [PDF](https://texashelp.tamu.edu/wp-content/uploads/2018/08/rainwater-harvesting-manual.pdf)
+- **Harvesting Rainwater for Landscape Use (AZ1344)** — University of Arizona Cooperative
+  Extension; landscape earthworks and water distribution.
+  [PDF](https://extension.arizona.edu/sites/default/files/2024-08/az1344.pdf)
+- **Rainwater Harvesting for Homes and Community Gardens (WQ-40)** — Purdue University
+  Extension; household collection and edible-garden considerations.
+  [PDF](https://extension.purdue.edu/rainscaping/_docs/rain-water-harvesting-wq-40.pdf)
+- **Saanich Rain Garden Design & Construction Guide** — District of Saanich; municipal rain
+  garden design. [PDF](https://www.saanich.ca/assets/Community/Documents/Rain%20Garden.pdf)
+- **Surrey Rain Garden Design Guide** — Simon Fraser University / FloRA; coastal BC
+  bioretention design. [PDF](https://www.sfu.ca/content/sfu/pwrc/resources-list/how-to-build-a-rain-garden/_jcr_content/main_content/download/file.res/Rain%20Garden%20Design%20Guide.pdf)
+- **Propagation of Plants by Grafting and Budding (PNW 496)** — Pacific Northwest Extension
+  (WSU / OSU / UI); grafting and budding methods.
+  [PDF](https://wpcdn.web.wsu.edu/wp-ecommerce/uploads/sites/2/product-4454-sku-PNW496.pdf)
+- **Basic Grafting Techniques (P3402)** — Mississippi State University Extension; grafting
+  methods and aftercare. [PDF](https://extension.msstate.edu/sites/default/files/publications/P3402_web.pdf)
+- **Propagating Plants Using the Budding Method** — West Virginia University Extension;
+  budwood selection and budding practice.
+  [PDF](https://extension.wvu.edu/files/d/7a1b1fae-bb0e-4e66-8792-07d461b15cff/propagating-plants-using-budding-method-fact-sheet-w3c.pdf)
+- **Native Food Plant Propagation** — BC Ministry of Agriculture; native food-plant seed
+  processing and propagation. [PDF](https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/agriculture-and-seafood/programs/indigenous-agriculture-development/factsheets/native_food_plant_propagation.pdf)
+- **Pacific Northwest native-plant propagation proceedings paper** — RNGR; the supplied
+  list links this proceedings item as an additional propagation reference.
+  [PDF](https://rngr.net/publications/proceedings/1996/chachulski.pdf/at_download/file)
+- **Technical Notes: Propagating Pacific Northwest Native Shrubs from Hardwood Cuttings** —
+  Washington Native Plant Society. The supplied URL is incomplete and is preserved verbatim:
+  `https://www.wnps.org/files/124/Resources/450/Technical-Notes-PNW-Native-Shrub-Cuttings-`
+
+#### Cover crops, pollinators, and irrigation design
+
+- **Managing Cover Crops Profitably, 3rd edition** — SARE / USDA; cover-crop selection and
+  management. [SARE PDF](https://www.sare.org/wp-content/uploads/Managing-Cover-Crops-Profitably.pdf);
+  [University of Maryland repository copy](https://drum.lib.umd.edu/bitstreams/3cc4afe3-22c7-4461-a77a-a642c6800ce4/download).
+- **Cover Cropping Guide for British Columbia** — BC Ministry of Agriculture; regional
+  cover-crop choices, seeding, and termination.
+  [PDF](https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/agriculture-and-seafood/agricultural-land-and-environment/soil-nutrients/cover-crops/aa_booklet_cover_crops_bc.pdf)
+- **Cover Cropping for Pollinators and Beneficial Insects** — SARE; cover crops and habitat
+  timing. [PDF](https://www.sare.org/wp-content/uploads/Cover-Cropping-for-Pollinators-and-Beneficial-Insects.pdf)
+- **Overview of Cover Crops and Green Manures** — ATTRA / NCAT; cover-crop and green-manure
+  systems. [PDF](https://nsfa-fane.ca/wp-content/uploads/2025/06/ATTRA-Overview-of-Cover-Crops-and-Green-Manures.pdf)
+- **Advanced Beekeeping (4-H-1059-W)** — Purdue University Extension; beekeeping practice.
+  [PDF](https://www.extension.purdue.edu/extmedia/4H/4-H-1059-W.pdf)
+- **National Beekeeping Training and Extension Manual** — Ministry of Natural Resources and
+  Tourism; the supplied list gives two links to this title; the copies have not been compared:
+  [Tanzania government PDF](https://www.tfs.go.tz/uploads/National_Beekeeping_Training_and_Extension_Manual.pdf);
+  [alternate PDF](https://tunadobees.org/documents/National%20Bee%20keeping%20training%20and%20extension%20manual.pdf).
+- **Pollinator Habitat Restoration Guide** — Washington Native Plant Society; Pacific
+  Northwest pollinator habitat. [PDF](https://www.wnps.org/content/documents/cps/past-programs/20190126_pollinator_habitat_restoration_guide.pdf)
+- **Selecting Plants for Pollinators: Pacific Lowland Mixed Forest Province** — Pollinator
+  Partnership; regional planting matrix. [PDF](https://www.nwcb.wa.gov/pdfs/PacificLowlandrx8.pdf)
+- **Landscape Irrigation Design Manual** — Rain Bird; hydraulic design reference.
+  [PDF](https://www.rainbird.com/sites/default/files/media/documents/2018-02/IrrigationDesignManual.pdf)
+- **Basic Irrigation Design Workbook** — The Toro Company; irrigation-system design.
+  [PDF](https://www.midwestturf.net/wp-content/uploads/2017/03/Toro-Irrigation-Design-Workbook.pdf)
+- **Go with the Flow: Simple Calculations for Small Drip Irrigation Systems (HO-122)** —
+  University of Kentucky Extension. [PDF](https://publications.mgcafe.uky.edu/sites/publications.ca.uky.edu/files/HO122.pdf)
+- **Drip Irrigation Design & Installation Guide** — Hunter Industries; drip-system layout and
+  installation. [PDF](https://www.hunterirrigation.com/sites/default/files/dg_plddesignguide_dom.pdf)
+
+#### Storage, biochar, herbs, and vermicomposting
+
+- **Cold Storage for Vegetables** — Government of Manitoba; cold-storage approaches and
+  conditions. [PDF](https://www.gov.mb.ca/inr/pdf/pubs/nhfi_cold_storage.pdf)
+- **A Practical Farm Root Cellar** — Agriculture and Agri-Food Canada; root-cellar
+  construction. The supplied list calls it public domain; that status has not been
+  independently checked. [PDF](https://publications.gc.ca/collections/collection_2016/aac-aafc/agrhist/A12-8-98-1940-eng.pdf)
+- **Root Cellaring & Food Storage in Vermont** — Burlington Permaculture; storage environments
+  and crop separation. [PDF](https://www.burlingtonpermaculture.com/uploads/4/2/8/9/4289790/root_cellaring_and_food_storage_r_czaplinski_2009.pdf)
+- **Storage Conditions for Fruits and Vegetables (Bulletin #4135)** — University of Maine
+  Cooperative Extension; produce storage reference.
+  [PDF](https://extension.umaine.edu/publications/wp-content/uploads/sites/52/2015/04/4135.pdf)
+- **Biochar Manual for Small Farms in BC** — Canadian Biochar Initiative / BC; small-farm
+  biochar production and use. [PDF](https://can-bv.ca/wp-content/uploads/2020/05/manual-small.pdf)
+- **An Introduction to Biochar and Its Application to Soils** — SARE / USDA; biochar
+  properties and soil use. [PDF](https://projects.sare.org/media/pdf/9/7/1/971779HS120500.pdf)
+- **Biochar Training Manual** — ICBA / RESADE; biochar production and application.
+  [PDF](https://resade.biosaline.org/sites/default/files/2025-12/biochar-training-manual.pdf)
+- **Biochar-Based Fertilizer Production and Application Manual** — Potsdam Institute; biochar
+  and fertilizer preparation. [PDF](https://www.pik-potsdam.de/en/institute/departments/climate-resilience/research-groups/climate-change-and-health/Biocharmanual_finalversion_20July2022.pdf)
+- **A Guide to the Use, Cultivation & Selection of Culinary Herbs** — University of California
+  Agriculture and Natural Resources; herb selection, water, soil, and pruning.
+  [PDF](https://ucanr.edu/sites/default/files/2021-04/348683.pdf)
+- **Culinary Herbs (HO-74)** — University of Kentucky Cooperative Extension; herb
+  propagation, harvest, drying, and preservation.
+  [PDF](https://publications.mgcafe.uky.edu/files/ho74.pdf)
+- **Herb Garden** — University of Alaska Fairbanks Cooperative Extension; northern-climate
+  herb gardening and propagation. [PDF](https://www.uaf.edu/news/archives/wordpress-images/2015/01/Herb-Book-11-3-14.pdf)
+- **Manual on Vermiculture and Vermicomposting** — Eawag / Organic Agriculture Centre of
+  Canada; vermiculture systems and processing.
+  [PDF](https://www.eawag.ch/fileadmin/Domain1/Abteilungen/sandec/E-Learning/Moocs/Solid_Waste/W4/Manual_On_Farm_Vermicomposting_Vermiculture.pdf)
+- **Composting with Worms (EM 9034)** — Oregon State University Extension; home worm-bin
+  management. [PDF](https://extension.oregonstate.edu/sites/extd8/files/catalog/auto/EM9034.pdf)
+- **Worm Composting Booklet** — City of Edmonton; indoor and seasonal vermicomposting.
+  [PDF](https://www.edmonton.ca/sites/default/files/public-files/Worm_Composting_Booklet_Web.pdf)
+- **Vermicomposting** — Utah State University Extension; worm-bin conditions and castings.
+  [PDF](https://extension.usu.edu/yardandgarden/research/vermicomposting.pdf)
+
+#### Orchard pruning, forestry, and wild edibles
+
+- **Guide to Training and Pruning Tender Fruit and Apple Trees (Publication 814A)** — Ontario
+  Ministry of Agriculture; orchard training systems and pruning.
+  [PDF](https://www.publications.gov.on.ca/store/20170501121/Free_Download_Files/301996.pdf)
+- **Pruning the Orchard** — Utah State University Extension; species-specific fruit-tree and
+  small-fruit pruning reference. [PDF](https://extension.usu.edu/forestry/files/publications/other-publications/pruning-the-orchard.pdf)
+- **Tree Pruning Essentials (FNR-506-W)** — Purdue University Extension. The supplied
+  description is cut off mid-sentence; title and source only.
+  [PDF](https://extension.purdue.edu/extmedia/FNR/FNR-506-W.pdf)
+- **2025 Pruning Handbook** — Jefferson County Conservation District / WSU Extension
+  Master Gardener Program; supplied handbook link.
+  [PDF](https://jccwmg.org/wordpress/wp-content/uploads/2024/12/2025-Pruning-Handbook-REVISED-Nov24.pdf)
+- **USDA Forest Service Pacific Northwest General Technical Report PNW-GTR-513** — the
+  supplied URL does not include a title or description, so none is inferred.
+  [PDF](https://www.fs.usda.gov/pnw/pubs/pnw_gtr513.pdf)
+- **Edibles Handbook** — Olympic Nature Experience; Pacific Northwest wild-edible reference.
+  [PDF](https://www.olympicnatureexperience.org/wp-content/uploads/2013/09/Edibles-Handbook.pdf)
+- **Wild Edible Fruits** — Northwest Natural Resource Group; wild-fruit reference.
+  [PDF](https://www.nnrg.org/wp-content/uploads/2016/04/Wild-edible-fruits.pdf)
+- **Edible Wild Plants** — the supplied list provides a Survivor Library copy; publisher,
+  edition, and reuse terms are not established here.
+  [PDF](https://www.survivorlibrary.com/library/edible-wild-plants.pdf)
+
+The supplied list labels some items as open access, public domain, or Creative Commons.
+Those are user-provided descriptions, not independent license determinations. In particular,
+a free-to-read or downloadable file, a search result, or educational use does not by itself
+grant redistribution or adaptation rights. Check the exact edition, creator, and rights notice
+before reusing any content. No linked PDF was downloaded, merged, or reproduced for this
+catalog.
