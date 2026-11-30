@@ -1,0 +1,47 @@
+{
+  "asset_id": "FIG-055",
+  "figure_id": "FIG-055",
+  "file": "FIG-055-harvest-cue-checklist.png",
+  "image_sha256": "6055f7df6615fc8d7468c453e4a7a00b4c86176742a6c2b8c42c1d8343e79ba1",
+  "spec_sha256": "15c4fd2b27625d3c41ce008ecf85483081233d2c172dc2b6b91e18c242129081",
+  "generator": "gardening.figures.diagrams (deterministic)",
+  "creator": "Errington Gardening Encyclopedia technical illustration pipeline",
+  "generation_provider": "local_deterministic_renderer",
+  "model_identifier": null,
+  "prompt_version": null,
+  "rights_basis": "Programmatically drawn schematic; no third-party image input used.",
+  "alt_text": "A checklist prompts the reader to verify crop-specific colour, size, firmness and maturity timing, then record the harvest.",
+  "caption": "Use only maturity cues supported for the named crop; this checklist gives no universal harvest threshold.",
+  "chapter": "Harvest and storage",
+  "sources": [
+    {
+      "title": "Vegetables Production and Harvesting",
+      "url": "https://extension.psu.edu/forage-and-food-crops/vegetables/production-and-harvesting?vegetable=Melons--Cucumbers",
+      "claim": "Harvest timing and maturity criteria vary by vegetable crop.",
+      "review_status": "search_result_only_fetch_blocked"
+    }
+  ],
+  "sources_complete": false,
+  "source_review_status": "search_result_only_or_pending",
+  "status": "candidate-pending-review",
+  "approval_status": "not-approved",
+  "publication_eligible": false,
+  "reviewer": null,
+  "review_date": null,
+  "review_notes": null,
+  "art_direction": {
+    "style_id": "edwardian-watercolour",
+    "style_version": "1.0.0",
+    "configuration_sha256": "85dcca9bff5f3e417848afadca6b7e174cfbde3f4a49470a1065316c9b9fb628"
+  },
+  "pixel_dimensions": [
+    2400,
+    1600
+  ],
+  "file_format": "PNG",
+  "dpi_metadata": [
+    300,
+    300
+  ],
+  "note": "Diagram is a technical candidate. Scientific source content and visual accuracy require independent review; this render does not approve it."
+}

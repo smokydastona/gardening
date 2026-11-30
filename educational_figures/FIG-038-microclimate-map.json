@@ -1,0 +1,47 @@
+{
+  "asset_id": "FIG-038",
+  "figure_id": "FIG-038",
+  "file": "FIG-038-microclimate-map.png",
+  "image_sha256": "0ec2f9005bbba842aeac652c5ef79a21c30bb3f3b8d39ecf27eeb6fc967fefdc",
+  "spec_sha256": "140dc184a45a4e2b7fe5d01ce503233e60ab985a2341c52abded998bb0c0a30e",
+  "generator": "gardening.figures.diagrams (deterministic)",
+  "creator": "Errington Gardening Encyclopedia technical illustration pipeline",
+  "generation_provider": "local_deterministic_renderer",
+  "model_identifier": null,
+  "prompt_version": null,
+  "rights_basis": "Programmatically drawn schematic; no third-party image input used.",
+  "alt_text": "A top-down garden sketch provides spaces to mark sun, wind, water, shade, temperature readings and access.",
+  "caption": "A blank site map is a recording aid; fill it with observations from the actual garden rather than assumed conditions.",
+  "chapter": "Climate and site observation",
+  "sources": [
+    {
+      "title": "Growing Your Own",
+      "url": "https://extension.oregonstate.edu/catalog/pub/em-9027-growing-your-own",
+      "claim": "Garden planning should account for site conditions and practical access.",
+      "review_status": "search_result_only_fetch_blocked"
+    }
+  ],
+  "sources_complete": false,
+  "source_review_status": "search_result_only_or_pending",
+  "status": "candidate-pending-review",
+  "approval_status": "not-approved",
+  "publication_eligible": false,
+  "reviewer": null,
+  "review_date": null,
+  "review_notes": null,
+  "art_direction": {
+    "style_id": "edwardian-watercolour",
+    "style_version": "1.0.0",
+    "configuration_sha256": "85dcca9bff5f3e417848afadca6b7e174cfbde3f4a49470a1065316c9b9fb628"
+  },
+  "pixel_dimensions": [
+    2400,
+    1600
+  ],
+  "file_format": "PNG",
+  "dpi_metadata": [
+    300,
+    300
+  ],
+  "note": "Diagram is a technical candidate. Scientific source content and visual accuracy require independent review; this render does not approve it."
+}

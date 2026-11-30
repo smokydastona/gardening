@@ -17,4 +17,4 @@ Taxonomy values already present in `plant_registry.csv` are retained as recorded
 See `plant_verification_register.csv` for every stable plant ID, source attribution, and independent status dimension. A calendar source match means only that a transcription exists; it does not verify a planting recommendation.
 
 
-Repository inventory: `reports/REPOSITORY_INVENTORY.json` (ID `3cec7d1454a444e9b3a7374e58465095f2ae88d8be6c2723b930cb556f0f2fcc`; branch `main`; source commit `e099b776a672989b1174565f137f914016b924a3`; generated 2026-11-30T19:49:52+00:00). Source SHA-256 values and the full scope counts are recorded in that inventory.
+Repository inventory: `reports/REPOSITORY_INVENTORY.json` (ID `33a44d57ec279d758205f11ffde0962dd0be09069118690e2cdb890a4dd6bb75`; branch `main`; source commit `409e009d3bd8a09218a78d530773a632a098f1b7`; generated 2026-11-30T20:20:48+00:00). Source SHA-256 values and the full scope counts are recorded in that inventory.

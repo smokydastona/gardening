@@ -39,10 +39,10 @@ live image generation has occurred. **Release decision: NOT_READY.**
 | C Horticulture | **BLOCKED** | 13 claim rows, none verified; 136 plants have no claim source |
 | D Local accuracy | **PARTIAL** | Zone 8a sourced; frost/rainfall are station-level only; calendar 0/359 reviewed; ECCC 1991–2020 normals, PCIC, ClimateBC not retrieved |
 | E Botanical illustrations | **BLOCKED** | 0 approved; pilot blocked on human taxonomy, morphology, diagnostic references; SDXL licence flags unset |
-| F Educational figures | **PARTIAL** | Deterministic renderer and 36 concepts exist; accuracy review not performed; FIG-037+ not implemented |
+| F Educational figures | **PARTIAL** | Deterministic renderer and 57 candidate concepts exist; source and accuracy review not performed; all remain unapproved |
 | G Editorial completeness | **FAILED** | Plant profiles are not plant-specific verified content; worked examples/handbook not re-reviewed this session |
 | H Publication quality | **PARTIAL** | PDF builds; no full-page human visual review recorded |
-| I Software quality | **PARTIAL** | 249 tests pass; dependency vulnerability scan not run (no network); no performance benchmark |
+| I Software quality | **PARTIAL** | 316 tests pass; dependency vulnerability scan not run (no network); no performance benchmark |
 | J Reproducibility | **PARTIAL** | Deterministic build and lockfile exist; clean-checkout rebuild not repeated this session |
 | K Documentation | **PARTIAL** | Current for climate/GPU/review package; some older reports are historical |
 
@@ -52,6 +52,11 @@ Illustration hardening; evidence audit; reference catalogue; *Dicentra formosa* 
 reconciliation; recovery branch `recovered/illustration-assets-c7bdbde` and 70-image review package;
 free-GPU Kaggle/Colab job contract with CPU-only workflows (**mocked tests only**); 359-entry calendar audit;
 climate/hardiness evidence audit with a research relay workflow.
+
+The educational figure catalogue now contains 57 deterministic candidate specifications, including 21
+additional diagrams in `extended_specs.json`. Their sources remain pending page-level review, and no
+candidate is approved. This expansion updates the available visual teaching material; it does not complete
+the larger illustration target or substitute for scientific and human visual review.
 
 ## Remaining externally dependent work
 

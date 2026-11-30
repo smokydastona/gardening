@@ -1,3 +1,6 @@
+import csv
+import hashlib
+import json
 from pathlib import Path
 
 import pytest
@@ -63,6 +66,47 @@ def test_pdf_build_has_paginated_contents_metadata_and_markdown_formatting(
     (illustration_dir / "illustration_manifest.csv").write_text(
         "plant_id,filename,approval_status\n", encoding="utf-8"
     )
+    figure_dir = tmp_path / "educational_figures"
+    figure_dir.mkdir()
+    figure_image = figure_dir / "FIG-038-test.png"
+    Image.new("RGB", (240, 160), "#f6f0e2").save(figure_image)
+    figure_hash = hashlib.sha256(figure_image.read_bytes()).hexdigest()
+    with (figure_dir / "figure_manifest.csv").open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(
+            handle,
+            fieldnames=(
+                "figure_id",
+                "title",
+                "caption",
+                "accessibility_text",
+                "filename",
+                "sha256",
+                "approval_status",
+            ),
+        )
+        writer.writeheader()
+        writer.writerow(
+            {
+                "figure_id": "FIG-038",
+                "title": "Map What the Garden Shows",
+                "caption": "A test-only map.",
+                "accessibility_text": "A schematic test map.",
+                "filename": figure_image.name,
+                "sha256": figure_hash,
+                "approval_status": "CANDIDATE_SOURCE_REVIEW_PENDING",
+            }
+        )
+    figure_image.with_suffix(".json").write_text(
+        json.dumps(
+            {
+                "figure_id": "FIG-038",
+                "image_sha256": figure_hash,
+                "approval_status": "not-approved",
+                "status": "candidate-pending-review",
+            }
+        ),
+        encoding="utf-8",
+    )
 
     output = build_pdf(tmp_path)
 
@@ -85,6 +129,8 @@ def test_pdf_build_has_paginated_contents_metadata_and_markdown_formatting(
         "Watch water, wind, and shade before choosing where a plant belongs."
         in normalized_extracted
     )
+    assert "FIG-038 — Map What the Garden Shows." in normalized_extracted
+    assert "source and independent human review pending" in normalized_extracted
     assert "A wrapped paragraph." in extracted
     assert "First line.\nSecond line." in extracted
     assert "First heading" in extracted

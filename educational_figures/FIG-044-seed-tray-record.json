@@ -1,0 +1,47 @@
+{
+  "asset_id": "FIG-044",
+  "figure_id": "FIG-044",
+  "file": "FIG-044-seed-tray-record.png",
+  "image_sha256": "6fa294185297ec49345d9ee153f75fa8056773fa1b8ff00f58c5bc53ff916da0",
+  "spec_sha256": "3529c0923f2090794480e428c3ac1d5b0bace5994ea3b5b550a327227e0bbcc2",
+  "generator": "gardening.figures.diagrams (deterministic)",
+  "creator": "Errington Gardening Encyclopedia technical illustration pipeline",
+  "generation_provider": "local_deterministic_renderer",
+  "model_identifier": null,
+  "prompt_version": null,
+  "rights_basis": "Programmatically drawn schematic; no third-party image input used.",
+  "alt_text": "A seed tray diagram pairs labeled cells with a record for crop, cultivar, source, sowing date and conditions.",
+  "caption": "A reusable record template. Follow the packet or a reviewed crop-specific source for sowing instructions.",
+  "chapter": "Starting and propagating plants",
+  "sources": [
+    {
+      "title": "Starting Seeds Indoors",
+      "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/starting-seeds-indoors",
+      "claim": "Labels and records help distinguish seed lots and sowing conditions.",
+      "review_status": "search_result_only_fetch_blocked"
+    }
+  ],
+  "sources_complete": false,
+  "source_review_status": "search_result_only_or_pending",
+  "status": "candidate-pending-review",
+  "approval_status": "not-approved",
+  "publication_eligible": false,
+  "reviewer": null,
+  "review_date": null,
+  "review_notes": null,
+  "art_direction": {
+    "style_id": "edwardian-watercolour",
+    "style_version": "1.0.0",
+    "configuration_sha256": "85dcca9bff5f3e417848afadca6b7e174cfbde3f4a49470a1065316c9b9fb628"
+  },
+  "pixel_dimensions": [
+    2400,
+    1600
+  ],
+  "file_format": "PNG",
+  "dpi_metadata": [
+    300,
+    300
+  ],
+  "note": "Diagram is a technical candidate. Scientific source content and visual accuracy require independent review; this render does not approve it."
+}

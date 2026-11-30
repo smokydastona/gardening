@@ -9,7 +9,7 @@ TD-07,climate,Hardiness index bands from owner not independently sourced; offici
 TD-08,illustration,0 approved illustrations; no live generation,critical,open,reports/ILLUSTRATION_IMPLEMENTATION_STATUS.csv,Owner sets licence flags; run Kaggle/Colab; human review
 TD-09,illustration,70 recovered images unreviewed,high,open,reports/historical_review/,Human visual review
 TD-10,illustration,IP-Adapter/ControlNet not implemented,medium,open,reports/IMPLEMENTATION_REGISTER.md,Implement after a real generation test
-TD-11,figures,FIG-037..057 not implemented; no accuracy review of 36 figures,medium,open,educational_figures/,Extend renderer; subject-expert review
+TD-11,figures,57 candidate figures generated; source and accuracy review pending,medium,open,educational_figures/,Subject-expert review and source verification
 TD-12,editorial,Worked examples and handbook not re-reviewed,medium,open,ERRINGTON_GROWER_HANDBOOK.md,Programmatic verification and editorial pass
 TD-13,publication,No full-page human visual QA recorded,high,open,PUBLICATION_QA_REPORT.md,Render contact sheets; human checklist
 TD-14,architecture,Flat root with legacy scripts duplicating src/gardening,medium,open,reports/REPOSITORY_MIGRATION_MANIFEST.csv,Incremental migration with compatibility wrappers

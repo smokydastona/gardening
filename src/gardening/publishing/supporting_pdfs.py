@@ -810,7 +810,7 @@ def build_figure_collection_pdf(base_dir: Path) -> Path:
         output,
         "Volume V — Educational Figures and Diagrams",
         "Errington Educational Figure Collection",
-        "36 educational concept figures pending source and human review",
+        f"{len(figures)} educational concept figures pending source and human review",
         repository_root=base_dir,
     )
     story = []

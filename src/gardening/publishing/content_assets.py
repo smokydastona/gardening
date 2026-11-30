@@ -263,7 +263,11 @@ FIGURES = [
     ("root-moisture", "Root-Zone Moisture", "Dry, ideal and waterlogged zones."),
     ("seed-germination", "Germination Sequence", "Imbibition, radicle, shoot and cotyledons."),
     ("indoor-starting", "Indoor Seed Starting", "Tray, sterile medium, light and labels."),
-    ("hardening-off", "Hardening-Off Sequence", "Seven-day staged outdoor exposure."),
+    (
+        "hardening-off",
+        "Hardening-Off Sequence",
+        "Gradual outdoor acclimation; timing depends on plant and conditions.",
+    ),
     ("transplanting", "Transplanting Seedlings", "Hole depth, set, backfill and water."),
     ("stem-cuttings", "Stem Cuttings", "Cut below a node, remove lower leaves, medium."),
     ("division", "Perennial Division", "Lift, separate, replant and water."),
@@ -289,6 +293,111 @@ FIGURES = [
     ("frost-protection", "Frost Protection", "Cover, anchor and remove in morning."),
     ("harvest-maturity", "Harvest Maturity Checks", "Colour, size, firmness and time of day."),
     ("native-pollinator", "Native-Pollinator Habitat", "Nectar, host plants, water and shelter."),
+    (
+        "frost-pocket",
+        "Frost Pocket: A Site Cross-Section",
+        "Schematic terrain and cold-air observations; confirm conditions at the site.",
+    ),
+    (
+        "microclimate-map",
+        "A Microclimate Observation Map",
+        "Mark sun, wind, wet spots, shade and temperature readings on a site sketch.",
+    ),
+    (
+        "garden-access-layout",
+        "Beds, Paths and Reach",
+        "Compare a reachable layout with a route blocked by growing beds.",
+    ),
+    (
+        "soil-workability-check",
+        "When Soil Is Ready to Work",
+        "Use feel and structure as observations; avoid working soil that smears.",
+    ),
+    (
+        "compaction-roots",
+        "Compaction and Root Movement",
+        "A conceptual comparison of open and compacted soil structure.",
+    ),
+    (
+        "root-zone-moisture-check",
+        "Check Moisture Below the Surface",
+        "Compare dry, moist and saturated root zones before watering.",
+    ),
+    (
+        "seedling-light-comparison",
+        "Compact and Stretched Seedlings",
+        "A schematic comparison of seedling form; diagnose with light and care history.",
+    ),
+    (
+        "seed-tray-record",
+        "A Seed Tray That Keeps Its Records",
+        "Label the crop, source, sowing date and tray conditions.",
+    ),
+    (
+        "transplant-sequence",
+        "Transplanting: Check, Set and Record",
+        "A general handling sequence; species-specific planting depth takes precedence.",
+    ),
+    (
+        "root-watering-check",
+        "Water to the Root Zone, Then Recheck",
+        "Check moisture at root depth before and after applying water.",
+    ),
+    (
+        "container-drainage",
+        "Container Drainage Cross-Section",
+        "Show growing medium, root space and an open drainage route.",
+    ),
+    (
+        "succession-bed-map",
+        "A Bed Map for Succession Planting",
+        "Plan a next crop from bed availability and verified crop requirements.",
+    ),
+    (
+        "crop-rotation-record",
+        "Record Before Planning Rotation",
+        "Keep bed, crop-family identification and dates together; no fixed cycle implied.",
+    ),
+    (
+        "compost-troubleshooting",
+        "Compost: Observe Before Adjusting",
+        "Check moisture, air and material mix before changing a pile.",
+    ),
+    (
+        "pest-observation-record",
+        "A Useful Pest Observation",
+        "Record the plant, affected area, date, conditions and what is present.",
+    ),
+    (
+        "ipm-response",
+        "An Observe–Identify–Respond Loop",
+        "A decision aid that keeps identification ahead of intervention.",
+    ),
+    (
+        "irrigation-check",
+        "Inspect the Watering Pattern",
+        "Compare intended delivery with what reaches the soil and root zone.",
+    ),
+    (
+        "pollinator-nesting",
+        "Forage, Nesting and Shelter",
+        "A conceptual habitat cross-section; choose features for the local ecology.",
+    ),
+    (
+        "harvest-cue-checklist",
+        "A Crop-Specific Harvest Check",
+        "Treat colour, size and firmness as cues only when a crop guide supports them.",
+    ),
+    (
+        "seasonal-garden-ledger",
+        "A Season of Garden Records",
+        "Connect sowing, weather, observations, harvest and next-season questions.",
+    ),
+    (
+        "tool-cleaning-propagation",
+        "Propagation: Label, Clean and Separate",
+        "A general hygiene and recordkeeping sequence; follow crop-specific guidance.",
+    ),
 ]
 
 
@@ -300,6 +409,9 @@ def produce_figures() -> list[dict]:
     spec_path = root / "diagrams" / "specs" / "production_specs.json"
     payload = json.loads(spec_path.read_text(encoding="utf-8"))
     specs = payload.get("figures", [])
+    extension_path = root / "diagrams" / "specs" / "extended_specs.json"
+    extension = json.loads(extension_path.read_text(encoding="utf-8"))
+    specs.extend(extension.get("figures", []))
     expected_slugs = [slug for slug, _, _ in FIGURES]
     actual_slugs = [spec.get("slug") for spec in specs]
     if actual_slugs != expected_slugs:
@@ -338,7 +450,7 @@ def produce_figures() -> list[dict]:
         )
         for record in records:
             handle.write(
-                f"- **{record['caption']}**  \n  `{record['filename']}` — "
+                f"- **{record['caption']}**\n  `{record['filename']}` — "
                 f"{record['approval_status']}\n"
             )
     return records

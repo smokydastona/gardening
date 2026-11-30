@@ -1,0 +1,377 @@
+{
+  "figures": [
+    {
+      "figure_id": "FIG-037",
+      "slug": "frost-pocket",
+      "title": "Frost Pockets and Site Observation",
+      "caption": "A conceptual slope section for planning where to compare temperatures; it does not predict frost at a particular Errington property.",
+      "alt_text": "A sloped garden cross-section marks upper and lower observation points and asks the gardener to record temperature, exposure and date.",
+      "chapter": "Climate and site observation",
+      "kind": "cross_section",
+      "items": [
+        {"label": "Upper site", "detail": "Record exposure and temperature"},
+        {"label": "Slope", "detail": "Note terrain and nearby shelter"},
+        {"label": "Lower site", "detail": "Compare readings; do not assume"},
+        {"label": "Garden record", "detail": "Keep date, height and instrument location"}
+      ],
+      "sources": [
+        {"title": "Frost Protection and Extending the Growing Season", "url": "https://extension.colostate.edu/resource/frost-protection-and-extending-the-growing-season/", "claim": "Site conditions and topography can affect frost exposure; local observations are needed.", "review_status": "search_result_only_fetch_blocked"}
+      ]
+    },
+    {
+      "figure_id": "FIG-038",
+      "slug": "microclimate-map",
+      "title": "Map What the Garden Shows",
+      "caption": "A blank site map is a recording aid; fill it with observations from the actual garden rather than assumed conditions.",
+      "alt_text": "A top-down garden sketch provides spaces to mark sun, wind, water, shade, temperature readings and access.",
+      "chapter": "Climate and site observation",
+      "kind": "site_map",
+      "items": [
+        {"label": "Sun and shade", "detail": "Record time and season"},
+        {"label": "Wind", "detail": "Note direction and shelter"},
+        {"label": "Water", "detail": "Mark wet and fast-drying areas"},
+        {"label": "Access", "detail": "Locate paths, taps and beds"}
+      ],
+      "sources": [
+        {"title": "Growing Your Own", "url": "https://extension.oregonstate.edu/catalog/pub/em-9027-growing-your-own", "claim": "Garden planning should account for site conditions and practical access.", "review_status": "search_result_only_fetch_blocked"}
+      ]
+    },
+    {
+      "figure_id": "FIG-039",
+      "slug": "garden-access-layout",
+      "title": "A Reachable Bed Layout",
+      "caption": "A schematic planning comparison. Bed dimensions and path widths must be chosen for the site, gardener and equipment.",
+      "alt_text": "Two top-down bed plans compare continuous access paths with a layout whose central bed blocks reach to the middle.",
+      "chapter": "Garden planning",
+      "kind": "site_map",
+      "items": [
+        {"label": "Reachable", "detail": "Paths approach each growing area"},
+        {"label": "Blocked reach", "detail": "A bed interrupts access"},
+        {"label": "Working route", "detail": "Check wheelbarrow and hose paths"},
+        {"label": "Site fit", "detail": "Measure before building"}
+      ],
+      "sources": [
+        {"title": "Growing Your Own", "url": "https://extension.oregonstate.edu/catalog/pub/em-9027-growing-your-own", "claim": "Garden layout should consider access, growing space and site constraints.", "review_status": "search_result_only_fetch_blocked"}
+      ]
+    },
+    {
+      "figure_id": "FIG-040",
+      "slug": "soil-workability-check",
+      "title": "Pause When Soil Smears",
+      "caption": "A practical observation prompt, not a laboratory soil test or a universal moisture threshold.",
+      "alt_text": "A three-step decision diagram asks the gardener to inspect soil, notice smearing or crumbling, and wait or proceed cautiously.",
+      "chapter": "Soil and site",
+      "kind": "flowchart",
+      "items": [
+        {"label": "Take a small sample", "detail": "Check the bed, not only the surface"},
+        {"label": "Does it smear?", "detail": "Sticky smearing is a reason to wait"},
+        {"label": "Does it crumble?", "detail": "Record the condition and location"},
+        {"label": "Choose a small step", "detail": "Avoid working soil that smears"}
+      ],
+      "sources": [
+        {"title": "Improving Garden Soils with Organic Matter", "url": "https://extension.oregonstate.edu/catalog/ec-1561-improving-garden-soils-organic-matter", "claim": "Soil structure and moisture affect cultivation and root conditions.", "review_status": "search_result_only_fetch_blocked"}
+      ]
+    },
+    {
+      "figure_id": "FIG-041",
+      "slug": "compaction-roots",
+      "title": "Open and Compacted Soil",
+      "caption": "A conceptual contrast in visible pore space; real soil structure cannot be diagnosed from a schematic.",
+      "alt_text": "Two soil blocks compare connected open pores and a compacted pattern with fewer visible openings.",
+      "chapter": "Soil and site",
+      "kind": "comparison",
+      "items": [
+        {"label": "Open structure", "detail": "Connected pores can support air and water movement", "icon": "open-soil"},
+        {"label": "Compacted structure", "detail": "Compaction can impede roots and movement", "icon": "compact-soil"}
+      ],
+      "sources": [
+        {"title": "Improving Garden Soils with Organic Matter", "url": "https://extension.oregonstate.edu/catalog/ec-1561-improving-garden-soils-organic-matter", "claim": "Compaction can hinder root penetration and water and air movement.", "review_status": "search_result_only_fetch_blocked"}
+      ]
+    },
+    {
+      "figure_id": "FIG-042",
+      "slug": "root-zone-moisture-check",
+      "title": "Check Moisture at Root Depth",
+      "caption": "A simplified comparison; acceptable moisture depends on the plant, soil and conditions.",
+      "alt_text": "Three soil sections labeled dry, moist and saturated show why a surface-only check can miss root-zone conditions.",
+      "chapter": "Water and irrigation",
+      "kind": "comparison",
+      "items": [
+        {"label": "Dry", "detail": "Check below the surface", "icon": "dry-soil"},
+        {"label": "Moist", "detail": "Compare at the plant's root depth", "icon": "moist-soil"},
+        {"label": "Saturated", "detail": "Look for standing water and drainage context", "icon": "wet-soil"}
+      ],
+      "sources": [
+        {"title": "Growing Your Own", "url": "https://extension.oregonstate.edu/catalog/pub/em-9027-growing-your-own", "claim": "Water management should account for root-zone conditions and soil.", "review_status": "search_result_only_fetch_blocked"}
+      ]
+    },
+    {
+      "figure_id": "FIG-043",
+      "slug": "seedling-light-comparison",
+      "title": "Compact and Stretched Seedlings",
+      "caption": "A schematic comparison of form, not a diagnosis. Check light, temperature, spacing and the plant's normal habit.",
+      "alt_text": "Two generic seedlings compare a shorter, sturdier stem with a long, thin stem; labels prompt checking growing conditions.",
+      "chapter": "Starting and propagating plants",
+      "kind": "comparison",
+      "items": [
+        {"label": "Compact form", "detail": "Compare with crop-specific expectations", "icon": "sturdy-seedling"},
+        {"label": "Stretched form", "detail": "Review light and care history", "icon": "leggy-seedling"}
+      ],
+      "sources": [
+        {"title": "Starting Seeds Indoors", "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/starting-seeds-indoors", "claim": "Light and growing conditions affect indoor seedling development.", "review_status": "search_result_only_fetch_blocked"}
+      ]
+    },
+    {
+      "figure_id": "FIG-044",
+      "slug": "seed-tray-record",
+      "title": "A Seed Tray That Keeps Its Records",
+      "caption": "A reusable record template. Follow the packet or a reviewed crop-specific source for sowing instructions.",
+      "alt_text": "A seed tray diagram pairs labeled cells with a record for crop, cultivar, source, sowing date and conditions.",
+      "chapter": "Starting and propagating plants",
+      "kind": "field_record",
+      "items": [
+        {"label": "Plant", "detail": "Crop and cultivar as printed"},
+        {"label": "Source", "detail": "Packet, supplier or reference"},
+        {"label": "Sowing", "detail": "Date, depth and method"},
+        {"label": "Conditions", "detail": "Light, temperature and moisture"}
+      ],
+      "sources": [
+        {"title": "Starting Seeds Indoors", "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/starting-seeds-indoors", "claim": "Labels and records help distinguish seed lots and sowing conditions.", "review_status": "search_result_only_fetch_blocked"}
+      ]
+    },
+    {
+      "figure_id": "FIG-045",
+      "slug": "transplant-sequence",
+      "title": "Transplanting: Check, Set and Record",
+      "caption": "A general handling sequence; species-specific planting depth and transplant conditions take precedence.",
+      "alt_text": "Four panels show checking the plant and root ball, preparing a suitable hole, setting and backfilling, then watering and recording.",
+      "chapter": "Starting and propagating plants",
+      "kind": "sequence",
+      "items": [
+        {"label": "Check", "detail": "Confirm identity, health and conditions"},
+        {"label": "Prepare", "detail": "Use the crop's planting guidance"},
+        {"label": "Set and backfill", "detail": "Handle roots with care"},
+        {"label": "Water and record", "detail": "Note date, site and response"}
+      ],
+      "sources": [
+        {"title": "Starting Seeds Indoors", "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/starting-seeds-indoors", "claim": "Seedlings need suitable acclimation and transplant handling.", "review_status": "search_result_only_fetch_blocked"}
+      ]
+    },
+    {
+      "figure_id": "FIG-046",
+      "slug": "root-watering-check",
+      "title": "Water to the Root Zone, Then Recheck",
+      "caption": "A decision aid for checking soil before and after watering; it is not a fixed watering schedule.",
+      "alt_text": "A four-step flow checks soil below the surface, waters slowly if needed, checks root depth again and records the result.",
+      "chapter": "Water and irrigation",
+      "kind": "flowchart",
+      "items": [
+        {"label": "Check below", "detail": "Inspect more than one spot"},
+        {"label": "Decide", "detail": "Consider plant, soil and weather"},
+        {"label": "Apply slowly", "detail": "Avoid runoff where possible"},
+        {"label": "Recheck", "detail": "Record what reached root depth"}
+      ],
+      "sources": [
+        {"title": "Growing Your Own", "url": "https://extension.oregonstate.edu/catalog/pub/em-9027-growing-your-own", "claim": "Watering should respond to soil and plant conditions rather than a universal calendar.", "review_status": "search_result_only_fetch_blocked"}
+      ]
+    },
+    {
+      "figure_id": "FIG-047",
+      "slug": "container-drainage",
+      "title": "Container Drainage Cross-Section",
+      "caption": "A schematic container section; medium, container size and watering need to suit the plant.",
+      "alt_text": "A container cross-section shows growing medium, root space and an open route for excess water to leave.",
+      "chapter": "Water and irrigation",
+      "kind": "cross_section",
+      "items": [
+        {"label": "Plant and roots", "detail": "Allow suitable root volume"},
+        {"label": "Growing medium", "detail": "Use a documented crop-appropriate mix"},
+        {"label": "Drainage opening", "detail": "Keep the outlet clear"},
+        {"label": "Catchment", "detail": "Manage runoff safely"}
+      ],
+      "sources": [
+        {"title": "Growing Your Own", "url": "https://extension.oregonstate.edu/catalog/pub/em-9027-growing-your-own", "claim": "Container growing requires attention to root volume, medium and water.", "review_status": "search_result_only_fetch_blocked"}
+      ]
+    },
+    {
+      "figure_id": "FIG-048",
+      "slug": "succession-bed-map",
+      "title": "A Bed Map for Succession Planting",
+      "caption": "A planning sketch that leaves the next crop blank until the bed is available and requirements are checked.",
+      "alt_text": "A top-down bed plan marks the current crop, a path and a reserved next-crop area linked to a note for verified requirements.",
+      "chapter": "Seasonal planning",
+      "kind": "site_map",
+      "items": [
+        {"label": "Current crop", "detail": "Record what is actually planted"},
+        {"label": "Bed opening", "detail": "Use an observed finish condition"},
+        {"label": "Next crop", "detail": "Leave blank until requirements are checked"},
+        {"label": "Access", "detail": "Keep a route for care and harvest"}
+      ],
+      "sources": [
+        {"title": "Growing Your Own", "url": "https://extension.oregonstate.edu/catalog/pub/em-9027-growing-your-own", "claim": "Crop plans should account for bed space, timing and crop-specific requirements.", "review_status": "search_result_only_fetch_blocked"}
+      ]
+    },
+    {
+      "figure_id": "FIG-049",
+      "slug": "crop-rotation-record",
+      "title": "Record Before Planning Rotation",
+      "caption": "A recordkeeping template, not a fixed rotation schedule. Verify crop family and relevant pest biology before using a rotation.",
+      "alt_text": "A bed-by-season table provides space for the plant, verified family, dates and observed problems.",
+      "chapter": "Seasonal planning",
+      "kind": "field_record",
+      "items": [
+        {"label": "Bed", "detail": "Stable map name or number"},
+        {"label": "Crop identity", "detail": "Record source and family review"},
+        {"label": "Dates", "detail": "Planting and removal as observed"},
+        {"label": "Problem notes", "detail": "Record evidence, not guesses"}
+      ],
+      "sources": [
+        {"title": "Growing Your Own", "url": "https://extension.oregonstate.edu/catalog/pub/em-9027-growing-your-own", "claim": "Garden records can support future planning and crop management.", "review_status": "search_result_only_fetch_blocked"}
+      ]
+    },
+    {
+      "figure_id": "FIG-050",
+      "slug": "compost-troubleshooting",
+      "title": "Compost: Observe Before Adjusting",
+      "caption": "A general check of moisture, air and materials; diagnose the pile before changing it.",
+      "alt_text": "A flowchart checks odor and moisture, reviews air and material mix, and records one measured adjustment.",
+      "chapter": "Soil and site",
+      "kind": "flowchart",
+      "items": [
+        {"label": "Observe", "detail": "Note moisture, smell and activity"},
+        {"label": "Too wet or compact?", "detail": "Check air and structure"},
+        {"label": "Dry or inactive?", "detail": "Check moisture and materials"},
+        {"label": "Adjust and record", "detail": "Change one condition at a time"}
+      ],
+      "sources": [
+        {"title": "How to Use Compost in Gardens and Landscapes", "url": "https://extension.oregonstate.edu/pub/em-9308", "claim": "Compost management depends on feedstocks, moisture and aeration.", "review_status": "search_result_only_fetch_blocked"}
+      ]
+    },
+    {
+      "figure_id": "FIG-051",
+      "slug": "pest-observation-record",
+      "title": "A Useful Pest Observation",
+      "caption": "A blank field record that separates what is observed from the identification and response still to be checked.",
+      "alt_text": "A note card records plant and location, affected area, date and conditions, visible evidence, and follow-up.",
+      "chapter": "Plant health and diagnosis",
+      "kind": "field_record",
+      "items": [
+        {"label": "Plant and place", "detail": "Name it or mark identity unresolved"},
+        {"label": "Pattern", "detail": "One plant, one bed or several areas"},
+        {"label": "Evidence", "detail": "Describe and photograph what is present"},
+        {"label": "Next check", "detail": "Identify before choosing a response"}
+      ],
+      "sources": [
+        {"title": "The PAMS Approach to Integrated Pest Management", "url": "https://extension.oregonstate.edu/catalog/em-9653-pams-approach-integrated-pest-management", "claim": "Monitoring and identification inform pest management decisions.", "review_status": "search_result_only_fetch_blocked"}
+      ]
+    },
+    {
+      "figure_id": "FIG-052",
+      "slug": "ipm-response",
+      "title": "An Observe–Identify–Respond Loop",
+      "caption": "A general decision loop; the figure does not diagnose a specific pest or endorse a treatment.",
+      "alt_text": "A cycle links observe, identify, choose a proportionate response, and evaluate and record the result.",
+      "chapter": "Plant health and diagnosis",
+      "kind": "cycle",
+      "items": [
+        {"label": "Observe", "detail": "Describe the pattern and site"},
+        {"label": "Identify", "detail": "Confirm the organism or cause"},
+        {"label": "Choose", "detail": "Use current, suitable guidance"},
+        {"label": "Evaluate", "detail": "Record the outcome and reassess"}
+      ],
+      "sources": [
+        {"title": "The PAMS Approach to Integrated Pest Management", "url": "https://extension.oregonstate.edu/catalog/em-9653-pams-approach-integrated-pest-management", "claim": "Monitoring, identification, management and evaluation are parts of integrated pest management.", "review_status": "search_result_only_fetch_blocked"}
+      ]
+    },
+    {
+      "figure_id": "FIG-053",
+      "slug": "irrigation-check",
+      "title": "Inspect the Watering Pattern",
+      "caption": "A field check for delivery and coverage; no irrigation method is best for every crop and site.",
+      "alt_text": "A comparison shows a watering line, soil surface and root zone with inspection points for flow, leaks and wetting.",
+      "chapter": "Water and irrigation",
+      "kind": "comparison",
+      "items": [
+        {"label": "At the source", "detail": "Check pressure, flow and leaks", "icon": "drip-line"},
+        {"label": "At the soil", "detail": "Look for runoff or dry gaps", "icon": "moist-soil"},
+        {"label": "At the roots", "detail": "Check the intended depth", "icon": "taproot"},
+        {"label": "In the record", "detail": "Note what changed", "icon": "field-note"}
+      ],
+      "sources": [
+        {"title": "Growing Your Own", "url": "https://extension.oregonstate.edu/catalog/pub/em-9027-growing-your-own", "claim": "Irrigation should be monitored in relation to soil and plant conditions.", "review_status": "search_result_only_fetch_blocked"}
+      ]
+    },
+    {
+      "figure_id": "FIG-054",
+      "slug": "pollinator-nesting",
+      "title": "Forage, Nesting and Shelter",
+      "caption": "A conceptual habitat cross-section; local species, nesting needs and suitable plant choices require regional review.",
+      "alt_text": "A garden section labels flowering forage, undisturbed ground, stems and shelter, with a reminder to check local habitat guidance.",
+      "chapter": "Native plants and pollinators",
+      "kind": "habitat",
+      "items": [
+        {"label": "Forage", "detail": "Choose locally appropriate plants"},
+        {"label": "Ground", "detail": "Some species nest in soil"},
+        {"label": "Stems and cavities", "detail": "Requirements differ among species"},
+        {"label": "Shelter", "detail": "Retain suitable habitat where safe"}
+      ],
+      "sources": [
+        {"title": "Providing Habitat for Native Pollinators", "url": "https://extension.oregonstate.edu/catalog/ec-1649-living-land-providing-habitat-native-pollinators", "claim": "Pollinator habitat can include forage and nesting resources; needs differ among species.", "review_status": "search_result_only_fetch_blocked"}
+      ]
+    },
+    {
+      "figure_id": "FIG-055",
+      "slug": "harvest-cue-checklist",
+      "title": "A Crop-Specific Harvest Check",
+      "caption": "Use only maturity cues supported for the named crop; this checklist gives no universal harvest threshold.",
+      "alt_text": "A checklist prompts the reader to verify crop-specific colour, size, firmness and maturity timing, then record the harvest.",
+      "chapter": "Harvest and storage",
+      "kind": "comparison",
+      "items": [
+        {"label": "Colour", "detail": "Check whether it is a useful cue", "icon": "colour"},
+        {"label": "Size", "detail": "Compare with a crop guide", "icon": "size"},
+        {"label": "Firmness", "detail": "Use only if the crop source says so", "icon": "firmness"},
+        {"label": "Record", "detail": "Note date, stage and outcome", "icon": "field-note"}
+      ],
+      "sources": [
+        {"title": "Vegetables Production and Harvesting", "url": "https://extension.psu.edu/forage-and-food-crops/vegetables/production-and-harvesting?vegetable=Melons--Cucumbers", "claim": "Harvest timing and maturity criteria vary by vegetable crop.", "review_status": "search_result_only_fetch_blocked"}
+      ]
+    },
+    {
+      "figure_id": "FIG-056",
+      "slug": "seasonal-garden-ledger",
+      "title": "A Season of Garden Records",
+      "caption": "An observation timeline rather than a planting calendar; local dates and crop timing must come from reviewed evidence.",
+      "alt_text": "A seasonal line connects planning, sowing, weather notes, harvest and next-season questions, with spaces for actual dates.",
+      "chapter": "Seasonal planning",
+      "kind": "timeline",
+      "items": [
+        {"label": "Plan", "detail": "Write questions and source"},
+        {"label": "Sow or plant", "detail": "Record the actual date"},
+        {"label": "Observe", "detail": "Note weather and site"},
+        {"label": "Harvest and reflect", "detail": "Keep outcomes and questions"}
+      ],
+      "sources": [
+        {"title": "Growing Your Own", "url": "https://extension.oregonstate.edu/catalog/pub/em-9027-growing-your-own", "claim": "Garden records can inform later planning.", "review_status": "search_result_only_fetch_blocked"}
+      ]
+    },
+    {
+      "figure_id": "FIG-057",
+      "slug": "tool-cleaning-propagation",
+      "title": "Propagation: Label, Clean and Separate",
+      "caption": "A general preparation sequence; tool sanitation methods and plant-specific propagation requirements need current guidance.",
+      "alt_text": "A four-step sequence labels the plant, prepares clean tools, separates material and records the propagation batch.",
+      "chapter": "Starting and propagating plants",
+      "kind": "sequence",
+      "items": [
+        {"label": "Identify", "detail": "Confirm the source plant"},
+        {"label": "Prepare", "detail": "Use a suitable clean tool"},
+        {"label": "Separate", "detail": "Follow crop-specific instructions"},
+        {"label": "Label and record", "detail": "Keep batch and date together"}
+      ],
+      "sources": [
+        {"title": "Propagating Shrubs, Vines, and Trees from Stem Cuttings", "url": "https://extension.oregonstate.edu/catalog/pub/pnw152", "claim": "Cutting preparation and propagation conditions vary among plants.", "review_status": "search_result_only_fetch_blocked"}
+      ]
+    }
+  ]
+}

@@ -101,9 +101,29 @@ def test_mulch_candidate_shows_material_in_contact_with_soil(tmp_path):
 def test_complete_figure_inventory_has_valid_candidate_specs():
     from gardening.figures.diagrams import validate
 
-    spec_path = Path("educational_figures/diagrams/specs/production_specs.json")
-    specs = json.loads(spec_path.read_text(encoding="utf-8"))["figures"]
-    assert len(specs) == 36
-    assert [spec["figure_id"] for spec in specs] == [f"FIG-{number:03d}" for number in range(1, 37)]
+    spec_dir = Path("educational_figures/diagrams/specs")
+    specs = json.loads((spec_dir / "production_specs.json").read_text(encoding="utf-8"))["figures"]
+    specs.extend(
+        json.loads((spec_dir / "extended_specs.json").read_text(encoding="utf-8"))["figures"]
+    )
+    assert len(specs) == 57
+    assert [spec["figure_id"] for spec in specs] == [f"FIG-{number:03d}" for number in range(1, 58)]
     for spec in specs:
         validate(spec)
+
+
+def test_extended_site_map_and_field_record_figures_render_as_candidates(tmp_path):
+    spec_dir = Path("educational_figures/diagrams/specs")
+    specs = json.loads((spec_dir / "extended_specs.json").read_text(encoding="utf-8"))["figures"]
+    selected = [spec for spec in specs if spec["figure_id"] in {"FIG-038", "FIG-044"}]
+    assert {spec["kind"] for spec in selected} == {"site_map", "field_record"}
+
+    for spec in selected:
+        output = tmp_path / f"{spec['figure_id']}.png"
+        sidecar = render(spec, output)
+        assert sidecar["status"] == "candidate-pending-review"
+        assert sidecar["publication_eligible"] is False
+        assert sidecar["source_review_status"] == "search_result_only_or_pending"
+        with Image.open(output) as image:
+            assert image.size == (2400, 1600)
+            assert image.info["dpi"][0] == pytest.approx(300, abs=1)

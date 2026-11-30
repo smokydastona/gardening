@@ -1,0 +1,47 @@
+{
+  "asset_id": "FIG-053",
+  "figure_id": "FIG-053",
+  "file": "FIG-053-irrigation-check.png",
+  "image_sha256": "bf205a2dff36bf9bde8389b0b1f76a521af1de22e9109417ca1d104dfd421f8a",
+  "spec_sha256": "46426de5c060c7ea64f25374b63f50b20a6fd04722356d2fbbd07fb22a14f6d0",
+  "generator": "gardening.figures.diagrams (deterministic)",
+  "creator": "Errington Gardening Encyclopedia technical illustration pipeline",
+  "generation_provider": "local_deterministic_renderer",
+  "model_identifier": null,
+  "prompt_version": null,
+  "rights_basis": "Programmatically drawn schematic; no third-party image input used.",
+  "alt_text": "A comparison shows a watering line, soil surface and root zone with inspection points for flow, leaks and wetting.",
+  "caption": "A field check for delivery and coverage; no irrigation method is best for every crop and site.",
+  "chapter": "Water and irrigation",
+  "sources": [
+    {
+      "title": "Growing Your Own",
+      "url": "https://extension.oregonstate.edu/catalog/pub/em-9027-growing-your-own",
+      "claim": "Irrigation should be monitored in relation to soil and plant conditions.",
+      "review_status": "search_result_only_fetch_blocked"
+    }
+  ],
+  "sources_complete": false,
+  "source_review_status": "search_result_only_or_pending",
+  "status": "candidate-pending-review",
+  "approval_status": "not-approved",
+  "publication_eligible": false,
+  "reviewer": null,
+  "review_date": null,
+  "review_notes": null,
+  "art_direction": {
+    "style_id": "edwardian-watercolour",
+    "style_version": "1.0.0",
+    "configuration_sha256": "85dcca9bff5f3e417848afadca6b7e174cfbde3f4a49470a1065316c9b9fb628"
+  },
+  "pixel_dimensions": [
+    2400,
+    1600
+  ],
+  "file_format": "PNG",
+  "dpi_metadata": [
+    300,
+    300
+  ],
+  "note": "Diagram is a technical candidate. Scientific source content and visual accuracy require independent review; this render does not approve it."
+}

@@ -1,0 +1,47 @@
+{
+  "asset_id": "FIG-043",
+  "figure_id": "FIG-043",
+  "file": "FIG-043-seedling-light-comparison.png",
+  "image_sha256": "54056e668f7fa48a123ad749cf8a7ea25f4071c5217bf14fbf3e53c7905956cc",
+  "spec_sha256": "34ef067484046fe03112e177187b8e2acf0c266c65fdd33b04190b94f3c093bd",
+  "generator": "gardening.figures.diagrams (deterministic)",
+  "creator": "Errington Gardening Encyclopedia technical illustration pipeline",
+  "generation_provider": "local_deterministic_renderer",
+  "model_identifier": null,
+  "prompt_version": null,
+  "rights_basis": "Programmatically drawn schematic; no third-party image input used.",
+  "alt_text": "Two generic seedlings compare a shorter, sturdier stem with a long, thin stem; labels prompt checking growing conditions.",
+  "caption": "A schematic comparison of form, not a diagnosis. Check light, temperature, spacing and the plant's normal habit.",
+  "chapter": "Starting and propagating plants",
+  "sources": [
+    {
+      "title": "Starting Seeds Indoors",
+      "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/starting-seeds-indoors",
+      "claim": "Light and growing conditions affect indoor seedling development.",
+      "review_status": "search_result_only_fetch_blocked"
+    }
+  ],
+  "sources_complete": false,
+  "source_review_status": "search_result_only_or_pending",
+  "status": "candidate-pending-review",
+  "approval_status": "not-approved",
+  "publication_eligible": false,
+  "reviewer": null,
+  "review_date": null,
+  "review_notes": null,
+  "art_direction": {
+    "style_id": "edwardian-watercolour",
+    "style_version": "1.0.0",
+    "configuration_sha256": "85dcca9bff5f3e417848afadca6b7e174cfbde3f4a49470a1065316c9b9fb628"
+  },
+  "pixel_dimensions": [
+    2400,
+    1600
+  ],
+  "file_format": "PNG",
+  "dpi_metadata": [
+    300,
+    300
+  ],
+  "note": "Diagram is a technical candidate. Scientific source content and visual accuracy require independent review; this render does not approve it."
+}

@@ -11,8 +11,72 @@
     "page": 8,
     "title": "Pollination and Fruit Formation"
   },
+  "bm100": {
+    "page": 53,
+    "title": "Compost: Observe Before Adjusting"
+  },
+  "bm101": {
+    "page": 53,
+    "title": "Source references (search results only; page-level review pending):"
+  },
+  "bm102": {
+    "page": 54,
+    "title": "A Useful Pest Observation"
+  },
+  "bm103": {
+    "page": 54,
+    "title": "Source references (search results only; page-level review pending):"
+  },
+  "bm104": {
+    "page": 55,
+    "title": "An Observe–Identify–Respond Loop"
+  },
+  "bm105": {
+    "page": 55,
+    "title": "Source references (search results only; page-level review pending):"
+  },
+  "bm106": {
+    "page": 56,
+    "title": "Inspect the Watering Pattern"
+  },
+  "bm107": {
+    "page": 56,
+    "title": "Source references (search results only; page-level review pending):"
+  },
+  "bm108": {
+    "page": 57,
+    "title": "Forage, Nesting and Shelter"
+  },
+  "bm109": {
+    "page": 57,
+    "title": "Source references (search results only; page-level review pending):"
+  },
   "bm11": {
     "page": 8,
+    "title": "Source references (search results only; page-level review pending):"
+  },
+  "bm110": {
+    "page": 58,
+    "title": "A Crop-Specific Harvest Check"
+  },
+  "bm111": {
+    "page": 58,
+    "title": "Source references (search results only; page-level review pending):"
+  },
+  "bm112": {
+    "page": 59,
+    "title": "A Season of Garden Records"
+  },
+  "bm113": {
+    "page": 59,
+    "title": "Source references (search results only; page-level review pending):"
+  },
+  "bm114": {
+    "page": 60,
+    "title": "Propagation: Label, Clean and Separate"
+  },
+  "bm115": {
+    "page": 60,
     "title": "Source references (search results only; page-level review pending):"
   },
   "bm12": {
@@ -287,12 +351,116 @@
     "page": 39,
     "title": "Source references (search results only; page-level review pending):"
   },
+  "bm74": {
+    "page": 40,
+    "title": "Frost Pockets and Site Observation"
+  },
+  "bm75": {
+    "page": 40,
+    "title": "Source references (search results only; page-level review pending):"
+  },
+  "bm76": {
+    "page": 41,
+    "title": "Map What the Garden Shows"
+  },
+  "bm77": {
+    "page": 41,
+    "title": "Source references (search results only; page-level review pending):"
+  },
+  "bm78": {
+    "page": 42,
+    "title": "A Reachable Bed Layout"
+  },
+  "bm79": {
+    "page": 42,
+    "title": "Source references (search results only; page-level review pending):"
+  },
   "bm8": {
     "page": 7,
     "title": "Parts of a Typical Flower"
   },
+  "bm80": {
+    "page": 43,
+    "title": "Pause When Soil Smears"
+  },
+  "bm81": {
+    "page": 43,
+    "title": "Source references (search results only; page-level review pending):"
+  },
+  "bm82": {
+    "page": 44,
+    "title": "Open and Compacted Soil"
+  },
+  "bm83": {
+    "page": 44,
+    "title": "Source references (search results only; page-level review pending):"
+  },
+  "bm84": {
+    "page": 45,
+    "title": "Check Moisture at Root Depth"
+  },
+  "bm85": {
+    "page": 45,
+    "title": "Source references (search results only; page-level review pending):"
+  },
+  "bm86": {
+    "page": 46,
+    "title": "Compact and Stretched Seedlings"
+  },
+  "bm87": {
+    "page": 46,
+    "title": "Source references (search results only; page-level review pending):"
+  },
+  "bm88": {
+    "page": 47,
+    "title": "A Seed Tray That Keeps Its Records"
+  },
+  "bm89": {
+    "page": 47,
+    "title": "Source references (search results only; page-level review pending):"
+  },
   "bm9": {
     "page": 7,
+    "title": "Source references (search results only; page-level review pending):"
+  },
+  "bm90": {
+    "page": 48,
+    "title": "Transplanting: Check, Set and Record"
+  },
+  "bm91": {
+    "page": 48,
+    "title": "Source references (search results only; page-level review pending):"
+  },
+  "bm92": {
+    "page": 49,
+    "title": "Water to the Root Zone, Then Recheck"
+  },
+  "bm93": {
+    "page": 49,
+    "title": "Source references (search results only; page-level review pending):"
+  },
+  "bm94": {
+    "page": 50,
+    "title": "Container Drainage Cross-Section"
+  },
+  "bm95": {
+    "page": 50,
+    "title": "Source references (search results only; page-level review pending):"
+  },
+  "bm96": {
+    "page": 51,
+    "title": "A Bed Map for Succession Planting"
+  },
+  "bm97": {
+    "page": 51,
+    "title": "Source references (search results only; page-level review pending):"
+  },
+  "bm98": {
+    "page": 52,
+    "title": "Record Before Planning Rotation"
+  },
+  "bm99": {
+    "page": 52,
     "title": "Source references (search results only; page-level review pending):"
   }
 }

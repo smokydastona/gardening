@@ -217,7 +217,7 @@ def test_generated_asset_counts_cover_registry_and_figure_library() -> None:
         registry_count = sum(1 for _ in csv.DictReader(handle))
     assert len(candidates) == registry_count == 137
     assert len(manifests) == registry_count
-    assert len(figures) == 36
+    assert len(figures) == 57
 
 
 def test_reenie_beanie_font_is_bundled() -> None:

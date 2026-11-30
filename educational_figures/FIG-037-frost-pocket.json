@@ -1,0 +1,47 @@
+{
+  "asset_id": "FIG-037",
+  "figure_id": "FIG-037",
+  "file": "FIG-037-frost-pocket.png",
+  "image_sha256": "744e4714f3a27f3e7d077e8008cd7d7a778696dc2015bdfba412d42e57b72338",
+  "spec_sha256": "9f3640fdca6601dcd96e1c0bd3dc6d7b300108cdb60e3995259c50cba81d41c0",
+  "generator": "gardening.figures.diagrams (deterministic)",
+  "creator": "Errington Gardening Encyclopedia technical illustration pipeline",
+  "generation_provider": "local_deterministic_renderer",
+  "model_identifier": null,
+  "prompt_version": null,
+  "rights_basis": "Programmatically drawn schematic; no third-party image input used.",
+  "alt_text": "A sloped garden cross-section marks upper and lower observation points and asks the gardener to record temperature, exposure and date.",
+  "caption": "A conceptual slope section for planning where to compare temperatures; it does not predict frost at a particular Errington property.",
+  "chapter": "Climate and site observation",
+  "sources": [
+    {
+      "title": "Frost Protection and Extending the Growing Season",
+      "url": "https://extension.colostate.edu/resource/frost-protection-and-extending-the-growing-season/",
+      "claim": "Site conditions and topography can affect frost exposure; local observations are needed.",
+      "review_status": "search_result_only_fetch_blocked"
+    }
+  ],
+  "sources_complete": false,
+  "source_review_status": "search_result_only_or_pending",
+  "status": "candidate-pending-review",
+  "approval_status": "not-approved",
+  "publication_eligible": false,
+  "reviewer": null,
+  "review_date": null,
+  "review_notes": null,
+  "art_direction": {
+    "style_id": "edwardian-watercolour",
+    "style_version": "1.0.0",
+    "configuration_sha256": "85dcca9bff5f3e417848afadca6b7e174cfbde3f4a49470a1065316c9b9fb628"
+  },
+  "pixel_dimensions": [
+    2400,
+    1600
+  ],
+  "file_format": "PNG",
+  "dpi_metadata": [
+    300,
+    300
+  ],
+  "note": "Diagram is a technical candidate. Scientific source content and visual accuracy require independent review; this render does not approve it."
+}

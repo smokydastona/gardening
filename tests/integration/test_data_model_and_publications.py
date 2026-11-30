@@ -366,11 +366,12 @@ def test_generated_collection_pdfs_exist(tmp_path: Path) -> None:
     figures = build_figure_collection_pdf(tmp_path)
     review = build_figure_review_pdf(tmp_path)
     assert len(PdfReader(str(botanical)).pages) >= 138
-    assert len(PdfReader(str(figures)).pages) == 39
-    assert len(PdfReader(str(review)).pages) == 39
+    figure_count = len(read_csv(tmp_path / "educational_figures" / "figure_manifest.csv"))
+    assert len(PdfReader(str(figures)).pages) == figure_count + 3
+    assert len(PdfReader(str(review)).pages) == figure_count + 3
     assert sum(len(page.images) for page in PdfReader(str(botanical)).pages) == 137
-    assert sum(len(page.images) for page in PdfReader(str(figures)).pages) == 36
-    assert sum(len(page.images) for page in PdfReader(str(review)).pages) == 36
+    assert sum(len(page.images) for page in PdfReader(str(figures)).pages) == figure_count
+    assert sum(len(page.images) for page in PdfReader(str(review)).pages) == figure_count
     review_text = " ".join(page.extract_text() or "" for page in PdfReader(str(review)).pages)
     assert "search results only" in review_text
     assert "not scientifically reviewed or approved" in review_text

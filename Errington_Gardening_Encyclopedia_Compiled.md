@@ -8530,6 +8530,153 @@ are incomplete and their artwork is intentionally withheld from the encyclopedia
 **Accessibility text:** A garden habitat diagram connects flowering plants, nesting areas, shelter and water to pollinator needs.
 **Status:** CANDIDATE_SOURCE_REVIEW_PENDING
 
+## FIG-037. Frost Pockets and Site Observation. A conceptual slope section for planning where to compare temperatures; it does not predict frost at a particular Errington property.
+
+**Figure ID:** `FIG-037`
+**Description:** A conceptual slope section for planning where to compare temperatures; it does not predict frost at a particular Errington property.
+**Accessibility text:** A sloped garden cross-section marks upper and lower observation points and asks the gardener to record temperature, exposure and date.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
+
+## FIG-038. Map What the Garden Shows. A blank site map is a recording aid; fill it with observations from the actual garden rather than assumed conditions.
+
+**Figure ID:** `FIG-038`
+**Description:** A blank site map is a recording aid; fill it with observations from the actual garden rather than assumed conditions.
+**Accessibility text:** A top-down garden sketch provides spaces to mark sun, wind, water, shade, temperature readings and access.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
+
+## FIG-039. A Reachable Bed Layout. A schematic planning comparison. Bed dimensions and path widths must be chosen for the site, gardener and equipment.
+
+**Figure ID:** `FIG-039`
+**Description:** A schematic planning comparison. Bed dimensions and path widths must be chosen for the site, gardener and equipment.
+**Accessibility text:** Two top-down bed plans compare continuous access paths with a layout whose central bed blocks reach to the middle.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
+
+## FIG-040. Pause When Soil Smears. A practical observation prompt, not a laboratory soil test or a universal moisture threshold.
+
+**Figure ID:** `FIG-040`
+**Description:** A practical observation prompt, not a laboratory soil test or a universal moisture threshold.
+**Accessibility text:** A three-step decision diagram asks the gardener to inspect soil, notice smearing or crumbling, and wait or proceed cautiously.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
+
+## FIG-041. Open and Compacted Soil. A conceptual contrast in visible pore space; real soil structure cannot be diagnosed from a schematic.
+
+**Figure ID:** `FIG-041`
+**Description:** A conceptual contrast in visible pore space; real soil structure cannot be diagnosed from a schematic.
+**Accessibility text:** Two soil blocks compare connected open pores and a compacted pattern with fewer visible openings.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
+
+## FIG-042. Check Moisture at Root Depth. A simplified comparison; acceptable moisture depends on the plant, soil and conditions.
+
+**Figure ID:** `FIG-042`
+**Description:** A simplified comparison; acceptable moisture depends on the plant, soil and conditions.
+**Accessibility text:** Three soil sections labeled dry, moist and saturated show why a surface-only check can miss root-zone conditions.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
+
+## FIG-043. Compact and Stretched Seedlings. A schematic comparison of form, not a diagnosis. Check light, temperature, spacing and the plant's normal habit.
+
+**Figure ID:** `FIG-043`
+**Description:** A schematic comparison of form, not a diagnosis. Check light, temperature, spacing and the plant's normal habit.
+**Accessibility text:** Two generic seedlings compare a shorter, sturdier stem with a long, thin stem; labels prompt checking growing conditions.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
+
+## FIG-044. A Seed Tray That Keeps Its Records. A reusable record template. Follow the packet or a reviewed crop-specific source for sowing instructions.
+
+**Figure ID:** `FIG-044`
+**Description:** A reusable record template. Follow the packet or a reviewed crop-specific source for sowing instructions.
+**Accessibility text:** A seed tray diagram pairs labeled cells with a record for crop, cultivar, source, sowing date and conditions.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
+
+## FIG-045. Transplanting: Check, Set and Record. A general handling sequence; species-specific planting depth and transplant conditions take precedence.
+
+**Figure ID:** `FIG-045`
+**Description:** A general handling sequence; species-specific planting depth and transplant conditions take precedence.
+**Accessibility text:** Four panels show checking the plant and root ball, preparing a suitable hole, setting and backfilling, then watering and recording.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
+
+## FIG-046. Water to the Root Zone, Then Recheck. A decision aid for checking soil before and after watering; it is not a fixed watering schedule.
+
+**Figure ID:** `FIG-046`
+**Description:** A decision aid for checking soil before and after watering; it is not a fixed watering schedule.
+**Accessibility text:** A four-step flow checks soil below the surface, waters slowly if needed, checks root depth again and records the result.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
+
+## FIG-047. Container Drainage Cross-Section. A schematic container section; medium, container size and watering need to suit the plant.
+
+**Figure ID:** `FIG-047`
+**Description:** A schematic container section; medium, container size and watering need to suit the plant.
+**Accessibility text:** A container cross-section shows growing medium, root space and an open route for excess water to leave.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
+
+## FIG-048. A Bed Map for Succession Planting. A planning sketch that leaves the next crop blank until the bed is available and requirements are checked.
+
+**Figure ID:** `FIG-048`
+**Description:** A planning sketch that leaves the next crop blank until the bed is available and requirements are checked.
+**Accessibility text:** A top-down bed plan marks the current crop, a path and a reserved next-crop area linked to a note for verified requirements.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
+
+## FIG-049. Record Before Planning Rotation. A recordkeeping template, not a fixed rotation schedule. Verify crop family and relevant pest biology before using a rotation.
+
+**Figure ID:** `FIG-049`
+**Description:** A recordkeeping template, not a fixed rotation schedule. Verify crop family and relevant pest biology before using a rotation.
+**Accessibility text:** A bed-by-season table provides space for the plant, verified family, dates and observed problems.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
+
+## FIG-050. Compost: Observe Before Adjusting. A general check of moisture, air and materials; diagnose the pile before changing it.
+
+**Figure ID:** `FIG-050`
+**Description:** A general check of moisture, air and materials; diagnose the pile before changing it.
+**Accessibility text:** A flowchart checks odor and moisture, reviews air and material mix, and records one measured adjustment.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
+
+## FIG-051. A Useful Pest Observation. A blank field record that separates what is observed from the identification and response still to be checked.
+
+**Figure ID:** `FIG-051`
+**Description:** A blank field record that separates what is observed from the identification and response still to be checked.
+**Accessibility text:** A note card records plant and location, affected area, date and conditions, visible evidence, and follow-up.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
+
+## FIG-052. An Observe–Identify–Respond Loop. A general decision loop; the figure does not diagnose a specific pest or endorse a treatment.
+
+**Figure ID:** `FIG-052`
+**Description:** A general decision loop; the figure does not diagnose a specific pest or endorse a treatment.
+**Accessibility text:** A cycle links observe, identify, choose a proportionate response, and evaluate and record the result.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
+
+## FIG-053. Inspect the Watering Pattern. A field check for delivery and coverage; no irrigation method is best for every crop and site.
+
+**Figure ID:** `FIG-053`
+**Description:** A field check for delivery and coverage; no irrigation method is best for every crop and site.
+**Accessibility text:** A comparison shows a watering line, soil surface and root zone with inspection points for flow, leaks and wetting.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
+
+## FIG-054. Forage, Nesting and Shelter. A conceptual habitat cross-section; local species, nesting needs and suitable plant choices require regional review.
+
+**Figure ID:** `FIG-054`
+**Description:** A conceptual habitat cross-section; local species, nesting needs and suitable plant choices require regional review.
+**Accessibility text:** A garden section labels flowering forage, undisturbed ground, stems and shelter, with a reminder to check local habitat guidance.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
+
+## FIG-055. A Crop-Specific Harvest Check. Use only maturity cues supported for the named crop; this checklist gives no universal harvest threshold.
+
+**Figure ID:** `FIG-055`
+**Description:** Use only maturity cues supported for the named crop; this checklist gives no universal harvest threshold.
+**Accessibility text:** A checklist prompts the reader to verify crop-specific colour, size, firmness and maturity timing, then record the harvest.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
+
+## FIG-056. A Season of Garden Records. An observation timeline rather than a planting calendar; local dates and crop timing must come from reviewed evidence.
+
+**Figure ID:** `FIG-056`
+**Description:** An observation timeline rather than a planting calendar; local dates and crop timing must come from reviewed evidence.
+**Accessibility text:** A seasonal line connects planning, sowing, weather notes, harvest and next-season questions, with spaces for actual dates.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
+
+## FIG-057. Propagation: Label, Clean and Separate. A general preparation sequence; tool sanitation methods and plant-specific propagation requirements need current guidance.
+
+**Figure ID:** `FIG-057`
+**Description:** A general preparation sequence; tool sanitation methods and plant-specific propagation requirements need current guidance.
+**Accessibility text:** A four-step sequence labels the plant, prepares clean tools, separates material and records the propagation batch.
+**Status:** CANDIDATE_SOURCE_REVIEW_PENDING
+
 # Practical worked examples
 
 These examples demonstrate procedures; they do not supply unsupported plant-specific timing, spacing, or treatment recommendations.

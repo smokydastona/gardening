@@ -1,0 +1,47 @@
+{
+  "asset_id": "FIG-054",
+  "figure_id": "FIG-054",
+  "file": "FIG-054-pollinator-nesting.png",
+  "image_sha256": "d0facb5c31442098b825e95329a46ea0ab14f0999b0469174c72b735de647d67",
+  "spec_sha256": "cdfb97730a223f08f74750cd455f5b4b50019227ff7a348ad4bc7f574911fd20",
+  "generator": "gardening.figures.diagrams (deterministic)",
+  "creator": "Errington Gardening Encyclopedia technical illustration pipeline",
+  "generation_provider": "local_deterministic_renderer",
+  "model_identifier": null,
+  "prompt_version": null,
+  "rights_basis": "Programmatically drawn schematic; no third-party image input used.",
+  "alt_text": "A garden section labels flowering forage, undisturbed ground, stems and shelter, with a reminder to check local habitat guidance.",
+  "caption": "A conceptual habitat cross-section; local species, nesting needs and suitable plant choices require regional review.",
+  "chapter": "Native plants and pollinators",
+  "sources": [
+    {
+      "title": "Providing Habitat for Native Pollinators",
+      "url": "https://extension.oregonstate.edu/catalog/ec-1649-living-land-providing-habitat-native-pollinators",
+      "claim": "Pollinator habitat can include forage and nesting resources; needs differ among species.",
+      "review_status": "search_result_only_fetch_blocked"
+    }
+  ],
+  "sources_complete": false,
+  "source_review_status": "search_result_only_or_pending",
+  "status": "candidate-pending-review",
+  "approval_status": "not-approved",
+  "publication_eligible": false,
+  "reviewer": null,
+  "review_date": null,
+  "review_notes": null,
+  "art_direction": {
+    "style_id": "edwardian-watercolour",
+    "style_version": "1.0.0",
+    "configuration_sha256": "85dcca9bff5f3e417848afadca6b7e174cfbde3f4a49470a1065316c9b9fb628"
+  },
+  "pixel_dimensions": [
+    2400,
+    1600
+  ],
+  "file_format": "PNG",
+  "dpi_metadata": [
+    300,
+    300
+  ],
+  "note": "Diagram is a technical candidate. Scientific source content and visual accuracy require independent review; this render does not approve it."
+}

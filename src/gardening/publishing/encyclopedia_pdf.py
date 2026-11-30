@@ -1,6 +1,9 @@
 from __future__ import annotations
 
+import csv
+import hashlib
 import html
+import json
 import posixpath
 import re
 from pathlib import Path
@@ -142,6 +145,33 @@ PRACTICE_NOTES = {
         "Nutrition and water": "Water roots, not routines.",
         "A field decision path": "Observe, record, respond.",
         "Diseases, insects, weeds, and visitors": "Identify before you intervene.",
+    },
+}
+IN_TEXT_FIGURES = {
+    "Core Handbook": {
+        "Spring frost decision routine": "FIG-037",
+        "Observe before assigning a microclimate": "FIG-038",
+        "Access, mature size, and bed layout": "FIG-039",
+        "Work soil at the right moisture": "FIG-040",
+        "Diagnose before amending": "FIG-041",
+        "Decide whether to water": "FIG-042",
+        "Indoor seed-starting sequence": "FIG-043",
+        "Raised-bed design and volume calculation": "FIG-047",
+        "Succession planning and the garden ledger": "FIG-048",
+        "A repeatable diagnostic method": "FIG-052",
+        "10. Pollinator-Supportive Gardening On Eastern Vancouver Island": "FIG-054",
+        "Storage": "FIG-055",
+        "Transplanting checklist": "FIG-045",
+    },
+    "Grower's Handbook": {
+        "Seed starting and transplanting": "FIG-044",
+        "Nutrition and water": "FIG-053",
+        "Irrigation and water quality": "FIG-046",
+        "Rotation, intercropping, and companions": "FIG-049",
+        "Compost and soil life": "FIG-050",
+        "Diseases, insects, weeds, and visitors": "FIG-051",
+        "Copyable grower logs": "FIG-056",
+        "Cuttings, division, and grafting": "FIG-057",
     },
 }
 NOTE_LABELS = (
@@ -557,6 +587,67 @@ def make_local_image(image_path: Path, max_width: float, max_height: float) -> R
     return flowable
 
 
+def add_candidate_figure(
+    story: list,
+    styles: dict[str, ParagraphStyle],
+    figure_id: str,
+    doc_width: float,
+    base_dir: Path,
+) -> None:
+    manifest_path = base_dir / "educational_figures" / "figure_manifest.csv"
+    if not manifest_path.is_file():
+        raise FileNotFoundError(f"Educational figure manifest is missing: {manifest_path}")
+    with manifest_path.open(encoding="utf-8-sig", newline="") as handle:
+        rows = [row for row in csv.DictReader(handle) if row.get("figure_id") == figure_id]
+    if len(rows) != 1:
+        raise ValueError(f"Expected exactly one manifest row for {figure_id}; found {len(rows)}.")
+    row = rows[0]
+    if row.get("approval_status") != "CANDIDATE_SOURCE_REVIEW_PENDING":
+        raise ValueError(
+            f"{figure_id} is not in the expected candidate state; update publication handling."
+        )
+    image_path = (base_dir / "educational_figures" / row["filename"]).resolve()
+    if not image_path.is_relative_to(base_dir.resolve()) or not image_path.is_file():
+        raise FileNotFoundError(
+            f"Candidate figure file is missing or outside the repository: {image_path}"
+        )
+    image_hash = hashlib.sha256(image_path.read_bytes()).hexdigest()
+    if image_hash != row.get("sha256"):
+        raise ValueError(f"Candidate figure checksum mismatch: {figure_id}")
+    sidecar_path = image_path.with_suffix(".json")
+    if not sidecar_path.is_file():
+        raise FileNotFoundError(f"Candidate figure sidecar is missing: {sidecar_path}")
+    sidecar = json.loads(sidecar_path.read_text(encoding="utf-8"))
+    if (
+        sidecar.get("figure_id") != figure_id
+        or sidecar.get("image_sha256") != image_hash
+        or sidecar.get("approval_status") != "not-approved"
+        or sidecar.get("status") != "candidate-pending-review"
+    ):
+        raise ValueError(f"Candidate figure provenance is inconsistent: {figure_id}")
+    image = make_local_image(image_path, doc_width * 0.9, 3.35 * inch)
+    story.extend(
+        [
+            Spacer(1, 0.06 * inch),
+            image,
+            Paragraph(
+                f"{figure_id} — {paragraph_text(row['title'])}. {paragraph_text(row['caption'])}",
+                styles["Caption"],
+            ),
+            Paragraph(
+                f"Description: {paragraph_text(row['accessibility_text'])}",
+                styles["Caption"],
+            ),
+            Paragraph(
+                "Technical candidate; source and independent human review pending. "
+                "Not an approved recommendation or diagnostic.",
+                styles["Caption"],
+            ),
+            Spacer(1, 0.08 * inch),
+        ]
+    )
+
+
 def load_plant_illustrations(base_dir: Path) -> dict[str, Path]:
     illustrations_dir = base_dir / PLANT_ILLUSTRATIONS_DIR
     manifest_path = illustrations_dir / "illustration_manifest.csv"
@@ -906,6 +997,9 @@ def add_markdown_lines(
             if note_text is not None:
                 story.append(GardenNote(note_text, note_index))
                 note_index += 1
+            figure_id = IN_TEXT_FIGURES.get(section_title, {}).get(heading_text)
+            if figure_id is not None:
+                add_candidate_figure(story, styles, figure_id, doc_width, base_dir)
             if level == 3 and section_title == "Plant Registry":
                 plant_key = (
                     f"plant-{normalize_key(heading.getPlainText()).lower().replace('_', '-')}"

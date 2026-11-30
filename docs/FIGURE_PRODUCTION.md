@@ -1,7 +1,8 @@
 # Educational figure production and review
 
-The repository retains 36 stable educational figure IDs. Each concept has a deterministic
-diagram specification in `educational_figures/diagrams/specs/production_specs.json`.
+The repository retains 57 stable educational figure IDs. The original 36 specifications
+remain in `educational_figures/diagrams/specs/production_specs.json`; 21 additional
+review candidates are kept separately in `educational_figures/diagrams/specs/extended_specs.json`.
 Specifications define the intended chapter, explanatory purpose, labels, caveats, diagram
 type and source records. The records are candidates, not verified claims.
 
@@ -17,8 +18,9 @@ type and source records. The records are candidates, not verified claims.
 The renderer creates 2400 × 1600 PNGs with 300-DPI metadata and a JSON sidecar containing
 the exact image and specification hashes, source records, intended chapter and style
 configuration. The asset build writes matching images and hashes to
-`educational_figures/figure_manifest.csv`. Rendering is deterministic and never changes an
-approval state.
+`educational_figures/figure_manifest.csv`. The 21 added candidates are also placed beside
+related chapters in the Core and Grower's Handbook sections, with a visible candidate status,
+caption, and description. Rendering is deterministic and never changes an approval state.
 
 ## Source and scientific review
 
@@ -37,8 +39,9 @@ any source. Retrieval alone does not establish that a page supports a claim or c
 review. See the preliminary [publisher rights screening](../reports/FIGURE_SOURCE_REDISTRIBUTION.md).
 
 Review the separate `../publications/review/Errington_Educational_Figure_Review.pdf`, which contains all rendered
-candidates, captions, stable IDs and source states. It is intentionally excluded from the
-reader-facing five-volume PDF. Check spelling, labels, quantities, units, relationships,
+candidates, captions, stable IDs and source states. The review packet remains distinct from
+the reader edition; chapter-placed diagrams in the working handbook are explicitly labeled
+as candidates, not approved teaching art. Check spelling, labels, quantities, units, relationships,
 legibility at print size and the figure's fit to its intended chapter. Any approval must be
 made by a real reviewer and bound to the exact image hash; this renderer cannot provide that
 approval. The reader-facing collection does not yet support publishing approved figures;

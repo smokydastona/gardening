@@ -1,0 +1,47 @@
+{
+  "asset_id": "FIG-049",
+  "figure_id": "FIG-049",
+  "file": "FIG-049-crop-rotation-record.png",
+  "image_sha256": "ab9dc3919b536dc0d721a53c9f7576550862d66e74657f15bea9272c78ab8687",
+  "spec_sha256": "94ebdb55fd689d4fb608c2d71c375b0d3fc01df1abb012837702c8f692a53eb6",
+  "generator": "gardening.figures.diagrams (deterministic)",
+  "creator": "Errington Gardening Encyclopedia technical illustration pipeline",
+  "generation_provider": "local_deterministic_renderer",
+  "model_identifier": null,
+  "prompt_version": null,
+  "rights_basis": "Programmatically drawn schematic; no third-party image input used.",
+  "alt_text": "A bed-by-season table provides space for the plant, verified family, dates and observed problems.",
+  "caption": "A recordkeeping template, not a fixed rotation schedule. Verify crop family and relevant pest biology before using a rotation.",
+  "chapter": "Seasonal planning",
+  "sources": [
+    {
+      "title": "Growing Your Own",
+      "url": "https://extension.oregonstate.edu/catalog/pub/em-9027-growing-your-own",
+      "claim": "Garden records can support future planning and crop management.",
+      "review_status": "search_result_only_fetch_blocked"
+    }
+  ],
+  "sources_complete": false,
+  "source_review_status": "search_result_only_or_pending",
+  "status": "candidate-pending-review",
+  "approval_status": "not-approved",
+  "publication_eligible": false,
+  "reviewer": null,
+  "review_date": null,
+  "review_notes": null,
+  "art_direction": {
+    "style_id": "edwardian-watercolour",
+    "style_version": "1.0.0",
+    "configuration_sha256": "85dcca9bff5f3e417848afadca6b7e174cfbde3f4a49470a1065316c9b9fb628"
+  },
+  "pixel_dimensions": [
+    2400,
+    1600
+  ],
+  "file_format": "PNG",
+  "dpi_metadata": [
+    300,
+    300
+  ],
+  "note": "Diagram is a technical candidate. Scientific source content and visual accuracy require independent review; this render does not approve it."
+}

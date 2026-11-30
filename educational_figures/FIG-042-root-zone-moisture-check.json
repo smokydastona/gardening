@@ -1,0 +1,47 @@
+{
+  "asset_id": "FIG-042",
+  "figure_id": "FIG-042",
+  "file": "FIG-042-root-zone-moisture-check.png",
+  "image_sha256": "ea9e918acb067e4b703a0fe956435ffd4a422d22ab3ebbfbec305e42c6f2be29",
+  "spec_sha256": "61e5d4041eaa17f48bdf59b61f2178637d7bddb30f990e634c1d50dc1f2f779c",
+  "generator": "gardening.figures.diagrams (deterministic)",
+  "creator": "Errington Gardening Encyclopedia technical illustration pipeline",
+  "generation_provider": "local_deterministic_renderer",
+  "model_identifier": null,
+  "prompt_version": null,
+  "rights_basis": "Programmatically drawn schematic; no third-party image input used.",
+  "alt_text": "Three soil sections labeled dry, moist and saturated show why a surface-only check can miss root-zone conditions.",
+  "caption": "A simplified comparison; acceptable moisture depends on the plant, soil and conditions.",
+  "chapter": "Water and irrigation",
+  "sources": [
+    {
+      "title": "Growing Your Own",
+      "url": "https://extension.oregonstate.edu/catalog/pub/em-9027-growing-your-own",
+      "claim": "Water management should account for root-zone conditions and soil.",
+      "review_status": "search_result_only_fetch_blocked"
+    }
+  ],
+  "sources_complete": false,
+  "source_review_status": "search_result_only_or_pending",
+  "status": "candidate-pending-review",
+  "approval_status": "not-approved",
+  "publication_eligible": false,
+  "reviewer": null,
+  "review_date": null,
+  "review_notes": null,
+  "art_direction": {
+    "style_id": "edwardian-watercolour",
+    "style_version": "1.0.0",
+    "configuration_sha256": "85dcca9bff5f3e417848afadca6b7e174cfbde3f4a49470a1065316c9b9fb628"
+  },
+  "pixel_dimensions": [
+    2400,
+    1600
+  ],
+  "file_format": "PNG",
+  "dpi_metadata": [
+    300,
+    300
+  ],
+  "note": "Diagram is a technical candidate. Scientific source content and visual accuracy require independent review; this render does not approve it."
+}

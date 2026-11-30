@@ -1,0 +1,47 @@
+{
+  "asset_id": "FIG-047",
+  "figure_id": "FIG-047",
+  "file": "FIG-047-container-drainage.png",
+  "image_sha256": "1f1e1d0c3802df87de5f66de35950c9019ae41584c205c707bfedbbf39ddb2e6",
+  "spec_sha256": "2a33258675ccd70217de69bfd514e26bf2990fb66364defc68c0f1303bc83202",
+  "generator": "gardening.figures.diagrams (deterministic)",
+  "creator": "Errington Gardening Encyclopedia technical illustration pipeline",
+  "generation_provider": "local_deterministic_renderer",
+  "model_identifier": null,
+  "prompt_version": null,
+  "rights_basis": "Programmatically drawn schematic; no third-party image input used.",
+  "alt_text": "A container cross-section shows growing medium, root space and an open route for excess water to leave.",
+  "caption": "A schematic container section; medium, container size and watering need to suit the plant.",
+  "chapter": "Water and irrigation",
+  "sources": [
+    {
+      "title": "Growing Your Own",
+      "url": "https://extension.oregonstate.edu/catalog/pub/em-9027-growing-your-own",
+      "claim": "Container growing requires attention to root volume, medium and water.",
+      "review_status": "search_result_only_fetch_blocked"
+    }
+  ],
+  "sources_complete": false,
+  "source_review_status": "search_result_only_or_pending",
+  "status": "candidate-pending-review",
+  "approval_status": "not-approved",
+  "publication_eligible": false,
+  "reviewer": null,
+  "review_date": null,
+  "review_notes": null,
+  "art_direction": {
+    "style_id": "edwardian-watercolour",
+    "style_version": "1.0.0",
+    "configuration_sha256": "85dcca9bff5f3e417848afadca6b7e174cfbde3f4a49470a1065316c9b9fb628"
+  },
+  "pixel_dimensions": [
+    2400,
+    1600
+  ],
+  "file_format": "PNG",
+  "dpi_metadata": [
+    300,
+    300
+  ],
+  "note": "Diagram is a technical candidate. Scientific source content and visual accuracy require independent review; this render does not approve it."
+}

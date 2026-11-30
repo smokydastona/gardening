@@ -37,7 +37,8 @@ values remain `unverified`; absent fields are gaps, never inferred.
 
 Per species, thirteen life-stage images are required (`PHOTO_STAGES`);
 `reports/PHOTO_COVERAGE.csv` lists each as `missing` until an approved, hash-bound asset
-exists. Targets: 150-250 educational figures (36 planned today) and 250-400 total
+exists. Targets: 150-250 educational figures (57 candidate concepts implemented; source and
+human review remain pending) and 250-400 total
 illustrations across botanical plates, educational figures, and field-journal examples.
 Prompts: [ILLUSTRATION_STYLE_SCRIPT.md](ILLUSTRATION_STYLE_SCRIPT.md).
 

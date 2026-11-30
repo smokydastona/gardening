@@ -3,11 +3,11 @@
 **Release decision: NOT_READY.** Automated build and render evidence do not imply
 scientific verification, rights clearance, or human visual approval.
 
-- Generated UTC: `2026-11-30T19:54:22+00:00`
+- Generated UTC: `2026-11-30T20:31:17+00:00`
 - Branch: `main`
-- Source commit: `e099b776a672989b1174565f137f914016b924a3`
+- Source commit: `409e009d3bd8a09218a78d530773a632a098f1b7`
 - Worktree dirty when generated: `True`
-- Inventory ID: `3cec7d1454a444e9b3a7374e58465095f2ae88d8be6c2723b930cb556f0f2fcc`
+- Inventory ID: `3dd17f1e133c2d932083f6411f3064b24d5323e5d76bb5c413e5d0c73df7d561`
 - Authoritative inventory: `reports/REPOSITORY_INVENTORY.json`
 
 ## Current scope and gates
@@ -17,9 +17,9 @@ scientific verification, rights clearance, or human visual approval.
 | Plant registry | 137 records; 0 profiles and 0 taxonomies verified | BLOCKED |
 | Calendar | 359 source entries; 0 verified, 0 corrected, 359 unresolved; 0 reviewed; 0 approved for publication; 0 audit errors | BLOCKED |
 | Botanical artwork | 137 candidates; 0 approved | BLOCKED |
-| Educational figures | 36 figures; 0 approved | BLOCKED |
+| Educational figures | 57 figures; 0 approved | BLOCKED |
 | Historical-image rights | 70 records; 0 approved | BLOCKED |
-| PDF rendering and inspection | 2520 pages across 11 PDFs; 2520 hash-verified renders; 0 human-inspected; 0 approved; 106 AI-screened, 0 AI flags, 2414 not AI-screened | BLOCKED |
+| PDF rendering and inspection | 2619 pages across 11 PDFs; 2619 hash-verified renders; 0 human-inspected; 0 approved; 106 AI-screened, 0 AI flags, 2513 not AI-screened | BLOCKED |
 
 Calendar status counts are recorded as follows:
 
@@ -32,13 +32,13 @@ Calendar status counts are recorded as follows:
 
 | PDF | Role | Pages | SHA-256 |
 |---|---|---:|---|
-| `publications/components/Errington_Gardening_Encyclopedia.pdf` | component | 316 | `15612a6c03670d4e6da358eee45dcf8dabf30e9d4f634be8005a48d793655ad9` |
+| `publications/components/Errington_Gardening_Encyclopedia.pdf` | component | 334 | `9d668c1f02aaeec4309fac1a21d6d454725ca7f79dc68b3dd2720ad0f99901d2` |
 | `publications/components/Errington_Monthly_Gardening_Guide.pdf` | component | 44 | `e7b28eaa8cb5263db06da37908dcb3e1abdde5fc41c0fb0b62ca24b0e5c6a27c` |
 | `publications/components/Errington_Illustrated_Plant_Directory.pdf` | component | 293 | `c8bdb5181eee47391b85241829830fbe9f303529930996f74da8479bc47b3676` |
 | `publications/components/Errington_Botanical_Illustration_Collection.pdf` | component | 277 | `d526e11521d68404f844e3d5c3189adda892d6701b85d686c52a49ae1390dfed` |
-| `publications/components/Errington_Educational_Figure_Collection.pdf` | component | 39 | `4f0a2d382fcc88965f3d6291c9f7852a543488ad9fae40e94486f3e65618f21d` |
-| `Errington_Complete_Gardening_Handbook.pdf` | primary reader edition | 971 | `aa6754fd4dc0ec5a559ab2b47a36f7086b7755900088af6dc1c56fcbc5dcc918` |
-| `publications/review/Errington_Educational_Figure_Review.pdf` | internal review artifact | 39 | `ff41145f542c6c7762b128ee245c9e3408e9250de8e7632943065911ec558152` |
+| `publications/components/Errington_Educational_Figure_Collection.pdf` | component | 60 | `c901e7ec18126252fe685756f51af5fbb0911e2494def6cb79ba293129678891` |
+| `Errington_Complete_Gardening_Handbook.pdf` | primary reader edition | 1010 | `d51bd8aff915b91d7529f04491fe97af0a6652dd62da6e96342c2be59e8ba8c2` |
+| `publications/review/Errington_Educational_Figure_Review.pdf` | internal review artifact | 60 | `6d0a539a4272394b3240f21f61f02b82e7636e4d5635911d8cb8ec7097e263b1` |
 | `Errington BC Zone 8a Planting Calendar.pdf` | historical source document; not a current recommendation | 89 | `12c570c5f225fa9dcfeba3af7f9b01a655acf86961341a58e8b89778d9860ca7` |
 | `publications/review/Errington_Image_Review_Checklist.pdf` | internal review artifact | 174 | `0c708b210931f0e20d0cf4742e7c9eb37f18783e92492fe4c8d0a010fbbe20e0` |
 | `publications/historical/Vegetable_Gardening_Encyclopedia_With_Sp.pdf` | legacy/alternate publication; current publication status unresolved | 261 | `35aa5f9e536f0751da9850dce0e276f5c5205252627fbfe9109ebaf36acc23d9` |
@@ -88,9 +88,30 @@ machine-readable inventory:
 - `educational_figures/FIG-032-diagnostic.png` — SHA-256 `f3b6d12b0249319dc221a29a383056c809217537d4df8abb47825e5335cc9081`
 - `educational_figures/FIG-033-annual-cycle.png` — SHA-256 `608477ee0b0d2112152f237fb303d4b0882503e8506525d28c329391e84752a5`
 - `educational_figures/FIG-034-frost-protection.png` — SHA-256 `155c6ed5e94600d281939d29bb0fc7167aba13d0965bab29163c498b0221e8f1`
-- `educational_figures/FIG-035-harvest-maturity.png` — SHA-256 `c8a4978f78041581221c5cd03f2e2d3b847bd482782138490f848a1a03fe74d7`
+- `educational_figures/FIG-035-harvest-maturity.png` — SHA-256 `4064b697d63a6036a233b88a00a839796ed47c5fa1cf200ae5d60d5c90a84731`
 - `educational_figures/FIG-036-native-pollinator.png` — SHA-256 `dd50fb810cf2733ea210593c5bbbcb4ee8ae400537db4df71cbb9bc8d60277b6`
-- `educational_figures/figure_manifest.csv` — SHA-256 `4db6b4e6c7b2190842d955461c87b4133932b8774b9a75a08f4a8fe968cc0b42`
+- `educational_figures/FIG-037-frost-pocket.png` — SHA-256 `744e4714f3a27f3e7d077e8008cd7d7a778696dc2015bdfba412d42e57b72338`
+- `educational_figures/FIG-038-microclimate-map.png` — SHA-256 `0ec2f9005bbba842aeac652c5ef79a21c30bb3f3b8d39ecf27eeb6fc967fefdc`
+- `educational_figures/FIG-039-garden-access-layout.png` — SHA-256 `a1c403e3bf82231c8605b0cd5e821a98cf59efb222e21bc6bbbef84355d86f04`
+- `educational_figures/FIG-040-soil-workability-check.png` — SHA-256 `422f1e26b49a71483038a7262f1374499bb74f45ad5ae7f720760a582999e47a`
+- `educational_figures/FIG-041-compaction-roots.png` — SHA-256 `1984ecf29207c7755b6fb460b20f2e46973fb5f6b6585bcce4b6bd3025b9af5a`
+- `educational_figures/FIG-042-root-zone-moisture-check.png` — SHA-256 `ea9e918acb067e4b703a0fe956435ffd4a422d22ab3ebbfbec305e42c6f2be29`
+- `educational_figures/FIG-043-seedling-light-comparison.png` — SHA-256 `54056e668f7fa48a123ad749cf8a7ea25f4071c5217bf14fbf3e53c7905956cc`
+- `educational_figures/FIG-044-seed-tray-record.png` — SHA-256 `6fa294185297ec49345d9ee153f75fa8056773fa1b8ff00f58c5bc53ff916da0`
+- `educational_figures/FIG-045-transplant-sequence.png` — SHA-256 `3dbcf84c8a711f06b70cdbb770f20e7c6c1249c6eda1d3ab1d6e40ddde2e761d`
+- `educational_figures/FIG-046-root-watering-check.png` — SHA-256 `747547aa6a03198ddd7be39b67fa2986e01428e5e6dddf181ba0c7544afd97e4`
+- `educational_figures/FIG-047-container-drainage.png` — SHA-256 `1f1e1d0c3802df87de5f66de35950c9019ae41584c205c707bfedbbf39ddb2e6`
+- `educational_figures/FIG-048-succession-bed-map.png` — SHA-256 `92ae541d922e50e9d29dc636e2f4135dad8fc70ba3f361e1ff6ab16a7ef41bcd`
+- `educational_figures/FIG-049-crop-rotation-record.png` — SHA-256 `ab9dc3919b536dc0d721a53c9f7576550862d66e74657f15bea9272c78ab8687`
+- `educational_figures/FIG-050-compost-troubleshooting.png` — SHA-256 `2b510be78ce992a6bc99223b983c8986f828b6a1b178907fcd6bc776ca93d575`
+- `educational_figures/FIG-051-pest-observation-record.png` — SHA-256 `c500df1a57ced97e12ffd8842c2e8162850cceb4224175c033fa4696badeb818`
+- `educational_figures/FIG-052-ipm-response.png` — SHA-256 `8d3026b6f039db9fe1f905386383cca2c7f60bed41ef7843422988ebbac1e399`
+- `educational_figures/FIG-053-irrigation-check.png` — SHA-256 `bf205a2dff36bf9bde8389b0b1f76a521af1de22e9109417ca1d104dfd421f8a`
+- `educational_figures/FIG-054-pollinator-nesting.png` — SHA-256 `d0facb5c31442098b825e95329a46ea0ab14f0999b0469174c72b735de647d67`
+- `educational_figures/FIG-055-harvest-cue-checklist.png` — SHA-256 `6055f7df6615fc8d7468c453e4a7a00b4c86176742a6c2b8c42c1d8343e79ba1`
+- `educational_figures/FIG-056-seasonal-garden-ledger.png` — SHA-256 `81836e6768a164de964170e48e2a961d904be4c6e9571f21bda81199841cf1b8`
+- `educational_figures/FIG-057-tool-cleaning-propagation.png` — SHA-256 `55d0b3aacb149dbd2443db61002c3991e299a67b7d5a38f39af9a0e0bec2946d`
+- `educational_figures/figure_manifest.csv` — SHA-256 `3ee32c0742f432b5601145a75da7912385cc892039b455184c15718221e9befa`
 - `errington_calendar_entries.csv` — SHA-256 `27088264f5f16905a164fdb14495bfe37134d57ce139b0f3bf09eadf6a5aa8aa`
 - `generate_release_status.py` — SHA-256 `153daf292dc53adf5e2e9f5ffb5440c318cc74d3efd17df234a2c69fecb4dec2`
 - `plant_illustrations/concept_candidates/ALLIUM.png` — SHA-256 `d9d6e27d3a76e219a5b957b766e3cbb30acbad449acfbc393751d2cd0ca0ef14`

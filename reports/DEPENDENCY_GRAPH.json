@@ -24517,7 +24517,9 @@
         "gardening.config",
         "gardening.illustrations.publication_gate",
         "gardening.publishing",
+        "hashlib",
         "html",
+        "json",
         "mistune",
         "pathlib",
         "posixpath",
@@ -24878,6 +24880,9 @@
       "python_imports": [
         "PIL",
         "build_final_encyclopedia_pdf",
+        "csv",
+        "hashlib",
+        "json",
         "pathlib",
         "pypdf",
         "pytest",
@@ -27604,6 +27609,6 @@
     }
   ],
   "schema_version": 1,
-  "source_commit": "e099b776a672989b1174565f137f914016b924a3\n",
+  "source_commit": "409e009d3bd8a09218a78d530773a632a098f1b7\n",
   "tracked_file_count": 3421
 }

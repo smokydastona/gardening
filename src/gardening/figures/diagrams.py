@@ -27,6 +27,8 @@ KINDS = {
     "plant",
     "seed_tray",
     "sequence",
+    "site_map",
+    "field_record",
     "stem",
     "timeline",
     "trellis",
@@ -258,6 +260,56 @@ def _draw_stem_icon(draw, box, icon, ink, green, soil, accent):
                 draw.line((cx + dx, mid + 25, cx + dx - 25, mid + 82), fill=ink, width=4)
             draw.line((cx + 80, mid - 10, cx + 120, mid - 55), fill=ink, width=4)
             draw.line((cx + 80, mid - 10, cx + 130, mid + 5), fill=ink, width=4)
+    elif icon in {"sturdy-seedling", "leggy-seedling"}:
+        ground = y0 + (y1 - y0) * 0.7
+        top = y0 + 30 if icon == "leggy-seedling" else ground - 100
+        draw.line((x0 + 40, ground, x1 - 40, ground), fill=soil, width=5)
+        draw.line((cx, ground, cx, top), fill=green, width=9)
+        leaf_y = top + 45
+        for side in (-1, 1):
+            tip_x = cx + side * 75
+            draw.line((cx, leaf_y + 15, tip_x, leaf_y), fill=green, width=5)
+            draw.ellipse(
+                (tip_x - 35, leaf_y - 20, tip_x + 35, leaf_y + 20),
+                fill=(197, 207, 157),
+                outline=green,
+                width=3,
+            )
+        for side in (-1, 1):
+            draw.line((cx, ground, cx + side * 55, y1 - 20), fill=soil, width=4)
+    elif icon in {"drip-line", "field-note", "colour", "size", "firmness", "time"}:
+        if icon == "drip-line":
+            draw.line((x0 + 25, mid - 28, x1 - 25, mid - 28), fill=soil, width=9)
+            for x in range(int(x0 + 55), int(x1 - 25), 55):
+                draw.line((x, mid - 22, x, mid + 15), fill=green, width=5)
+                draw.ellipse((x - 6, mid + 15, x + 6, mid + 31), fill=(77, 134, 173))
+        elif icon == "field-note":
+            draw.rounded_rectangle(
+                (cx - 95, mid - 95, cx + 95, mid + 95),
+                radius=12,
+                fill=(246, 240, 226),
+                outline=ink,
+                width=5,
+            )
+            for y in (mid - 45, mid, mid + 45):
+                draw.line((cx - 60, y, cx + 60, y), fill=soil, width=4)
+        elif icon == "colour":
+            draw.ellipse((cx - 65, mid - 65, cx + 65, mid + 65), fill=accent, outline=ink, width=5)
+        elif icon == "size":
+            draw.ellipse((cx - 85, mid - 50, cx - 5, mid + 30), outline=green, width=5)
+            draw.ellipse((cx + 10, mid - 80, cx + 90, mid + 60), outline=soil, width=5)
+        elif icon == "time":
+            draw.ellipse((cx - 75, mid - 75, cx + 75, mid + 75), outline=ink, width=5)
+            draw.line((cx, mid, cx, mid - 48), fill=ink, width=5)
+            draw.line((cx, mid, cx + 42, mid + 20), fill=ink, width=5)
+        else:
+            draw.rounded_rectangle(
+                (cx - 80, mid - 70, cx + 80, mid + 70),
+                radius=22,
+                outline=ink,
+                width=5,
+            )
+            draw.line((cx - 45, mid, cx + 45, mid), fill=soil, width=5)
     else:
         draw.ellipse((cx - 72, mid - 72, cx + 72, mid + 72), fill=accent, outline=ink, width=5)
         draw.line((cx - 38, mid, cx + 38, mid), fill=green, width=8)
@@ -405,6 +457,28 @@ def _draw_cross_section(spec, draw, fonts, colours, fill):
         for x in (500, 930, 1400, 1830):
             draw.line((x, y0 - 90, x, y0 + 70), fill=green, width=5)
             draw.polygon(((x - 13, y0 + 62), (x + 13, y0 + 62), (x, y0 + 90)), fill=green)
+        return
+
+    if spec["slug"] == "frost-pocket":
+        terrain = ((280, 660), (720, 780), (1100, 900), (1440, 860), (1810, 735), (2120, 650))
+        draw.polygon(
+            [*terrain, (2120, 1020), (280, 1020)],
+            fill=(177, 143, 103),
+            outline=soil,
+        )
+        draw.line(terrain, fill=green, width=12, joint="curve")
+        for start, end in (((650, 540), (1040, 815)), ((1720, 520), (1400, 790))):
+            draw.line((start, end), fill=(77, 134, 173), width=7)
+            draw.polygon(
+                ((end[0] - 18, end[1] - 34), (end[0] + 18, end[1] - 34), end),
+                fill=(77, 134, 173),
+            )
+        for x, y, label in ((690, 590, "UPPER"), (1390, 770, "LOWER")):
+            draw.ellipse((x - 17, y - 17, x + 17, y + 17), fill=accent, outline=ink, width=3)
+            draw.text((x, y - 42), label, font=small, fill=ink, anchor="mm")
+        centers = ((390, 1220), (920, 1220), (1450, 1220), (1980, 1220))
+        for item, center in zip(spec["items"], centers):
+            _box(draw, center, item, body, small, ink, fill, 480)
         return
 
     ground = 900
@@ -583,6 +657,84 @@ def _draw_grid(draw, fonts, colours, fill):
     )
 
 
+def _draw_site_map(spec, draw, fonts, colours, fill):
+    title, body, small = fonts
+    ink, _, green, soil, accent = colours
+    x0, y0, x1, y1 = 520, 330, 1880, 1030
+    draw.rounded_rectangle((x0, y0, x1, y1), 28, fill=(239, 232, 214), outline=soil, width=7)
+    draw.rectangle(
+        (x0 + 55, y0 + 65, x0 + 410, y0 + 280), fill=(210, 196, 169), outline=ink, width=5
+    )
+    draw.text((x0 + 230, y0 + 175), "HOUSE", font=small, fill=ink, anchor="mm")
+    bed_boxes = (
+        (x0 + 500, y0 + 70, x0 + 850, y0 + 260),
+        (x0 + 500, y0 + 440, x0 + 850, y0 + 630),
+        (x0 + 950, y0 + 70, x0 + 1280, y0 + 260),
+        (x0 + 950, y0 + 440, x0 + 1280, y0 + 630),
+    )
+    labels = ("BED A", "BED B", "BED C", "BED D")
+    for box, label in zip(bed_boxes, labels):
+        draw.rounded_rectangle(box, 18, fill=(197, 207, 157), outline=green, width=5)
+        draw.text(
+            ((box[0] + box[2]) / 2, (box[1] + box[3]) / 2), label, font=small, fill=ink, anchor="mm"
+        )
+    draw.line((x0 + 450, y0 + 330, x1 - 45, y0 + 330), fill=(246, 240, 226), width=72)
+    draw.line((x0 + 900, y0 + 35, x0 + 900, y1 - 35), fill=(246, 240, 226), width=72)
+    if spec["slug"] == "microclimate-map":
+        draw.ellipse((x0 + 85, y0 + 400, x0 + 185, y0 + 500), outline=accent, width=8)
+        draw.line((x0 + 135, y0 + 380, x0 + 135, y0 + 520), fill=accent, width=5)
+        draw.line((x0 + 65, y0 + 450, x0 + 205, y0 + 450), fill=accent, width=5)
+        draw.text((x0 + 135, y0 + 550), "SUN", font=small, fill=ink, anchor="mm")
+        draw.line((x0 + 420, y0 + 300, x0 + 700, y0 + 300), fill=(77, 134, 173), width=8)
+        draw.polygon(
+            ((x0 + 700, y0 + 300), (x0 + 660, y0 + 275), (x0 + 660, y0 + 325)),
+            fill=(77, 134, 173),
+        )
+        draw.text((x1 - 90, y0 + 380), "N", font=body, fill=ink, anchor="mm")
+        draw.line((x1 - 90, y0 + 410, x1 - 90, y0 + 490), fill=ink, width=6)
+    elif spec["slug"] == "succession-bed-map":
+        draw.line((x0 + 550, y0 + 350, x0 + 1190, y0 + 350), fill=accent, width=9)
+        draw.polygon(
+            ((x0 + 1190, y0 + 350), (x0 + 1148, y0 + 322), (x0 + 1148, y0 + 378)),
+            fill=accent,
+        )
+        draw.text((x0 + 720, y0 + 390), "CURRENT", font=small, fill=ink, anchor="mm")
+        draw.text((x0 + 1410, y0 + 390), "NEXT: CHECK FIRST", font=small, fill=ink, anchor="mm")
+    else:
+        draw.text((x0 + 1030, y0 + 380), "KEEP ROUTES OPEN", font=small, fill=ink, anchor="mm")
+    for index, item in enumerate(spec["items"]):
+        center = (300 + index * 600, 1285)
+        _box(draw, center, item, body, small, ink, fill, 540)
+
+
+def _draw_field_record(spec, draw, fonts, colours, fill):
+    _, _, small = fonts
+    ink, _, green, soil, _ = colours
+    x0, y0, x1, y1 = 240, 300, 2160, 1320
+    draw.rounded_rectangle((x0, y0, x1, y1), 28, fill=(246, 240, 226), outline=soil, width=7)
+    row_height = (y1 - y0 - 80) / len(spec["items"])
+    for index, item in enumerate(spec["items"]):
+        top = y0 + 40 + index * row_height
+        bottom = top + row_height
+        if index:
+            draw.line((x0 + 35, top, x1 - 35, top), fill=(183, 166, 135), width=3)
+        center_y = (top + bottom) / 2
+        draw.text((x0 + 65, center_y), item["label"], font=small, fill=ink, anchor="lm")
+        detail_lines = _wrap(draw, item["detail"], small, x1 - x0 - 760)
+        for line_index, line in enumerate(detail_lines[:2]):
+            draw.text(
+                (
+                    x0 + 610,
+                    center_y + (line_index - (len(detail_lines) - 1) / 2) * (small.size + 4),
+                ),
+                line,
+                font=small,
+                fill=soil,
+                anchor="lm",
+            )
+        draw.line((x0 + 65, bottom - 22, x1 - 70, bottom - 22), fill=green, width=3)
+
+
 def _draw_flowchart(spec, draw, fonts, colours, fill):
     title, body, small = fonts
     ink, _, green, soil, accent = colours
@@ -733,6 +885,10 @@ def render(spec: dict, output: Path, style_id: str = "edwardian-watercolour") ->
         "plant": lambda: _draw_plant_spec(spec, draw, (title_font, body, small), colours, fill),
         "seed_tray": lambda: _draw_seed_tray(spec, draw, (title_font, body, small), colours, fill),
         "sequence": lambda: _draw_sequence(spec, draw, (title_font, body, small), colours, fill),
+        "site_map": lambda: _draw_site_map(spec, draw, (title_font, body, small), colours, fill),
+        "field_record": lambda: _draw_field_record(
+            spec, draw, (title_font, body, small), colours, fill
+        ),
         "stem": lambda: _draw_stem_spec(spec, draw, (title_font, body, small), colours, fill),
         "timeline": lambda: _draw_sequence(spec, draw, (title_font, body, small), colours, fill),
         "trellis": lambda: _draw_trellis(spec, draw, (title_font, body, small), colours, fill),

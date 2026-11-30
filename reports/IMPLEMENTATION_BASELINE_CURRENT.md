@@ -1,10 +1,10 @@
 # Current implementation baseline
 
-- **Generated:** 2026-11-30T19:54:22+00:00
-- **Commit:** `e099b776a672989b1174565f137f914016b924a3` (main)
+- **Generated:** 2026-11-30T20:31:17+00:00
+- **Commit:** `409e009d3bd8a09218a78d530773a632a098f1b7` (main)
 - **Worktree dirty at inventory:** True
 - **Python:** `3.12.3`
-- **Inventory ID:** `3cec7d1454a444e9b3a7374e58465095f2ae88d8be6c2723b930cb556f0f2fcc`
+- **Inventory ID:** `3dd17f1e133c2d932083f6411f3064b24d5323e5d76bb5c413e5d0c73df7d561`
 - **Source SHA-256 manifest:** `reports/REPOSITORY_INVENTORY.json` (`source_files_sha256`)
 
 ## Scope and verification
@@ -16,7 +16,7 @@
 | Calendar review records | 359 |
 | Claim evidence rows | 21 |
 | Botanical evidence JSON files | 137 |
-| Educational figures | 36 |
+| Educational figures | 57 |
 | Historical image review records | 70 |
 | Approved botanical image assets | 0 |
 | Approved educational figures | 0 |
@@ -24,21 +24,21 @@
 
 ## PDF and visual-QA inventory
 
-**11 PDFs; 2520 pages total; 2520 pages have a current, hash-verified 300-DPI preview; 0 visually inspected; 0 approved.**
+**11 PDFs; 2619 pages total; 2619 pages have a current, hash-verified 300-DPI preview; 0 visually inspected; 0 approved.**
 
-AI-only anomaly screen: 106 pages hash-bound to the current PDF and preview; 0 flagged for follow-up; 2414 pages lack a valid AI screen. This does not count as human inspection or approval.
+AI-only anomaly screen: 106 pages hash-bound to the current PDF and preview; 0 flagged for follow-up; 2513 pages lack a valid AI screen. This does not count as human inspection or approval.
 
 A `rendered` flag without an existing preview, matching SHA-256, recorded dimensions, and print-scale resolution is not counted as successfully rendered.
 
 | PDF | Role | Pages | SHA-256 |
 |---|---|---:|---|
-| `publications/components/Errington_Gardening_Encyclopedia.pdf` | component | 316 | `15612a6c03670d4e6da358eee45dcf8dabf30e9d4f634be8005a48d793655ad9` |
+| `publications/components/Errington_Gardening_Encyclopedia.pdf` | component | 334 | `9d668c1f02aaeec4309fac1a21d6d454725ca7f79dc68b3dd2720ad0f99901d2` |
 | `publications/components/Errington_Monthly_Gardening_Guide.pdf` | component | 44 | `e7b28eaa8cb5263db06da37908dcb3e1abdde5fc41c0fb0b62ca24b0e5c6a27c` |
 | `publications/components/Errington_Illustrated_Plant_Directory.pdf` | component | 293 | `c8bdb5181eee47391b85241829830fbe9f303529930996f74da8479bc47b3676` |
 | `publications/components/Errington_Botanical_Illustration_Collection.pdf` | component | 277 | `d526e11521d68404f844e3d5c3189adda892d6701b85d686c52a49ae1390dfed` |
-| `publications/components/Errington_Educational_Figure_Collection.pdf` | component | 39 | `4f0a2d382fcc88965f3d6291c9f7852a543488ad9fae40e94486f3e65618f21d` |
-| `Errington_Complete_Gardening_Handbook.pdf` | primary reader edition | 971 | `aa6754fd4dc0ec5a559ab2b47a36f7086b7755900088af6dc1c56fcbc5dcc918` |
-| `publications/review/Errington_Educational_Figure_Review.pdf` | internal review artifact | 39 | `ff41145f542c6c7762b128ee245c9e3408e9250de8e7632943065911ec558152` |
+| `publications/components/Errington_Educational_Figure_Collection.pdf` | component | 60 | `c901e7ec18126252fe685756f51af5fbb0911e2494def6cb79ba293129678891` |
+| `Errington_Complete_Gardening_Handbook.pdf` | primary reader edition | 1010 | `d51bd8aff915b91d7529f04491fe97af0a6652dd62da6e96342c2be59e8ba8c2` |
+| `publications/review/Errington_Educational_Figure_Review.pdf` | internal review artifact | 60 | `6d0a539a4272394b3240f21f61f02b82e7636e4d5635911d8cb8ec7097e263b1` |
 | `Errington BC Zone 8a Planting Calendar.pdf` | historical source document; not a current recommendation | 89 | `12c570c5f225fa9dcfeba3af7f9b01a655acf86961341a58e8b89778d9860ca7` |
 | `publications/review/Errington_Image_Review_Checklist.pdf` | internal review artifact | 174 | `0c708b210931f0e20d0cf4742e7c9eb37f18783e92492fe4c8d0a010fbbe20e0` |
 | `publications/historical/Vegetable_Gardening_Encyclopedia_With_Sp.pdf` | legacy/alternate publication; current publication status unresolved | 261 | `35aa5f9e536f0751da9850dce0e276f5c5205252627fbfe9109ebaf36acc23d9` |
@@ -46,6 +46,6 @@ A `rendered` flag without an existing preview, matching SHA-256, recorded dimens
 
 ## Prior page-count discrepancy
 
-The historical `reports/IMPLEMENTATION_BASELINE.md` recorded 1,940 pages at commit `0d3b9ef`. This inventory records 2520 pages across 11 tracked PDFs (+580 pages relative to that snapshot). Component PDFs and the combined reader edition are counted as separate deliverables, so their shared content is represented in each file's page count. The earlier total remains the count for its historical snapshot.
+The historical `reports/IMPLEMENTATION_BASELINE.md` recorded 1,940 pages at commit `0d3b9ef`. This inventory records 2619 pages across 11 tracked PDFs (+679 pages relative to that snapshot). Component PDFs and the combined reader edition are counted as separate deliverables, so their shared content is represented in each file's page count. The earlier total remains the count for its historical snapshot.
 
 This file is generated from `reports/REPOSITORY_INVENTORY.json`; do not edit it manually.

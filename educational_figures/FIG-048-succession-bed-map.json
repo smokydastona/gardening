@@ -1,0 +1,47 @@
+{
+  "asset_id": "FIG-048",
+  "figure_id": "FIG-048",
+  "file": "FIG-048-succession-bed-map.png",
+  "image_sha256": "92ae541d922e50e9d29dc636e2f4135dad8fc70ba3f361e1ff6ab16a7ef41bcd",
+  "spec_sha256": "227a8dfb0951c020c90118d4166a1af94a32c0d6c73f389f35d259bb5b312c11",
+  "generator": "gardening.figures.diagrams (deterministic)",
+  "creator": "Errington Gardening Encyclopedia technical illustration pipeline",
+  "generation_provider": "local_deterministic_renderer",
+  "model_identifier": null,
+  "prompt_version": null,
+  "rights_basis": "Programmatically drawn schematic; no third-party image input used.",
+  "alt_text": "A top-down bed plan marks the current crop, a path and a reserved next-crop area linked to a note for verified requirements.",
+  "caption": "A planning sketch that leaves the next crop blank until the bed is available and requirements are checked.",
+  "chapter": "Seasonal planning",
+  "sources": [
+    {
+      "title": "Growing Your Own",
+      "url": "https://extension.oregonstate.edu/catalog/pub/em-9027-growing-your-own",
+      "claim": "Crop plans should account for bed space, timing and crop-specific requirements.",
+      "review_status": "search_result_only_fetch_blocked"
+    }
+  ],
+  "sources_complete": false,
+  "source_review_status": "search_result_only_or_pending",
+  "status": "candidate-pending-review",
+  "approval_status": "not-approved",
+  "publication_eligible": false,
+  "reviewer": null,
+  "review_date": null,
+  "review_notes": null,
+  "art_direction": {
+    "style_id": "edwardian-watercolour",
+    "style_version": "1.0.0",
+    "configuration_sha256": "85dcca9bff5f3e417848afadca6b7e174cfbde3f4a49470a1065316c9b9fb628"
+  },
+  "pixel_dimensions": [
+    2400,
+    1600
+  ],
+  "file_format": "PNG",
+  "dpi_metadata": [
+    300,
+    300
+  ],
+  "note": "Diagram is a technical candidate. Scientific source content and visual accuracy require independent review; this render does not approve it."
+}

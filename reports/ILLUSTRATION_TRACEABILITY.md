@@ -45,6 +45,19 @@ Their source URLs and claims are carried into each sidecar and the separate PDF,
 source pages were not directly reviewed and no qualified human review is recorded. Keep the
 review packet separate from the reader edition until those gates are satisfied.
 
+## 2026-11-30 visual expansion
+
+The original 36 specifications and stable IDs are unchanged. A separate
+`educational_figures/diagrams/specs/extended_specs.json` adds FIG-037 through FIG-057:
+21 deterministic candidates for microclimate observation, site planning, soil and water
+checks, seedling and transplant workflows, recordkeeping, compost, pest observation,
+pollinator habitat and harvest cues. New diagrams are placed beside related Core and
+Grower's Handbook topics and are explicitly labeled as candidates in the working PDF.
+
+The current total is 57 educational figure candidates. All 57 remain source-review pending
+and unapproved; this update does not fulfill the independent source verification, scientific
+accuracy, expert review, or 600–900-visual production target in the supplied editorial plan.
+
 The full historical-image review, worked-example recalculation, remaining botanical research,
 and full-book page-by-page visual QA also remain outstanding. See
 `reports/CURRENT_RELEASE_STATUS.md` for the broader publication decision.

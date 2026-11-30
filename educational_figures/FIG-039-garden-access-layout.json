@@ -1,0 +1,47 @@
+{
+  "asset_id": "FIG-039",
+  "figure_id": "FIG-039",
+  "file": "FIG-039-garden-access-layout.png",
+  "image_sha256": "a1c403e3bf82231c8605b0cd5e821a98cf59efb222e21bc6bbbef84355d86f04",
+  "spec_sha256": "6788a7f8e2db922793dfd1930ed5b5ee70f007cbd0df4c9c023c4510be7a1825",
+  "generator": "gardening.figures.diagrams (deterministic)",
+  "creator": "Errington Gardening Encyclopedia technical illustration pipeline",
+  "generation_provider": "local_deterministic_renderer",
+  "model_identifier": null,
+  "prompt_version": null,
+  "rights_basis": "Programmatically drawn schematic; no third-party image input used.",
+  "alt_text": "Two top-down bed plans compare continuous access paths with a layout whose central bed blocks reach to the middle.",
+  "caption": "A schematic planning comparison. Bed dimensions and path widths must be chosen for the site, gardener and equipment.",
+  "chapter": "Garden planning",
+  "sources": [
+    {
+      "title": "Growing Your Own",
+      "url": "https://extension.oregonstate.edu/catalog/pub/em-9027-growing-your-own",
+      "claim": "Garden layout should consider access, growing space and site constraints.",
+      "review_status": "search_result_only_fetch_blocked"
+    }
+  ],
+  "sources_complete": false,
+  "source_review_status": "search_result_only_or_pending",
+  "status": "candidate-pending-review",
+  "approval_status": "not-approved",
+  "publication_eligible": false,
+  "reviewer": null,
+  "review_date": null,
+  "review_notes": null,
+  "art_direction": {
+    "style_id": "edwardian-watercolour",
+    "style_version": "1.0.0",
+    "configuration_sha256": "85dcca9bff5f3e417848afadca6b7e174cfbde3f4a49470a1065316c9b9fb628"
+  },
+  "pixel_dimensions": [
+    2400,
+    1600
+  ],
+  "file_format": "PNG",
+  "dpi_metadata": [
+    300,
+    300
+  ],
+  "note": "Diagram is a technical candidate. Scientific source content and visual accuracy require independent review; this render does not approve it."
+}
