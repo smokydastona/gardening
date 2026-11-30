@@ -14,11 +14,12 @@ from pathlib import Path
 
 from pypdf import PdfReader
 
-from gardening.validation import visual_qa
+from gardening.validation import calendar_audit, visual_qa
 
 
 INVENTORY_PATH = Path("reports/REPOSITORY_INVENTORY.json")
 CURRENT_BASELINE_PATH = Path("reports/IMPLEMENTATION_BASELINE_CURRENT.md")
+PUBLICATION_QA_PATH = Path("PUBLICATION_QA_REPORT.md")
 CSV_INPUTS = (
     "plant_registry.csv",
     "errington_calendar_entries.csv",
@@ -119,6 +120,13 @@ def build_inventory(root: Path) -> dict:
     concept_candidates = csv_rows["plant_illustrations/concept_candidates/candidate_manifest.csv"]
     figures = csv_rows["educational_figures/figure_manifest.csv"]
     historical = csv_rows["reports/historical_review/REVIEW_MANIFEST.csv"]
+    calendar_review_path = root / "reports/calendar_audit/CALENDAR_REVIEW_REGISTER.csv"
+    calendar_review_audit = (
+        calendar_audit.validate_review_register(root)
+        if calendar_review_path.is_file()
+        else {"errors": [], "summary": {}}
+    )
+    calendar_review_summary = calendar_review_audit["summary"]
 
     visual_path = root / visual_qa.OUT_PATH
     visual_report = json.loads(visual_path.read_text(encoding="utf-8")) if visual_path.is_file() else {}
@@ -158,9 +166,20 @@ def build_inventory(root: Path) -> dict:
                 and page.get("rendered") is True
                 and valid
             )
+            attributed_inspection = (
+                valid
+                and visual_qa._review_attribution_valid(page)
+                and page.get("inspection") in {"PASS", "FAIL"}
+            )
             valid_renders += int(valid)
-            inspected_pages += int(valid and page.get("inspection") in {"PASS", "FAIL"})
-            approved_pages += int(valid and page.get("inspection") == "PASS" and page.get("final_qa") == "APPROVED")
+            inspected_pages += int(attributed_inspection)
+            approved_pages += int(
+                attributed_inspection
+                and page.get("inspection") == "PASS"
+                and page.get("final_qa") == "APPROVED"
+                and str(page.get("resolution") or "").upper()
+                in {"RESOLVED", "CLOSED", "NONE"}
+            )
             page_evidence.append(
                 {
                     "page": page.get("page"),
@@ -262,8 +281,13 @@ def build_inventory(root: Path) -> dict:
             "historical_images_approved": historical_approved,
             "plants_profile_verified": sum((row.get("profile_status") or "").strip().casefold() == "verified" for row in verification),
             "plants_taxonomy_verified": sum((row.get("taxonomy_status") or "").strip().casefold() == "verified" for row in verification),
-            "calendar_entries_verified": sum((row.get("verification_status") or "").strip().casefold() == "verified" for row in calendar_reviews),
-            "calendar_entries_unresolved": sum((row.get("verification_status") or "").strip().casefold() == "unresolved" for row in calendar_reviews),
+            "calendar_entries_verified": calendar_review_summary.get("verified", 0),
+            "calendar_entries_corrected": calendar_review_summary.get("corrected", 0),
+            "calendar_entries_rejected": calendar_review_summary.get("rejected", 0),
+            "calendar_entries_unresolved": calendar_review_summary.get("unresolved", 0),
+            "calendar_entries_reviewed": sum((row.get("reviewer_status") or "").strip().upper() == "REVIEWED" for row in calendar_reviews),
+            "calendar_entries_approved_for_publication": calendar_review_summary.get("approved_for_publication", 0),
+            "calendar_review_audit_errors": len(calendar_review_audit["errors"]),
             "pdf_files": sum(item["status"] == "PRESENT" for item in pdfs),
             "pdf_pages": total_pdf_pages,
             "pages_render_records": recorded_renders,
@@ -276,7 +300,10 @@ def build_inventory(root: Path) -> dict:
             "plant_profiles": _counter(verification, "profile_status"),
             "plant_taxonomy": _counter(verification, "taxonomy_status"),
             "plant_timing": _counter(verification, "timing_status"),
-            "calendar_reviews": _counter(calendar_reviews, "verification_status"),
+            "calendar_review_decisions": _counter(calendar_reviews, "decision"),
+            "calendar_reviewer_status": _counter(calendar_reviews, "reviewer_status"),
+            "calendar_publication_status": _counter(calendar_reviews, "publication_status"),
+            "calendar_plant_identity_status": _counter(calendar_reviews, "plant_identity_status"),
             "claim_evidence": _counter(claims, "status"),
             "botanical_assets": _counter(plant_assets, "approval_status"),
             "educational_figures": _counter(figures, "approval_status"),
@@ -305,6 +332,8 @@ def render_current_baseline(inventory: dict) -> str:
         f"- **Worktree dirty at inventory:** {repo['worktree_dirty']}",
         f"- **Python:** `{repo['python'].split()[0]}`",
         f"- **Inventory ID:** `{inventory['inventory_id']}`",
+        "- **Source SHA-256 manifest:** `reports/REPOSITORY_INVENTORY.json` "
+        "(`source_files_sha256`)",
         "",
         "## Scope and verification",
         "",
@@ -359,12 +388,101 @@ def render_current_baseline(inventory: dict) -> str:
     return "\n".join(rows)
 
 
+def render_publication_qa_report(inventory: dict) -> str:
+    counts = inventory["counts"]
+    repository = inventory["repository"]
+    status_counts = inventory["status_counts"]
+    lines = [
+        "# Current publication QA status",
+        "",
+        "**Release decision: NOT_READY.** Automated build and render evidence do not imply",
+        "scientific verification, rights clearance, or human visual approval.",
+        "",
+        f"- Generated UTC: `{inventory['generated_at_utc']}`",
+        f"- Branch: `{repository['branch']}`",
+        f"- Source commit: `{repository['commit_sha']}`",
+        f"- Worktree dirty when generated: `{repository['worktree_dirty']}`",
+        f"- Inventory ID: `{inventory['inventory_id']}`",
+        "- Authoritative inventory: `reports/REPOSITORY_INVENTORY.json`",
+        "",
+        "## Current scope and gates",
+        "",
+        "| Gate | Current evidence | Status |",
+        "|---|---|---|",
+        f"| Plant registry | {counts['plants']} records; "
+        f"{counts['plants_profile_verified']} profiles and "
+        f"{counts['plants_taxonomy_verified']} taxonomies verified | BLOCKED |",
+        f"| Calendar | {counts['calendar_entries']} source entries; "
+        f"{counts['calendar_entries_verified']} verified, "
+        f"{counts['calendar_entries_corrected']} corrected, "
+        f"{counts['calendar_entries_unresolved']} unresolved; "
+        f"{counts['calendar_entries_reviewed']} reviewed; "
+        f"{counts['calendar_entries_approved_for_publication']} approved for publication; "
+        f"{counts['calendar_review_audit_errors']} audit errors | BLOCKED |",
+        f"| Botanical artwork | {counts['botanical_concept_candidates']} candidates; "
+        f"{counts['botanical_asset_approved']} approved | BLOCKED |",
+        f"| Educational figures | {counts['educational_figures']} figures; "
+        f"{counts['educational_figures_approved']} approved | BLOCKED |",
+        f"| Historical-image rights | {counts['historical_images']} records; "
+        f"{counts['historical_images_approved']} approved | BLOCKED |",
+        f"| PDF rendering and inspection | {counts['pdf_pages']} pages across "
+        f"{counts['pdf_files']} PDFs; {counts['pages_rendered_with_valid_preview']} "
+        f"hash-verified renders; {counts['pages_visually_inspected_with_valid_preview']} "
+        f"inspected; {counts['pages_approved_with_valid_preview']} approved | BLOCKED |",
+        "",
+        "Calendar status counts are recorded as follows:",
+        "",
+        f"- Decisions: `{json.dumps(status_counts['calendar_review_decisions'], sort_keys=True)}`",
+        f"- Reviewer status: `{json.dumps(status_counts['calendar_reviewer_status'], sort_keys=True)}`",
+        f"- Publication status: `{json.dumps(status_counts['calendar_publication_status'], sort_keys=True)}`",
+        f"- Plant identity: `{json.dumps(status_counts['calendar_plant_identity_status'], sort_keys=True)}`",
+        "",
+        "## Publication files",
+        "",
+        "| PDF | Role | Pages | SHA-256 |",
+        "|---|---|---:|---|",
+    ]
+    lines.extend(
+        f"| `{pdf['path']}` | {pdf['role']} | {pdf.get('page_count', 'MISSING')} | "
+        f"`{pdf.get('sha256', 'MISSING')}` |"
+        for pdf in inventory["pdfs"]
+    )
+    lines.extend(
+        [
+            "",
+            "## Source and verification provenance",
+            "",
+            "The following protected source and implementation inputs are hashed in the",
+            "machine-readable inventory:",
+            "",
+        ]
+    )
+    lines.extend(
+        f"- `{path}` — SHA-256 `{digest}`"
+        for path, digest in inventory["source_files_sha256"].items()
+    )
+    lines.extend(
+        [
+            "",
+            "Automated tests are not run or asserted by this inventory generator. Consult the",
+            "test runner and hosted CI runs for the exact commit before release. Human botanical,",
+            "calendar, rights, editorial, accessibility, and page-by-page visual review remain",
+            "separate gates; this report does not mark them complete.",
+            "",
+        ]
+    )
+    return "\n".join(lines)
+
+
 def write_inventory(root: Path) -> dict:
     inventory = build_inventory(root)
     output = root / INVENTORY_PATH
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(inventory, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     (root / CURRENT_BASELINE_PATH).write_text(render_current_baseline(inventory), encoding="utf-8")
+    (root / PUBLICATION_QA_PATH).write_text(
+        render_publication_qa_report(inventory), encoding="utf-8"
+    )
     return inventory
 
 

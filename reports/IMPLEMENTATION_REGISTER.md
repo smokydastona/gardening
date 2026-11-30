@@ -1,5 +1,11 @@
 # Implementation register
 
+> **Historical snapshot — 2026-11-29.** This register's dated counts and statements are
+> retained as history and are not the current release status. Use the generated
+> [repository inventory](REPOSITORY_INVENTORY.json), [current release status](CURRENT_RELEASE_STATUS.md),
+> and root [current publication QA report](../PUBLICATION_QA_REPORT.md) for the latest branch,
+> source commit, generation time, inventory ID, source hashes, publication counts, and blockers.
+
 ## Status snapshot — 2026-11-29 (counts refreshed; see the 2026-11-29 update at the end)
 
 This register distinguishes working software from completed research and human approval.

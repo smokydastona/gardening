@@ -124,6 +124,18 @@ def test_visual_qa_requires_existing_pdf_and_rendered_preview(tmp_path):
         )
     report_path.write_text(json.dumps(report), encoding="utf-8")
     assert visual_qa.validate_report(tmp_path)["summary"]["ready"]
+    report["publications"][visual_qa.PUBLICATIONS[0][1]]["pages"][0].update(
+        reviewer="", review_date=""
+    )
+    report_path.write_text(json.dumps(report), encoding="utf-8")
+    unattributed = visual_qa.validate_report(tmp_path)
+    assert unattributed["summary"]["pages_inspected"] == len(visual_qa.PUBLICATIONS) - 1
+    assert any("missing reviewer identity" in error for error in unattributed["errors"])
+    assert any("valid ISO review date" in error for error in unattributed["errors"])
+    report["publications"][visual_qa.PUBLICATIONS[0][1]]["pages"][0].update(
+        reviewer="Reviewer", review_date="2026-01-15"
+    )
+    report_path.write_text(json.dumps(report), encoding="utf-8")
     (tmp_path / visual_qa.PUBLICATIONS[0][1]).unlink()
     result = visual_qa.validate_report(tmp_path)
     assert any("publication PDF is missing" in error for error in result["errors"])

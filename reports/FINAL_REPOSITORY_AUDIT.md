@@ -1,8 +1,12 @@
-# Final Repository Audit (current baseline)
+# Historical Repository Audit
 
-Date: 2026-11-29, `main` at `4af72c8` plus this commit. Earlier audits (`AUDIT_REPORT.md`,
-`reports/IMPLEMENTATION_BASELINE.md`, `reports/RESTRUCTURE_AUDIT.md`) are historical and unchanged.
-Inventory of tracked files across refs: `reports/REPOSITORY_INVENTORY.csv`. Debt: `reports/TECHNICAL_DEBT_REGISTER.csv`.
+Snapshot date: 2026-11-29, `main` at `4af72c8` plus its contemporaneous report commit. Its
+counts and conclusions are historical. The current snapshot is generated at
+`reports/REPOSITORY_INVENTORY.json`; see also `reports/CURRENT_RELEASE_STATUS.md` and
+`PUBLICATION_QA_REPORT.md` for current source hashes, page counts, and blockers. Earlier audits
+(`AUDIT_REPORT.md`, `reports/IMPLEMENTATION_BASELINE.md`, `reports/RESTRUCTURE_AUDIT.md`) remain
+historical. Inventory of tracked files across refs: `reports/REPOSITORY_INVENTORY.csv`. Debt:
+`reports/TECHNICAL_DEBT_REGISTER.csv`.
 
 ## Existing and working (test-verified, 249 tests)
 

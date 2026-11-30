@@ -487,7 +487,11 @@ def main() -> None:
     inventory = write_inventory(BASE_DIR)
     snapshot = (
         "\nRepository inventory: `reports/REPOSITORY_INVENTORY.json` "
-        f"(ID `{inventory['inventory_id']}`).\n"
+        f"(ID `{inventory['inventory_id']}`; branch "
+        f"`{inventory['repository']['branch']}`; source commit "
+        f"`{inventory['repository']['commit_sha']}`; generated "
+        f"{inventory['generated_at_utc']}). Source SHA-256 values and the full scope "
+        "counts are recorded in that inventory.\n"
     )
     for relative in (
         "PLANT_VERIFICATION_REPORT.md",

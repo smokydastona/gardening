@@ -1,5 +1,12 @@
 # Repository audit report
 
+> **Historical audit — 2026-11-22.** The findings below describe the repository and
+> publications at that snapshot, not the current tree. For current branch/commit, inventory
+> ID, source hashes, record counts, PDF hashes/page counts, and release blockers, use the
+> generated [repository inventory](reports/REPOSITORY_INVENTORY.json), [current release
+> status](reports/CURRENT_RELEASE_STATUS.md), and [current publication QA report](PUBLICATION_QA_REPORT.md).
+> Regenerate with `.venv/bin/python -m gardening.reporting.repository_inventory`.
+
 ## Executive summary
 
 The repository contains useful source documents, a full 89-page supplied calendar PDF,

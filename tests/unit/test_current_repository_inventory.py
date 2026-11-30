@@ -37,6 +37,10 @@ def test_repository_inventory_is_hash_bound_and_generates_current_baseline(tmp_p
     assert saved["inventory_id"] == first["inventory_id"]
     baseline = (tmp_path / repository_inventory.CURRENT_BASELINE_PATH).read_text()
     assert "1 PDFs; 1 pages total; 0 pages have a current" in baseline
+    qa_report = (tmp_path / repository_inventory.PUBLICATION_QA_PATH).read_text()
+    assert f"Inventory ID: `{first['inventory_id']}`" in qa_report
+    assert "plant_registry.csv` — SHA-256" in qa_report
+    assert "| PDF | Role | Pages | SHA-256 |" in qa_report
 
 
 def test_repository_inventory_binds_render_and_inspection_to_current_pdf(tmp_path, monkeypatch):
@@ -95,3 +99,46 @@ def test_repository_inventory_binds_render_and_inspection_to_current_pdf(tmp_pat
     assert current["counts"]["pages_visually_inspected_with_valid_preview"] == 1
     assert current["counts"]["pages_approved_with_valid_preview"] == 1
     assert stale["inventory_id"] != current["inventory_id"]
+    report["publications"]["sample.pdf"]["pages"][0]["reviewer"] = ""
+    report_path.write_text(json.dumps(report), encoding="utf-8")
+    unattributed = repository_inventory.build_inventory(tmp_path)
+    assert unattributed["counts"]["pages_visually_inspected_with_valid_preview"] == 0
+    assert unattributed["counts"]["pages_approved_with_valid_preview"] == 0
+
+
+def test_calendar_inventory_uses_review_register_dimensions(tmp_path, monkeypatch):
+    review_path = tmp_path / "reports/calendar_audit/CALENDAR_REVIEW_REGISTER.csv"
+    review_path.parent.mkdir(parents=True)
+    review_path.write_text(
+        "decision,reviewer_status,publication_status,plant_identity_status\n"
+        "UNRESOLVED,PENDING,WITHHELD_UNVERIFIED,GROUPED_UNRESOLVED\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(
+        repository_inventory.calendar_audit,
+        "validate_review_register",
+        lambda _root: {
+            "errors": [],
+            "summary": {
+                "verified": 0,
+                "corrected": 0,
+                "rejected": 0,
+                "unresolved": 1,
+                "approved_for_publication": 0,
+            },
+        },
+    )
+
+    inventory = repository_inventory.build_inventory(tmp_path)
+
+    assert inventory["counts"]["calendar_entries_unresolved"] == 1
+    assert inventory["counts"]["calendar_entries_reviewed"] == 0
+    assert inventory["counts"]["calendar_entries_approved_for_publication"] == 0
+    assert inventory["status_counts"]["calendar_review_decisions"] == {"UNRESOLVED": 1}
+    assert inventory["status_counts"]["calendar_reviewer_status"] == {"PENDING": 1}
+    assert inventory["status_counts"]["calendar_publication_status"] == {
+        "WITHHELD_UNVERIFIED": 1
+    }
+    report = repository_inventory.render_publication_qa_report(inventory)
+    assert "1 unresolved" in report
+    assert '"UNRESOLVED": 1' in report

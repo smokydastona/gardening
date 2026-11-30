@@ -116,6 +116,17 @@ def _preview_validation(root: Path, page: dict) -> tuple[bool, str]:
     return True, ""
 
 
+def _review_attribution_valid(page: dict) -> bool:
+    reviewer = str(page.get("reviewer") or "").strip()
+    review_date = str(page.get("review_date") or "").strip()
+    if not reviewer or not review_date:
+        return False
+    try:
+        return date.fromisoformat(review_date).isoformat() == review_date
+    except ValueError:
+        return False
+
+
 def _tracked_pdfs(root: Path) -> set[str]:
     if not (root / ".git").exists():
         return {filename for _, filename, _ in PUBLICATIONS}
@@ -297,7 +308,6 @@ def validate_report(root: Path) -> dict:
             errors.append(f"{filename}: page-level records are missing, duplicated, or out of order")
         page_count += actual_pages
         for page in pages:
-            review_date = str(page.get("review_date") or "").strip()
             preview_suitable, preview_error = _preview_validation(root, page)
             has_render_record = bool(page.get("rendered") or page.get("preview"))
             if has_render_record and (page.get("rendered") is not True or not preview_suitable):
@@ -311,23 +321,25 @@ def validate_report(root: Path) -> dict:
                 errors.append(
                     f"{filename} page {page.get('page')}: inspection is not bound to a valid rendered preview"
                 )
-            try:
-                date_valid = (
-                    bool(review_date)
-                    and date.fromisoformat(review_date).isoformat() == review_date
+            inspection_recorded = page.get("inspection") in {"PASS", "FAIL"}
+            attribution_valid = _review_attribution_valid(page)
+            if inspection_recorded and not str(page.get("reviewer") or "").strip():
+                errors.append(
+                    f"{filename} page {page.get('page')}: inspection is missing reviewer identity"
                 )
-            except ValueError:
-                date_valid = False
+            if inspection_recorded and not attribution_valid:
+                errors.append(
+                    f"{filename} page {page.get('page')}: inspection is missing a valid ISO review date"
+                )
             approved = (
                 page.get("final_qa") == "APPROVED"
                 and page.get("inspection") == "PASS"
                 and rendered_valid
                 and str(page.get("resolution") or "").upper()
                 in {"RESOLVED", "CLOSED", "NONE"}
-                and bool(str(page.get("reviewer") or "").strip())
-                and date_valid
+                and attribution_valid
             )
-            inspected += int(page.get("inspection") in {"PASS", "FAIL"} and rendered_valid)
+            inspected += int(inspection_recorded and rendered_valid and attribution_valid)
             all_approved = all_approved and approved
     summary = {
         "publications": len(actual_names),

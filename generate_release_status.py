@@ -413,7 +413,9 @@ def generate_status(base_dir: Path = BASE_DIR) -> str:
             "Regenerate with `python generate_release_status.py`.",
             f"Repository inventory: `reports/REPOSITORY_INVENTORY.json` "
             f"(ID `{inventory['inventory_id']}`, generated {inventory['generated_at_utc']}; "
-            f"commit `{inventory['repository']['commit_sha']}`).",
+            f"branch `{inventory['repository']['branch']}`; "
+            f"source commit `{inventory['repository']['commit_sha']}`). "
+            "Source SHA-256 values are listed in the machine-readable inventory.",
             f"Current scope inventory: {inventory_counts['plants']} plants, "
             f"{inventory_counts['calendar_entries']} calendar entries, "
             f"{inventory_counts['educational_figures']} educational figures, "

@@ -1,8 +1,10 @@
-# Final Implementation Report (interim — release decision NOT_READY)
+# Historical Implementation Report (interim — release decision NOT_READY)
 
-Generated against `main` after commit `4af72c8`, 2026-11-29. This report states measured facts; it does not
-treat file existence as completion. Full per-gate evidence: `reports/CURRENT_RELEASE_STATUS.md`,
-`reports/VERIFICATION_AUDIT.json`, `reports/IMPLEMENTATION_REGISTER.md`.
+Generated against `main` after commit `4af72c8`, 2026-11-29. The counts and test results below
+describe that snapshot only. For current inventory, exact source commit, checksums, publication
+page counts, and blockers, use `reports/REPOSITORY_INVENTORY.json`,
+`reports/CURRENT_RELEASE_STATUS.md`, and `PUBLICATION_QA_REPORT.md`. This historical report
+states measured facts; it does not treat file existence as completion.
 
 ## Executive summary
 

@@ -34,11 +34,22 @@ are migrated.
 
 ## Current status
 
+The machine-readable current snapshot is [`reports/REPOSITORY_INVENTORY.json`](reports/REPOSITORY_INVENTORY.json);
+the generated [current release status](reports/CURRENT_RELEASE_STATUS.md),
+[current publication QA report](PUBLICATION_QA_REPORT.md), and
+[current baseline](reports/IMPLEMENTATION_BASELINE_CURRENT.md) reference that inventory.
+At the last inventory generation, the repository contained 137 plants, 359 calendar
+entries, 36 figures, 70 historical-image review records, and 11 PDFs totalling 1,970 pages.
+All pages had hash-verified renders, but none was recorded as human-inspected or approved.
+Regenerate current counts with `.venv/bin/python -m gardening.reporting.repository_inventory`;
+the generated reports record their own inventory ID and source checksums. Historical audit
+and QA prose below is not the current release status.
+
 | Area | Status |
 |---|---|
 | Plant inventory | 137 records preserved; taxonomy/profile verification pending |
 | Calendar transcription | 359 entries across all 12 months; grouped rows and action meanings require review |
-| Errington zone | Canadian Zone 8a (1991–2020) regional baseline per owner decision (`docs/CLIMATE_PUBLICATION_DECISIONS.md`); not 8b, not USDA 8a; microclimates qualified |
+| Errington zone | Canadian Zone 8a is the owner's provisional regional planning baseline (`docs/CLIMATE_PUBLICATION_DECISIONS.md`); it is not independently verified, not the chart's unresolved 8b label, and not USDA Zone 8a |
 | Frost anchors | April 15 and October 15 are provisional planning dates, not verified frost probabilities |
 | Core handbook | Expanded foundations on climate risk, microclimates, planning, soil, raised beds, seed starting, watering, and plant-health diagnosis; plant-specific research remains pending |
 | Grower's handbook | Working skills chapters, standardized plant-profile template, seasonal worksheets, calculations, and garden logs; external sources still need direct review |
@@ -46,7 +57,7 @@ are migrated.
 | PDF pipeline | One reproducible build command generates a single complete reader edition from five validated component PDFs; only approved plant artwork is embedded |
 | Encyclopedia design | Pre-owned-book styling with editorial handwritten-style notes in multiple fonts and ink colors; automated theme gate and human visual review are mandatory |
 | Encyclopedia field index | 137 plant records are alphabetized within recorded categories and cross-referenced to verbatim calendar mentions and available claim research; growing profiles, taxonomy, and timing remain unverified |
-| Learning aids | 18 practical worked examples and 36 source-tracked diagram candidates are generated; page-level source review and independent approval remain pending |
+| Learning aids | 18 practical worked examples and 36 diagram candidates are present; expanding to 30–40 examples and independent figure review remain outstanding |
 | Publication approval | `IN_PROGRESS`; see [publication QA](PUBLICATION_QA_REPORT.md) |
 
 ## Key deliverables
