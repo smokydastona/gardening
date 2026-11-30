@@ -574,10 +574,15 @@ def build_monthly_reference(base_dir: Path) -> None:
         "chart images are labelled 8b and are retained as source statements only. April 15 and "
         "October 15 are provisional planning dates, not verified frost probabilities.",
         "",
+        "Unless an entry is explicitly marked as reviewed, calendar-derived timing throughout "
+        "this reference remains provisional source transcription, not a planting recommendation.",
+        "",
         "Action labels are mechanically classified from transcribed wording. They are not "
         "editorially verified. Source pictograms are omitted from this reader-facing line; "
         "the exact transcription is retained in calendar_actions.csv. Plant names joined "
         "by a slash or comma remain source groups and are not interchangeable crops.",
+        "",
+        "**[GROUPED]** The source lists multiple plants together; individual timing is unresolved.",
         "",
         "Each entry includes its original source page. Grayscale-readable labels are used "
         "instead of relying on the source chart colours.",
@@ -626,11 +631,7 @@ def build_monthly_reference(base_dir: Path) -> None:
                         if action.strip()
                     ]
                     action_label = " / ".join(action_names) if action_names else "REVIEW REQUIRED"
-                    group_note = (
-                        " — grouped source entry; individual timing unresolved"
-                        if entry["grouped_plant_text"] == "true"
-                        else ""
-                    )
+                    group_note = " — [GROUPED]" if entry["grouped_plant_text"] == "true" else ""
                     parts.append(
                         f"- **[{action_label}]** {reader_facing_transcription(entry['source_transcription'])} "
                         f"— source p. {entry['page_number']}{group_note}"
@@ -652,7 +653,8 @@ def build_plant_catalog(base_dir: Path) -> None:
         "This index preserves the 137 source records. Names and taxonomy already present in "
         "the registry are not independently verified. Calendar matches are source transcriptions, "
         "not plant-specific growing recommendations; grouped source rows may include crops with "
-        "different requirements. Generic profile scaffolds are intentionally omitted.",
+        "different requirements. Generic profile scaffolds are intentionally omitted. Each "
+        "record's review states are independent and are not approval indicators.",
         "",
     ]
     plant_register = {
@@ -674,9 +676,11 @@ def build_plant_catalog(base_dir: Path) -> None:
                     f"- Family as recorded (unverified): {verification['family_as_recorded']}"
                 )
             parts.append(f"- Source: `{verification['source_id']}` — {verification['source_path']}")
-            parts.append(f"- Taxonomy status: `{verification['taxonomy_status']}`")
-            parts.append(f"- Profile status: `{verification['profile_status']}`")
-            parts.append(f"- Local timing status: `{verification['timing_status']}`")
+            parts.append(
+                f"- Review status: taxonomy `{verification['taxonomy_status']}`; "
+                f"profile `{verification['profile_status']}`; "
+                f"local timing `{verification['timing_status']}`"
+            )
             parts.append("")
 
     (base_dir / "ERRINGTON_PLANT_CATALOG.md").write_text("\n".join(parts), encoding="utf-8")

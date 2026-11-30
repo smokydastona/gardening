@@ -13,6 +13,8 @@ Prefer a firm, conversational explanation to a catalogue of synonyms and repeate
 Use specific observations, plain imperatives, and short examples where they help a reader decide what
 to do next. Keep the source trail visible, keep uncertainty explicit, and never use vivid local detail
 as a substitute for evidence.
+State broad limitations once near the relevant section; repeat a qualification inline when it changes
+how a specific claim should be read. Keep record-level review states compact and easy to scan.
 
 ### Sources In Scope
 

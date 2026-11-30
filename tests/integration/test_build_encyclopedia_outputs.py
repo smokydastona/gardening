@@ -71,7 +71,8 @@ def test_monthly_reference_classifies_actions_and_removes_inline_pictogram_artif
         "month,page_type,section,source_transcription,page_number,action_types,grouped_plant_text\n"
         "JANUARY,ornamentals,PERENNIALS,Hellebores — cut 🌸 tatty foliage,8,pruning,false\n"
         "MARCH,edibles,VEGETABLES,Peas — Wk 3–4 (cold-tolerant) direct sow,18,"
-        "direct-sowing; frost-risk,false\n",
+        "direct-sowing; frost-risk,false\n"
+        "APRIL,edibles,VEGETABLES,Carrots / Beets — direct sow,26,direct-sowing,true\n",
         encoding="utf-8",
     )
 
@@ -84,6 +85,37 @@ def test_monthly_reference_classifies_actions_and_removes_inline_pictogram_artif
     assert "🌸" not in output
     assert "REVIEW ACTION" not in output
     assert "not independently reviewed" not in output.lower()
+    assert "calendar-derived timing throughout this reference remains provisional" in output
+    assert "**[GROUPED]** The source lists multiple plants together" in output
+    assert "Carrots / Beets — direct sow — source p. 26 — [GROUPED]" in output
+    assert "grouped source entry; individual timing unresolved" not in output
+
+
+def test_plant_registry_keeps_independent_review_states_compact(tmp_path) -> None:
+    from gardening.publishing.content import build_plant_catalog
+
+    (tmp_path / "plant_registry_enriched.csv").write_text(
+        "category,display_name\nvegetable,Beans\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "plant_verification_register.csv").write_text(
+        "common_name,plant_id,botanical_name_as_recorded,family_as_recorded,source_id,"
+        "source_path,taxonomy_status,profile_status,timing_status\n"
+        "Beans,plant-beans,,,PROJECT-HANDOFF,notes.md,pending-verification,"
+        "pending-verification,pending-verification\n",
+        encoding="utf-8",
+    )
+
+    build_plant_catalog(tmp_path)
+    output = (tmp_path / "ERRINGTON_PLANT_CATALOG.md").read_text(encoding="utf-8")
+
+    assert (
+        "- Review status: taxonomy `pending-verification`; profile `pending-verification`; "
+        "local timing `pending-verification`"
+    ) in output
+    assert "- Taxonomy status:" not in output
+    assert "- Profile status:" not in output
+    assert "- Local timing status:" not in output
 
 
 def test_worked_examples_keep_fields_semantically_correct_and_have_troubleshooting(
