@@ -3,11 +3,11 @@
 **Release decision: NOT_READY.** Automated build and render evidence do not imply
 scientific verification, rights clearance, or human visual approval.
 
-- Generated UTC: `2026-11-30T17:58:03+00:00`
+- Generated UTC: `2026-11-30T18:27:09+00:00`
 - Branch: `main`
-- Source commit: `78e38f62fb56960776ab3885da6e505c45fb479f`
+- Source commit: `47889bd0a04ceeeba76e45ca5dbbdc39fc5a5391`
 - Worktree dirty when generated: `True`
-- Inventory ID: `2f13c69b61cf3c577bbd689fc16f285cd9809c23192ac27950f347614dd25456`
+- Inventory ID: `56edb1f28ff35edfdf709c7afba4c8ea1ffedb1812b60c9b7603c947206eeb05`
 - Authoritative inventory: `reports/REPOSITORY_INVENTORY.json`
 
 ## Current scope and gates
@@ -50,7 +50,7 @@ The following protected source and implementation inputs are hashed in the
 machine-readable inventory:
 
 - `SOURCE_SHA256SUMS.txt` — SHA-256 `dae2566ddc34e5868c4b2345e32f243717bf91736ba38c4b20ce4befeb03082d`
-- `build_all.py` — SHA-256 `e3480b657deabf4c8fc53bf5a54ced861f18751c73d92628a9edc06b434e8a4a`
+- `build_all.py` — SHA-256 `128c02bdab3153f073cea30c183da2f4f2c71ac03988498d080a042e7df63cad`
 - `calendar_review.csv` — SHA-256 `5ce37fcbf19d254ab3b7af30c213bd4be11a69ec1ffe1216709ca7bf7b2ab29e`
 - `claims/CLAIM_SOURCES.csv` — SHA-256 `5f6e43b63a06f1d6ad1ff94ca1c8772ae21aa6f9bf4ccd6fd2f54b9243a3b43b`
 - `data/local_climate_evidence.json` — SHA-256 `f7d1ad501543b9d88ebf6385149ce43add521c1b016c677f55c416f7b92ff1c1`
@@ -92,7 +92,7 @@ machine-readable inventory:
 - `educational_figures/FIG-036-native-pollinator.png` — SHA-256 `dd50fb810cf2733ea210593c5bbbcb4ee8ae400537db4df71cbb9bc8d60277b6`
 - `educational_figures/figure_manifest.csv` — SHA-256 `4db6b4e6c7b2190842d955461c87b4133932b8774b9a75a08f4a8fe968cc0b42`
 - `errington_calendar_entries.csv` — SHA-256 `27088264f5f16905a164fdb14495bfe37134d57ce139b0f3bf09eadf6a5aa8aa`
-- `generate_release_status.py` — SHA-256 `bf9af6f59a21d111ace6c2a078ab0d3f71b3d94dda8d1d992991da2d0cbfb508`
+- `generate_release_status.py` — SHA-256 `153daf292dc53adf5e2e9f5ffb5440c318cc74d3efd17df234a2c69fecb4dec2`
 - `plant_illustrations/concept_candidates/ALLIUM.png` — SHA-256 `d9d6e27d3a76e219a5b957b766e3cbb30acbad449acfbc393751d2cd0ca0ef14`
 - `plant_illustrations/concept_candidates/AMMI_MAJUS.png` — SHA-256 `2bfbe97b27cbea32a4a6b78d90ee19361fb570f8e102f571c66de7cddf9973c6`
 - `plant_illustrations/concept_candidates/ANEMONE.png` — SHA-256 `f7fdb1ae957886c6a7a61039e1d8d09864fdd694e4734ae29e1da3990ce9f66d`
@@ -234,16 +234,16 @@ machine-readable inventory:
 - `plant_illustrations/illustration_asset_manifest.csv` — SHA-256 `b67c840eaede6dd9eca09ae3bbdf2e347a89850e9788a9a14464eac5e556fe58`
 - `plant_registry.csv` — SHA-256 `5aba284b476990c144b568b7e5f829c2a11e622aa612f0016676f53e9a189f89`
 - `plant_verification_register.csv` — SHA-256 `c8c22849fd6ff3c6cafa6de61ac083f9c0227ddc80e02c170943097d854012a2`
-- `pyproject.toml` — SHA-256 `321e35b88d95ceee966442b1e85271dbb5482429e24052d697d700f631100824`
+- `pyproject.toml` — SHA-256 `b108198906e2b5c5fb7c3aac8a716171c56b066c7db1994f109b16d25eebd1f2`
 - `reports/AI_PAGE_VISUAL_INSPECTION.csv` — SHA-256 `1d58f8a3353398ed1fe89f1b203c4b733b38240f8f87a32423ca495f59168057`
 - `reports/calendar_audit/CALENDAR_REVIEW_REGISTER.csv` — SHA-256 `dd33f5c6a1880f6d547f74a8f4aad1c5036e34926148479e621a9708b54001b9`
 - `reports/historical_review/REVIEW_MANIFEST.csv` — SHA-256 `662c0883ca60763dc8afbbdb1f9c6618fe181128f9dce91b4110f0048f4170cb`
-- `requirements.lock.txt` — SHA-256 `5e9ebde24a791161013b25bf5982bfdc71416d442e3f746cf0a4370f3f897e31`
-- `src/gardening/reporting/project_reports.py` — SHA-256 `73116d57fed58972e172d7b9dc2815f0989bddca09565d570fda26df1ad2c1b0`
-- `src/gardening/reporting/repository_inventory.py` — SHA-256 `389bc1aa218b248fe7d13980e96c9965aaa52fce3aaceae4a46b6fe163560798`
-- `src/gardening/validation/pipeline.py` — SHA-256 `20d972a6c691ab33189b2e79ce65db27b56e1ce7365cfbbe9a01097862623a13`
-- `src/gardening/validation/visual_qa.py` — SHA-256 `07bd4fafa5c1037cad4d52053afef36a87e1d9538cbd4779931aa5c6fbf159e2`
-- `src/gardening/verification/engine.py` — SHA-256 `36429799b96403c0b5915fed91007cefd383cd0fcfec88e3233323197dfdfb6d`
+- `requirements.lock.txt` — SHA-256 `198737204909364c5cdbbfca1549adf1006a33af4b642517ea220bc2063662bd`
+- `src/gardening/reporting/project_reports.py` — SHA-256 `51a96bb0b1c9f9f9bcf2502901462ed023ab299ad411bf49047661c7f04290a2`
+- `src/gardening/reporting/repository_inventory.py` — SHA-256 `cd9b77823630b7d900205caad4022b8e5cf52f7a20ecd0bbe219b6201a050e5d`
+- `src/gardening/validation/pipeline.py` — SHA-256 `8707e952b7afefadfe7c7d705858eaed330f5650ce4c91db3d10c61ac1499954`
+- `src/gardening/validation/visual_qa.py` — SHA-256 `4ebaec87e58a95ce4284b0c98915f6ba70ab51101ae6a76d7d048d04267394cd`
+- `src/gardening/verification/engine.py` — SHA-256 `d7b8b230ff8199d00796a94d7d1822bafdba711972cac09d71fbf430be185d16`
 
 Automated tests are not run or asserted by this inventory generator. Consult the
 test runner and hosted CI runs for the exact commit before release. Human botanical,

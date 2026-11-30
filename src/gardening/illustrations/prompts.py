@@ -7,6 +7,8 @@ import hashlib
 from gardening.illustrations.art_direction import (
     IllustrationSubject,
     SubjectKind,
+)
+from gardening.illustrations.art_direction import (
     build_prompt as build_art_direction_prompt,
 )
 from gardening.illustrations.art_direction.style_validation import load_style_configuration
@@ -80,9 +82,7 @@ def build_prompt(
         kind=SubjectKind.BOTANICAL_PLATE,
         uncertainty=traits.get("known_variation_or_uncertainty", ""),
     )
-    art_direction = build_art_direction_prompt(
-        subject, style_id, configuration=configuration
-    )
+    art_direction = build_art_direction_prompt(subject, style_id, configuration=configuration)
     if has_style_reference:
         art_direction += (
             "\n\nSTYLE REFERENCE POLICY: the supplied style reference controls visual "
@@ -90,7 +90,10 @@ def build_prompt(
         )
     refs = [r for r in evidence.get("reference_images", []) if isinstance(r, dict)]
     views = sorted({str(r.get("view", "")).strip() for r in refs if str(r.get("view", "")).strip()})
-    stage = str(evidence.get("depicted_stage", "")).strip() or "the documented mature condition only; do not mix seasonal stages that are not documented together"
+    stage = (
+        str(evidence.get("depicted_stage", "")).strip()
+        or "the documented mature condition only; do not mix seasonal stages that are not documented together"
+    )
     uncertainty = str(traits.get("known_variation_or_uncertainty", "")).strip()
     sections = {
         "0_priority": PRIORITY,
@@ -102,10 +105,16 @@ def build_prompt(
         "B_morphology": "Verified morphology (draw nothing beyond this):\n" + "\n".join(morphology),
         "B2_stage_and_uncertainty": (
             f"Developmental stage: {stage}. "
-            + (f"Documented variation or uncertainty (do not resolve it by invention): {uncertainty}" if uncertainty else "No variation is documented; do not introduce any.")
+            + (
+                f"Documented variation or uncertainty (do not resolve it by invention): {uncertainty}"
+                if uncertainty
+                else "No variation is documented; do not introduce any."
+            )
         ),
         "B3_reference_interpretation": (
-            "Reference photographs supplied show: " + (", ".join(views) or "no classified views") + ". "
+            "Reference photographs supplied show: "
+            + (", ".join(views) or "no classified views")
+            + ". "
             "Use them for species identity, proportions and only the structures they actually show. "
             "Copy structure, not photographic lighting, backgrounds, colour casts or incidental objects; "
             "do not copy any text, other plants or insects visible in them."

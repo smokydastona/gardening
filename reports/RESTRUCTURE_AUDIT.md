@@ -1,9 +1,9 @@
 # Repository restructuring baseline
 
-- Main head: `ef79757ae0b1f40002b46751b7f7d42af4c30749`.
+- Main head: `47889bd0a04ceeeba76e45ca5dbbdc39fc5a5391`.
 - Historical illustration archive commit: `ce47f59b06520c3008ecded93926f2cca5a2f0cb`.
 - Merge base: `c7bdbde9e5fc81c514a40decc7b9bfcdb1f00da5`.
-- Main-only commits since merge base: 165; archive-only commits: 0.
+- Main-only commits since merge base: 166; archive-only commits: 0.
 - Available tags: 1 (`tags/archive/illustration-assets-c7bdbde`).
 - Pull request state is maintained in `docs/BRANCH_HISTORY_AND_CONSOLIDATION.md`; this local inventory does not query GitHub.
 - Main tree: 3415 tracked files; archive tree: 122 tracked files.

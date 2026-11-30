@@ -19,7 +19,10 @@ def _sha(path: Path) -> str:
 
 
 def test_calendar_audit_counts_and_never_verifies_or_edits_source(tmp_path):
-    sources = [ROOT / name for name in ("errington_calendar_entries.csv", "calendar_actions.csv", "plant_registry.csv")]
+    sources = [
+        ROOT / name
+        for name in ("errington_calendar_entries.csv", "calendar_actions.csv", "plant_registry.csv")
+    ]
     before = [_sha(p) for p in sources]
     result = calendar_audit.audit(ROOT)
     assert result["summary"]["entries"] == 359 and result["summary"]["grouped_rows"] == 158
@@ -52,9 +55,13 @@ def test_calendar_review_register_is_complete_but_never_promotes_unreviewed_entr
     assert result["summary"]["approved_for_publication"] == 0
     assert result["summary"]["missing_source_evidence"] == 359
     assert result["summary"]["ready"] is False
-    register = list(csv.DictReader(
-        (tmp_path / calendar_audit.OUT_DIR / "CALENDAR_REVIEW_REGISTER.csv").open(encoding="utf-8")
-    ))
+    register = list(
+        csv.DictReader(
+            (tmp_path / calendar_audit.OUT_DIR / "CALENDAR_REVIEW_REGISTER.csv").open(
+                encoding="utf-8"
+            )
+        )
+    )
     assert len(register) == 359
     assert {row["reviewer_status"] for row in register} == {"PENDING"}
     assert {row["publication_status"] for row in register} == {"WITHHELD_UNVERIFIED"}
@@ -70,7 +77,9 @@ def test_calendar_audit_preserves_existing_review_register_even_if_invalid(tmp_p
     rows[0]["decision_rationale"] = "Review in progress; preserve this finding."
     rows[0]["review_date"] = "invalid"
     with path.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=calendar_audit.REVIEW_FIELDS, lineterminator="\n")
+        writer = csv.DictWriter(
+            handle, fieldnames=calendar_audit.REVIEW_FIELDS, lineterminator="\n"
+        )
         writer.writeheader()
         writer.writerows(rows)
     before = path.read_bytes()
@@ -83,7 +92,9 @@ def test_calendar_audit_preserves_existing_review_register_even_if_invalid(tmp_p
 
 
 def test_calendar_source_text_audit_hash_binds_rows_and_flags_transcription_differences(tmp_path):
-    shutil.copyfile(ROOT / "errington_calendar_entries.csv", tmp_path / "errington_calendar_entries.csv")
+    shutil.copyfile(
+        ROOT / "errington_calendar_entries.csv", tmp_path / "errington_calendar_entries.csv"
+    )
     shutil.copyfile(ROOT / calendar_audit.SOURCE_PDF, tmp_path / calendar_audit.SOURCE_PDF)
 
     summary = calendar_audit.write_source_text_audit(tmp_path)
@@ -91,18 +102,24 @@ def test_calendar_source_text_audit_hash_binds_rows_and_flags_transcription_diff
     assert summary["entries"] == 359
     assert summary["matched"] == 356
     assert summary["requires_page_review"] == 3
-    rows = list(csv.DictReader(
-        (tmp_path / calendar_audit.OUT_DIR / "CALENDAR_SOURCE_TEXT_CHECK.csv").open(encoding="utf-8")
-    ))
+    rows = list(
+        csv.DictReader(
+            (tmp_path / calendar_audit.OUT_DIR / "CALENDAR_SOURCE_TEXT_CHECK.csv").open(
+                encoding="utf-8"
+            )
+        )
+    )
     by_id = {row["entry_id"]: row for row in rows}
-    assert {by_id[entry_id]["text_layer_status"] for entry_id in ("CAL-0061", "CAL-0074", "CAL-0320")} == {
-        "REQUIRES_PAGE_REVIEW"
-    }
+    assert {
+        by_id[entry_id]["text_layer_status"] for entry_id in ("CAL-0061", "CAL-0074", "CAL-0320")
+    } == {"REQUIRES_PAGE_REVIEW"}
     assert len({row["source_pdf_sha256"] for row in rows}) == 1
     assert {row["text_layer_status"] for row in rows} == {"MATCHED", "REQUIRES_PAGE_REVIEW"}
 
 
-def test_calendar_review_register_detects_duplicates_invalid_dates_and_unsupported_approval(tmp_path):
+def test_calendar_review_register_detects_duplicates_invalid_dates_and_unsupported_approval(
+    tmp_path,
+):
     for name in ("errington_calendar_entries.csv", "calendar_actions.csv", "plant_registry.csv"):
         shutil.copyfile(ROOT / name, tmp_path / name)
     calendar_audit.write(tmp_path)
@@ -143,12 +160,20 @@ def _write_daily(relay: Path, request: str, climate_id: str, rows: list[dict]) -
     (folder / "001.body").write_text(json.dumps(body), encoding="utf-8")
     index = {
         "generated_at_utc": "2026-11-29T00:00:00+00:00",
-        "results": [{"fetch_status": "OK", "url": "https://x/collections/climate-daily/items?f=json", "body_file": "001.body"}],
+        "results": [
+            {
+                "fetch_status": "OK",
+                "url": "https://x/collections/climate-daily/items?f=json",
+                "body_file": "001.body",
+            }
+        ],
     }
     (folder / "index.json").write_text(json.dumps(index), encoding="utf-8")
 
 
-def _synthetic_year(year: int, last_spring: date, first_autumn: date, drop_spring: bool = False) -> list[dict]:
+def _synthetic_year(
+    year: int, last_spring: date, first_autumn: date, drop_spring: bool = False
+) -> list[dict]:
     rows = []
     day = date(year, 1, 1)
     while day <= date(year, 12, 31):
@@ -193,11 +218,17 @@ def test_climate_loader_reads_relay_bodies_and_distance_is_geodesic(tmp_path):
 
 
 def test_committed_station_inventory_flags_discontinued_stations_and_keeps_locality_caveat():
-    rows = list(csv.DictReader((ROOT / "reports/VANCOUVER_ISLAND_CLIMATE_STATIONS.csv").open(encoding="utf-8")))
+    rows = list(
+        csv.DictReader(
+            (ROOT / "reports/VANCOUVER_ISLAND_CLIMATE_STATIONS.csv").open(encoding="utf-8")
+        )
+    )
     by_name = {r["station_name"]: r for r in rows}
     assert by_name["COOMBS"]["operating_at_retrieval"] == "no"
     assert by_name["QUALICUM BEACH AIRPORT"]["operating_at_retrieval"] == "YES"
-    frost = list(csv.DictReader((ROOT / "reports/ERRINGTON_FROST_STATISTICS.csv").open(encoding="utf-8")))
+    frost = list(
+        csv.DictReader((ROOT / "reports/ERRINGTON_FROST_STATISTICS.csv").open(encoding="utf-8"))
+    )
     assert frost and all(r["low_sample_warning"] in {"YES", "no"} for r in frost)
 
 
@@ -210,5 +241,8 @@ def test_climate_publication_decisions_are_recorded_and_reader_text_follows_them
     assert "map edition" in decisions and "CWHdm1" in decisions
     assert "never" in decisions.lower() and "Errington average" in decisions
     guide = (root / "src/gardening/publishing/content.py").read_text(encoding="utf-8")
-    assert "baseline is Canadian Plant Hardiness Zone 8a" in guide and "remains unresolved" not in guide
+    assert (
+        "baseline is Canadian Plant Hardiness Zone 8a" in guide
+        and "remains unresolved" not in guide
+    )
     assert "provisional planning dates" in (root / "README.md").read_text(encoding="utf-8")

@@ -19,15 +19,15 @@ from typing import Callable, Iterable
 
 from PIL import Image
 
+from gardening.illustrations.art_direction.style_references import load_style_reference
 from gardening.illustrations.evidence import (
     EvidenceCheck,
     evidence_snapshot,
     load_evidence,
     read_registry,
 )
-from gardening.illustrations.art_direction.style_references import load_style_reference
-from gardening.illustrations.providers import Adapter, GenerationRequest, ProviderError
 from gardening.illustrations.prompts import PROMPT_VERSION, build_prompt
+from gardening.illustrations.providers import Adapter, GenerationRequest, ProviderError
 from gardening.illustrations.publication_gate import (
     keyify,
     publication_problem,
@@ -70,7 +70,11 @@ def candidate_name(
 ) -> str:
     style = f"-{style_id}" if style_id else ""
     workflow = getattr(adapter, "workflow", None)
-    variant = f"-w{sha256_file(workflow)[:8]}" if workflow is not None and Path(workflow).is_file() else ""
+    variant = (
+        f"-w{sha256_file(workflow)[:8]}"
+        if workflow is not None and Path(workflow).is_file()
+        else ""
+    )
     inputs = f"-i{fingerprint[:8]}" if fingerprint else ""
     base = f"{adapter.provider}-{adapter.model}{variant}-p{prompt_version}{style}{inputs}-{size}-{quality}-{index:02d}"
     return "".join(c if c.isalnum() or c in "-_" else "_" for c in base)
@@ -155,12 +159,15 @@ def write_library_status(repo: Path) -> Path:
 
 
 def select_plants(
-    rows: Iterable[dict[str, str]], plant_ids: list[str] | None = None, categories: list[str] | None = None
+    rows: Iterable[dict[str, str]],
+    plant_ids: list[str] | None = None,
+    categories: list[str] | None = None,
 ) -> list[dict[str, str]]:
     chosen = [
         r
         for r in rows
-        if (not plant_ids or r["plant_id"] in plant_ids) and (not categories or r["category"] in categories)
+        if (not plant_ids or r["plant_id"] in plant_ids)
+        and (not categories or r["category"] in categories)
     ]
     unknown = set(plant_ids or ()) - {r["plant_id"] for r in chosen}
     if unknown:
@@ -192,12 +199,17 @@ def generate_candidates(
             check = load_evidence(repo, row)
             if not check.eligible:
                 tally["blocked"] += 1
-                journal(repo, {"plant_id": row["plant_id"], "event": "blocked", "reasons": check.problems})
+                journal(
+                    repo,
+                    {"plant_id": row["plant_id"], "event": "blocked", "reasons": check.problems},
+                )
                 log(f"BLOCKED {row['plant_id']}: {check.problems[0]}")
                 continue
             if (repo / APPROVED / f"{key}.png").exists() and not force:
                 tally["skipped_existing"] += 1
-                log(f"SKIP {row['plant_id']}: approved artwork exists; it is never regenerated automatically")
+                log(
+                    f"SKIP {row['plant_id']}: approved artwork exists; it is never regenerated automatically"
+                )
                 continue
             spec = build_prompt(
                 check.evidence,
@@ -206,26 +218,48 @@ def generate_candidates(
                 has_style_reference=bool(style_reference),
                 style_id=style_id,
             )
-            references = list(check.reference_paths) + ([style_reference] if style_reference else [])
+            references = list(check.reference_paths) + (
+                [style_reference] if style_reference else []
+            )
             fingerprint = input_fingerprint(spec, check, references)
-            earlier = list((repo / PENDING / key).glob("*.json")) if (repo / PENDING / key).is_dir() else []
+            earlier = (
+                list((repo / PENDING / key).glob("*.json"))
+                if (repo / PENDING / key).is_dir()
+                else []
+            )
             for index in range(1, count + 1):
-                name = candidate_name(adapter, PROMPT_VERSION, index, size, quality, style_id, fingerprint)
+                name = candidate_name(
+                    adapter, PROMPT_VERSION, index, size, quality, style_id, fingerprint
+                )
                 target = repo / PENDING / key / f"{name}.png"
                 if target.exists() or target.with_suffix(".json").exists():
                     tally["skipped_existing"] += 1
                     log(f"SKIP {row['plant_id']} {name}: inputs and configuration unchanged")
                     continue
                 if earlier:
-                    log(f"REGENERATE {row['plant_id']} {name}: prompt, evidence, references, style or model/workflow changed since earlier candidates (kept)")
-                seed = derive_seed(key, fingerprint, index) if adapter.spec.capabilities.seed else None
+                    log(
+                        f"REGENERATE {row['plant_id']} {name}: prompt, evidence, references, style or model/workflow changed since earlier candidates (kept)"
+                    )
+                seed = (
+                    derive_seed(key, fingerprint, index) if adapter.spec.capabilities.seed else None
+                )
                 try:
                     result = adapter.generate(
-                        GenerationRequest(spec["prompt"], references, size=size, quality=quality, seed=seed)
+                        GenerationRequest(
+                            spec["prompt"], references, size=size, quality=quality, seed=seed
+                        )
                     )
                 except ProviderError as error:
                     tally["failed"] += 1
-                    journal(repo, {"plant_id": row["plant_id"], "candidate": name, "event": "failed", "error": str(error)})
+                    journal(
+                        repo,
+                        {
+                            "plant_id": row["plant_id"],
+                            "candidate": name,
+                            "event": "failed",
+                            "error": str(error),
+                        },
+                    )
                     log(f"FAILED {row['plant_id']} {name}: {error}")
                     continue
                 _store_candidate(
@@ -244,7 +278,9 @@ def generate_candidates(
                     seed,
                 )
                 tally["generated"] += 1
-                journal(repo, {"plant_id": row["plant_id"], "candidate": name, "event": "generated"})
+                journal(
+                    repo, {"plant_id": row["plant_id"], "candidate": name, "event": "generated"}
+                )
                 log(f"GENERATED {row['plant_id']} {name} (pending human review)")
     except KeyboardInterrupt:
         journal(repo, {"event": "cancelled", "tally": tally})
@@ -349,7 +385,9 @@ def transform_candidate(
         isinstance(value, str) and re.fullmatch(r"[A-Za-z0-9_-]+", value)
         for value in (candidate, output_candidate)
     ):
-        raise ValueError("candidate names may contain only ASCII letters, numbers, hyphens and underscores")
+        raise ValueError(
+            "candidate names may contain only ASCII letters, numbers, hyphens and underscores"
+        )
     if operation == "refinement" and (
         not isinstance(instructions, str) or not instructions.strip()
     ):
@@ -388,7 +426,9 @@ def transform_candidate(
         source_metadata.get("evidence_sha256") != current_snapshot["evidence_sha256"]
         or source_metadata.get("reference_sha256") != current_snapshot["reference_sha256"]
     ):
-        raise ValueError("source candidate evidence or reference images changed; regenerate and review")
+        raise ValueError(
+            "source candidate evidence or reference images changed; regenerate and review"
+        )
 
     art_direction = source_metadata.get("art_direction", {})
     if not isinstance(art_direction, dict):
@@ -467,7 +507,9 @@ def transform_candidate(
         "provider": result.provider,
         "model": result.model,
         "provider_parameters": result.parameters,
-        "workflow_sha256": sha256_file(workflow) if isinstance(workflow, Path) and workflow.is_file() else None,
+        "workflow_sha256": sha256_file(workflow)
+        if isinstance(workflow, Path) and workflow.is_file()
+        else None,
         "instructions": instructions.strip() if operation == "refinement" else None,
         "requested_size": size,
         "requested_quality": quality,
@@ -526,7 +568,9 @@ def transform_candidate(
     return target
 
 
-def reject_candidate(repo: Path, plant_key: str, candidate: str, reviewer: str, reason: str) -> Path:
+def reject_candidate(
+    repo: Path, plant_key: str, candidate: str, reviewer: str, reason: str
+) -> Path:
     """Move a pending candidate (and sidecar) to rejected/, keeping it for audit."""
     if not reviewer.strip() or not reason.strip():
         raise ValueError("reviewer and reason are required")
@@ -535,7 +579,9 @@ def reject_candidate(repo: Path, plant_key: str, candidate: str, reviewer: str, 
     if not source.is_file() or not meta_path.is_file():
         raise FileNotFoundError(f"pending candidate not found: {source}")
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
-    meta.update(status="rejected", rejection={"reviewer": reviewer, "reason": reason, "at_utc": _now()})
+    meta.update(
+        status="rejected", rejection={"reviewer": reviewer, "reason": reason, "at_utc": _now()}
+    )
     meta["stages"]["human_review"] = "rejected"
     destination = repo / REJECTED / plant_key
     destination.mkdir(parents=True, exist_ok=True)
@@ -568,8 +614,14 @@ def exploratory_prompt(row: dict[str, str]) -> dict:
 
 
 def generate_exploratory(
-    repo: Path, rows: list[dict[str, str]], adapter: Adapter, *, count: int = 1, size: str,
-    quality: str = "high", log: Callable[[str], None] = print,
+    repo: Path,
+    rows: list[dict[str, str]],
+    adapter: Adapter,
+    *,
+    count: int = 1,
+    size: str,
+    quality: str = "high",
+    log: Callable[[str], None] = print,
 ) -> dict[str, int]:
     """Unverified drafts for visual exploration only: stored outside pending_review, never approvable."""
     tally = {"generated": 0, "skipped_existing": 0, "failed": 0}
@@ -583,7 +635,9 @@ def generate_exploratory(
                 tally["skipped_existing"] += 1
                 continue
             try:
-                result = adapter.generate(GenerationRequest(spec["prompt"], [], size=size, quality=quality))
+                result = adapter.generate(
+                    GenerationRequest(spec["prompt"], [], size=size, quality=quality)
+                )
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(result.image)
                 with Image.open(target) as image:
@@ -591,22 +645,45 @@ def generate_exploratory(
             except (ProviderError, OSError) as error:
                 target.unlink(missing_ok=True)
                 tally["failed"] += 1
-                journal(repo, {"plant_id": row["plant_id"], "candidate": name, "event": "exploratory-failed", "error": str(error)})
+                journal(
+                    repo,
+                    {
+                        "plant_id": row["plant_id"],
+                        "candidate": name,
+                        "event": "exploratory-failed",
+                        "error": str(error),
+                    },
+                )
                 log(f"FAILED {row['plant_id']} {name}: {error}")
                 continue
-            _write_json(target.with_suffix(".json"), {
-                "schema_version": 1,
-                "status": "exploratory-unverified-not-approvable",
-                "warning": "Generated without verified botanical evidence or reference photographs; not usable as botanical evidence and cannot be approved.",
-                "plant_id": row["plant_id"], "display_name": row["display_name"], "latin_name": row.get("latin_name", ""),
-                "file": target.name, "backend": result.provider, "model": result.model,
-                "provider_parameters": result.parameters, "usage": result.usage,
-                "requested_size": size, "requested_quality": quality, "generated_at_utc": _now(),
-                "prompt_version": spec["prompt_version"], "prompt": spec["prompt"], "prompt_sha256": spec["prompt_sha256"],
-                "image_sha256": sha256_file(target),
-                "automated_inspection": inspect_image(target),
-            })
+            _write_json(
+                target.with_suffix(".json"),
+                {
+                    "schema_version": 1,
+                    "status": "exploratory-unverified-not-approvable",
+                    "warning": "Generated without verified botanical evidence or reference photographs; not usable as botanical evidence and cannot be approved.",
+                    "plant_id": row["plant_id"],
+                    "display_name": row["display_name"],
+                    "latin_name": row.get("latin_name", ""),
+                    "file": target.name,
+                    "backend": result.provider,
+                    "model": result.model,
+                    "provider_parameters": result.parameters,
+                    "usage": result.usage,
+                    "requested_size": size,
+                    "requested_quality": quality,
+                    "generated_at_utc": _now(),
+                    "prompt_version": spec["prompt_version"],
+                    "prompt": spec["prompt"],
+                    "prompt_sha256": spec["prompt_sha256"],
+                    "image_sha256": sha256_file(target),
+                    "automated_inspection": inspect_image(target),
+                },
+            )
             tally["generated"] += 1
-            journal(repo, {"plant_id": row["plant_id"], "candidate": name, "event": "exploratory-generated"})
+            journal(
+                repo,
+                {"plant_id": row["plant_id"], "candidate": name, "event": "exploratory-generated"},
+            )
             log(f"GENERATED {row['plant_id']} {name} (EXPLORATORY, unverified)")
     return tally

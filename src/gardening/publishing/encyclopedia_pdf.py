@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import html
 import posixpath
-from pathlib import Path
 import re
+from pathlib import Path
 from urllib.parse import urlsplit
 
 import mistune
-import reportlab
 from reportlab import rl_config
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY
@@ -16,10 +15,9 @@ from reportlab.lib.units import inch
 from reportlab.lib.utils import ImageReader, simpleSplit
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import Image as RLImage
 from reportlab.platypus import (
-    HRFlowable,
     Flowable,
+    HRFlowable,
     KeepTogether,
     ListFlowable,
     ListItem,
@@ -31,12 +29,12 @@ from reportlab.platypus import (
     Table,
     TableStyle,
 )
+from reportlab.platypus import Image as RLImage
 from reportlab.platypus.tableofcontents import TableOfContents
 
 from gardening.config import find_repository_root
 from gardening.illustrations.publication_gate import approved_assets, keyify
 from gardening.publishing import design
-
 
 TITLE = "Errington Gardening Encyclopedia"
 SUBTITLE = "Source transcriptions and working plant registry for Errington, BC"
@@ -123,12 +121,36 @@ CORE_NOTES = {
 NOTE_LABELS = ("Note: ", "Remember: ", "Check: ", "For later: ", "In the margin: ")
 
 SOURCE_FILES = [
-    ("Core Handbook", "ERRINGTON_GARDENING_ENCYCLOPEDIA_MANUSCRIPT.md", "Gardening foundations, Errington context, and source limitations."),
-    ("Grower's Handbook", "ERRINGTON_GROWER_HANDBOOK.md", "Practical skills, a plant-profile template, and field records."),
-    ("Monthly Reference", "ERRINGTON_MONTHLY_REFERENCE.md", "Source calendar transcriptions grouped by month and labeled for review."),
-    ("Plant Registry", "ERRINGTON_PLANT_CATALOG.md", "Stable plant records and independent verification states."),
-    ("Plant Field Index and Learning Aids", "ERRINGTON_COMPLETE_SUPPLEMENT.md", "Plant-by-plant calendar cross-references, claim notes, educational figure concepts, and practical examples."),
-    ("Source and Verification Policy", "docs/SOURCE_POLICY.md", "Source hierarchy, evidence types, and publication status."),
+    (
+        "Core Handbook",
+        "ERRINGTON_GARDENING_ENCYCLOPEDIA_MANUSCRIPT.md",
+        "Gardening foundations, Errington context, and source limitations.",
+    ),
+    (
+        "Grower's Handbook",
+        "ERRINGTON_GROWER_HANDBOOK.md",
+        "Practical skills, a plant-profile template, and field records.",
+    ),
+    (
+        "Monthly Reference",
+        "ERRINGTON_MONTHLY_REFERENCE.md",
+        "Source calendar transcriptions grouped by month and labeled for review.",
+    ),
+    (
+        "Plant Registry",
+        "ERRINGTON_PLANT_CATALOG.md",
+        "Stable plant records and independent verification states.",
+    ),
+    (
+        "Plant Field Index and Learning Aids",
+        "ERRINGTON_COMPLETE_SUPPLEMENT.md",
+        "Plant-by-plant calendar cross-references, claim notes, educational figure concepts, and practical examples.",
+    ),
+    (
+        "Source and Verification Policy",
+        "docs/SOURCE_POLICY.md",
+        "Source hierarchy, evidence types, and publication status.",
+    ),
 ]
 
 REPLACEMENTS = {
@@ -154,7 +176,9 @@ MARKDOWN = mistune.create_markdown(
 )
 
 
-def register_font(font_name: str, regular_path: Path, bold_path: Path | None = None) -> tuple[str, str]:
+def register_font(
+    font_name: str, regular_path: Path, bold_path: Path | None = None
+) -> tuple[str, str]:
     pdfmetrics.registerFont(TTFont(font_name, str(regular_path)))
     if bold_path and bold_path.exists():
         bold_name = f"{font_name}Bold"
@@ -517,11 +541,16 @@ def load_plant_illustrations(base_dir: Path) -> dict[str, Path]:
                 continue
             plant_id = row.get("plant_id", "").strip()
             if not plant_id or plant_id in seen_plant_ids:
-                raise ValueError(f"Missing or duplicate approved illustration plant ID: {plant_id!r}")
+                raise ValueError(
+                    f"Missing or duplicate approved illustration plant ID: {plant_id!r}"
+                )
             seen_plant_ids.add(plant_id)
             filename = row.get("filename", "")
             image_name = Path(filename)
-            if image_name.name != filename or image_name.suffix.lower() not in PLANT_ILLUSTRATION_EXTENSIONS:
+            if (
+                image_name.name != filename
+                or image_name.suffix.lower() not in PLANT_ILLUSTRATION_EXTENSIONS
+            ):
                 raise ValueError(f"Invalid approved illustration filename: {filename!r}")
             image_path = illustrations_dir / image_name
             if not image_path.is_file():
@@ -593,7 +622,9 @@ class GardenNote(Flowable):
 
     def wrap(self, avail_width: float, avail_height: float) -> tuple[float, float]:
         self.width = avail_width
-        self.lines = simpleSplit(self.text, self.font, self.font_size, avail_width - self.indent - 20)
+        self.lines = simpleSplit(
+            self.text, self.font, self.font_size, avail_width - self.indent - 20
+        )
         self.height = len(self.lines) * (self.font_size + 3) + 15
         return self.width, self.height
 
@@ -661,7 +692,11 @@ def add_plant_illustration(
     story.append(Spacer(1, 0.1 * inch))
     story.append(make_local_image(image_path, doc_width * 0.95, 5.5 * inch))
     story.append(Spacer(1, 0.05 * inch))
-    story.append(Paragraph(f"Scientific illustration asset: {paragraph_text(image_path.name)}", styles["Caption"]))
+    story.append(
+        Paragraph(
+            f"Scientific illustration asset: {paragraph_text(image_path.name)}", styles["Caption"]
+        )
+    )
 
 
 def add_markdown_lines(
@@ -679,7 +714,9 @@ def add_markdown_lines(
         image_url = node.get("attrs", {}).get("url", "")
         image_parts = urlsplit(image_url)
         if image_parts.scheme or image_parts.netloc:
-            raise ValueError(f"External Markdown images are not supported in publications: {image_url}")
+            raise ValueError(
+                f"External Markdown images are not supported in publications: {image_url}"
+            )
         image_path = (base_dir / image_parts.path).resolve()
         if not image_path.is_relative_to(base_dir.resolve()):
             raise ValueError(f"Markdown image path escapes the publication root: {image_url}")
@@ -710,9 +747,7 @@ def add_markdown_lines(
             elif kind == "strikethrough":
                 output.append(f"<strike>{inline(node.get('children', []))}</strike>")
             elif kind == "codespan":
-                output.append(
-                    f'<font name="Courier">{paragraph_text(node.get("raw", ""))}</font>'
-                )
+                output.append(f'<font name="Courier">{paragraph_text(node.get("raw", ""))}</font>')
             elif kind == "link":
                 target = paragraph_text(node.get("attrs", {}).get("url", ""))
                 label = inline(node.get("children", []))
@@ -766,9 +801,7 @@ def add_markdown_lines(
                 elif child["type"] == "list":
                     child_flowables.append(list_flowable(child, depth + 1))
                 elif child["type"] == "block_code":
-                    child_flowables.append(
-                        Preformatted(child.get("raw", ""), styles["CodeBlock"])
-                    )
+                    child_flowables.append(Preformatted(child.get("raw", ""), styles["CodeBlock"]))
             items.append(ListItem(child_flowables or [Spacer(1, 1)]))
         return ListFlowable(
             items,
@@ -818,17 +851,16 @@ def add_markdown_lines(
             heading = Paragraph(heading_text, heading_style)
             if level == 2:
                 story.append(TopicRule(doc_width, color))
-            if (
-                level == 2
-                and section_title == "Monthly Reference"
-                and heading_text in MONTH_NAMES
-            ):
+            if level == 2 and section_title == "Monthly Reference" and heading_text in MONTH_NAMES:
                 heading._toc_level = 1
             story.append(heading)
             note_text: str | None = None
             if level == 2 and section_title == "Monthly Reference" and heading_text in MONTH_NAMES:
                 note_text = MONTH_NOTES[note_index % len(MONTH_NOTES)]
-            elif level == 3 and section_title in ("Plant Registry", "Plant Field Index and Learning Aids"):
+            elif level == 3 and section_title in (
+                "Plant Registry",
+                "Plant Field Index and Learning Aids",
+            ):
                 heading_count += 1
                 if heading_count % 5 == 1:
                     notes = REGISTRY_NOTES if section_title == "Plant Registry" else INDEX_NOTES
@@ -841,7 +873,9 @@ def add_markdown_lines(
                 story.append(GardenNote(note_text, note_index))
                 note_index += 1
             if level == 3 and section_title == "Plant Registry":
-                plant_key = f"plant-{normalize_key(heading.getPlainText()).lower().replace('_', '-')}"
+                plant_key = (
+                    f"plant-{normalize_key(heading.getPlainText()).lower().replace('_', '-')}"
+                )
                 image_path = plant_illustrations.get(plant_key)
                 if image_path is not None:
                     add_plant_illustration(story, styles, image_path, doc_width)
@@ -939,9 +973,18 @@ def draw_cover(canvas, doc) -> None:
     canvas.rect(0, 0, doc.pagesize[0], doc.pagesize[1], fill=1, stroke=0)
     canvas.setStrokeColor(colors.HexColor("#927f61"))
     canvas.setLineWidth(1.2)
-    canvas.rect(0.35 * inch, 0.35 * inch, doc.pagesize[0] - 0.7 * inch, doc.pagesize[1] - 0.7 * inch, fill=0, stroke=1)
+    canvas.rect(
+        0.35 * inch,
+        0.35 * inch,
+        doc.pagesize[0] - 0.7 * inch,
+        doc.pagesize[1] - 0.7 * inch,
+        fill=0,
+        stroke=1,
+    )
     canvas.setLineWidth(0.4)
-    canvas.rect(0.5 * inch, 0.5 * inch, doc.pagesize[0] - inch, doc.pagesize[1] - inch, fill=0, stroke=1)
+    canvas.rect(
+        0.5 * inch, 0.5 * inch, doc.pagesize[0] - inch, doc.pagesize[1] - inch, fill=0, stroke=1
+    )
     canvas.restoreState()
 
 
@@ -955,14 +998,26 @@ def draw_page_chrome(canvas, doc) -> None:
     canvas.setStrokeColor(colors.HexColor("#e4d7bf"))
     canvas.setLineWidth(0.7)
     canvas.line(0.16 * inch, 0.2 * inch, 0.16 * inch, doc.pagesize[1] - 0.2 * inch)
-    canvas.line(doc.pagesize[0] - 0.16 * inch, 0.2 * inch, doc.pagesize[0] - 0.16 * inch, doc.pagesize[1] - 0.2 * inch)
+    canvas.line(
+        doc.pagesize[0] - 0.16 * inch,
+        0.2 * inch,
+        doc.pagesize[0] - 0.16 * inch,
+        doc.pagesize[1] - 0.2 * inch,
+    )
     canvas.setStrokeColor(colors.HexColor("#cbb99b"))
     canvas.setLineWidth(0.5)
-    canvas.line(doc.leftMargin, doc.pagesize[1] - 0.45 * inch, doc.pagesize[0] - doc.rightMargin, doc.pagesize[1] - 0.45 * inch)
+    canvas.line(
+        doc.leftMargin,
+        doc.pagesize[1] - 0.45 * inch,
+        doc.pagesize[0] - doc.rightMargin,
+        doc.pagesize[1] - 0.45 * inch,
+    )
     canvas.line(doc.leftMargin, 0.48 * inch, doc.pagesize[0] - doc.rightMargin, 0.48 * inch)
     canvas.setFillColor(MUTED_COLOR)
     canvas.setFont("BookItalic", 7.5)
-    canvas.drawCentredString(doc.pagesize[0] / 2, doc.pagesize[1] - 0.35 * inch, "Errington Gardening Encyclopedia")
+    canvas.drawCentredString(
+        doc.pagesize[0] / 2, doc.pagesize[1] - 0.35 * inch, "Errington Gardening Encyclopedia"
+    )
     canvas.setFillColor(INK_COLOR)
     canvas.setFont("BookText", 8)
     canvas.drawCentredString(doc.pagesize[0] / 2, 0.31 * inch, str(canvas.getPageNumber()))

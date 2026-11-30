@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-import json
 import hashlib
+import json
 from pathlib import Path
 
 import pytest
@@ -57,7 +57,9 @@ def test_visual_qa_inventory_binds_every_current_pdf_page_without_approving_it(t
     assert handbook["intended_paper_size"] == "NOT_RECORDED"
     assert handbook["pages"][0]["media_box"]["width_inches"] == 8.5
     assert (
-        report["publications"]["publications/review/Errington_Educational_Figure_Review.pdf"]["role"]
+        report["publications"]["publications/review/Errington_Educational_Figure_Review.pdf"][
+            "role"
+        ]
         == "internal review artifact"
     )
     assert {item[1] for item in visual_qa.PUBLICATIONS} == TRACKED_PDF_PATHS
@@ -106,9 +108,14 @@ def test_visual_qa_requires_existing_pdf_and_rendered_preview(tmp_path):
     report = visual_qa.write_report(tmp_path)
     for publication in report["publications"].values():
         publication["pages"][0].update(
-            rendered=True, render_scale_dpi=300, preview="preview.png",
-            inspection="PASS", final_qa="APPROVED", resolution="NONE",
-            reviewer="Reviewer", review_date="2026-01-15",
+            rendered=True,
+            render_scale_dpi=300,
+            preview="preview.png",
+            inspection="PASS",
+            final_qa="APPROVED",
+            resolution="NONE",
+            reviewer="Reviewer",
+            review_date="2026-01-15",
         )
     report_path = tmp_path / visual_qa.OUT_PATH
     report_path.write_text(json.dumps(report), encoding="utf-8")
@@ -123,7 +130,9 @@ def test_visual_qa_requires_existing_pdf_and_rendered_preview(tmp_path):
     digest = hashlib.sha256(preview.read_bytes()).hexdigest()
     for publication in report["publications"].values():
         publication["pages"][0].update(
-            preview_sha256=digest, preview_width_px=width, preview_height_px=height,
+            preview_sha256=digest,
+            preview_width_px=width,
+            preview_height_px=height,
         )
     report_path.write_text(json.dumps(report), encoding="utf-8")
     assert visual_qa.validate_report(tmp_path)["summary"]["ready"]
@@ -175,8 +184,7 @@ def test_visual_qa_refresh_preserves_matching_reviews_and_archives_reviewed_old_
 
     assert changed["publications"][filename]["pages"][0]["final_qa"] == "NOT_VERIFIED"
     archived = next(
-        snapshot for snapshot in changed["superseded_snapshots"]
-        if snapshot["filename"] == filename
+        snapshot for snapshot in changed["superseded_snapshots"] if snapshot["filename"] == filename
     )
     assert archived["pages_with_review_evidence"][0]["reviewer"] == "Qualified reviewer"
 
@@ -187,9 +195,7 @@ def test_visual_qa_migrates_matching_root_render_evidence_to_publication_folder(
     root_filename = "sample.pdf"
     moved_filename = "publications/components/sample.pdf"
     _write_pdf(tmp_path / root_filename)
-    monkeypatch.setattr(
-        visual_qa, "PUBLICATIONS", (("Sample PDF", root_filename, "component"),)
-    )
+    monkeypatch.setattr(visual_qa, "PUBLICATIONS", (("Sample PDF", root_filename, "component"),))
     report = visual_qa.write_report(tmp_path)
     page = report["publications"][root_filename]["pages"][0]
     preview = tmp_path / "preview.png"
@@ -202,16 +208,12 @@ def test_visual_qa_migrates_matching_root_render_evidence_to_publication_folder(
         preview_width_px=2550,
         preview_height_px=3300,
     )
-    (tmp_path / visual_qa.OUT_PATH).write_text(
-        json.dumps(report), encoding="utf-8"
-    )
+    (tmp_path / visual_qa.OUT_PATH).write_text(json.dumps(report), encoding="utf-8")
 
     moved_path = tmp_path / moved_filename
     moved_path.parent.mkdir(parents=True, exist_ok=True)
     (tmp_path / root_filename).rename(moved_path)
-    monkeypatch.setattr(
-        visual_qa, "PUBLICATIONS", (("Sample PDF", moved_filename, "component"),)
-    )
+    monkeypatch.setattr(visual_qa, "PUBLICATIONS", (("Sample PDF", moved_filename, "component"),))
 
     migrated = visual_qa.write_report(tmp_path)
 

@@ -7,7 +7,6 @@ from pathlib import Path
 import pypdfium2 as pdfium
 from PIL import Image, ImageDraw
 
-
 THUMBNAIL_SIZE = (280, 420)
 TILE_SIZE = (300, 450)
 SHEET_COLUMNS = 4

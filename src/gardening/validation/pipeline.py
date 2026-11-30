@@ -18,7 +18,6 @@ from gardening.publishing.combined_pdf import (
     READER_EDITION_TITLE,
 )
 
-
 EXPECTED_COUNTS = {
     "plant_registry.csv": 137,
     "errington_calendar_entries.csv": 359,
@@ -59,12 +58,8 @@ HASHED_SOURCE_FILES = (
     "claims/CLAIM_SOURCES.csv",
 )
 
-RELEASE_PDFS = tuple(filename for _, filename in COMPONENT_PDFS) + (
-    PRIMARY_DELIVERABLE_PDF,
-)
-HANDWRITING_FONTS = frozenset(
-    ("IndieFlower-Regular", "ArchitectsDaughter-Regular", "ReenieBeanie")
-)
+RELEASE_PDFS = tuple(filename for _, filename in COMPONENT_PDFS) + (PRIMARY_DELIVERABLE_PDF,)
+HANDWRITING_FONTS = frozenset(("IndieFlower-Regular", "ArchitectsDaughter-Regular", "ReenieBeanie"))
 NOTE_LABEL = re.compile(r"^(?:Note|Remember|Check|For later|In the margin):\s+\S")
 
 
@@ -149,12 +144,9 @@ def validate_inputs(base_dir: Path, check_snapshot: bool = True) -> dict[str, in
         ]
         if mismatched_ids:
             raise ValueError(
-                "Plant stable IDs do not match display names: "
-                + ", ".join(mismatched_ids[:20])
+                "Plant stable IDs do not match display names: " + ", ".join(mismatched_ids[:20])
             )
-    duplicate_ids = sorted(
-        plant_id for plant_id, count in Counter(stable_ids).items() if count > 1
-    )
+    duplicate_ids = sorted(plant_id for plant_id, count in Counter(stable_ids).items() if count > 1)
     if duplicate_ids:
         raise ValueError(f"Plant names produce duplicate stable IDs: {', '.join(duplicate_ids)}")
 
@@ -204,9 +196,7 @@ def validate_inputs(base_dir: Path, check_snapshot: bool = True) -> dict[str, in
     calendar_pdf = PdfReader(str(base_dir / "Errington BC Zone 8a Planting Calendar.pdf"))
     page_count = len(calendar_pdf.pages)
     pages_out_of_range = [
-        row["page_number"]
-        for row in calendar
-        if int(row["page_number"]) > page_count
+        row["page_number"] for row in calendar if int(row["page_number"]) > page_count
     ]
     if pages_out_of_range:
         raise ValueError(
@@ -223,13 +213,9 @@ def validate_inputs(base_dir: Path, check_snapshot: bool = True) -> dict[str, in
         )
         for row in calendar
     ]
-    duplicate_entries = [
-        key for key, count in Counter(entry_keys).items() if count > 1
-    ]
+    duplicate_entries = [key for key, count in Counter(entry_keys).items() if count > 1]
     if duplicate_entries:
-        raise ValueError(
-            f"Duplicate calendar entry keys found: {len(duplicate_entries)}"
-        )
+        raise ValueError(f"Duplicate calendar entry keys found: {len(duplicate_entries)}")
 
     return {
         "plant_records": len(registry),
@@ -334,13 +320,9 @@ def validate_publication(base_dir: Path) -> dict[str, int | str]:
     if not outline_entries:
         raise ValueError("Publication PDF has no navigable table-of-contents entries.")
 
-    toc_pages = [
-        page for page, text in zip(reader.pages, page_text) if "Contents" in text
-    ]
+    toc_pages = [page for page, text in zip(reader.pages, page_text) if "Contents" in text]
     if len(toc_pages) != 1:
-        raise ValueError(
-            f"Expected a single table-of-contents page, found {len(toc_pages)}."
-        )
+        raise ValueError(f"Expected a single table-of-contents page, found {len(toc_pages)}.")
     toc_links = []
     for reference in toc_pages[0].get("/Annots", []):
         annotation = reference.get_object()
@@ -367,8 +349,7 @@ def validate_publication(base_dir: Path) -> dict[str, int | str]:
             if descriptor is None and descendants:
                 descriptor = descendants[0].get_object().get("/FontDescriptor")
             if descriptor and any(
-                descriptor.get(key)
-                for key in ("/FontFile", "/FontFile2", "/FontFile3")
+                descriptor.get(key) for key in ("/FontFile", "/FontFile2", "/FontFile3")
             ):
                 embedded_font = True
                 break
@@ -443,7 +424,9 @@ def write_publication_qa_reports(
     markdown_path = output_dir / "PUBLICATION_QA.md"
     inventory = write_inventory(base_dir)
     report = {
-        "status": "PASS" if all(int(item.get("broken_link_count", 0)) == 0 for item in results.values()) else "FAIL",
+        "status": "PASS"
+        if all(int(item.get("broken_link_count", 0)) == 0 for item in results.values())
+        else "FAIL",
         "repository_inventory_id": inventory["inventory_id"],
         "publications": results,
     }
@@ -513,9 +496,7 @@ def validate_publication_set(base_dir: Path) -> dict[str, dict[str, int | str]]:
     return results
 
 
-def validate_complete_reader_pdf(
-    base_dir: Path, reader: PdfReader
-) -> dict[str, int | str]:
+def validate_complete_reader_pdf(base_dir: Path, reader: PdfReader) -> dict[str, int | str]:
     metadata = reader.metadata or {}
     if metadata.get("/Title") != READER_EDITION_TITLE:
         raise ValueError("Complete reader PDF title metadata is missing or incorrect.")
@@ -530,7 +511,9 @@ def validate_complete_reader_pdf(
             raise ValueError(f"Missing component needed to validate reader PDF: {filename}")
         component_pages.append((title, len(PdfReader(str(component_path), strict=True).pages)))
     if component_pages[0][1] < 2:
-        raise ValueError("Complete reader PDF needs a cover and content page in the encyclopedia component.")
+        raise ValueError(
+            "Complete reader PDF needs a cover and content page in the encyclopedia component."
+        )
     expected_pages = 2 + sum(page_count for _, page_count in component_pages)
     if len(reader.pages) != expected_pages:
         raise ValueError(
@@ -569,7 +552,9 @@ def validate_complete_reader_pdf(
         if annotation.get_object().get("/Subtype") == "/Link"
     ]
     if len(annotations) != len(COMPONENT_PDFS) + 1:
-        raise ValueError("Complete reader PDF contents must link to the quick reference and all five components.")
+        raise ValueError(
+            "Complete reader PDF contents must link to the quick reference and all five components."
+        )
     linked_pages = set()
     for annotation in annotations:
         action = annotation.get("/A")
@@ -577,14 +562,17 @@ def validate_complete_reader_pdf(
         if destination and len(destination):
             linked_pages.add(reader.get_page_number(destination[0]))
     expected_targets = {
-        3 + sum(
+        3
+        + sum(
             count - 1 if prior_index == 0 else count
             for prior_index, (_, count) in enumerate(component_pages[:index])
         )
         for index in range(len(COMPONENT_PDFS))
     }
     if linked_pages != expected_targets | {2}:
-        raise ValueError("Complete reader PDF navigation links do not target all volumes and quick reference.")
+        raise ValueError(
+            "Complete reader PDF navigation links do not target all volumes and quick reference."
+        )
 
     quick_links = [
         annotation.get_object()
@@ -597,7 +585,8 @@ def validate_complete_reader_pdf(
         if annotation.get("/A") and annotation["/A"].get("/S") == "/GoTo"
     ]
     ordered_targets = [
-        3 + sum(
+        3
+        + sum(
             count - 1 if prior_index == 0 else count
             for prior_index, (_, count) in enumerate(component_pages[:index])
         )
@@ -639,7 +628,9 @@ def main() -> None:
                 f"{result.get('internal_link_count', 0)} internal links; "
                 f"{result.get('broken_link_count', 0)} broken; author={result['metadata_author']}."
             )
-        print(f"Wrote {json_report.relative_to(base_dir)} and {markdown_report.relative_to(base_dir)}.")
+        print(
+            f"Wrote {json_report.relative_to(base_dir)} and {markdown_report.relative_to(base_dir)}."
+        )
 
 
 if __name__ == "__main__":

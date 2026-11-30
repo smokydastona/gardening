@@ -44,8 +44,18 @@ def test_build_illustration_asset_manifest_marks_missing_assets(tmp_path) -> Non
 
     build_illustration_asset_manifest(tmp_path)
 
-    manifest_rows = list(csv.DictReader((tmp_path / "plant_illustrations" / "illustration_asset_manifest.csv").open(encoding="utf-8", newline="")))
-    missing_lines = (tmp_path / "plant_illustrations" / "missing_illustrations.txt").read_text(encoding="utf-8").splitlines()
+    manifest_rows = list(
+        csv.DictReader(
+            (tmp_path / "plant_illustrations" / "illustration_asset_manifest.csv").open(
+                encoding="utf-8", newline=""
+            )
+        )
+    )
+    missing_lines = (
+        (tmp_path / "plant_illustrations" / "missing_illustrations.txt")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    )
 
     assert manifest_rows[0]["asset_status"] == "missing"
     assert manifest_rows[0]["approval_status"] == "not-approved"
@@ -54,7 +64,9 @@ def test_build_illustration_asset_manifest_marks_missing_assets(tmp_path) -> Non
     assert "WISTERIA.png" in missing_lines
 
 
-def test_monthly_reference_classifies_actions_and_removes_inline_pictogram_artifacts(tmp_path) -> None:
+def test_monthly_reference_classifies_actions_and_removes_inline_pictogram_artifacts(
+    tmp_path,
+) -> None:
     (tmp_path / "calendar_actions.csv").write_text(
         "month,page_type,section,source_transcription,page_number,action_types,grouped_plant_text\n"
         "JANUARY,ornamentals,PERENNIALS,Hellebores — cut 🌸 tatty foliage,8,pruning,false\n"
@@ -74,18 +86,40 @@ def test_monthly_reference_classifies_actions_and_removes_inline_pictogram_artif
     assert "not independently reviewed" not in output.lower()
 
 
-def test_worked_examples_keep_fields_semantically_correct_and_have_troubleshooting(tmp_path, monkeypatch) -> None:
+def test_worked_examples_keep_fields_semantically_correct_and_have_troubleshooting(
+    tmp_path, monkeypatch
+) -> None:
     monkeypatch.setattr(produce_publication_assets, "BASE", tmp_path)
     columns = [
-        "display_name", "plant_id", "category", "latin_name", "family", "life_cycle",
-        "growth_habit", "root_or_storage_organ", "leaf_arrangement_shape",
-        "flower_structure", "fruit_seed_structure", "indoor_sow_window",
-        "direct_sow_window", "transplant_window", "bloom_window", "harvest_window",
-        "frost_notes", "soil_notes", "water_notes", "spacing_notes", "light_notes",
-        "maintenance_notes", "pests_diseases",
+        "display_name",
+        "plant_id",
+        "category",
+        "latin_name",
+        "family",
+        "life_cycle",
+        "growth_habit",
+        "root_or_storage_organ",
+        "leaf_arrangement_shape",
+        "flower_structure",
+        "fruit_seed_structure",
+        "indoor_sow_window",
+        "direct_sow_window",
+        "transplant_window",
+        "bloom_window",
+        "harvest_window",
+        "frost_notes",
+        "soil_notes",
+        "water_notes",
+        "spacing_notes",
+        "light_notes",
+        "maintenance_notes",
+        "pests_diseases",
     ]
     (tmp_path / "plant_registry.csv").write_text(
-        ",".join(columns) + "\n" + ",".join("Example" if c == "display_name" else "" for c in columns) + "\n",
+        ",".join(columns)
+        + "\n"
+        + ",".join("Example" if c == "display_name" else "" for c in columns)
+        + "\n",
         encoding="utf-8",
     )
     (tmp_path / "errington_calendar_entries.csv").write_text(
@@ -172,7 +206,9 @@ def test_supplement_groups_and_alphabetizes_without_promoting_native_status(
 
     assert text.index("## Vegetables and Perennial Edibles") < text.index("### Arugula")
     assert text.index("### Arugula") < text.index("### Tomatoes") < text.index("## Herbs")
-    assert text.index("## Herbs") < text.index("### Basil") < text.index("## Native Plant Candidates")
+    assert (
+        text.index("## Herbs") < text.index("### Basil") < text.index("## Native Plant Candidates")
+    )
     assert text.index("## Native Plant Candidates") < text.index("### Trillium")
     assert "native status, is a project classification" in text
 
@@ -189,13 +225,23 @@ def test_supplement_includes_practical_guidance_without_claiming_verification(
         "plant_normalized,month,row_text\n", encoding="utf-8"
     )
     (tmp_path / "data").mkdir()
-    (tmp_path / "data/practical_plant_profiles.json").write_text(json.dumps({
-        "plant-beans": {
-            "scope": "Snap beans", "plant": "Sow in warm soil", "care": "Water",
-            "harvest": "Pick pods", "watch": "Check leaves", "regional": "Check frost",
-            "source_title": "Extension guide", "source_url": "https://example.test/beans",
-        }
-    }), encoding="utf-8")
+    (tmp_path / "data/practical_plant_profiles.json").write_text(
+        json.dumps(
+            {
+                "plant-beans": {
+                    "scope": "Snap beans",
+                    "plant": "Sow in warm soil",
+                    "care": "Water",
+                    "harvest": "Pick pods",
+                    "watch": "Check leaves",
+                    "regional": "Check frost",
+                    "source_title": "Extension guide",
+                    "source_url": "https://example.test/beans",
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
 
     text = produce_publication_assets.produce_supplement([], []).read_text(encoding="utf-8")
 

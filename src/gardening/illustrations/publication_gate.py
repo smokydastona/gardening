@@ -9,7 +9,6 @@ import sys
 from pathlib import Path
 from typing import Any
 
-
 ORGANS = ("growth_habit", "leaves", "stems", "flowers", "fruit_and_seed", "roots")
 ALWAYS_REQUIRED = ("identity", "growth_habit", "leaves", "style", "overall_suitability")
 REVIEW_FIELDS = (*ORGANS, "style", "identity", "overall_suitability")
@@ -31,7 +30,9 @@ def sha256_json(value: Any) -> str:
 
 def approval_metadata_sha256(metadata: dict[str, Any]) -> str:
     """Hash the complete approval sidecar, excluding only the hash itself."""
-    return sha256_json({key: value for key, value in metadata.items() if key != "approval_metadata_sha256"})
+    return sha256_json(
+        {key: value for key, value in metadata.items() if key != "approval_metadata_sha256"}
+    )
 
 
 def publication_problem(image: Path) -> str | None:
@@ -48,7 +49,10 @@ def publication_problem(image: Path) -> str | None:
         checks = review.get("checklist")
         if not isinstance(checks, dict):
             return "missing review checklist"
-        if metadata.get("schema_version") != 1 or metadata.get("status") != "human-reviewed-approved":
+        if (
+            metadata.get("schema_version") != 1
+            or metadata.get("status") != "human-reviewed-approved"
+        ):
             return "not approved"
         if metadata.get("asset_id") != keyify(image.stem) or metadata.get("file") != image.name:
             return "image identity mismatch"
@@ -63,12 +67,19 @@ def publication_problem(image: Path) -> str | None:
         if evidence.get("taxon_verified") is not True:
             return "taxon not verified"
         rights = metadata.get("rights_review")
-        if not isinstance(rights, dict) or rights.get("publication_rights_cleared") is not True or not all(
-            isinstance(rights.get(k), str) and rights[k].strip()
-            for k in ("reviewer", "reviewed_at_utc", "basis")
+        if (
+            not isinstance(rights, dict)
+            or rights.get("publication_rights_cleared") is not True
+            or not all(
+                isinstance(rights.get(k), str) and rights[k].strip()
+                for k in ("reviewer", "reviewed_at_utc", "basis")
+            )
         ):
             return "missing independent publication-rights review"
-        if not all(isinstance(review.get(k), str) and review[k].strip() for k in ("reviewer", "reviewed_at_utc", "notes")):
+        if not all(
+            isinstance(review.get(k), str) and review[k].strip()
+            for k in ("reviewer", "reviewed_at_utc", "notes")
+        ):
             return "incomplete reviewer sign-off"
         if any(checks.get(k) != "pass" for k in ("style", "identity", "overall_suitability")):
             return "style, identity and overall suitability must each pass"

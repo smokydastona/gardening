@@ -32,7 +32,9 @@ UNVERIFIED = f"{reference_library.DIRECTORY}/_unverified"
 USER_AGENT = "ErringtonGardening/0.1 (https://github.com/smokydastona/gardening)"
 MAX_BYTES = 80 * 1024 * 1024
 DATASET_URL = "https://huggingface.co/datasets/biglam/british-library-book-images"
-RIGHTS = "Public domain (British Library Labs release, CC0 dataset); no known copyright restrictions"
+RIGHTS = (
+    "Public domain (British Library Labs release, CC0 dataset); no known copyright restrictions"
+)
 Fetcher = Callable[[str], bytes]
 
 
@@ -52,7 +54,13 @@ class _CheckedRedirects(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
-def http_fetch(url: str, data: bytes | None = None, *, attempts: int = 4, sleep: Callable[[float], None] = time.sleep) -> bytes:
+def http_fetch(
+    url: str,
+    data: bytes | None = None,
+    *,
+    attempts: int = 4,
+    sleep: Callable[[float], None] = time.sleep,
+) -> bytes:
     _check_url(url)
     opener = urllib.request.build_opener(_CheckedRedirects)
     for attempt in range(1, attempts + 1):
@@ -60,7 +68,9 @@ def http_fetch(url: str, data: bytes | None = None, *, attempts: int = 4, sleep:
             headers = {"User-Agent": USER_AGENT}
             if data is not None:
                 headers["Content-Type"] = "application/json"
-            with opener.open(urllib.request.Request(url, data=data, headers=headers), timeout=90) as response:
+            with opener.open(
+                urllib.request.Request(url, data=data, headers=headers), timeout=90
+            ) as response:
                 body = response.read(MAX_BYTES + 1)
             if len(body) > MAX_BYTES:
                 raise ValueError(f"{url} exceeds the {MAX_BYTES}-byte limit")
@@ -112,10 +122,14 @@ def parse_results(event_stream: str) -> list[dict]:
 
 
 def search(query: str, *, year_from: int, year_to: int, limit: int, fetch=http_fetch) -> list[dict]:
-    body = json.dumps({"data": [query, "all", year_from, year_to, limit, [], [], 0.5, "bl"]}).encode()
+    body = json.dumps(
+        {"data": [query, "all", year_from, year_to, limit, [], [], 0.5, "bl"]}
+    ).encode()
     started = json.loads(fetch(f"{SPACE}/gradio_api/call/search_collections", body))
     event_id = urllib.parse.quote(str(started["event_id"]), safe="")
-    return parse_results(fetch(f"{SPACE}/gradio_api/call/search_collections/{event_id}").decode("utf-8", "replace"))
+    return parse_results(
+        fetch(f"{SPACE}/gradio_api/call/search_collections/{event_id}").decode("utf-8", "replace")
+    )
 
 
 def load_candidates(repo: Path) -> list[dict]:
@@ -138,7 +152,9 @@ def _absolute(url: str) -> str:
     return url if url.startswith("http") else SPACE + url
 
 
-def acquire(repo: Path, rows: list[dict], query: str, fetch: Fetcher, purpose: str = "engraving-technique") -> list[dict]:
+def acquire(
+    repo: Path, rows: list[dict], query: str, fetch: Fetcher, purpose: str = "engraving-technique"
+) -> list[dict]:
     if purpose not in reference_library.PURPOSES:
         raise ValueError(f"purpose must be one of {reference_library.PURPOSES}")
     records = load_candidates(repo)
@@ -166,28 +182,34 @@ def acquire(repo: Path, rows: list[dict], query: str, fetch: Fetcher, purpose: s
         target = repo / UNVERIFIED / local
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
-        records.append({
-            "id": f"bl-{digest[:12]}",
-            "asset_id": asset_id,
-            "file": local,
-            "source_url": url,
-            "collection_url": DATASET_URL,
-            "creator": "Unknown (original illustrator or engraver not recorded in the dataset index)",
-            "publication": str(row.get("title") or _book_title(asset_id) or "British Library digitised book (title not returned by index)"),
-            "approximate_date": str(row.get("year") or "unknown"),
-            "copyright_status": RIGHTS,
-            "licence": "CC0 1.0 (dataset); public domain",
-            "width": width,
-            "height": height,
-            "sha256": digest,
-            "downloaded_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            "found_by_query": query,
-            "intended_purpose": purpose,
-            "purpose": purpose,
-            "subject_checked": False,
-            "rights_verified_by": "",
-            "review_status": "needs-human-rights-and-subject-review",
-        })
+        records.append(
+            {
+                "id": f"bl-{digest[:12]}",
+                "asset_id": asset_id,
+                "file": local,
+                "source_url": url,
+                "collection_url": DATASET_URL,
+                "creator": "Unknown (original illustrator or engraver not recorded in the dataset index)",
+                "publication": str(
+                    row.get("title")
+                    or _book_title(asset_id)
+                    or "British Library digitised book (title not returned by index)"
+                ),
+                "approximate_date": str(row.get("year") or "unknown"),
+                "copyright_status": RIGHTS,
+                "licence": "CC0 1.0 (dataset); public domain",
+                "width": width,
+                "height": height,
+                "sha256": digest,
+                "downloaded_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                "found_by_query": query,
+                "intended_purpose": purpose,
+                "purpose": purpose,
+                "subject_checked": False,
+                "rights_verified_by": "",
+                "review_status": "needs-human-rights-and-subject-review",
+            }
+        )
         outcomes.append({"asset_id": asset_id, "status": "queued", "file": local})
     _write(repo, records)
     return outcomes
@@ -206,12 +228,18 @@ def promote(repo: Path, record_id: str, verified_by: str) -> str:
         raise ValueError(f"candidate file missing: {source}")
     destination = repo / reference_library.DIRECTORY / record["file"]
     shutil.move(source, destination)
-    entry = {k: v for k, v in record.items() if k not in {"review_status", "subject_checked", "found_by_query", "collection_url"}}
+    entry = {
+        k: v
+        for k, v in record.items()
+        if k not in {"review_status", "subject_checked", "found_by_query", "collection_url"}
+    }
     entry.update(rights_verified_by=verified_by.strip(), ai_input_permitted=True)
     manifest_path = repo / reference_library.MANIFEST
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     manifest["records"].append(entry)
-    manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    manifest_path.write_text(
+        json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
     _write(repo, [item for item in records if item["id"] != record_id])
     return destination.relative_to(repo).as_posix()
 
@@ -231,7 +259,10 @@ def verify_artifact(root: Path) -> list[str]:
         allowed.add(path.resolve())
         if hashlib.sha256(path.read_bytes()).hexdigest() != record.get("sha256"):
             problems.append(f"{record.get('id')}: sha256 mismatch")
-        if record.get("rights_verified_by") or record.get("review_status") != "needs-human-rights-and-subject-review":
+        if (
+            record.get("rights_verified_by")
+            or record.get("review_status") != "needs-human-rights-and-subject-review"
+        ):
             problems.append(f"{record.get('id')}: artifact may not carry a verification claim")
     for path in root.rglob("*"):
         if path.is_symlink() or (path.is_file() and path.resolve() not in allowed):

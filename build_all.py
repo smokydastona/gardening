@@ -41,8 +41,7 @@ def main() -> None:
     run(["generate_release_status.py"])
     status = record_successful_build(BASE_DIR)
     print(
-        "Recorded successful build for "
-        f"{status['source_commit']} at {status['completed_at_utc']}."
+        f"Recorded successful build for {status['source_commit']} at {status['completed_at_utc']}."
     )
 
 

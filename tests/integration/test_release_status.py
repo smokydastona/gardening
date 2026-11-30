@@ -1,5 +1,4 @@
 import json
-from pathlib import Path
 
 from data_model import read_csv
 from generate_release_status import (
@@ -25,9 +24,7 @@ def test_historical_plan_reconciles_without_dropping_registry_records() -> None:
     }
     assert sum(row["record_type"] == "registry-additional-scope" for row in rows) == 14
     assert {
-        row["registry_name"]
-        for row in rows
-        if row["record_type"] == "repeated-historical-entry"
+        row["registry_name"] for row in rows if row["record_type"] == "repeated-historical-entry"
     } == {"Asparagus", "Garry Oak"}
 
 
@@ -38,10 +35,7 @@ def test_release_status_preserves_unverified_and_human_review_gates() -> None:
     assert "NOT READY FOR PUBLICATION" in report
     assert "123 distinct registry records" in report
     assert "14 are additional" in report
-    assert (
-        f"AI-screened: {inventory['counts']['pages_ai_screened_with_valid_preview']} ("
-        in report
-    )
+    assert f"AI-screened: {inventory['counts']['pages_ai_screened_with_valid_preview']} (" in report
     assert "AI screening is not human inspection or publication approval" in report
     assert "not run by this report" in report
     assert "qualified human" in report

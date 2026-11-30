@@ -10,7 +10,6 @@ from pypdf import PdfReader
 
 from gardening.config import find_repository_root
 
-
 MONTH_NAMES = [
     "JANUARY",
     "FEBRUARY",
@@ -91,7 +90,9 @@ START_TOKENS = (
     "Bring ",
 )
 
-MONTH_RANGE_PATTERN = re.compile(r"^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[A-Za-z–\- ]*$")
+MONTH_RANGE_PATTERN = re.compile(
+    r"^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[A-Za-z–\- ]*$"
+)
 
 PLANT_SPLIT_PATTERN = re.compile(
     r"\s(?=(Wk\s|Late\s|Early\s|Mid\s|Pot up\s|Direct sow\s|Divide\s|Blooming\s|Check\s|Nothing\s|Fully\s|Light\s|Order\s|Main\s|Last\s|Harvest\s|Sow\s|Plant\s|Buds\s|Crown\s|Still\s|Too\s|Emerging\s|✄|🌾|🌸|🍅|❄|—))"
@@ -150,7 +151,11 @@ def extract_frost_note(lines: list[str]) -> str:
             cursor = index + 1
             while cursor < len(lines):
                 candidate = lines[cursor]
-                if candidate in MONTH_NAMES or candidate in PAGE_MARKERS or candidate in SECTION_HEADINGS:
+                if (
+                    candidate in MONTH_NAMES
+                    or candidate in PAGE_MARKERS
+                    or candidate in SECTION_HEADINGS
+                ):
                     break
                 if any(candidate.startswith(prefix) for prefix in HEADER_PREFIXES):
                     break
@@ -188,7 +193,13 @@ def looks_like_new_row(line: str, buffer: list[str]) -> bool:
     if not buffer:
         return True
     prior = normalize_whitespace(" ".join(buffer))
-    if not ("—" in prior or "Wk " in prior or "Blooming" in prior or "Direct sow" in prior or "Pot up" in prior):
+    if not (
+        "—" in prior
+        or "Wk " in prior
+        or "Blooming" in prior
+        or "Direct sow" in prior
+        or "Pot up" in prior
+    ):
         return False
     if line.startswith(START_TOKENS):
         return False
@@ -302,7 +313,9 @@ def parse_page(page_number: int, text: str) -> tuple[dict[str, str], list[Calend
         if not current_section:
             return
         for row_text in parse_section_rows(section_lines):
-            plant_text, indoor_sow, direct_sow_or_transplant, harvest_bloom_action = parse_row_columns(row_text)
+            plant_text, indoor_sow, direct_sow_or_transplant, harvest_bloom_action = (
+                parse_row_columns(row_text)
+            )
             entries.append(
                 CalendarEntry(
                     month=metadata["month"],
@@ -375,7 +388,9 @@ def write_entries_csv(output_path: Path, entries: list[CalendarEntry]) -> None:
             writer.writerow(asdict(entry))
 
 
-def write_entries_json(output_path: Path, page_meta: list[dict[str, str]], entries: list[CalendarEntry]) -> None:
+def write_entries_json(
+    output_path: Path, page_meta: list[dict[str, str]], entries: list[CalendarEntry]
+) -> None:
     payload = {
         "page_meta": page_meta,
         "entries": [asdict(entry) for entry in entries],
@@ -432,7 +447,9 @@ def main() -> None:
         raise RuntimeError("No calendar entries were parsed from the Errington PDF.")
     write_entries_csv(base_dir / "errington_calendar_entries.csv", entries)
     write_entries_json(base_dir / "errington_calendar_entries.json", page_meta, entries)
-    write_aggregate_csv(base_dir / "errington_calendar_plant_summary.csv", aggregate_entries(entries))
+    write_aggregate_csv(
+        base_dir / "errington_calendar_plant_summary.csv", aggregate_entries(entries)
+    )
 
 
 if __name__ == "__main__":

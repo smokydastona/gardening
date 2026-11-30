@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-import json
 import hashlib
+import json
 import re
 from dataclasses import dataclass
 from importlib.resources import files
@@ -60,14 +60,20 @@ def validate_style_configuration(data: Any) -> StyleConfiguration:
         raise StyleConfigurationError("shared.paper must be a non-empty string")
     if not isinstance(composition, str) or not composition.strip():
         raise StyleConfigurationError("shared.composition must be a non-empty string")
-    if not isinstance(negative, list) or not negative or not all(
-        isinstance(item, str) and item.strip() for item in negative
+    if (
+        not isinstance(negative, list)
+        or not negative
+        or not all(isinstance(item, str) and item.strip() for item in negative)
     ):
         raise StyleConfigurationError("shared.negative_constraints must be non-empty strings")
     if not isinstance(palette, dict) or not palette:
         raise StyleConfigurationError("shared.palette must be a non-empty object")
     for name, value in palette.items():
-        if not isinstance(name, str) or not isinstance(value, str) or not _HEX_COLOR.fullmatch(value):
+        if (
+            not isinstance(name, str)
+            or not isinstance(value, str)
+            or not _HEX_COLOR.fullmatch(value)
+        ):
             raise StyleConfigurationError(f"Invalid palette colour: {name!r}")
 
     if not isinstance(print_settings, dict):
@@ -111,12 +117,12 @@ def validate_style_configuration(data: Any) -> StyleConfiguration:
             if not isinstance(style.get(field), str) or not style[field].strip():
                 raise StyleConfigurationError(f"Style {style_id!r} requires {field}")
         colours = style.get("palette")
-        if not isinstance(colours, list) or not colours or not all(
-            isinstance(name, str) and name in palette for name in colours
+        if (
+            not isinstance(colours, list)
+            or not colours
+            or not all(isinstance(name, str) and name in palette for name in colours)
         ):
-            raise StyleConfigurationError(
-                f"Style {style_id!r} has an unknown or empty palette"
-            )
+            raise StyleConfigurationError(f"Style {style_id!r} has an unknown or empty palette")
 
     return StyleConfiguration(
         schema_version=1,
@@ -131,9 +137,9 @@ def load_style_configuration(path: Path | None = None) -> StyleConfiguration:
         contents = (
             path.read_text(encoding="utf-8")
             if path is not None
-            else files("gardening.illustrations.art_direction").joinpath("styles.json").read_text(
-                encoding="utf-8"
-            )
+            else files("gardening.illustrations.art_direction")
+            .joinpath("styles.json")
+            .read_text(encoding="utf-8")
         )
         configuration = validate_style_configuration(json.loads(contents))
         return StyleConfiguration(

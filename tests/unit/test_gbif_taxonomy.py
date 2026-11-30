@@ -13,7 +13,6 @@ from gardening.research.gbif import (
     fetch_gbif_candidate,
 )
 
-
 REPOSITORY = Path(__file__).resolve().parents[2]
 
 

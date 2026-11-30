@@ -16,11 +16,16 @@ from pathlib import Path
 
 
 def head(url: str) -> dict:
-    request = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "gardening-research-relay/1.0"})
+    request = urllib.request.Request(
+        url, method="HEAD", headers={"User-Agent": "gardening-research-relay/1.0"}
+    )
     try:
         with urllib.request.urlopen(request, timeout=60) as response:
             keep = {"content-length", "last-modified", "etag", "content-type"}
-            return {"http_status": response.status, **{k.lower(): v for k, v in response.headers.items() if k.lower() in keep}}
+            return {
+                "http_status": response.status,
+                **{k.lower(): v for k, v in response.headers.items() if k.lower() in keep},
+            }
     except Exception as error:  # recorded, not hidden
         return {"error": f"{type(error).__name__}: {error}"}
 
@@ -30,17 +35,32 @@ def sample(url: str, points: dict[str, list[float]], window: int) -> dict:
     from pyproj import Transformer
     from rasterio.windows import Window
 
-    record: dict = {"url": url, "retrieved_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"), "headers": head(url)}
-    with rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR", CPL_VSIL_CURL_ALLOWED_EXTENSIONS=".tif"):
+    record: dict = {
+        "url": url,
+        "retrieved_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "headers": head(url),
+    }
+    with rasterio.Env(
+        GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR", CPL_VSIL_CURL_ALLOWED_EXTENSIONS=".tif"
+    ):
         with rasterio.open("/vsicurl/" + url) as dataset:
             record["raster"] = {
-                "crs": str(dataset.crs), "width": dataset.width, "height": dataset.height, "count": dataset.count,
-                "dtype": dataset.dtypes[0], "nodata": dataset.nodata, "resolution": list(dataset.res),
-                "bounds": list(dataset.bounds), "tags": dataset.tags(), "band_tags": dataset.tags(1),
+                "crs": str(dataset.crs),
+                "width": dataset.width,
+                "height": dataset.height,
+                "count": dataset.count,
+                "dtype": dataset.dtypes[0],
+                "nodata": dataset.nodata,
+                "resolution": list(dataset.res),
+                "bounds": list(dataset.bounds),
+                "tags": dataset.tags(),
+                "band_tags": dataset.tags(1),
                 "band_description": dataset.descriptions[0],
             }
             try:
-                record["raster"]["colormap"] = {str(k): list(v) for k, v in dataset.colormap(1).items() if k < 64}
+                record["raster"]["colormap"] = {
+                    str(k): list(v) for k, v in dataset.colormap(1).items() if k < 64
+                }
             except ValueError:
                 record["raster"]["colormap"] = None
             transformer = Transformer.from_crs("EPSG:4326", dataset.crs, always_xy=True)
@@ -49,10 +69,22 @@ def sample(url: str, points: dict[str, list[float]], window: int) -> dict:
             for name, (lon, lat) in points.items():
                 x, y = transformer.transform(lon, lat)
                 row, col = dataset.index(x, y)
-                block = dataset.read(1, window=Window(col - half, row - half, window, window), boundless=True, fill_value=-1)
+                block = dataset.read(
+                    1,
+                    window=Window(col - half, row - half, window, window),
+                    boundless=True,
+                    fill_value=-1,
+                )
                 record["points"][name] = {
-                    "lon": lon, "lat": lat, "x": x, "y": y, "row": row, "col": col,
-                    "centre_value": int(block[half, half]), "window": window, "window_values": block.tolist(),
+                    "lon": lon,
+                    "lat": lat,
+                    "x": x,
+                    "y": y,
+                    "row": row,
+                    "col": col,
+                    "centre_value": int(block[half, half]),
+                    "window": window,
+                    "window_values": block.tolist(),
                 }
     return record
 
@@ -67,7 +99,11 @@ def main() -> int:
     points = json.loads(args.points_json)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     samples = []
-    for url in [line.strip() for line in args.urls_file.read_text(encoding="utf-8").splitlines() if line.strip()]:
+    for url in [
+        line.strip()
+        for line in args.urls_file.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]:
         if not url.startswith("https://"):
             samples.append({"url": url, "error": "only https URLs are sampled"})
             continue
@@ -81,7 +117,9 @@ def main() -> int:
         "generated_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "samples": samples,
     }
-    (args.output_dir / "index.json").write_text(json.dumps(index, indent=2) + "\n", encoding="utf-8")
+    (args.output_dir / "index.json").write_text(
+        json.dumps(index, indent=2) + "\n", encoding="utf-8"
+    )
     return 0
 
 

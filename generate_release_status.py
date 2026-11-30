@@ -20,7 +20,6 @@ from validate_pipeline import (
     validate_source_hashes,
 )
 
-
 BASE_DIR = Path(__file__).resolve().parent
 PLAN_PATH = "ERRINGTON_MASTER_PLAN.md"
 PLANT_ALIASES = {
@@ -72,9 +71,7 @@ def _normalized_name(name: str) -> str:
 def build_reconciliation(
     plan_text: str, registry: list[dict[str, str]]
 ) -> tuple[list[dict[str, str]], dict[str, int]]:
-    registry_by_name = {
-        _normalized_name(row["display_name"]): row for row in registry
-    }
+    registry_by_name = {_normalized_name(row["display_name"]): row for row in registry}
     if len(registry_by_name) != len(registry):
         raise ValueError("Registry contains duplicate normalized display names")
 
@@ -90,9 +87,7 @@ def build_reconciliation(
         re.MULTILINE,
     )
     if declared_total is None or int(declared_total.group(1)) != len(historical_entries):
-        raise ValueError(
-            "Historical master-plan total does not match the enumerated plant entries"
-        )
+        raise ValueError("Historical master-plan total does not match the enumerated plant entries")
 
     for section, historical_name in historical_entries:
         normalized = _normalized_name(historical_name)
@@ -101,18 +96,14 @@ def build_reconciliation(
         )
         matched = registry_by_name.get(match_name)
         if matched is None:
-            raise ValueError(
-                f"Historical plant name has no registry match: {historical_name}"
-            )
+            raise ValueError(f"Historical plant name has no registry match: {historical_name}")
         plant_id = matched["plant_id"]
         occurrences[plant_id] += 1
         mapped_ids.add(plant_id)
         rows.append(
             {
                 "record_type": (
-                    "repeated-historical-entry"
-                    if occurrences[plant_id] > 1
-                    else "historical-entry"
+                    "repeated-historical-entry" if occurrences[plant_id] > 1 else "historical-entry"
                 ),
                 "historical_section": section,
                 "historical_name": historical_name,
@@ -215,8 +206,8 @@ def _verification_audit_summary(base_dir: Path) -> tuple[str, dict[str, object] 
 
 
 def generate_status(base_dir: Path = BASE_DIR) -> str:
-    from gardening.validation import calendar_audit, visual_qa
     from gardening.reporting.repository_inventory import write_inventory
+    from gardening.validation import calendar_audit, visual_qa
 
     inventory = write_inventory(base_dir)
     inventory_counts = inventory["counts"]
@@ -249,15 +240,12 @@ def generate_status(base_dir: Path = BASE_DIR) -> str:
     candidate_assets = _manifest_asset_counts(
         base_dir, "plant_illustrations/concept_candidates/candidate_manifest.csv"
     )
-    figures = _manifest_asset_counts(
-        base_dir, "educational_figures/figure_manifest.csv"
-    )
+    figures = _manifest_asset_counts(base_dir, "educational_figures/figure_manifest.csv")
     illustration_rows = read_csv(
         base_dir / "plant_illustrations" / "illustration_asset_manifest.csv"
     )
     approved_plant_assets = sum(
-        row.get("approval_status", "").strip().casefold() == "approved"
-        for row in illustration_rows
+        row.get("approval_status", "").strip().casefold() == "approved" for row in illustration_rows
     )
     approved_figures = sum(
         row.get("approval_status", "").strip().casefold() == "approved"
@@ -295,19 +283,12 @@ def generate_status(base_dir: Path = BASE_DIR) -> str:
         )
         pdf_lines.append(f"| {role} | `{filename}` — Present; {page_count} pages |")
 
-    profile_states = Counter(
-        row.get("profile_status", "").strip() for row in verification
-    )
-    taxonomy_states = Counter(
-        row.get("taxonomy_status", "").strip() for row in verification
-    )
-    timing_states = Counter(
-        row.get("timing_status", "").strip() for row in verification
-    )
+    profile_states = Counter(row.get("profile_status", "").strip() for row in verification)
+    taxonomy_states = Counter(row.get("taxonomy_status", "").strip() for row in verification)
+    timing_states = Counter(row.get("timing_status", "").strip() for row in verification)
     claim_statuses = Counter(row.get("status", "").strip() for row in claims)
     grouped_calendar = sum(
-        "/" in row.get("plant_text", "") or "," in row.get("plant_text", "")
-        for row in calendar
+        "/" in row.get("plant_text", "") or "," in row.get("plant_text", "") for row in calendar
     )
     figure_rows = read_csv(base_dir / "educational_figures" / "figure_manifest.csv")
     figures_without_sources = sum(
@@ -317,27 +298,17 @@ def generate_status(base_dir: Path = BASE_DIR) -> str:
         base_dir / "plant_illustrations" / "illustration_asset_manifest.csv"
     )
     missing_plant_assets = sum(
-        row.get("asset_status", "").strip().casefold() == "missing"
-        for row in plant_asset_manifest
+        row.get("asset_status", "").strip().casefold() == "missing" for row in plant_asset_manifest
     )
     plants_without_claims = len(
-        {
-            row["plant_id"]
-            for row in verification
-            if row["plant_id"]
-        }
-        - {
-            row["plant_id"]
-            for row in claims
-            if row.get("plant_id", "").strip()
-        }
+        {row["plant_id"] for row in verification if row["plant_id"]}
+        - {row["plant_id"] for row in claims if row.get("plant_id", "").strip()}
     )
     incomplete_claims = sum(
         row.get("status", "").strip().casefold() != "verified" for row in claims
     )
     unverified_profiles = sum(
-        row.get("profile_status", "").strip().casefold() != "verified"
-        for row in verification
+        row.get("profile_status", "").strip().casefold() != "verified" for row in verification
     )
     unresolved_taxonomies = sum(
         row.get("taxonomy_status", "").strip().casefold() == "requires-resolution"
@@ -371,7 +342,7 @@ def generate_status(base_dir: Path = BASE_DIR) -> str:
     publication_validation = "PASS"
     publication_validation_details = ""
     try:
-        validated_pdfs = validate_publication_set(base_dir)
+        validate_publication_set(base_dir)
         publication_validation_details = (
             f"The complete reader edition and {len(COMPONENT_PDFS)} component PDFs "
             "passed structural and metadata checks."

@@ -19,14 +19,23 @@ from gardening.illustrations.evidence import check_evidence, evidence_snapshot, 
 from gardening.illustrations.prompts import build_prompt  # noqa: E402
 from gardening.illustrations.publication_gate import publication_problem, sha256_file  # noqa: E402
 
-ROW = {"plant_id": "plant-test", "display_name": "Test Plant", "category": "vegetable", "subcategory": ""}
+ROW = {
+    "plant_id": "plant-test",
+    "display_name": "Test Plant",
+    "category": "vegetable",
+    "subcategory": "",
+}
 
 
 def png(size=(1536, 2304), seed=0) -> bytes:
     image = Image.new("RGB", size, (240, 230, 210))
     draw = ImageDraw.Draw(image)
     for i in range(60):
-        draw.ellipse([300 + i * 10 + seed * 7, 400 + i * 20, 500 + i * 10, 700 + i * 20], outline=(40, 90, 40), width=3)
+        draw.ellipse(
+            [300 + i * 10 + seed * 7, 400 + i * 20, 500 + i * 10, 700 + i * 20],
+            outline=(40, 90, 40),
+            width=3,
+        )
     buffer = io.BytesIO()
     image.save(buffer, "PNG")
     return buffer.getvalue()
@@ -52,15 +61,25 @@ def repo(tmp_path):
             "diagnostic_features": "fixture only",
         },
         "reference_images": [
-            {"path": f"refs/r{i}.png", "source_url": "https://example.org/x", "creator": "Fixture", "license": "CC0",
-             "view": view, "ai_input_permitted": True}
+            {
+                "path": f"refs/r{i}.png",
+                "source_url": "https://example.org/x",
+                "creator": "Fixture",
+                "license": "CC0",
+                "view": view,
+                "ai_input_permitted": True,
+            }
             for i, view in ((1, "whole plant"), (2, "leaf close-up"))
         ],
         "sources": [
             {"title": "A", "url": "https://a.example.org/p", "supports": "habit"},
             {"title": "B", "url": "https://b.example.net/p", "supports": "leaf"},
         ],
-        "human_verification": {"reviewer": "Fixture Reviewer", "date": "2026-01-01", "notes": "fixture"},
+        "human_verification": {
+            "reviewer": "Fixture Reviewer",
+            "date": "2026-01-01",
+            "notes": "fixture",
+        },
     }
     (tmp_path / "botanical_evidence" / "TEST_PLANT.json").write_text(json.dumps(evidence))
     with (tmp_path / "plant_registry.csv").open("w", newline="") as handle:
@@ -118,9 +137,15 @@ def test_request_validation_follows_documented_limits():
         with pytest.raises(providers.ProviderError):
             providers.check_request(spec, providers.GenerationRequest("p", size=bad))
     with pytest.raises(providers.ProviderError, match="documents portrait tiers"):
-        providers.check_request(providers.spec_for("gemini", "gemini-2.5-flash-image"), providers.GenerationRequest("p", size="4K"))
+        providers.check_request(
+            providers.spec_for("gemini", "gemini-2.5-flash-image"),
+            providers.GenerationRequest("p", size="4K"),
+        )
     with pytest.raises(providers.ProviderError, match="at most"):
-        providers.check_request(providers.spec_for("gemini", "gemini-2.5-flash-image"), providers.GenerationRequest("p", [Path("a")] * 4, size="1K"))
+        providers.check_request(
+            providers.spec_for("gemini", "gemini-2.5-flash-image"),
+            providers.GenerationRequest("p", [Path("a")] * 4, size="1K"),
+        )
     comfy = providers.spec_for("comfyui", "workflow")
     providers.check_request(comfy, providers.GenerationRequest("p", size="1536x2304"))
     for bad in ("1024x1600", "1536x2304x1", "3072x2048", "7000x10500"):
@@ -128,16 +153,25 @@ def test_request_validation_follows_documented_limits():
             providers.check_request(comfy, providers.GenerationRequest("p", size=bad))
 
 
-def test_comfyui_workflow_uploads_evidence_and_substitutes_prompt_seed_and_image(tmp_path, monkeypatch):
+def test_comfyui_workflow_uploads_evidence_and_substitutes_prompt_seed_and_image(
+    tmp_path, monkeypatch
+):
     reference = tmp_path / "evidence.png"
     Image.new("RGB", (64, 64), (20, 90, 30)).save(reference)
     workflow = tmp_path / "workflow.json"
-    workflow.write_text(json.dumps({
-        "1": {"class_type": "CLIPTextEncode", "inputs": {"text": "__PROMPT__"}},
-        "2": {"class_type": "KSampler", "inputs": {"seed": "__SEED__"}},
-        "3": {"class_type": "LoadImage", "inputs": {"image": "__REFERENCE_1__"}},
-        "4": {"class_type": "EmptyLatentImage", "inputs": {"width": "__WIDTH__", "height": "__HEIGHT__"}},
-    }))
+    workflow.write_text(
+        json.dumps(
+            {
+                "1": {"class_type": "CLIPTextEncode", "inputs": {"text": "__PROMPT__"}},
+                "2": {"class_type": "KSampler", "inputs": {"seed": "__SEED__"}},
+                "3": {"class_type": "LoadImage", "inputs": {"image": "__REFERENCE_1__"}},
+                "4": {
+                    "class_type": "EmptyLatentImage",
+                    "inputs": {"width": "__WIDTH__", "height": "__HEIGHT__"},
+                },
+            }
+        )
+    )
     adapter = providers.ComfyUIAdapter(workflow)
     response_png = png()
     submitted = {}
@@ -330,7 +364,17 @@ def test_prompt_contains_only_documented_traits_and_is_reproducible(repo):
     assert first == build_prompt(evidence, "vegetable", "")
     assert "upright annual" in first["prompt"] and "flower structure" not in first["prompt"]
     assert "no lettering" in first["sections"]["F_output"]
-    assert set(first["sections"]) == {"0_priority", "A_subject_identity", "B_morphology", "B2_stage_and_uncertainty", "B3_reference_interpretation", "C_composition", "D_technique", "E_accuracy", "F_output"}
+    assert set(first["sections"]) == {
+        "0_priority",
+        "A_subject_identity",
+        "B_morphology",
+        "B2_stage_and_uncertainty",
+        "B3_reference_interpretation",
+        "C_composition",
+        "D_technique",
+        "E_accuracy",
+        "F_output",
+    }
     assert first["art_direction"]["style_id"] == "edwardian-watercolour"
     assert first["art_direction"]["configuration_sha256"]
     assert "HISTORICAL STYLE: Edwardian botanical watercolour" in first["prompt"]
@@ -410,38 +454,64 @@ def test_style_reference_requires_rights_and_records_separate_provenance(repo, t
 def test_batch_generates_resumes_and_never_touches_approved(repo, monkeypatch):
     monkeypatch.setattr(providers.time, "sleep", lambda _: None)
     client = FakeClient()
-    tally = manager.generate_candidates(repo, [ROW], adapter(client), count=2, size="1536x2304", log=lambda _: None)
+    tally = manager.generate_candidates(
+        repo, [ROW], adapter(client), count=2, size="1536x2304", log=lambda _: None
+    )
     assert tally["generated"] == 2 and client.calls == 2
-    again = manager.generate_candidates(repo, [ROW], adapter(client), count=2, size="1536x2304", log=lambda _: None)
+    again = manager.generate_candidates(
+        repo, [ROW], adapter(client), count=2, size="1536x2304", log=lambda _: None
+    )
     assert again["generated"] == 0 and again["skipped_existing"] == 2 and client.calls == 2
     sidecars = list((repo / manager.PENDING / "TEST_PLANT").glob("*.json"))
     meta = json.loads(sidecars[0].read_text())
-    assert meta["status"] == "pending-human-review" and meta["automated_inspection"]["checks"]["meets_print_target"]
+    assert (
+        meta["status"] == "pending-human-review"
+        and meta["automated_inspection"]["checks"]["meets_print_target"]
+    )
     assert meta["stages"]["human_review"] == "pending"
     assert manager.plant_status(repo, ROW)[0] == "BOTANICAL_REVIEW_REQUIRED"
     (repo / manager.APPROVED).mkdir(parents=True)
     (repo / manager.APPROVED / "TEST_PLANT.png").write_bytes(b"x")
-    blocked = manager.generate_candidates(repo, [ROW], adapter(client), size="1536x2304", count=1, log=lambda _: None)
+    blocked = manager.generate_candidates(
+        repo, [ROW], adapter(client), size="1536x2304", count=1, log=lambda _: None
+    )
     assert blocked["skipped_existing"] >= 1 and client.calls == 2
 
 
 def test_batch_reports_failures_and_blocks_missing_evidence(repo, monkeypatch):
     monkeypatch.setattr(providers.time, "sleep", lambda _: None)
     failing = FakeClient(failures=99)
-    tally = manager.generate_candidates(repo, [ROW], adapter(failing), size="1536x2304", count=1, log=lambda _: None)
+    tally = manager.generate_candidates(
+        repo, [ROW], adapter(failing), size="1536x2304", count=1, log=lambda _: None
+    )
     assert tally["failed"] == 1 and not list((repo / manager.PENDING).glob("*/*.png"))
     (repo / "botanical_evidence" / "TEST_PLANT.json").unlink()
-    assert manager.generate_candidates(repo, [ROW], adapter(FakeClient()), size="1536x2304", log=lambda _: None)["blocked"] == 1
+    assert (
+        manager.generate_candidates(
+            repo, [ROW], adapter(FakeClient()), size="1536x2304", log=lambda _: None
+        )["blocked"]
+        == 1
+    )
 
 
 def test_candidate_approval_is_bound_to_bytes_and_requires_human_checklist(repo, tmp_path):
-    manager.generate_candidates(repo, [ROW], adapter(FakeClient()), size="1536x2304", log=lambda _: None)
+    manager.generate_candidates(
+        repo, [ROW], adapter(FakeClient()), size="1536x2304", log=lambda _: None
+    )
     name = next((repo / manager.PENDING / "TEST_PLANT").glob("*.png")).stem
     checklist = tmp_path / "check.json"
     checklist.write_text(json.dumps({k: "pass" for k in legacy.REVIEW_FIELDS}))
-    args = Namespace(candidate=name, pending_dir=manager.PENDING, evidence_dir="botanical_evidence", checklist=checklist,
-                     reviewer="Fixture Reviewer", notes="reviewed against refs", output_dir=manager.APPROVED,
-                     rights_reviewer="Rights reviewer", rights_basis="Fixture rights")
+    args = Namespace(
+        candidate=name,
+        pending_dir=manager.PENDING,
+        evidence_dir="botanical_evidence",
+        checklist=checklist,
+        reviewer="Fixture Reviewer",
+        notes="reviewed against refs",
+        output_dir=manager.APPROVED,
+        rights_reviewer="Rights reviewer",
+        rights_basis="Fixture rights",
+    )
     legacy.approve(args, repo, ROW)
     approved = repo / manager.APPROVED / "TEST_PLANT.png"
     assert publication_problem(approved) is None
@@ -450,12 +520,17 @@ def test_candidate_approval_is_bound_to_bytes_and_requires_human_checklist(repo,
 
 
 def test_reject_preserves_candidate_and_requires_reason(repo):
-    manager.generate_candidates(repo, [ROW], adapter(FakeClient()), size="1536x2304", log=lambda _: None)
+    manager.generate_candidates(
+        repo, [ROW], adapter(FakeClient()), size="1536x2304", log=lambda _: None
+    )
     name = next((repo / manager.PENDING / "TEST_PLANT").glob("*.png")).stem
     with pytest.raises(ValueError):
         manager.reject_candidate(repo, "TEST_PLANT", name, "R", " ")
     moved = manager.reject_candidate(repo, "TEST_PLANT", name, "R", "extra petals")
-    assert moved.is_file() and json.loads(moved.with_suffix(".json").read_text())["status"] == "rejected"
+    assert (
+        moved.is_file()
+        and json.loads(moved.with_suffix(".json").read_text())["status"] == "rejected"
+    )
     assert not list((repo / manager.PENDING / "TEST_PLANT").glob("*.png"))
 
 
@@ -507,15 +582,32 @@ def test_quality_commands_write_inspection_and_contact_sheet_reports(tmp_path, c
 def test_annotation_is_deterministic_and_validates(tmp_path):
     master = tmp_path / "m.png"
     master.write_bytes(png())
-    spec = {"scientific_name": "Testus plantus", "common_name": "Test", "family": "Testaceae",
-            "callouts": [{"label": "Lobed leaf", "anchor": [0.3, 0.3]}, {"label": "Stem", "anchor": [0.7, 0.6]}]}
+    spec = {
+        "scientific_name": "Testus plantus",
+        "common_name": "Test",
+        "family": "Testaceae",
+        "callouts": [
+            {"label": "Lobed leaf", "anchor": [0.3, 0.3]},
+            {"label": "Stem", "anchor": [0.7, 0.6]},
+        ],
+    }
     a, b = tmp_path / "a.png", tmp_path / "b.png"
     annotate.annotate(master, spec, a)
     annotate.annotate(master, spec, b)
     assert a.read_bytes() == b.read_bytes() and Image.open(a).width > 1536
     assert master.read_bytes() == png()
-    for bad in ({"callouts": [{"label": "x", "anchor": [2, 0]}], "scientific_name": "s", "common_name": "c"},
-                {"scientific_name": "s", "common_name": "c", "scale_bar": {"label": "1 cm", "fraction_of_width": 0.1}}):
+    for bad in (
+        {
+            "callouts": [{"label": "x", "anchor": [2, 0]}],
+            "scientific_name": "s",
+            "common_name": "c",
+        },
+        {
+            "scientific_name": "s",
+            "common_name": "c",
+            "scale_bar": {"label": "1 cm", "fraction_of_width": 0.1},
+        },
+    ):
         with pytest.raises(annotate.AnnotationError):
             annotate.annotate(master, bad, tmp_path / "bad.png")
 
@@ -523,11 +615,18 @@ def test_annotation_is_deterministic_and_validates(tmp_path):
 def test_exploratory_drafts_are_labelled_separate_and_not_approvable(repo, tmp_path):
     row = {**ROW, "display_name": "Unverified Thing", "latin_name": "Nonexistus herba"}
     client = FakeClient()
-    tally = manager.generate_exploratory(repo, [row], adapter(client), size="1536x2304", log=lambda _: None)
+    tally = manager.generate_exploratory(
+        repo, [row], adapter(client), size="1536x2304", log=lambda _: None
+    )
     assert tally["generated"] == 1
     sidecar = next((repo / manager.EXPLORATORY).rglob("*.json"))
     meta = json.loads(sidecar.read_text())
-    assert meta["status"] == "exploratory-unverified-not-approvable" and "Nonexistus herba" in meta["prompt"]
+    assert (
+        meta["status"] == "exploratory-unverified-not-approvable"
+        and "Nonexistus herba" in meta["prompt"]
+    )
     assert not (repo / manager.PENDING).exists()
-    again = manager.generate_exploratory(repo, [row], adapter(client), size="1536x2304", log=lambda _: None)
+    again = manager.generate_exploratory(
+        repo, [row], adapter(client), size="1536x2304", log=lambda _: None
+    )
     assert again["skipped_existing"] == 1 and client.calls == 1

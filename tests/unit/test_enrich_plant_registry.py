@@ -2,11 +2,11 @@ from pathlib import Path
 
 from enrich_plant_registry import (
     clean_alias_part,
+    enrich_registry,
     entry_aliases,
     load_registry_rows,
     registry_aliases,
     verification_status_update,
-    enrich_registry,
 )
 
 

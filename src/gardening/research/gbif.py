@@ -12,7 +12,6 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 
-
 GBIF_MATCH_ENDPOINT = "https://api.gbif.org/v1/species/match"
 MAX_RESPONSE_BYTES = 1_000_000
 RETRYABLE_HTTP_STATUSES = {429, 500, 502, 503, 504}
@@ -60,9 +59,7 @@ def _result(
         "final_url": final_url,
         "http_status": http_status,
         "content_type": content_type,
-        "response_sha256": hashlib.sha256(response_bytes).hexdigest()
-        if response_bytes
-        else "",
+        "response_sha256": hashlib.sha256(response_bytes).hexdigest() if response_bytes else "",
         "match": {
             "usage_key": response.get("usageKey"),
             "scientific_name": response.get("scientificName"),
@@ -212,15 +209,15 @@ def _load_registry(repository: Path) -> list[dict[str, str]]:
     try:
         with path.open(encoding="utf-8-sig", newline="") as stream:
             reader = csv.DictReader(stream)
-            if not {"plant_id", "display_name", "latin_name"}.issubset(
-                reader.fieldnames or ()
-            ):
+            if not {"plant_id", "display_name", "latin_name"}.issubset(reader.fieldnames or ()):
                 raise ValueError("Plant registry is missing required taxonomy columns.")
             rows = list(reader)
     except (OSError, UnicodeError, csv.Error) as error:
         raise ValueError(f"Cannot read plant registry: {error}") from error
     identifiers = [row["plant_id"].strip() for row in rows]
-    if any(not identifier for identifier in identifiers) or len(set(identifiers)) != len(identifiers):
+    if any(not identifier for identifier in identifiers) or len(set(identifiers)) != len(
+        identifiers
+    ):
         raise ValueError("Plant registry contains blank or duplicate plant IDs.")
     return rows
 
@@ -297,7 +294,9 @@ def collect_gbif_candidates(
                 error="Registry record has no recorded scientific name.",
             )
         else:
-            cache_path = cache_directory / f"{hashlib.sha256(name.encode('utf-8')).hexdigest()}.json"
+            cache_path = (
+                cache_directory / f"{hashlib.sha256(name.encode('utf-8')).hexdigest()}.json"
+            )
             candidate = _read_cache(cache_path, name, max_cache_age_days)
             if candidate is None:
                 if network_requests:

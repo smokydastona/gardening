@@ -24,7 +24,12 @@ WEIGHTS = {
     "print_quality": 0.05,
     "educational_usefulness": 0.05,
 }
-CRITICAL_FLAGS = ("wrong_species", "incorrect_diagnostic_feature", "fabricated_structure", "unwanted_text")
+CRITICAL_FLAGS = (
+    "wrong_species",
+    "incorrect_diagnostic_feature",
+    "fabricated_structure",
+    "unwanted_text",
+)
 
 
 def dhash(image: Image.Image, size: int = 8) -> int:
@@ -33,7 +38,9 @@ def dhash(image: Image.Image, size: int = 8) -> int:
     bits = 0
     for row in range(size):
         for col in range(size):
-            bits = (bits << 1) | (pixels[row * (size + 1) + col] > pixels[row * (size + 1) + col + 1])
+            bits = (bits << 1) | (
+                pixels[row * (size + 1) + col] > pixels[row * (size + 1) + col + 1]
+            )
     return bits
 
 
@@ -41,7 +48,18 @@ def hamming(a: int, b: int) -> int:
     return bin(a ^ b).count("1")
 
 
-WATERMARK_TERMS = ("shutterstock", "getty", "istock", "adobe stock", "alamy", "dreamstime", "watermark", "sample", "©", "copyright")
+WATERMARK_TERMS = (
+    "shutterstock",
+    "getty",
+    "istock",
+    "adobe stock",
+    "alamy",
+    "dreamstime",
+    "watermark",
+    "sample",
+    "©",
+    "copyright",
+)
 MIN_OCR_CONFIDENCE = 0.5
 
 
@@ -54,7 +72,7 @@ def blockiness(gray: Image.Image) -> float:
     on = off = 0
     cols_on = cols_off = 0
     for y in range(0, height, max(1, height // 64)):
-        row = pixels[y * width:(y + 1) * width]
+        row = pixels[y * width : (y + 1) * width]
         for x in range(1, width):
             step = abs(row[x] - row[x - 1])
             if x % 8 == 0:
@@ -86,15 +104,35 @@ def detect_text(path: Path) -> dict:
     try:
         from rapidocr_onnxruntime import RapidOCR
     except ImportError:
-        return {"ran": False, "reason": "rapidocr-onnxruntime not installed", "hits": [], "watermark_hits": []}
+        return {
+            "ran": False,
+            "reason": "rapidocr-onnxruntime not installed",
+            "hits": [],
+            "watermark_hits": [],
+        }
     result, _ = RapidOCR()(str(path))
     hits = []
     for box, text, confidence in result or []:
         text = str(text).strip()
-        if text and float(confidence) >= MIN_OCR_CONFIDENCE and any(c.isalnum() or c == "©" for c in text):
-            hits.append({"text": text, "confidence": round(float(confidence), 3), "box": [[round(float(v)) for v in pt] for pt in box]})
+        if (
+            text
+            and float(confidence) >= MIN_OCR_CONFIDENCE
+            and any(c.isalnum() or c == "©" for c in text)
+        ):
+            hits.append(
+                {
+                    "text": text,
+                    "confidence": round(float(confidence), 3),
+                    "box": [[round(float(v)) for v in pt] for pt in box],
+                }
+            )
     marks = sorted({t for h in hits for t in WATERMARK_TERMS if t in h["text"].lower()})
-    return {"ran": True, "hits": hits, "watermark_hits": marks, "limitations": "OCR heuristic; absence of hits is not proof of no lettering."}
+    return {
+        "ran": True,
+        "hits": hits,
+        "watermark_hits": marks,
+        "limitations": "OCR heuristic; absence of hits is not proof of no lettering.",
+    }
 
 
 def inspect_image(path: Path, others: dict[str, int] | None = None, ocr: bool = False) -> dict:
@@ -179,12 +217,16 @@ def score_candidate(scores: dict[str, float], flags: dict[str, bool] | None = No
         "weighted_score": total,
         "scores": {k: scores[k] for k in WEIGHTS},
         "critical_flags": raised,
-        "decision": "REJECT" if raised else ("PRIORITISE_FOR_REVIEW" if total >= 3.5 else "LOW_PRIORITY"),
+        "decision": "REJECT"
+        if raised
+        else ("PRIORITISE_FOR_REVIEW" if total >= 3.5 else "LOW_PRIORITY"),
         "note": "A prioritisation aid; human botanical review is still required.",
     }
 
 
-def comparison_sheet(candidate: Path, references: list[Path], output: Path, height: int = 900) -> Path:
+def comparison_sheet(
+    candidate: Path, references: list[Path], output: Path, height: int = 900
+) -> Path:
     """Side-by-side sheet: references on the left, candidate on the right, for human review."""
     if isinstance(height, bool) or not isinstance(height, int) or height < 1:
         raise ValueError("contact-sheet height must be a positive integer")
@@ -193,7 +235,9 @@ def comparison_sheet(candidate: Path, references: list[Path], output: Path, heig
         with Image.open(path) as image:
             image = image.convert("RGB")
             tiles.append(image.resize((max(1, round(image.width * height / image.height)), height)))
-    sheet = Image.new("RGB", (sum(t.width for t in tiles) + 16 * (len(tiles) + 1), height + 32), PAPER_RGB)
+    sheet = Image.new(
+        "RGB", (sum(t.width for t in tiles) + 16 * (len(tiles) + 1), height + 32), PAPER_RGB
+    )
     x = 16
     for tile in tiles:
         sheet.paste(tile, (x, 16))

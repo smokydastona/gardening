@@ -11,8 +11,8 @@ from __future__ import annotations
 
 import base64
 import hashlib
-import ipaddress
 import io
+import ipaddress
 import json
 import os
 import re
@@ -119,17 +119,29 @@ REGISTRY: dict[tuple[str, str], ModelSpec] = {
             "Documented for edit precision; sizes above 2560x1440 are described as experimental.",
         ),
         _openai("gpt-image-2.5-flare", "Documented as the fast general-purpose variant."),
-        _openai("gpt-image-2.6-sunburst", "Listed in the SDK ImageModel enumeration; capabilities assumed to match 2.5."),
+        _openai(
+            "gpt-image-2.6-sunburst",
+            "Listed in the SDK ImageModel enumeration; capabilities assumed to match 2.5.",
+        ),
         _openai("gpt-image-2", "Fixed high input fidelity; input_fidelity must be omitted."),
         _openai("gpt-image-1", "Shut down 2026-10-23 per SDK notes.", status="deprecated"),
         _gemini(
-            "gemini-3-pro-image", 14, ("1K", "2K", "4K"), "Premium reasoning model; up to 14 reference images."
+            "gemini-3-pro-image",
+            14,
+            ("1K", "2K", "4K"),
+            "Premium reasoning model; up to 14 reference images.",
         ),
         _gemini(
-            "gemini-3.1-flash-image", 14, ("1K", "2K", "4K"), "Documented for 4K and multi-reference consistency."
+            "gemini-3.1-flash-image",
+            14,
+            ("1K", "2K", "4K"),
+            "Documented for 4K and multi-reference consistency.",
         ),
         _gemini(
-            "gemini-2.5-flash-image", 3, ("1K",), "Older model; the documentation lists no larger size tiers."
+            "gemini-2.5-flash-image",
+            3,
+            ("1K",),
+            "Older model; the documentation lists no larger size tiers.",
         ),
     )
 }
@@ -319,7 +331,9 @@ class OpenAIAdapter(Adapter):
             try:
                 from openai import OpenAI
             except ImportError as error:
-                raise ProviderError("Install the OpenAI SDK: python -m pip install openai") from error
+                raise ProviderError(
+                    "Install the OpenAI SDK: python -m pip install openai"
+                ) from error
             self._client = OpenAI(timeout=600)
         return self._client
 
@@ -344,7 +358,8 @@ class OpenAIAdapter(Adapter):
             status = getattr(error, "status_code", None)
             raise ProviderError(
                 f"OpenAI image request failed ({type(error).__name__}, HTTP {status}): {error}",
-                retryable=_retryable_status(status) or isinstance(error, (TimeoutError, ConnectionError)),
+                retryable=_retryable_status(status)
+                or isinstance(error, (TimeoutError, ConnectionError)),
             ) from error
         data = getattr(response, "data", None)
         if not data or not getattr(data[0], "b64_json", None):
@@ -355,7 +370,11 @@ class OpenAIAdapter(Adapter):
             base64.b64decode(data[0].b64_json),
             "openai",
             self.model,
-            {**params, "reference_count": len(request.references), "api": "images.edit" if request.references else "images.generate"},
+            {
+                **params,
+                "reference_count": len(request.references),
+                "api": "images.edit" if request.references else "images.generate",
+            },
             usage_dict,
         )
 
@@ -374,7 +393,9 @@ class GeminiAdapter(Adapter):
             try:
                 from google import genai
             except ImportError as error:
-                raise ProviderError("Install the Gemini SDK: python -m pip install google-genai") from error
+                raise ProviderError(
+                    "Install the Gemini SDK: python -m pip install google-genai"
+                ) from error
             self._client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
         return self._client
 
@@ -389,7 +410,9 @@ class GeminiAdapter(Adapter):
                 image_config=types.ImageConfig(aspect_ratio="2:3", image_size=request.size),
             )
         except ImportError as error:
-            raise ProviderError("Install the Gemini SDK: python -m pip install google-genai") from error
+            raise ProviderError(
+                "Install the Gemini SDK: python -m pip install google-genai"
+            ) from error
         try:
             with ExitStack() as stack:
                 images = [stack.enter_context(Image.open(p)) for p in request.references]
@@ -400,7 +423,8 @@ class GeminiAdapter(Adapter):
             status = getattr(error, "code", None)
             raise ProviderError(
                 f"Gemini image request failed ({type(error).__name__}, HTTP {status}): {error}",
-                retryable=_retryable_status(status) or isinstance(error, (TimeoutError, ConnectionError)),
+                retryable=_retryable_status(status)
+                or isinstance(error, (TimeoutError, ConnectionError)),
             ) from error
         for part in getattr(response, "parts", None) or []:
             blob = getattr(part, "inline_data", None)
@@ -414,10 +438,16 @@ class GeminiAdapter(Adapter):
                     buffer.getvalue(),
                     "gemini",
                     self.model,
-                    {"aspect_ratio": "2:3", "image_size": request.size, "reference_count": len(request.references)},
+                    {
+                        "aspect_ratio": "2:3",
+                        "image_size": request.size,
+                        "reference_count": len(request.references),
+                    },
                     usage_dict,
                 )
-        raise ProviderError("Gemini returned no image; the request may have been blocked or refused")
+        raise ProviderError(
+            "Gemini returned no image; the request may have been blocked or refused"
+        )
 
 
 class ComfyUIAdapter(Adapter):
@@ -452,9 +482,13 @@ class ComfyUIAdapter(Adapter):
             or parsed.query
             or parsed.fragment
         ):
-            raise ProviderError("ComfyUI server must be an HTTP(S) URL without credentials or query data")
+            raise ProviderError(
+                "ComfyUI server must be an HTTP(S) URL without credentials or query data"
+            )
         try:
-            loopback = parsed.hostname == "localhost" or ipaddress.ip_address(parsed.hostname).is_loopback
+            loopback = (
+                parsed.hostname == "localhost" or ipaddress.ip_address(parsed.hostname).is_loopback
+            )
         except ValueError:
             loopback = parsed.hostname.endswith(".localhost")
         if parsed.scheme != "https" and not loopback:
@@ -480,7 +514,9 @@ class ComfyUIAdapter(Adapter):
             with urllib.request.urlopen(req, timeout=60) as response:
                 return response.read()
         except urllib.error.HTTPError as error:
-            raise ProviderError(f"ComfyUI HTTP {error.code}", retryable=_retryable_status(error.code)) from error
+            raise ProviderError(
+                f"ComfyUI HTTP {error.code}", retryable=_retryable_status(error.code)
+            ) from error
         except (urllib.error.URLError, TimeoutError, OSError) as error:
             raise ProviderError(f"ComfyUI unreachable: {error}", retryable=True) from error
 
@@ -544,8 +580,11 @@ class ComfyUIAdapter(Adapter):
             if self.models_dir is not None and not problems:
                 problems = model_manifest.verify_model_files(workflow, manifest, self.models_dir)
             if problems:
-                raise ProviderError("model manifest check failed: " + "; ".join(problems), retryable=False)
+                raise ProviderError(
+                    "model manifest check failed: " + "; ".join(problems), retryable=False
+                )
             extra = model_manifest.provenance(workflow, self.workflow, manifest)
+
         def strings(value):
             if isinstance(value, dict):
                 for item in value.values():
@@ -576,7 +615,9 @@ class ComfyUIAdapter(Adapter):
                     "__REFERENCE_1__...__REFERENCE_N__ placeholders"
                 )
             if reference_ids:
-                raise ProviderError("workflow has reference placeholders but no reference images were supplied")
+                raise ProviderError(
+                    "workflow has reference placeholders but no reference images were supplied"
+                )
         if len(request.references) > self.spec.capabilities.reference_images:
             raise ProviderError("too many ComfyUI reference images")
         seed = request.seed if request.seed is not None else int(uuid.uuid4().int % 2**31)
@@ -647,11 +688,14 @@ def adapter_for(provider: str, model: str, **options: Any) -> Adapter:
 
 def recommended(provider: str) -> str:
     """Documented-capability default; not a measured quality ranking (see the pilot report)."""
-    return {"openai": "gpt-image-2.5-sunburst", "gemini": "gemini-3-pro-image", "comfyui": "workflow"}[provider]
+    return {
+        "openai": "gpt-image-2.5-sunburst",
+        "gemini": "gemini-3-pro-image",
+        "comfyui": "workflow",
+    }[provider]
 
 
 def default_size(provider: str, model: str) -> str:
     if provider in ("openai", "comfyui"):
         return "1536x2304"
     return "2K" if "2K" in spec_for(provider, model).capabilities.portrait_sizes else "1K"
-

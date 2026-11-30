@@ -21,7 +21,12 @@ from gardening.illustrations.publication_gate import (
     sha256_file,
     sha256_json,
 )
-from gardening.illustrations.quality import comparison_sheet, dhash, inspect_image, mechanical_failures
+from gardening.illustrations.quality import (
+    comparison_sheet,
+    dhash,
+    inspect_image,
+    mechanical_failures,
+)
 
 EVIDENCE_CSV = "reports/BOTANICAL_EVIDENCE_VALIDATION.csv"
 EVIDENCE_MD = "reports/BOTANICAL_EVIDENCE_VALIDATION.md"
@@ -52,10 +57,14 @@ def evidence_report(repo: Path, write: bool = True) -> list[dict]:
     rows = []
     for row, check in checks:
         problems = list(check.problems)
-        shared = sorted({k for p in check.reference_paths for k in owners[sha256_file(p)] if k != check.key})
+        shared = sorted(
+            {k for p in check.reference_paths for k in owners[sha256_file(p)] if k != check.key}
+        )
         if shared:
             problems.append(f"reference photograph shared with other plants: {', '.join(shared)}")
-        refs = check.evidence.get("reference_images", []) if isinstance(check.evidence, dict) else []
+        refs = (
+            check.evidence.get("reference_images", []) if isinstance(check.evidence, dict) else []
+        )
         refs = refs if isinstance(refs, list) else []
         rows.append(
             {
@@ -99,7 +108,10 @@ def evidence_report(repo: Path, write: bool = True) -> list[dict]:
             "blocker_counts": dict(reasons.most_common()),
             "note": "Eligibility authorises candidate generation only. Nothing is marked verified automatically.",
         }
-        (repo / EVIDENCE_JSON).write_text(json.dumps({"summary": summary, "plants": rows}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        (repo / EVIDENCE_JSON).write_text(
+            json.dumps({"summary": summary, "plants": rows}, indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
     return rows
 
 
@@ -110,7 +122,13 @@ def source_links(repo: Path) -> list[dict]:
         evidence = load_evidence(repo, row).evidence
         for source in (evidence.get("sources") if isinstance(evidence, dict) else None) or []:
             if isinstance(source, dict) and str(source.get("url", "")).strip():
-                found.append({"plant_id": row["plant_id"], "url": source["url"].strip(), "supports": source.get("supports", "")})
+                found.append(
+                    {
+                        "plant_id": row["plant_id"],
+                        "url": source["url"].strip(),
+                        "supports": source.get("supports", ""),
+                    }
+                )
     return found
 
 
@@ -124,7 +142,13 @@ def check_source_links(repo: Path, head=None, write: bool = True) -> list[dict]:
     import urllib.request
 
     def default_head(url: str) -> int:
-        request = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "ErringtonGardening/0.1 (+https://github.com/smokydastona/gardening)"})
+        request = urllib.request.Request(
+            url,
+            method="HEAD",
+            headers={
+                "User-Agent": "ErringtonGardening/0.1 (+https://github.com/smokydastona/gardening)"
+            },
+        )
         try:
             with urllib.request.urlopen(request, timeout=30) as response:
                 return response.status
@@ -136,15 +160,26 @@ def check_source_links(repo: Path, head=None, write: bool = True) -> list[dict]:
     for link in source_links(repo):
         parsed = urllib.parse.urlparse(link["url"])
         if parsed.scheme != "https" or not parsed.hostname:
-            results.append({**link, "status": "rejected", "detail": "only absolute https URLs are accepted"})
+            results.append(
+                {**link, "status": "rejected", "detail": "only absolute https URLs are accepted"}
+            )
             continue
         try:
             code = head(link["url"])
-            results.append({**link, "status": "ok" if 200 <= int(code) < 400 else "broken", "detail": str(code)})
+            results.append(
+                {
+                    **link,
+                    "status": "ok" if 200 <= int(code) < 400 else "broken",
+                    "detail": str(code),
+                }
+            )
         except (OSError, ValueError) as error:
             results.append({**link, "status": "unreachable", "detail": str(error)[:120]})
     if write:
-        (repo / SOURCE_LINKS_JSON).write_text(json.dumps({"checked": len(results), "results": results}, indent=2) + "\n", encoding="utf-8")
+        (repo / SOURCE_LINKS_JSON).write_text(
+            json.dumps({"checked": len(results), "results": results}, indent=2) + "\n",
+            encoding="utf-8",
+        )
     return results
 
 
@@ -154,7 +189,9 @@ def _images(directory: Path) -> list[Path]:
     return sorted(p for p in directory.rglob("*") if p.is_file() and p.suffix.lower() in EXTENSIONS)
 
 
-def candidate_audit(repo: Path, *, ocr: bool = False, sheets: bool = True, write: bool = True) -> list[dict]:
+def candidate_audit(
+    repo: Path, *, ocr: bool = False, sheets: bool = True, write: bool = True
+) -> list[dict]:
     pending = repo / manager.PENDING
     registry = {keyify(r["display_name"]): r for r in read_registry(repo)}
     hashes: dict[str, int] = {}
@@ -167,7 +204,13 @@ def candidate_audit(repo: Path, *, ocr: bool = False, sheets: bool = True, write
     results = []
     for path in _images(pending):
         rel = path.relative_to(pending).as_posix()
-        entry = {"candidate": rel, "plant_key": path.parent.name, "problems": [], "mechanical_failures": [], "approved": False}
+        entry = {
+            "candidate": rel,
+            "plant_key": path.parent.name,
+            "problems": [],
+            "mechanical_failures": [],
+            "approved": False,
+        }
         try:
             metadata = json.loads(path.with_suffix(".json").read_text(encoding="utf-8"))
         except (OSError, ValueError):
@@ -190,9 +233,16 @@ def candidate_audit(repo: Path, *, ocr: bool = False, sheets: bool = True, write
                     entry["problems"].append("evidence no longer eligible")
                 else:
                     if metadata.get("evidence_sha256") != sha256_json(current.evidence):
-                        entry["problems"].append("evidence changed since generation (stale candidate)")
+                        entry["problems"].append(
+                            "evidence changed since generation (stale candidate)"
+                        )
                     if sheets:
-                        target = repo / "plant_illustrations/reports/contact_sheets" / entry["plant_key"] / f"{path.stem}.png"
+                        target = (
+                            repo
+                            / "plant_illustrations/reports/contact_sheets"
+                            / entry["plant_key"]
+                            / f"{path.stem}.png"
+                        )
                         comparison_sheet(path, current.reference_paths, target, height=600)
                         entry["contact_sheet"] = target.relative_to(repo).as_posix()
         try:
@@ -207,7 +257,14 @@ def candidate_audit(repo: Path, *, ocr: bool = False, sheets: bool = True, write
         out = repo / CANDIDATE_JSON
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(
-            json.dumps({"note": "Audit only. No candidate is approved by this report.", "candidates": results}, indent=2) + "\n",
+            json.dumps(
+                {
+                    "note": "Audit only. No candidate is approved by this report.",
+                    "candidates": results,
+                },
+                indent=2,
+            )
+            + "\n",
             encoding="utf-8",
         )
         _write_csv(
@@ -222,7 +279,13 @@ def candidate_audit(repo: Path, *, ocr: bool = False, sheets: bool = True, write
                 }
                 for r in results
             ],
-            ["candidate", "plant_key", "requires_botanical_review", "problems", "mechanical_failures"],
+            [
+                "candidate",
+                "plant_key",
+                "requires_botanical_review",
+                "problems",
+                "mechanical_failures",
+            ],
         )
     return results
 
@@ -232,7 +295,12 @@ def library_audit(repo: Path, write: bool = True) -> list[dict]:
     known = {keyify(r["display_name"]): r for r in read_registry(repo)}
     loose = [p for p in root.glob("*") if p.is_file() and p.suffix.lower() in EXTENSIONS]
     by_hash: dict[str, list[str]] = defaultdict(list)
-    for path in [*loose, *_images(root / "approved"), *_images(root / "concept_candidates"), *_images(root / "pending_review")]:
+    for path in [
+        *loose,
+        *_images(root / "approved"),
+        *_images(root / "concept_candidates"),
+        *_images(root / "pending_review"),
+    ]:
         by_hash[sha256_file(path)].append(path.relative_to(repo).as_posix())
     rows = []
     for key, row in known.items():
@@ -244,9 +312,17 @@ def library_audit(repo: Path, write: bool = True) -> list[dict]:
                 "plant_id": row["plant_id"],
                 "display_name": row["display_name"],
                 "status": status,
-                "approved_image": approved.relative_to(repo).as_posix() if approved.is_file() else "",
-                "approved_sidecar": ("yes" if approved.with_suffix(".json").is_file() else "MISSING") if approved.is_file() else "",
-                "approval_problem": (publication_problem(approved) or "") if approved.is_file() else "",
+                "approved_image": approved.relative_to(repo).as_posix()
+                if approved.is_file()
+                else "",
+                "approved_sidecar": (
+                    "yes" if approved.with_suffix(".json").is_file() else "MISSING"
+                )
+                if approved.is_file()
+                else "",
+                "approval_problem": (publication_problem(approved) or "")
+                if approved.is_file()
+                else "",
                 "unreviewed_loose_files": ";".join(p.name for p in loose if keyify(p.stem) == key),
                 "pending_candidates": len(list(pending.glob("*.png"))) if pending.is_dir() else 0,
                 "missing_illustration": "no" if approved.is_file() else "yes",
@@ -262,10 +338,14 @@ def library_audit(repo: Path, write: bool = True) -> list[dict]:
         lines = [
             "# Illustration library audit",
             "",
-            f"Registry plants: {len(rows)}. Status counts: " + ", ".join(f"{k}={v}" for k, v in sorted(counts.items())) + ".",
+            f"Registry plants: {len(rows)}. Status counts: "
+            + ", ".join(f"{k}={v}" for k, v in sorted(counts.items()))
+            + ".",
             f"Plants without an approved illustration: {sum(r['missing_illustration'] == 'yes' for r in rows)}.",
             f"Loose image files in `plant_illustrations/`: {len(loose)} (existing artwork is not approved artwork).",
-            f"Loose files matching no registry plant: {len(unmatched)}" + (f" ({', '.join(unmatched)})" if unmatched else "") + ".",
+            f"Loose files matching no registry plant: {len(unmatched)}"
+            + (f" ({', '.join(unmatched)})" if unmatched else "")
+            + ".",
             f"Loose files with spaces instead of stable keys: {len(spaced)}.",
             f"Byte-identical duplicate groups: {len(duplicates)}.",
             *(f"  - {', '.join(paths)}" for paths in duplicates.values()),

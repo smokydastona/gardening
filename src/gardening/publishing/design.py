@@ -39,9 +39,18 @@ CHAPTER_COLORS = {
 MONTH_COLORS = tuple(
     colors.HexColor(value)
     for value in (
-        "#607887", "#758a88", "#73866a", "#7c8e66",
-        "#68834f", "#80904e", "#9b8545", "#a36f45",
-        "#a35e49", "#8b5a4b", "#695f5a", "#4e6574",
+        "#607887",
+        "#758a88",
+        "#73866a",
+        "#7c8e66",
+        "#68834f",
+        "#80904e",
+        "#9b8545",
+        "#a36f45",
+        "#a35e49",
+        "#8b5a4b",
+        "#695f5a",
+        "#4e6574",
     )
 )
 
@@ -125,12 +134,22 @@ def draw_book_cover(canvas, title: str, subtitle: str, volume: str) -> None:
         for side in (-1, 1):
             path = canvas.beginPath()
             path.moveTo(center, bottom + offset)
-            path.curveTo(center + side * 15, bottom + offset + 22,
-                         center + side * 42, bottom + offset + 19,
-                         center + side * 45, bottom + offset + 25)
-            path.curveTo(center + side * 33, bottom + offset + 2,
-                         center + side * 15, bottom + offset - 2,
-                         center, bottom + offset)
+            path.curveTo(
+                center + side * 15,
+                bottom + offset + 22,
+                center + side * 42,
+                bottom + offset + 19,
+                center + side * 45,
+                bottom + offset + 25,
+            )
+            path.curveTo(
+                center + side * 33,
+                bottom + offset + 2,
+                center + side * 15,
+                bottom + offset - 2,
+                center,
+                bottom + offset,
+            )
             canvas.drawPath(path, stroke=1, fill=0)
     canvas.setFillColor(INK_COLOR)
     canvas.setFont("Times-Roman", 10)
@@ -143,21 +162,67 @@ def draw_book_cover(canvas, title: str, subtitle: str, volume: str) -> None:
 
 def volume_styles() -> dict[str, ParagraphStyle]:
     """Paragraph styles shared by the volumes that are built from tabular source data."""
-    body = ParagraphStyle("VolBody", fontName=BODY_FONT, fontSize=BODY_SIZE, leading=BODY_SIZE * 1.35,
-                          textColor=INK_COLOR, spaceAfter=6)
+    body = ParagraphStyle(
+        "VolBody",
+        fontName=BODY_FONT,
+        fontSize=BODY_SIZE,
+        leading=BODY_SIZE * 1.35,
+        textColor=INK_COLOR,
+        spaceAfter=6,
+    )
     return {
-        "title": ParagraphStyle("VolTitle", parent=body, fontName=DISPLAY_FONT, fontSize=28, leading=32,
-                                textColor=ACCENT_COLOR, spaceAfter=10),
-        "h1": ParagraphStyle("VolH1", parent=body, fontName=DISPLAY_FONT, fontSize=22, leading=26,
-                             textColor=ACCENT_COLOR, spaceBefore=4, spaceAfter=8, keepWithNext=1),
-        "h2": ParagraphStyle("VolH2", parent=body, fontName=BODY_BOLD_FONT, fontSize=12.5, leading=15,
-                             textColor=ACCENT_COLOR, spaceBefore=8, spaceAfter=3, keepWithNext=1),
+        "title": ParagraphStyle(
+            "VolTitle",
+            parent=body,
+            fontName=DISPLAY_FONT,
+            fontSize=28,
+            leading=32,
+            textColor=ACCENT_COLOR,
+            spaceAfter=10,
+        ),
+        "h1": ParagraphStyle(
+            "VolH1",
+            parent=body,
+            fontName=DISPLAY_FONT,
+            fontSize=22,
+            leading=26,
+            textColor=ACCENT_COLOR,
+            spaceBefore=4,
+            spaceAfter=8,
+            keepWithNext=1,
+        ),
+        "h2": ParagraphStyle(
+            "VolH2",
+            parent=body,
+            fontName=BODY_BOLD_FONT,
+            fontSize=12.5,
+            leading=15,
+            textColor=ACCENT_COLOR,
+            spaceBefore=8,
+            spaceAfter=3,
+            keepWithNext=1,
+        ),
         "body": body,
-        "small": ParagraphStyle("VolSmall", parent=body, fontSize=CAPTION_SIZE, leading=CAPTION_SIZE * 1.3,
-                                textColor=MUTED_COLOR, spaceAfter=3),
-        "cell": ParagraphStyle("VolCell", parent=body, fontSize=TABLE_SIZE, leading=TABLE_SIZE * 1.25, spaceAfter=0),
-        "cell_head": ParagraphStyle("VolCellHead", parent=body, fontName=BODY_BOLD_FONT, fontSize=TABLE_SIZE,
-                                    leading=TABLE_SIZE * 1.25, textColor=colors.white, spaceAfter=0),
+        "small": ParagraphStyle(
+            "VolSmall",
+            parent=body,
+            fontSize=CAPTION_SIZE,
+            leading=CAPTION_SIZE * 1.3,
+            textColor=MUTED_COLOR,
+            spaceAfter=3,
+        ),
+        "cell": ParagraphStyle(
+            "VolCell", parent=body, fontSize=TABLE_SIZE, leading=TABLE_SIZE * 1.25, spaceAfter=0
+        ),
+        "cell_head": ParagraphStyle(
+            "VolCellHead",
+            parent=body,
+            fontName=BODY_BOLD_FONT,
+            fontSize=TABLE_SIZE,
+            leading=TABLE_SIZE * 1.25,
+            textColor=colors.white,
+            spaceAfter=0,
+        ),
     }
 
 
@@ -175,7 +240,9 @@ def normalize_layout_text(value: str) -> str:
     return normalized.strip()
 
 
-def add_volume_front_matter(story: list, volume_number: str, title: str, description: str, styles: dict) -> None:
+def add_volume_front_matter(
+    story: list, volume_number: str, title: str, description: str, styles: dict
+) -> None:
     """Add consistent cover, title, and publication-status pages to a supporting volume."""
     from reportlab.platypus import PageBreak, Paragraph, Spacer
 
@@ -217,7 +284,9 @@ def page_chrome(volume_label: str):
         canvas.line(MARGIN_X, 0.48 * inch, width - MARGIN_X, 0.48 * inch)
         canvas.setFillColor(MUTED_COLOR)
         canvas.setFont(BODY_ITALIC_FONT, 9)
-        canvas.drawCentredString(width / 2, height - 0.38 * inch, f"{SERIES_TITLE} — {volume_label}")
+        canvas.drawCentredString(
+            width / 2, height - 0.38 * inch, f"{SERIES_TITLE} — {volume_label}"
+        )
         canvas.setFillColor(INK_COLOR)
         canvas.setFont(BODY_FONT, 9)
         canvas.drawCentredString(width / 2, 0.31 * inch, str(canvas.getPageNumber()))

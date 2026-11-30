@@ -1,5 +1,5 @@
-import json
 import hashlib
+import json
 
 from PIL import Image
 from pypdf import PdfWriter
@@ -44,9 +44,7 @@ def test_repository_inventory_is_hash_bound_and_generates_current_baseline(tmp_p
     status = (tmp_path / repository_inventory.PROJECT_STATUS_PATH).read_text()
     assert "Latest successful build:** NOT VERIFIED" in status
     assert "Human-inspected publication pages | 0 / 1 | PENDING" in status
-    register = json.loads(
-        (tmp_path / repository_inventory.PUBLICATION_REGISTER_PATH).read_text()
-    )
+    register = json.loads((tmp_path / repository_inventory.PUBLICATION_REGISTER_PATH).read_text())
     sample = register["publications"][0]
     assert sample["filename"] == "sample.pdf"
     assert sample["publication_approval_status"] == "NOT_APPROVED"
@@ -117,9 +115,7 @@ def test_repository_inventory_binds_render_and_inspection_to_current_pdf(tmp_pat
     assert unattributed["counts"]["pages_approved_with_valid_preview"] == 0
 
 
-def test_ai_page_screening_is_hash_bound_and_never_counts_as_human_approval(
-    tmp_path, monkeypatch
-):
+def test_ai_page_screening_is_hash_bound_and_never_counts_as_human_approval(tmp_path, monkeypatch):
     pdf = tmp_path / "sample.pdf"
     writer = PdfWriter()
     writer.add_blank_page(width=72, height=72)
@@ -228,9 +224,7 @@ def test_calendar_inventory_uses_review_register_dimensions(tmp_path, monkeypatc
     assert inventory["counts"]["calendar_entries_approved_for_publication"] == 0
     assert inventory["status_counts"]["calendar_review_decisions"] == {"UNRESOLVED": 1}
     assert inventory["status_counts"]["calendar_reviewer_status"] == {"PENDING": 1}
-    assert inventory["status_counts"]["calendar_publication_status"] == {
-        "WITHHELD_UNVERIFIED": 1
-    }
+    assert inventory["status_counts"]["calendar_publication_status"] == {"WITHHELD_UNVERIFIED": 1}
     report = repository_inventory.render_publication_qa_report(inventory)
     assert "1 unresolved" in report
     assert '"UNRESOLVED": 1' in report

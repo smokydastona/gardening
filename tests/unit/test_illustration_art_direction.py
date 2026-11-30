@@ -1,7 +1,7 @@
+import argparse
 import copy
 import hashlib
 import json
-import argparse
 import subprocess
 import sys
 from pathlib import Path
@@ -15,14 +15,13 @@ from gardening.illustrations.art_direction import (
     available_styles,
     build_prompt,
 )
+from gardening.illustrations.art_direction.style_references import load_style_reference
 from gardening.illustrations.art_direction.style_validation import (
     StyleConfigurationError,
     load_style_configuration,
     validate_style_configuration,
 )
-from gardening.illustrations.art_direction.style_references import load_style_reference
 from gardening.illustrations.commands import register as register_illustration_commands
-
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -73,18 +72,14 @@ def test_prompt_rejects_missing_identity_or_morphology():
             IllustrationSubject(name="Plant", accepted_name="", morphology={"leaf": "alternate"})
         )
     with pytest.raises(ValueError, match="reviewed morphology"):
-        build_prompt(
-            IllustrationSubject(name="Plant", accepted_name="Planta test", morphology={})
-        )
+        build_prompt(IllustrationSubject(name="Plant", accepted_name="Planta test", morphology={}))
     with pytest.raises(StyleConfigurationError, match="Unknown illustration style"):
         build_prompt(specimen(), "modern-digital")
 
 
 def test_invalid_stylesheet_fails_validation():
     data = copy.deepcopy(
-        __import__(
-            "json"
-        ).loads(
+        __import__("json").loads(
             (ROOT / "src/gardening/illustrations/art_direction/styles.json").read_text(
                 encoding="utf-8"
             )
@@ -116,23 +111,51 @@ def test_primary_cli_accepts_style_and_processing_commands():
     parser = argparse.ArgumentParser()
     commands = parser.add_subparsers(dest="command", required=True)
     register_illustration_commands(commands)
-    args = parser.parse_args([
-        "batch",
-        "--provider", "comfyui",
-        "--workflow", "workflow.json",
-        "--style", "victorian-engraving",
-    ])
+    args = parser.parse_args(
+        [
+            "batch",
+            "--provider",
+            "comfyui",
+            "--workflow",
+            "workflow.json",
+            "--style",
+            "victorian-engraving",
+        ]
+    )
     assert args.style == "victorian-engraving"
     assert args.workflow == Path("workflow.json")
-    assert parser.parse_args([
-        "refine", "ARUGULA", "candidate", "refined",
-        "--provider", "comfyui", "--workflow", "workflow.json",
-        "--instructions", "Improve line clarity.",
-    ]).instructions == "Improve line clarity."
-    assert parser.parse_args([
-        "upscale", "ARUGULA", "candidate", "larger",
-        "--provider", "comfyui", "--workflow", "workflow.json",
-    ]).output_candidate == "larger"
+    assert (
+        parser.parse_args(
+            [
+                "refine",
+                "ARUGULA",
+                "candidate",
+                "refined",
+                "--provider",
+                "comfyui",
+                "--workflow",
+                "workflow.json",
+                "--instructions",
+                "Improve line clarity.",
+            ]
+        ).instructions
+        == "Improve line clarity."
+    )
+    assert (
+        parser.parse_args(
+            [
+                "upscale",
+                "ARUGULA",
+                "candidate",
+                "larger",
+                "--provider",
+                "comfyui",
+                "--workflow",
+                "workflow.json",
+            ]
+        ).output_candidate
+        == "larger"
+    )
 
 
 def test_style_references_require_hash_bound_rights_metadata(tmp_path):

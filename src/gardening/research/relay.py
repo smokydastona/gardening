@@ -165,9 +165,19 @@ def dispatch(
     request_id = request_id or f"{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}-{uuid.uuid4().hex[:8]}"
     gh(
         [
-            "workflow", "run", WORKFLOW_FILE, "--repo", repo, "--ref", ref,
-            "-f", f"job={job}", "-f", f"request_id={request_id}",
-            "-f", "urls=" + "\n".join(urls),
+            "workflow",
+            "run",
+            WORKFLOW_FILE,
+            "--repo",
+            repo,
+            "--ref",
+            ref,
+            "-f",
+            f"job={job}",
+            "-f",
+            f"request_id={request_id}",
+            "-f",
+            "urls=" + "\n".join(urls),
         ]
     )
     return request_id

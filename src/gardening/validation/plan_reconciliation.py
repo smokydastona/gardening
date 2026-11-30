@@ -76,25 +76,35 @@ def reconcile(repo: Path, write: bool = True) -> dict:
     for entry in entries:
         key = normalise(entry["name"])
         hits = {r["plant_id"]: r for r in index.get(key, [])}
-        status = "exact-match" if len(hits) == 1 else "ambiguous-match" if hits else "no-registry-match"
+        status = (
+            "exact-match" if len(hits) == 1 else "ambiguous-match" if hits else "no-registry-match"
+        )
         repeat = seen.get(key)
         seen.setdefault(key, entry["section"])
         matched_ids.update(hits)
-        rows.append({
-            "plan_section": entry["section"], "plan_name": entry["name"], "status": status,
-            "registry_plant_ids": " ".join(sorted(hits)),
-            "note": f"also listed under {repeat}" if repeat else "",
-        })
+        rows.append(
+            {
+                "plan_section": entry["section"],
+                "plan_name": entry["name"],
+                "status": status,
+                "registry_plant_ids": " ".join(sorted(hits)),
+                "note": f"also listed under {repeat}" if repeat else "",
+            }
+        )
     by_name: dict[str, list[str]] = {}
     for row in registry:
-        by_name.setdefault(normalise(row["display_name"].replace("_", " ")), []).append(row["plant_id"])
+        by_name.setdefault(normalise(row["display_name"].replace("_", " ")), []).append(
+            row["plant_id"]
+        )
     duplicate_candidates = [ids for ids in by_name.values() if len(ids) > 1]
     registry_only = [r for r in registry if r["plant_id"] not in matched_ids]
     sections = {}
     for entry in entries:
         sections.setdefault(entry["section"], [entry["declared"], 0])[1] += 1
     result = {
-        "plan_entries": len(entries), "stated_total": stated_total, "registry_records": len(registry),
+        "plan_entries": len(entries),
+        "stated_total": stated_total,
+        "registry_records": len(registry),
         "section_count_mismatches": {k: v for k, v in sections.items() if v[0] != v[1]},
         "exact": sum(r["status"] == "exact-match" for r in rows),
         "ambiguous": sum(r["status"] == "ambiguous-match" for r in rows),
@@ -103,7 +113,12 @@ def reconcile(repo: Path, write: bool = True) -> dict:
         "registry_duplicate_name_candidates": duplicate_candidates,
         "unique_registry_records_matched": len(matched_ids),
         "registry_without_plan_entry": [
-            {"plant_id": r["plant_id"], "display_name": r["display_name"], "category": r["category"], "source_scope": r.get("source_scope", "")}
+            {
+                "plant_id": r["plant_id"],
+                "display_name": r["display_name"],
+                "category": r["category"],
+                "source_scope": r.get("source_scope", ""),
+            }
             for r in registry_only
         ],
         "rows": rows,
@@ -132,15 +147,31 @@ def _markdown(result: dict) -> str:
         "",
         "## Plan entries without an exact registry match",
     ]
-    lines += [f"- {r['plan_section']}: {r['plan_name']}" for r in result["plan_without_registry_match"]] or ["- none"]
+    lines += [
+        f"- {r['plan_section']}: {r['plan_name']}" for r in result["plan_without_registry_match"]
+    ] or ["- none"]
     lines += ["", "## Plan entries listed more than once"]
-    lines += [f"- {r['plan_name']} ({r['plan_section']}; {r['note']})" for r in result["repeated_in_plan"]] or ["- none"]
-    lines += ["", "## Registry records whose names normalise identically (possible duplicates; not merged)"]
-    lines += [f"- {' / '.join(ids)}" for ids in result["registry_duplicate_name_candidates"]] or ["- none"]
-    lines += ["", f"Accounting: {result['unique_registry_records_matched']} registry records are named by the plan; the remaining "
-              f"{len(result['registry_without_plan_entry'])} are listed below, giving {result['registry_records']}.", "",
-              "## Registry records not named in the plan"]
-    lines += [f"- {r['plant_id']} ({r['category']}): {r['display_name']}" for r in result["registry_without_plan_entry"]] or ["- none"]
+    lines += [
+        f"- {r['plan_name']} ({r['plan_section']}; {r['note']})" for r in result["repeated_in_plan"]
+    ] or ["- none"]
+    lines += [
+        "",
+        "## Registry records whose names normalise identically (possible duplicates; not merged)",
+    ]
+    lines += [f"- {' / '.join(ids)}" for ids in result["registry_duplicate_name_candidates"]] or [
+        "- none"
+    ]
+    lines += [
+        "",
+        f"Accounting: {result['unique_registry_records_matched']} registry records are named by the plan; the remaining "
+        f"{len(result['registry_without_plan_entry'])} are listed below, giving {result['registry_records']}.",
+        "",
+        "## Registry records not named in the plan",
+    ]
+    lines += [
+        f"- {r['plant_id']} ({r['category']}): {r['display_name']}"
+        for r in result["registry_without_plan_entry"]
+    ] or ["- none"]
     return "\n".join(lines) + "\n"
 
 

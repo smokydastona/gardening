@@ -23,7 +23,12 @@ def test_fetch_urls_records_success_and_failures_without_aborting(tmp_path):
     base = f"http://127.0.0.1:{server.server_port}"
     try:
         index = relay.fetch_urls(
-            [f"{base}/a.txt", f"{base}/missing", "http://nonexistent.invalid/", "file:///etc/passwd"],
+            [
+                f"{base}/a.txt",
+                f"{base}/missing",
+                "http://nonexistent.invalid/",
+                "file:///etc/passwd",
+            ],
             tmp_path / "out",
             timeout=3,
             retries=1,
@@ -31,12 +36,16 @@ def test_fetch_urls_records_success_and_failures_without_aborting(tmp_path):
     finally:
         server.shutdown()
     ok, missing, dns, scheme = index["results"]
-    assert ok["fetch_status"] == "OK" and (tmp_path / "out" / ok["body_file"]).read_bytes() == b"hello"
+    assert (
+        ok["fetch_status"] == "OK" and (tmp_path / "out" / ok["body_file"]).read_bytes() == b"hello"
+    )
     assert len(ok["sha256"]) == 64
     assert missing["fetch_status"] == "HTTP_ERROR" and missing["http_status"] == 404
     assert dns["fetch_status"] == "ERROR" and dns["error"]
     assert scheme["error"].startswith("only http")
-    assert json.loads((tmp_path / "out" / "index.json").read_text())["results"][0]["url"].endswith("a.txt")
+    assert json.loads((tmp_path / "out" / "index.json").read_text())["results"][0]["url"].endswith(
+        "a.txt"
+    )
 
 
 def test_dispatch_pull_and_wait_use_gh_api(tmp_path):
@@ -69,10 +78,37 @@ def test_wait_times_out_when_no_results(tmp_path):
 def test_openplantdb_crossref_matches_species_and_marks_leads_unverified():
     from gardening.research import openplantdb
 
-    registry = [{"plant_id": "p1", "display_name": "Kale", "latin_name": "Brassica oleracea var. sabellica", "category": "vegetable"},
-                {"plant_id": "p2", "display_name": "X", "latin_name": "Nonexistus herba", "category": "herb"}]
-    plants = [{"slug": "kale", "scientific_name": "Brassica oleracea", "category": "vegetable",
-               "usda_zones": {"min": 2, "max": 9}, "sun": "full", "water": "moderate", "height_in": {"min": 12, "max": 24}}]
+    registry = [
+        {
+            "plant_id": "p1",
+            "display_name": "Kale",
+            "latin_name": "Brassica oleracea var. sabellica",
+            "category": "vegetable",
+        },
+        {
+            "plant_id": "p2",
+            "display_name": "X",
+            "latin_name": "Nonexistus herba",
+            "category": "herb",
+        },
+    ]
+    plants = [
+        {
+            "slug": "kale",
+            "scientific_name": "Brassica oleracea",
+            "category": "vegetable",
+            "usda_zones": {"min": 2, "max": 9},
+            "sun": "full",
+            "water": "moderate",
+            "height_in": {"min": 12, "max": 24},
+        }
+    ]
     rows = openplantdb.crossref(registry, plants, "abc")
-    assert rows[0]["match_level"] == "species" and rows[0]["usda_zones"] == "2-9" and rows[0]["category_agrees"]
-    assert rows[1]["match_level"] == "none" and {r["status"] for r in rows} == {"secondary-lead-unverified"}
+    assert (
+        rows[0]["match_level"] == "species"
+        and rows[0]["usda_zones"] == "2-9"
+        and rows[0]["category_agrees"]
+    )
+    assert rows[1]["match_level"] == "none" and {r["status"] for r in rows} == {
+        "secondary-lead-unverified"
+    }

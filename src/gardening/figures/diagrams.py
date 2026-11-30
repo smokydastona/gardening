@@ -71,9 +71,7 @@ def validate(spec: dict) -> None:
             or not source.get("claim")
             or not source.get("review_status")
         ):
-            raise DiagramError(
-                "each source needs a title, https URL, claim and review status"
-            )
+            raise DiagramError("each source needs a title, https URL, claim and review status")
         problem = reviewed_source_problem(source)
         if problem:
             raise DiagramError(problem)
@@ -151,14 +149,22 @@ def _arrow(draw, a, b, box_a, box_b, ink):
 
 
 def _rgb(value: str) -> tuple[int, int, int]:
-    return tuple(int(value[index:index + 2], 16) for index in (1, 3, 5))
+    return tuple(int(value[index : index + 2], 16) for index in (1, 3, 5))
 
 
 def _draw_stem_icon(draw, box, icon, ink, green, soil, accent):
     x0, y0, x1, y1 = box
     cx = (x0 + x1) / 2
     mid = (y0 + y1) / 2
-    if icon in {"taproot", "fibrous", "dry-soil", "moist-soil", "wet-soil", "open-soil", "compact-soil"}:
+    if icon in {
+        "taproot",
+        "fibrous",
+        "dry-soil",
+        "moist-soil",
+        "wet-soil",
+        "open-soil",
+        "compact-soil",
+    }:
         horizon = mid
         draw.line((x0 + 45, horizon, x1 - 45, horizon), fill=soil, width=5)
         draw.line((cx, y0 + 18, cx, horizon), fill=green, width=12)
@@ -177,27 +183,51 @@ def _draw_stem_icon(draw, box, icon, ink, green, soil, accent):
                 x = x0 + 50 + (i + 1) * (x1 - x0 - 100) / (count + 1)
                 for j in range(3 if count > 3 else 2):
                     r = 9 if count > 3 else 6
-                    draw.ellipse((x - r, horizon + 24 + j * 42 - r, x + r, horizon + 24 + j * 42 + r), fill=accent)
+                    draw.ellipse(
+                        (x - r, horizon + 24 + j * 42 - r, x + r, horizon + 24 + j * 42 + r),
+                        fill=accent,
+                    )
     elif icon in {"alternate", "opposite", "whorled", "parallel", "netted"}:
         draw.line((cx, y0 + 15, cx, y1 - 12), fill=green, width=10)
         for i, y in enumerate((y0 + 45, mid, y1 - 45)):
-            sides = (-1, 1) if icon in {"opposite", "netted"} else ((-1, 1, 0) if icon == "whorled" else ((-1,) if i % 2 == 0 else (1,)))
+            sides = (
+                (-1, 1)
+                if icon in {"opposite", "netted"}
+                else ((-1, 1, 0) if icon == "whorled" else ((-1,) if i % 2 == 0 else (1,)))
+            )
             for side in sides:
                 tipx = cx + side * 115
                 tipy = y - 35 if side < 0 else y + 35
                 if side == 0:
                     tipx, tipy = cx + 90, y - 75
                 draw.line((cx, y, tipx, tipy), fill=green, width=5)
-                draw.ellipse((min(cx, tipx), min(y, tipy), max(cx, tipx), max(y, tipy)), outline=green, width=5)
+                draw.ellipse(
+                    (min(cx, tipx), min(y, tipy), max(cx, tipx), max(y, tipy)),
+                    outline=green,
+                    width=5,
+                )
     elif icon in {"bulb", "corm", "tuber", "rhizome"}:
         if icon in {"bulb", "corm"}:
-            draw.ellipse((cx - 80, mid - 75, cx + 80, mid + 80), outline=soil, width=7, fill=(230, 207, 165))
+            draw.ellipse(
+                (cx - 80, mid - 75, cx + 80, mid + 80), outline=soil, width=7, fill=(230, 207, 165)
+            )
             if icon == "bulb":
                 for offset in (-42, 0, 42):
-                    draw.arc((cx - 65 + offset / 3, mid - 60, cx + 65 - offset / 3, mid + 70), 70, 290, fill=accent, width=5)
+                    draw.arc(
+                        (cx - 65 + offset / 3, mid - 60, cx + 65 - offset / 3, mid + 70),
+                        70,
+                        290,
+                        fill=accent,
+                        width=5,
+                    )
             draw.line((cx, mid - 75, cx, y0 + 10), fill=green, width=8)
         elif icon == "tuber":
-            draw.ellipse((cx - 125, mid - 62, cx + 125, mid + 62), outline=soil, width=7, fill=(230, 207, 165))
+            draw.ellipse(
+                (cx - 125, mid - 62, cx + 125, mid + 62),
+                outline=soil,
+                width=7,
+                fill=(230, 207, 165),
+            )
             for dx, dy in ((-55, -18), (30, -35), (70, 20), (-12, 35)):
                 draw.ellipse((cx + dx - 7, mid + dy - 7, cx + dx + 7, mid + dy + 7), fill=green)
         else:
@@ -241,7 +271,12 @@ def _draw_plant(draw, ink, green, soil, accent):
     draw.line((cx, ground, cx, 1430), fill=soil, width=9)
     for y, side in ((620, -1), (760, 1), (860, -1)):
         draw.line((cx, y, cx + side * 315, y - 105), fill=green, width=9)
-        draw.ellipse((cx + side * 335 - 95, y - 195, cx + side * 335 + 95, y - 45), outline=green, width=7, fill=(197, 207, 157))
+        draw.ellipse(
+            (cx + side * 335 - 95, y - 195, cx + side * 335 + 95, y - 45),
+            outline=green,
+            width=7,
+            fill=(197, 207, 157),
+        )
     for offset in (-80, -40, 0, 40, 80):
         draw.line((cx, 1220 + abs(offset), cx + offset * 2.4, 1420), fill=soil, width=5)
     for angle in range(0, 360, 60):
@@ -256,11 +291,19 @@ def _draw_flower(draw, ink, green, accent):
     for angle in range(0, 360, 45):
         a = math.radians(angle)
         x, y = cx + 175 * math.cos(a), cy + 175 * math.sin(a)
-        draw.ellipse((x - 110, y - 190, x + 110, y + 190), fill=(226, 190, 166), outline=ink, width=5)
-    draw.ellipse((cx - 125, cy - 125, cx + 125, cy + 125), fill=(224, 181, 73), outline=ink, width=5)
+        draw.ellipse(
+            (x - 110, y - 190, x + 110, y + 190), fill=(226, 190, 166), outline=ink, width=5
+        )
+    draw.ellipse(
+        (cx - 125, cy - 125, cx + 125, cy + 125), fill=(224, 181, 73), outline=ink, width=5
+    )
     draw.line((cx, cy + 125, cx, cy + 390), fill=green, width=12)
-    draw.ellipse((cx - 130, cy + 260, cx - 15, cy + 315), fill=(166, 189, 133), outline=green, width=5)
-    draw.ellipse((cx + 15, cy + 300, cx + 130, cy + 355), fill=(166, 189, 133), outline=green, width=5)
+    draw.ellipse(
+        (cx - 130, cy + 260, cx - 15, cy + 315), fill=(166, 189, 133), outline=green, width=5
+    )
+    draw.ellipse(
+        (cx + 15, cy + 300, cx + 130, cy + 355), fill=(166, 189, 133), outline=green, width=5
+    )
     for dx in (-50, 0, 50):
         draw.line((cx + dx, cy + 80, cx + dx, cy + 250), fill=ink, width=4)
         draw.ellipse((cx + dx - 10, cy + 60, cx + dx + 10, cy + 80), fill=(197, 139, 77))
@@ -278,7 +321,12 @@ def _draw_sequence(spec, draw, fonts, colours, fill):
     boxes = []
     for i, (center, item) in enumerate(zip(centers, items)):
         top = (center[0], cy - 155)
-        draw.ellipse((top[0] - 62, top[1] - 62, top[0] + 62, top[1] + 62), fill=accent if i % 2 else green, outline=ink, width=4)
+        draw.ellipse(
+            (top[0] - 62, top[1] - 62, top[0] + 62, top[1] + 62),
+            fill=accent if i % 2 else green,
+            outline=ink,
+            width=4,
+        )
         draw.text(top, str(i + 1), font=body, fill=(255, 255, 255), anchor="mm")
         boxes.append(_box(draw, (center[0], cy + 110), item, body, small, ink, fill, width))
     for i in range(n - 1):
@@ -336,14 +384,24 @@ def _draw_cross_section(spec, draw, fonts, colours, fill):
     ink, _, green, soil, accent = colours
     if spec["slug"] == "soil-horizons":
         x0, x1, y0, y1 = 250, 2150, 370, 1350
-        colors = [(217, 198, 155), (151, 117, 77), (175, 145, 104), (205, 182, 143), (143, 125, 104)]
+        colors = [
+            (217, 198, 155),
+            (151, 117, 77),
+            (175, 145, 104),
+            (205, 182, 143),
+            (143, 125, 104),
+        ]
         h = (y1 - y0) / len(spec["items"])
         for index, item in enumerate(spec["items"]):
             top = y0 + index * h
             bottom = top + h
             draw.rectangle((x0, top, x1, bottom), fill=colors[index], outline=ink, width=3)
-            draw.text((x0 + 100, (top + bottom) / 2), item["label"], font=body, fill=ink, anchor="lm")
-            _paragraph(draw, item["detail"], ((x0 + x1) / 2 + 220, (top + bottom) / 2), small, ink, 950)
+            draw.text(
+                (x0 + 100, (top + bottom) / 2), item["label"], font=body, fill=ink, anchor="lm"
+            )
+            _paragraph(
+                draw, item["detail"], ((x0 + x1) / 2 + 220, (top + bottom) / 2), small, ink, 950
+            )
         for x in (500, 930, 1400, 1830):
             draw.line((x, y0 - 90, x, y0 + 70), fill=green, width=5)
             draw.polygon(((x - 13, y0 + 62), (x + 13, y0 + 62), (x, y0 + 90)), fill=green)
@@ -363,7 +421,12 @@ def _draw_cross_section(spec, draw, fonts, colours, fill):
         )
         draw.line((1200, 530, 1200, ground), fill=green, width=14)
         for side, y in ((-1, 620), (1, 700)):
-            draw.ellipse((1200 + side * 160 - 100, y - 55, 1200 + side * 160 + 100, y + 55), fill=(183, 202, 145), outline=green, width=5)
+            draw.ellipse(
+                (1200 + side * 160 - 100, y - 55, 1200 + side * 160 + 100, y + 55),
+                fill=(183, 202, 145),
+                outline=green,
+                width=5,
+            )
         for dx in (-100, -50, 0, 50, 100):
             draw.line((1200, ground, 1200 + dx * 2, 1160), fill=(221, 214, 182), width=5)
         draw.line((1030, 750, 1370, 750), fill=accent, width=5)
@@ -374,17 +437,29 @@ def _draw_cross_section(spec, draw, fonts, colours, fill):
         draw.line((1790, 520, 1790, 960), fill=soil, width=20)
         draw.line((1200, 365, 1200, 730), fill=green, width=14)
         for side, y in ((-1, 490), (1, 570)):
-            draw.ellipse((1200 + side * 150 - 85, y - 45, 1200 + side * 150 + 85, y + 45), fill=(183, 202, 145), outline=green, width=4)
+            draw.ellipse(
+                (1200 + side * 150 - 85, y - 45, 1200 + side * 150 + 85, y + 45),
+                fill=(183, 202, 145),
+                outline=green,
+                width=4,
+            )
         for dx in (-95, -45, 0, 45, 95):
             draw.line((1200, 720, 1200 + dx * 2, 910), fill=(232, 220, 187), width=5)
         draw.text((1200, 1050), "Native soil below bed", font=small, fill=ink, anchor="mm")
     elif spec["slug"] == "container":
-        draw.polygon(((760, 500), (1640, 500), (1510, 1180), (890, 1180)), fill=(191, 157, 111), outline=soil)
+        draw.polygon(
+            ((760, 500), (1640, 500), (1510, 1180), (890, 1180)), fill=(191, 157, 111), outline=soil
+        )
         draw.line((760, 500, 890, 1180, 1510, 1180, 1640, 500), fill=soil, width=12, joint="curve")
         draw.polygon(((800, 560), (1600, 560), (1500, 1120), (900, 1120)), fill=(163, 126, 87))
         draw.line((1200, 510, 1200, 780), fill=green, width=13)
         for side, y in ((-1, 590), (1, 640)):
-            draw.ellipse((1200 + side * 150 - 85, y - 45, 1200 + side * 150 + 85, y + 45), fill=(183, 202, 145), outline=green, width=4)
+            draw.ellipse(
+                (1200 + side * 150 - 85, y - 45, 1200 + side * 150 + 85, y + 45),
+                fill=(183, 202, 145),
+                outline=green,
+                width=4,
+            )
         for dx in (-90, -45, 0, 45, 90):
             draw.line((1200, 780, 1200 + dx * 2, 1060), fill=(232, 220, 187), width=5)
         draw.ellipse((1175, 1170, 1225, 1210), fill=(246, 240, 226), outline=ink, width=3)
@@ -393,7 +468,12 @@ def _draw_cross_section(spec, draw, fonts, colours, fill):
         draw.line((650, ground, 1750, ground), fill=green, width=10)
         draw.line((1200, ground, 1200, 635), fill=green, width=12)
         for side, y in ((-1, 700), (1, 760)):
-            draw.ellipse((1200 + side * 135 - 75, y - 42, 1200 + side * 135 + 75, y + 42), fill=(183, 202, 145), outline=green, width=4)
+            draw.ellipse(
+                (1200 + side * 135 - 75, y - 42, 1200 + side * 135 + 75, y + 42),
+                fill=(183, 202, 145),
+                outline=green,
+                width=4,
+            )
         points = []
         for i in range(41):
             x = 570 + i * 31
@@ -453,11 +533,24 @@ def _draw_measurement(draw, fonts, colours, fill):
         draw.line((x, y - 35, x, y + 35), fill=ink, width=7)
         draw.ellipse((x - 26, y - 26, x + 26, y + 26), fill=green, outline=ink, width=3)
         if i < 4:
-            draw.text(((x + (x0 + (x1 - x0) * (i + 1) / 4)) / 2, y + 100), "0.3 m", font=small, fill=ink, anchor="mm")
+            draw.text(
+                ((x + (x0 + (x1 - x0) * (i + 1) / 4)) / 2, y + 100),
+                "0.3 m",
+                font=small,
+                fill=ink,
+                anchor="mm",
+            )
     draw.text((x0, y - 95), "0 m", font=small, fill=ink, anchor="mm")
     draw.text((x1, y - 95), "1.2 m", font=small, fill=ink, anchor="mm")
     _paragraph(draw, "1.2 m ÷ 0.3 m = 4 intervals", (1200, 440), body, ink, 1600)
-    _paragraph(draw, "With both endpoints used: up to 5 positions. Edge clearance changes the result.", (1200, 1250), small, ink, 1800)
+    _paragraph(
+        draw,
+        "With both endpoints used: up to 5 positions. Edge clearance changes the result.",
+        (1200, 1250),
+        small,
+        ink,
+        1800,
+    )
 
 
 def _draw_grid(draw, fonts, colours, fill):
@@ -467,11 +560,27 @@ def _draw_grid(draw, fonts, colours, fill):
     for row in range(4):
         for col in range(4):
             x, y = x0 + col * cell, y0 + row * cell
-            draw.rectangle((x, y, x + cell, y + cell), fill=fill if (row + col) % 2 else (226, 215, 187), outline=ink, width=4)
+            draw.rectangle(
+                (x, y, x + cell, y + cell),
+                fill=fill if (row + col) % 2 else (226, 215, 187),
+                outline=ink,
+                width=4,
+            )
             cx, cy = x + cell / 2, y + cell / 2
             draw.ellipse((cx - 20, cy - 20, cx + 20, cy + 20), fill=green)
-    draw.rounded_rectangle((x0 - 65, y0 - 70, x0 + 4 * cell + 65, y0 + 4 * cell + 70), radius=20, outline=soil, width=12)
-    draw.text((1200, 1360), "Access paths around the bed · schematic, not to scale", font=small, fill=ink, anchor="mm")
+    draw.rounded_rectangle(
+        (x0 - 65, y0 - 70, x0 + 4 * cell + 65, y0 + 4 * cell + 70),
+        radius=20,
+        outline=soil,
+        width=12,
+    )
+    draw.text(
+        (1200, 1360),
+        "Access paths around the bed · schematic, not to scale",
+        font=small,
+        fill=ink,
+        anchor="mm",
+    )
 
 
 def _draw_flowchart(spec, draw, fonts, colours, fill):
@@ -484,7 +593,10 @@ def _draw_flowchart(spec, draw, fonts, colours, fill):
     top = _box(draw, (1200, 410), items[0], body, small, ink, fill, 760)
     count = len(items) - 2
     centers = [(1200 + (i - (count - 1) / 2) * 570, 870) for i in range(count)]
-    boxes = [_box(draw, center, items[i + 1], body, small, ink, fill, 500) for i, center in enumerate(centers)]
+    boxes = [
+        _box(draw, center, items[i + 1], body, small, ink, fill, 500)
+        for i, center in enumerate(centers)
+    ]
     for center, box in zip(centers, boxes):
         _arrow(draw, (1200, 410), center, top, box, ink)
     bottom = _box(draw, (1200, 1240), items[-1], body, small, ink, fill, 800)
@@ -496,10 +608,17 @@ def _draw_habitat(spec, draw, fonts, colours, fill):
     title, body, small = fonts
     ink, _, green, soil, accent = colours
     cx, cy = 1200, 850
-    draw.ellipse((cx - 210, cy - 210, cx + 210, cy + 210), fill=(204, 207, 155), outline=green, width=8)
+    draw.ellipse(
+        (cx - 210, cy - 210, cx + 210, cy + 210), fill=(204, 207, 155), outline=green, width=8
+    )
     for dx, dy in ((-95, -30), (10, -95), (80, 55)):
         draw.line((cx + dx, cy + 120, cx + dx, cy + dy), fill=green, width=8)
-        draw.ellipse((cx + dx - 35, cy + dy - 35, cx + dx + 35, cy + dy + 35), fill=accent, outline=ink, width=3)
+        draw.ellipse(
+            (cx + dx - 35, cy + dy - 35, cx + dx + 35, cy + dy + 35),
+            fill=accent,
+            outline=ink,
+            width=3,
+        )
     centers = ((460, 470), (1940, 470), (460, 1210), (1940, 1210))
     for item, center in zip(spec["items"], centers):
         draw.line((cx, cy, center[0], center[1]), fill=soil, width=4)
@@ -531,7 +650,9 @@ def _draw_seed_tray(spec, draw, fonts, colours, fill):
     draw.rounded_rectangle((x0, y0, x1, y1), radius=24, fill=(205, 186, 148), outline=soil, width=8)
     for i in range(4):
         x = x0 + 45 + i * 390
-        draw.rounded_rectangle((x, y0 + 55, x + 330, y1 - 55), radius=18, fill=fill, outline=ink, width=4)
+        draw.rounded_rectangle(
+            (x, y0 + 55, x + 330, y1 - 55), radius=18, fill=fill, outline=ink, width=4
+        )
         draw.line((x + 165, y0 + 250, x + 165, y0 + 45), fill=green, width=9)
         draw.ellipse((x + 95, y0 + 100, x + 165, y0 + 155), fill=green)
         draw.ellipse((x + 165, y0 + 145, x + 235, y0 + 200), fill=green)
@@ -548,7 +669,12 @@ def _draw_stem_spec(spec, draw, fonts, colours, fill):
     cx = 1180
     draw.line((cx, 390, cx, 1260), fill=green, width=14)
     for y, side in ((570, -1), (750, 1), (920, -1)):
-        draw.ellipse((cx + side * 175 - 75, y - 45, cx + side * 175 + 75, y + 45), fill=(183, 202, 145), outline=green, width=5)
+        draw.ellipse(
+            (cx + side * 175 - 75, y - 45, cx + side * 175 + 75, y + 45),
+            fill=(183, 202, 145),
+            outline=green,
+            width=5,
+        )
         draw.line((cx, y, cx + side * 155, y), fill=green, width=5)
         draw.ellipse((cx - 18, y - 18, cx + 18, y + 18), fill=accent)
     draw.line((cx - 60, 1260, cx + 60, 1260), fill=soil, width=8)
@@ -592,8 +718,12 @@ def render(spec: dict, output: Path, style_id: str = "edwardian-watercolour") ->
     draw.text((SIZE[0] / 2, 90), spec["title"], font=title_font, fill=ink, anchor="mm")
     colours = (ink, small, green, soil, accent)
     painter = {
-        "comparison": lambda: _draw_comparison(spec, draw, (title_font, body, small), colours, fill),
-        "cross_section": lambda: _draw_cross_section(spec, draw, (title_font, body, small), colours, fill),
+        "comparison": lambda: _draw_comparison(
+            spec, draw, (title_font, body, small), colours, fill
+        ),
+        "cross_section": lambda: _draw_cross_section(
+            spec, draw, (title_font, body, small), colours, fill
+        ),
         "cycle": lambda: _draw_cycle(spec, draw, (title_font, body, small), colours, fill),
         "flower": lambda: _draw_flower_spec(spec, draw, (title_font, body, small), colours, fill),
         "flowchart": lambda: _draw_flowchart(spec, draw, (title_font, body, small), colours, fill),
@@ -635,9 +765,7 @@ def render(spec: dict, output: Path, style_id: str = "edwardian-watercolour") ->
         "figure_id": spec["figure_id"],
         "file": output.name,
         "image_sha256": image_hash,
-        "spec_sha256": hashlib.sha256(
-            json.dumps(spec, sort_keys=True).encode()
-        ).hexdigest(),
+        "spec_sha256": hashlib.sha256(json.dumps(spec, sort_keys=True).encode()).hexdigest(),
         "generator": "gardening.figures.diagrams (deterministic)",
         "creator": "Errington Gardening Encyclopedia technical illustration pipeline",
         "generation_provider": "local_deterministic_renderer",

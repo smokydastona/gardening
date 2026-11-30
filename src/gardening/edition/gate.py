@@ -70,12 +70,18 @@ def validate_publish(repository: Path, plants: set[str] | None = None) -> list[s
     claims = _rows(repository / "claims" / "CLAIM_SOURCES.csv")
     if plants:
         claims = [c for c in claims if c["plant_id"] in plants]
-    uncited = [c["claim_id"] for c in claims
-               if not (c["url"].strip() and c["access_date"].strip() and c["page_or_section"].strip())]
+    uncited = [
+        c["claim_id"]
+        for c in claims
+        if not (c["url"].strip() and c["access_date"].strip() and c["page_or_section"].strip())
+    ]
     if uncited:
         failures.append(f"claims: {len(uncited)} lack URL, access date, or citation location")
-    orphans = [c["claim_id"] for c in claims
-               if c["claim_scope"] == "plant" and c["plant_id"] not in plant_ids]
+    orphans = [
+        c["claim_id"]
+        for c in claims
+        if c["claim_scope"] == "plant" and c["plant_id"] not in plant_ids
+    ]
     if orphans:
         failures.append(f"orphan claims: {', '.join(orphans[:5])}")
     covered = {c["plant_id"] for c in claims if c["claim_scope"] == "plant"}
@@ -104,5 +110,7 @@ def validate_publish(repository: Path, plants: set[str] | None = None) -> list[s
         # A manifest status by itself cannot establish a hash-bound human review.
         unapproved.append(fig["figure_id"])
     if unapproved:
-        failures.append(f"figures: {len(unapproved)} not approved (e.g. {', '.join(unapproved[:3])})")
+        failures.append(
+            f"figures: {len(unapproved)} not approved (e.g. {', '.join(unapproved[:3])})"
+        )
     return failures

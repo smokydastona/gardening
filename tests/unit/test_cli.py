@@ -6,7 +6,9 @@ from types import SimpleNamespace
 from gardening import cli
 
 
-def test_validate_command_delegates_to_existing_source_validator(monkeypatch, tmp_path: Path) -> None:
+def test_validate_command_delegates_to_existing_source_validator(
+    monkeypatch, tmp_path: Path
+) -> None:
     calls = []
 
     def fake_run(command, cwd, check):

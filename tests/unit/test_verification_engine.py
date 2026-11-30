@@ -11,7 +11,6 @@ from gardening.verification.engine import (
     write_verification_report,
 )
 
-
 REPOSITORY = Path(__file__).resolve().parents[2]
 
 
@@ -38,9 +37,7 @@ def test_audit_reports_each_plant_and_keeps_project_unverified():
     }
     assert report["claim_sources"]["scope_counts"] == {"plant": 10, "project": 11}
     assert report["claim_sources"]["records_with_supporting_location_or_extract"] == 19
-    claim_records = {
-        record["claim_id"]: record for record in report["claim_sources"]["records"]
-    }
+    claim_records = {record["claim_id"]: record for record in report["claim_sources"]["records"]}
     assert claim_records["arugula-identity-kew"]["contradicts_claim_ids"] == (
         "arugula-identity-wfo"
     )
@@ -64,12 +61,10 @@ def test_audit_reports_each_plant_and_keeps_project_unverified():
     climate_conflicts = {
         finding["entity_id"]: finding
         for finding in report["findings"]
-        if finding["code"] == "CONFLICTING_CLAIM_EVIDENCE"
-        and finding["entity_id"] in zone_claims
+        if finding["code"] == "CONFLICTING_CLAIM_EVIDENCE" and finding["entity_id"] in zone_claims
     }
     assert all(
-        finding["dimension"] == "climate_applicability"
-        for finding in climate_conflicts.values()
+        finding["dimension"] == "climate_applicability" for finding in climate_conflicts.values()
     )
     assert any(
         finding["code"] == "MISSING_CLAIM_ACCESS_DATE"
@@ -80,9 +75,7 @@ def test_audit_reports_each_plant_and_keeps_project_unverified():
     assert report["structural_validation"]["source_hashes"] == "PASS"
     assert report["structural_validation"]["publications"]
     assert report["structural_validation"]["plant_asset_audit"]["approved"] == 0
-    assert report["structural_validation"]["figure_asset_audit"][
-        "without_source_references"
-    ] == 0
+    assert report["structural_validation"]["figure_asset_audit"]["without_source_references"] == 0
     assert report["structural_validation"]["figure_asset_audit"]["approved"] == 0
 
     arugula = next(plant for plant in report["plants"] if plant["plant_id"] == "plant-arugula")
@@ -101,13 +94,16 @@ def test_json_report_is_deterministic_and_cli_strict_gate_stays_closed(tmp_path,
 
     assert output.read_text(encoding="utf-8") == first
     assert json.loads(first)["readiness"]["decision"] == "NOT_READY"
-    assert main(
-        [
-            "--repo",
-            str(REPOSITORY),
-            "verify",
-            "audit",
-            "--require-ready",
-        ]
-    ) == 1
+    assert (
+        main(
+            [
+                "--repo",
+                str(REPOSITORY),
+                "verify",
+                "audit",
+                "--require-ready",
+            ]
+        )
+        == 1
+    )
     assert "Release requirements remain unmet." in caplog.text

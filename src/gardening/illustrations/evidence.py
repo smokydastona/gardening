@@ -25,7 +25,15 @@ OPTIONAL_TRAITS = (
     "inflorescence",
     "known_variation_or_uncertainty",
 )
-VIEWS = ("whole plant", "leaf close-up", "flower close-up", "stem or branching", "fruit or seed", "root", "diagnostic close-up")
+VIEWS = (
+    "whole plant",
+    "leaf close-up",
+    "flower close-up",
+    "stem or branching",
+    "fruit or seed",
+    "root",
+    "diagnostic close-up",
+)
 
 CATEGORY_TEMPLATES = {
     ("vegetable", ""): "vegetable",
@@ -49,11 +57,24 @@ def template_for(category: str, subcategory: str, evidence: dict | None = None) 
     verified habit says "tree" gets the tree template, otherwise the shrub template; ferns and
     grasses are recognised from the accepted name, display name or verified habit.
     """
-    base = CATEGORY_TEMPLATES.get((category, subcategory)) or CATEGORY_TEMPLATES.get((category, ""), "ornamental")
+    base = CATEGORY_TEMPLATES.get((category, subcategory)) or CATEGORY_TEMPLATES.get(
+        (category, ""), "ornamental"
+    )
     if not isinstance(evidence, dict):
         return base
-    traits = evidence.get("diagnostic_traits") if isinstance(evidence.get("diagnostic_traits"), dict) else {}
-    text = " ".join(str(v) for v in (evidence.get("display_name"), evidence.get("accepted_name"), traits.get("growth_habit"))).lower()
+    traits = (
+        evidence.get("diagnostic_traits")
+        if isinstance(evidence.get("diagnostic_traits"), dict)
+        else {}
+    )
+    text = " ".join(
+        str(v)
+        for v in (
+            evidence.get("display_name"),
+            evidence.get("accepted_name"),
+            traits.get("growth_habit"),
+        )
+    ).lower()
     words = set(text.replace(",", " ").replace(";", " ").replace("-", " ").split())
     if base in ("ornamental", "native", "perennial") and ("fern" in text or "ferns" in words):
         return "fern"
@@ -104,7 +125,9 @@ def check_evidence(evidence: object, row: dict[str, str], repo: Path) -> Evidenc
         if not _text(evidence.get(name)):
             problems.append(f"{name} missing")
     human = evidence.get("human_verification")
-    if not isinstance(human, dict) or not all(_text(human.get(k)) for k in ("reviewer", "date", "notes")):
+    if not isinstance(human, dict) or not all(
+        _text(human.get(k)) for k in ("reviewer", "date", "notes")
+    ):
         problems.append("human_verification incomplete")
     traits = evidence.get("diagnostic_traits")
     if not isinstance(traits, dict):
@@ -122,7 +145,12 @@ def check_evidence(evidence: object, row: dict[str, str], repo: Path) -> Evidenc
         problems.append("sources missing")
         sources = []
     for source in sources:
-        if not (isinstance(source, dict) and _text(source.get("title")) and _text(source.get("supports")) and _http(source.get("url"))):
+        if not (
+            isinstance(source, dict)
+            and _text(source.get("title"))
+            and _text(source.get("supports"))
+            and _http(source.get("url"))
+        ):
             problems.append("a source lacks title, supports or a valid URL")
             continue
         hosts.add(urlparse(source["url"]).netloc.lower().removeprefix("www."))
@@ -138,7 +166,9 @@ def check_evidence(evidence: object, row: dict[str, str], repo: Path) -> Evidenc
         if not isinstance(ref, dict):
             problems.append("a reference is not an object")
             continue
-        if not all(_text(ref.get(k)) for k in ("path", "creator", "license", "view")) or not _http(ref.get("source_url")):
+        if not all(_text(ref.get(k)) for k in ("path", "creator", "license", "view")) or not _http(
+            ref.get("source_url")
+        ):
             problems.append("a reference lacks path, creator, licence, view or source URL")
             continue
         if ref["view"] not in VIEWS:
@@ -162,7 +192,9 @@ def check_evidence(evidence: object, row: dict[str, str], repo: Path) -> Evidenc
     return result
 
 
-def load_evidence(repo: Path, row: dict[str, str], evidence_dir: str = "botanical_evidence") -> EvidenceCheck:
+def load_evidence(
+    repo: Path, row: dict[str, str], evidence_dir: str = "botanical_evidence"
+) -> EvidenceCheck:
     path = repo / evidence_dir / f"{keyify(row['display_name'])}.json"
     try:
         data = json.loads(path.read_text(encoding="utf-8"))

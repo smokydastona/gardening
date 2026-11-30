@@ -6,7 +6,6 @@ from pathlib import Path
 
 from gardening.config import find_repository_root
 
-
 DESCRIPTOR_WORDS = {
     "EARLY",
     "LATE",

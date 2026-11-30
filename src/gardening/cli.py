@@ -22,7 +22,6 @@ from gardening.verification.engine import (
     write_verification_report,
 )
 
-
 LOGGER = logging.getLogger("gardening")
 
 
@@ -73,19 +72,14 @@ def _show_asset_audit(repository: Path, kind: str) -> int:
     return audit.exit_code
 
 
-def _run_verification_audit(
-    repository: Path, output: Path | None, require_ready: bool
-) -> int:
+def _run_verification_audit(repository: Path, output: Path | None, require_ready: bool) -> int:
     try:
         report = build_verification_report(repository)
         if output is None:
             print(json.dumps(report, indent=2, ensure_ascii=False, sort_keys=True))
         else:
             write_verification_report(report, output)
-            print(
-                f"Wrote {output}; release decision: "
-                f"{report['readiness']['decision']}."
-            )
+            print(f"Wrote {output}; release decision: {report['readiness']['decision']}.")
     except (OSError, ValueError, VerificationInputError) as error:
         LOGGER.error("Verification audit failed: %s", error)
         return 2
@@ -171,13 +165,16 @@ def build_parser() -> argparse.ArgumentParser:
     _external_command(validate, ("validate_pipeline.py",), forward_args=True)
 
     commands.add_parser(
-        "reconcile-plan", help="Reconcile the 125-entry historical master plan with the registry (report only)"
+        "reconcile-plan",
+        help="Reconcile the 125-entry historical master plan with the registry (report only)",
     ).set_defaults(handler=_reconcile_plan)
     commands.add_parser(
-        "audit-calendar", help="Layered mechanical audit of the 359 calendar entries (report only; source untouched)"
+        "audit-calendar",
+        help="Layered mechanical audit of the 359 calendar entries (report only; source untouched)",
     ).set_defaults(handler=_audit_calendar)
     commands.add_parser(
-        "audit-climate", help="Compute station frost and climate statistics from retrieved ECCC data (report only)"
+        "audit-climate",
+        help="Compute station frost and climate statistics from retrieved ECCC data (report only)",
     ).set_defaults(handler=_audit_climate)
     visual_qa = commands.add_parser(
         "audit-visual-qa",
@@ -188,9 +185,7 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Exit non-zero unless every page has complete print-size human approval",
     )
-    visual_qa.set_defaults(
-        handler=lambda args: _audit_visual_qa(args.repo, args.require_ready)
-    )
+    visual_qa.set_defaults(handler=lambda args: _audit_visual_qa(args.repo, args.require_ready))
     render_visual_qa = commands.add_parser(
         "render-visual-qa",
         help="Render every inventoried PDF page for print-scale visual review",
@@ -201,9 +196,7 @@ def build_parser() -> argparse.ArgumentParser:
         default=300,
         help="Render resolution; must be at least 300 DPI",
     )
-    render_visual_qa.set_defaults(
-        handler=lambda args: _render_visual_qa(args.repo, args.dpi)
-    )
+    render_visual_qa.set_defaults(handler=lambda args: _render_visual_qa(args.repo, args.dpi))
     hosted_ci = commands.add_parser(
         "audit-hosted-ci",
         help="Verify successful hosted workflow jobs for the current main commit",
@@ -213,9 +206,7 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Exit non-zero unless all required workflows passed with at least one successful job",
     )
-    hosted_ci.set_defaults(
-        handler=lambda args: _audit_hosted_ci(args.repo, args.require_ready)
-    )
+    hosted_ci.set_defaults(handler=lambda args: _audit_hosted_ci(args.repo, args.require_ready))
     test = commands.add_parser("test", help="Run the repository test suite")
     _external_command(test, ("-m", "pytest"), forward_args=True)
 
@@ -233,9 +224,7 @@ def build_parser() -> argparse.ArgumentParser:
         help="Exit non-zero unless all release dimensions are complete",
     )
     audit_verification.set_defaults(
-        handler=lambda args: _run_verification_audit(
-            args.repo, args.output, args.require_ready
-        )
+        handler=lambda args: _run_verification_audit(args.repo, args.output, args.require_ready)
     )
 
     claims = verify_commands.add_parser(
@@ -279,7 +268,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
 
     relay_fetch = research_commands.add_parser(
-        "relay-fetch", help="Fetch URLs directly, keeping raw bodies and metadata (runs on the relay runner)"
+        "relay-fetch",
+        help="Fetch URLs directly, keeping raw bodies and metadata (runs on the relay runner)",
     )
     relay_fetch.add_argument("urls", nargs="*")
     relay_fetch.add_argument("--urls-file", type=Path)
@@ -293,11 +283,15 @@ def build_parser() -> argparse.ArgumentParser:
     relay_commands = relay_parser.add_subparsers(dest="relay_command", required=True)
     relay_common = argparse.ArgumentParser(add_help=False)
     relay_common.add_argument("--github-repo", help="owner/name (default: from git remote)")
-    relay_common.add_argument(
-        "--output-dir", type=Path, default=Path("build/research/relay")
-    )
-    for name, job in (("fetch", "fetch-urls"), ("taxonomy", "gbif-taxonomy"), ("validate", "research-validate")):
-        sub = relay_commands.add_parser(name, parents=[relay_common], help=f"Dispatch the {job} relay job")
+    relay_common.add_argument("--output-dir", type=Path, default=Path("build/research/relay"))
+    for name, job in (
+        ("fetch", "fetch-urls"),
+        ("taxonomy", "gbif-taxonomy"),
+        ("validate", "research-validate"),
+    ):
+        sub = relay_commands.add_parser(
+            name, parents=[relay_common], help=f"Dispatch the {job} relay job"
+        )
         if name == "fetch":
             sub.add_argument("urls", nargs="+")
         else:
@@ -336,24 +330,18 @@ def build_parser() -> argparse.ArgumentParser:
     calendar_source_text.set_defaults(handler=_audit_calendar_source_text)
 
     illustrations = commands.add_parser("illustrations", help="Illustration workflow")
-    illustration_commands = illustrations.add_subparsers(
-        dest="illustration_command", required=True
-    )
+    illustration_commands = illustrations.add_subparsers(dest="illustration_command", required=True)
     audit = illustration_commands.add_parser("audit", help="Audit candidate checksums and IDs")
     audit.set_defaults(handler=lambda args: _show_asset_audit(args.repo, "plant"))
     generate = illustration_commands.add_parser(
         "generate", help="Generate an unapproved illustration candidate"
     )
-    _external_command(
-        generate, ("generate_illustrations.py", "generate"), forward_args=True
-    )
+    _external_command(generate, ("generate_illustrations.py", "generate"), forward_args=True)
     review = illustration_commands.add_parser(
         "review", help="List illustration records that still need human review"
     )
     review.add_argument("--plant", help="Filter by stable plant ID")
-    review.set_defaults(
-        handler=lambda args: _review_illustrations(args.repo, args.plant)
-    )
+    review.set_defaults(handler=lambda args: _review_illustrations(args.repo, args.plant))
 
     illustration_commands_module.register(illustration_commands)
 
@@ -575,7 +563,9 @@ def _relay_run(args: argparse.Namespace) -> int:
             print(f"Collect later with: gardening research relay pull {request_id}")
             return 0
         if not relay.wait_for_index(repo, request_id, timeout=args.timeout):
-            LOGGER.error("timed out; retry later with: gardening research relay pull %s", request_id)
+            LOGGER.error(
+                "timed out; retry later with: gardening research relay pull %s", request_id
+            )
             return 1
         return _relay_pull_id(repo, request_id, args.output_dir)
     except (RuntimeError, ValueError, OSError) as error:

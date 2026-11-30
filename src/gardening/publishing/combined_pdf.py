@@ -8,21 +8,33 @@ from pathlib import Path
 from pypdf import PdfReader, PdfWriter
 from reportlab.lib import colors
 from reportlab.lib.utils import simpleSplit
-from gardening.publishing.design import BOOK_PAGE_SIZE
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
 
+from gardening.publishing.design import BOOK_PAGE_SIZE
 
 BASE_DIR = Path(__file__).resolve().parents[3]
 READER_NOTE_FONT = "ReenieBeanie"
 
 COMPONENT_PDFS = (
-    ("Errington Gardening Encyclopedia", "publications/components/Errington_Gardening_Encyclopedia.pdf"),
+    (
+        "Errington Gardening Encyclopedia",
+        "publications/components/Errington_Gardening_Encyclopedia.pdf",
+    ),
     ("Monthly Gardening Guide", "publications/components/Errington_Monthly_Gardening_Guide.pdf"),
-    ("Illustrated Plant Directory", "publications/components/Errington_Illustrated_Plant_Directory.pdf"),
-    ("Botanical Illustration Collection", "publications/components/Errington_Botanical_Illustration_Collection.pdf"),
-    ("Educational Figure Collection", "publications/components/Errington_Educational_Figure_Collection.pdf"),
+    (
+        "Illustrated Plant Directory",
+        "publications/components/Errington_Illustrated_Plant_Directory.pdf",
+    ),
+    (
+        "Botanical Illustration Collection",
+        "publications/components/Errington_Botanical_Illustration_Collection.pdf",
+    ),
+    (
+        "Educational Figure Collection",
+        "publications/components/Errington_Educational_Figure_Collection.pdf",
+    ),
 )
 PRIMARY_DELIVERABLE_PDF = "Errington_Complete_Gardening_Handbook.pdf"
 READER_EDITION_TITLE = "Errington Gardening Encyclopedia"
@@ -39,6 +51,7 @@ def _build_contents_page(
     buffer = BytesIO()
     page_width, page_height = BOOK_PAGE_SIZE
     pdf = canvas.Canvas(buffer, pagesize=BOOK_PAGE_SIZE, pageCompression=1)
+    links: list[tuple[float, float, int]] = []
     pdf.setTitle(READER_EDITION_TITLE)
     pdf.setAuthor(AUTHOR)
     pdf.setSubject("Complete reader edition assembled from five validated publication components")
@@ -67,7 +80,6 @@ def _build_contents_page(
     pdf.setStrokeColor(colors.HexColor("#9c9c92"))
     pdf.line(45, page_height - 158, page_width - 45, page_height - 158)
 
-    links: list[tuple[float, float, int]] = []
     pdf.setFillColor(colors.HexColor("#31557b"))
     pdf.setFont("Times-Italic", 9)
     pdf.drawString(50, page_height - 184, "Quick reference — page 3")
@@ -108,23 +120,41 @@ def _build_quick_reference_page() -> tuple[PdfReader, list[tuple[float, float, i
     pdf.drawString(45, height - 70, "Quick reference — find it fast")
     pdf.setFillColor(colors.HexColor("#333333"))
     pdf.setFont("Times-Roman", 9.5)
-    pdf.drawString(45, height - 88, "Navigation to existing material; this page adds no new gardening recommendations.")
+    pdf.drawString(
+        45,
+        height - 88,
+        "Navigation to existing material; this page adds no new gardening recommendations.",
+    )
 
     items = (
-        ("Find a month’s source entries", "Volume II — Monthly Gardening Calendar",
-         "The source rows and editorial action labels are not independently verified recommendations."),
-        ("Look up a plant by common or recorded scientific name", "Volume III — Illustrated Plant Directory",
-         "The index preserves recorded names and their verification state."),
-        ("Check botanical illustration review status", "Volume IV — Botanical Illustration Atlas",
-         "Unapproved artwork is withheld from the publication."),
-        ("Browse educational figure concepts", "Volume V — Educational Figures and Diagrams",
-         "Captions and concepts do not imply that diagrams are complete or approved."),
-        ("Climate qualification", "Volume I — Errington Gardening Encyclopedia",
-         "Canadian Zone 8a is a provisional regional planning baseline. Frost anchors are approximate, not guarantees."),
+        (
+            "Find a month’s source entries",
+            "Volume II — Monthly Gardening Calendar",
+            "The source rows and editorial action labels are not independently verified recommendations.",
+        ),
+        (
+            "Look up a plant by common or recorded scientific name",
+            "Volume III — Illustrated Plant Directory",
+            "The index preserves recorded names and their verification state.",
+        ),
+        (
+            "Check botanical illustration review status",
+            "Volume IV — Botanical Illustration Atlas",
+            "Unapproved artwork is withheld from the publication.",
+        ),
+        (
+            "Browse educational figure concepts",
+            "Volume V — Educational Figures and Diagrams",
+            "Captions and concepts do not imply that diagrams are complete or approved.",
+        ),
+        (
+            "Climate qualification",
+            "Volume I — Errington Gardening Encyclopedia",
+            "Canadian Zone 8a is a provisional regional planning baseline. Frost anchors are approximate, not guarantees.",
+        ),
     )
     page_starts: list[int] = []
     y = height - 130
-    links: list[tuple[float, float, int]] = []
     for heading, target, detail in items:
         pdf.setFillColor(colors.HexColor("#51664e"))
         pdf.setFont("Times-Bold", 11)

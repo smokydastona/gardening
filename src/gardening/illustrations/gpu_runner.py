@@ -5,6 +5,7 @@ approves anything: it verifies the checkpoint hash, generates the requested imag
 ``result.json`` plus a log. It stops cleanly (exit 3) when no GPU is available and exits 4 when the
 time budget is used up; rerunning the same command resumes from finished images.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -43,8 +44,12 @@ def detect_backend(env: dict[str, str] | None = None, modules: dict | None = Non
 def detect_gpu(run: Callable[..., subprocess.CompletedProcess] = subprocess.run) -> dict:
     """Read the GPU from ``nvidia-smi``; raise ``GpuUnavailable`` rather than falling back to CPU."""
     try:
-        out = run(["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv,noheader,nounits"],
-                  capture_output=True, text=True, timeout=30)
+        out = run(
+            ["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv,noheader,nounits"],
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
     except (OSError, subprocess.SubprocessError) as error:
         raise GpuUnavailable(f"nvidia-smi unavailable ({error})") from error
     line = out.stdout.strip().splitlines()[0] if out.returncode == 0 and out.stdout.strip() else ""
@@ -77,14 +82,23 @@ def default_pipeline_factory(checkpoint: Path):  # pragma: no cover - needs a GP
     import torch
     from diffusers import StableDiffusionXLImg2ImgPipeline
 
-    pipe = StableDiffusionXLImg2ImgPipeline.from_single_file(str(checkpoint), torch_dtype=torch.float16, use_safetensors=True)
+    pipe = StableDiffusionXLImg2ImgPipeline.from_single_file(
+        str(checkpoint), torch_dtype=torch.float16, use_safetensors=True
+    )
     pipe.enable_model_cpu_offload()
     pipe.enable_vae_tiling()
 
     def generate(prompt, negative, init, strength, steps, guidance, seed, width, height):
         generator = torch.Generator(device="cuda").manual_seed(seed)
-        return pipe(prompt=prompt, negative_prompt=negative, image=init.resize((width, height)), strength=strength,
-                    num_inference_steps=steps, guidance_scale=guidance, generator=generator).images[0]
+        return pipe(
+            prompt=prompt,
+            negative_prompt=negative,
+            image=init.resize((width, height)),
+            strength=strength,
+            num_inference_steps=steps,
+            guidance_scale=guidance,
+            generator=generator,
+        ).images[0]
 
     libraries = {"torch": torch.__version__, "diffusers": __import__("diffusers").__version__}
     return generate, libraries
@@ -123,14 +137,22 @@ def run(
         log(f"STOPPED: {error}. {hint(backend)} Nothing was generated and nothing was billed.")
         return EXIT_NO_GPU
     if gpu["vram_mb"] < MIN_VRAM_MB:
-        log(f"STOPPED: {gpu['name']} has {gpu['vram_mb']} MB VRAM; SDXL here needs about {MIN_VRAM_MB} MB. {hint(backend)}")
+        log(
+            f"STOPPED: {gpu['name']} has {gpu['vram_mb']} MB VRAM; SDXL here needs about {MIN_VRAM_MB} MB. {hint(backend)}"
+        )
         return EXIT_NO_GPU
-    bad = [r["path"] for r in request["references"] if not (repo / r["path"]).is_file() or sha256_file(repo / r["path"]) != r["sha256"]]
+    bad = [
+        r["path"]
+        for r in request["references"]
+        if not (repo / r["path"]).is_file() or sha256_file(repo / r["path"]) != r["sha256"]
+    ]
     if bad:
         log(f"REFUSED: reference photographs missing or changed: {bad}")
         return EXIT_REFUSED
     if not checkpoint.is_file():
-        log(f"REFUSED: checkpoint {checkpoint} not found (download the exact file named in the request).")
+        log(
+            f"REFUSED: checkpoint {checkpoint} not found (download the exact file named in the request)."
+        )
         return EXIT_REFUSED
     actual = sha256_streaming(checkpoint)
     if actual != request["model"]["sha256"]:
@@ -143,16 +165,28 @@ def run(
     prior = json.loads(result_path.read_text(encoding="utf-8")) if result_path.is_file() else {}
     if prior.get("request_sha256") != request_sha256(request):
         prior = {}
-    done = {i["index"]: i for i in prior.get("images", []) if (out_dir / i["file"]).is_file() and sha256_file(out_dir / i["file"]) == i["sha256"]}
+    done = {
+        i["index"]: i
+        for i in prior.get("images", [])
+        if (out_dir / i["file"]).is_file() and sha256_file(out_dir / i["file"]) == i["sha256"]
+    }
     generate, libraries = pipeline_factory(checkpoint)
     primary = next((r for r in request["references"]), None)
     init = Image.open(repo / primary["path"]).convert("RGB")
     width, height = map(int, request["size"].split("x"))
     started = clock()
     result = {
-        "schema_version": 1, "job_id": request["job_id"], "request_sha256": request_sha256(request), "backend": backend,
-        "engine": ENGINE, "status": "partial", "gpu": gpu, "libraries": libraries, "checkpoint_sha256": actual,
-        "started_utc": prior.get("started_utc") or datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "schema_version": 1,
+        "job_id": request["job_id"],
+        "request_sha256": request_sha256(request),
+        "backend": backend,
+        "engine": ENGINE,
+        "status": "partial",
+        "gpu": gpu,
+        "libraries": libraries,
+        "checkpoint_sha256": actual,
+        "started_utc": prior.get("started_utc")
+        or datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "images": list(done.values()),
     }
     _write(result_path, result)
@@ -167,8 +201,17 @@ def run(
             break
         begin = clock()
         try:
-            image = generate(request["prompt"], request["negative_prompt"], init, request["img2img_strength"],
-                             request["steps"], request["guidance_scale"], item["seed"], width, height)
+            image = generate(
+                request["prompt"],
+                request["negative_prompt"],
+                init,
+                request["img2img_strength"],
+                request["steps"],
+                request["guidance_scale"],
+                item["seed"],
+                width,
+                height,
+            )
         except Exception as error:  # a GPU or memory failure must be recorded, not hidden
             log(f"FAILED image {item['index']}: {type(error).__name__}: {error}")
             result["status"] = "failed"
@@ -177,8 +220,15 @@ def run(
             return EXIT_FAILED
         file = f"{request['job_id']}-{item['index']:02d}.png"
         image.convert("RGB").save(out_dir / file, "PNG")
-        result["images"].append({"index": item["index"], "file": file, "seed": item["seed"],
-                                 "sha256": sha256_file(out_dir / file), "elapsed_seconds": round(clock() - begin, 1)})
+        result["images"].append(
+            {
+                "index": item["index"],
+                "file": file,
+                "seed": item["seed"],
+                "sha256": sha256_file(out_dir / file),
+                "elapsed_seconds": round(clock() - begin, 1),
+            }
+        )
         _write(result_path, result)
         log(f"GENERATED image {item['index']} ({file})")
     if code == EXIT_OK:
@@ -197,7 +247,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--max-minutes", type=float, default=150)
     parser.add_argument("--backend", choices=("kaggle", "colab", "local"))
     args = parser.parse_args(argv)
-    return run(args.request, args.out, args.repo, args.checkpoint, max_minutes=args.max_minutes, backend=args.backend)
+    return run(
+        args.request,
+        args.out,
+        args.repo,
+        args.checkpoint,
+        max_minutes=args.max_minutes,
+        backend=args.backend,
+    )
 
 
 if __name__ == "__main__":

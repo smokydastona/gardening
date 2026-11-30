@@ -1,4 +1,5 @@
 """Hash-bound inventory and review gate for current publication and review PDFs."""
+
 from __future__ import annotations
 
 import hashlib
@@ -8,8 +9,8 @@ import subprocess
 from datetime import date
 from pathlib import Path
 
-from PIL import Image, UnidentifiedImageError
 import pypdfium2 as pdfium
+from PIL import Image, UnidentifiedImageError
 from pypdf import PdfReader
 
 from gardening.publishing.combined_pdf import (
@@ -142,7 +143,9 @@ def _tracked_pdfs(root: Path) -> set[str]:
 
 def build_report(root: Path) -> dict:
     previous_path = root / OUT_PATH
-    previous = json.loads(previous_path.read_text(encoding="utf-8")) if previous_path.is_file() else {}
+    previous = (
+        json.loads(previous_path.read_text(encoding="utf-8")) if previous_path.is_file() else {}
+    )
     previous_publications = previous.get("publications", {})
     superseded = list(previous.get("superseded_snapshots", []))
     invalidated_render_evidence = list(previous.get("invalidated_render_evidence", []))
@@ -184,15 +187,23 @@ def build_report(root: Path) -> dict:
         )
         if same_snapshot:
             preserved_fields = (
-                "inspection", "issues", "resolution", "final_qa", "reviewer",
+                "inspection",
+                "issues",
+                "resolution",
+                "final_qa",
+                "reviewer",
                 "review_date",
             )
             for page, prior_page in zip(pages, old_pages):
                 valid_preview, reason = _preview_validation(root, prior_page)
                 if valid_preview:
                     for field in (
-                        "rendered", "render_scale_dpi", "preview", "preview_sha256",
-                        "preview_width_px", "preview_height_px",
+                        "rendered",
+                        "render_scale_dpi",
+                        "preview",
+                        "preview_sha256",
+                        "preview_width_px",
+                        "preview_height_px",
                     ):
                         if field in prior_page:
                             page[field] = prior_page[field]
@@ -231,9 +242,7 @@ def build_report(root: Path) -> dict:
         metadata = reader.metadata
         try:
             creation_date = getattr(metadata, "creation_date", None)
-            creation_date_value = (
-                creation_date.isoformat() if creation_date else "NOT_RECORDED"
-            )
+            creation_date_value = creation_date.isoformat() if creation_date else "NOT_RECORDED"
         except (TypeError, ValueError):
             creation_date_value = "INVALID_PDF_METADATA"
         publications[filename] = {
@@ -269,9 +278,16 @@ def validate_report(root: Path) -> dict:
     path = root / OUT_PATH
     errors = []
     if not path.is_file():
-        return {"errors": [f"Missing visual QA inventory: {OUT_PATH}"], "summary": {
-            "publications": 0, "pages": 0, "pages_inspected": 0, "ready": False,
-        }, "publications": {}}
+        return {
+            "errors": [f"Missing visual QA inventory: {OUT_PATH}"],
+            "summary": {
+                "publications": 0,
+                "pages": 0,
+                "pages_inspected": 0,
+                "ready": False,
+            },
+            "publications": {},
+        }
     report = json.loads(path.read_text(encoding="utf-8"))
     expected_names = {filename for _, filename, _ in PUBLICATIONS}
     tracked_names = _tracked_pdfs(root)
@@ -307,8 +323,12 @@ def validate_report(root: Path) -> dict:
         if recorded.get("page_count") != actual_pages:
             errors.append(f"{filename}: PDF page count differs from visual QA snapshot")
         pages = recorded.get("pages", [])
-        if len(pages) != actual_pages or [page.get("page") for page in pages] != list(range(1, actual_pages + 1)):
-            errors.append(f"{filename}: page-level records are missing, duplicated, or out of order")
+        if len(pages) != actual_pages or [page.get("page") for page in pages] != list(
+            range(1, actual_pages + 1)
+        ):
+            errors.append(
+                f"{filename}: page-level records are missing, duplicated, or out of order"
+            )
         page_count += actual_pages
         for page in pages:
             preview_suitable, preview_error = _preview_validation(root, page)
@@ -338,8 +358,7 @@ def validate_report(root: Path) -> dict:
                 page.get("final_qa") == "APPROVED"
                 and page.get("inspection") == "PASS"
                 and rendered_valid
-                and str(page.get("resolution") or "").upper()
-                in {"RESOLVED", "CLOSED", "NONE"}
+                and str(page.get("resolution") or "").upper() in {"RESOLVED", "CLOSED", "NONE"}
                 and attribution_valid
             )
             inspected += int(inspection_recorded and rendered_valid and attribution_valid)
@@ -398,7 +417,9 @@ def render_pages(root: Path, dpi: int = 300) -> dict:
                     bitmap = page.render(scale=dpi / 72)
                     image = bitmap.to_pil()
                     relative_preview = (
-                        Path("build") / "pdf_qa" / Path(filename).stem
+                        Path("build")
+                        / "pdf_qa"
+                        / Path(filename).stem
                         / f"page-{page_number:04d}.jpg"
                     )
                     preview_path = root / relative_preview

@@ -30,14 +30,20 @@ def fixture_inputs(root):
     sources.mkdir()
     body = b"<script>carrots</script><p>Carrots can be sown in spring.</p>"
     (sources / "source.html").write_bytes(body)
-    manifest = {"results": [
-        {
-            "status": "captured", "source_id": "test", "snapshot": "source.html",
-            "content_type": "text/html", "sha256": hashlib.sha256(body).hexdigest(),
-            "final_url": "https://example.test/", "accessed_at_utc": "2026-11-28T00:00:00+00:00",
-        },
-        {"status": "error", "source_id": "missing", "error": "HTTP 404"},
-    ]}
+    manifest = {
+        "results": [
+            {
+                "status": "captured",
+                "source_id": "test",
+                "snapshot": "source.html",
+                "content_type": "text/html",
+                "sha256": hashlib.sha256(body).hexdigest(),
+                "final_url": "https://example.test/",
+                "accessed_at_utc": "2026-11-28T00:00:00+00:00",
+            },
+            {"status": "error", "source_id": "missing", "error": "HTTP 404"},
+        ]
+    }
     (sources / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
     return sources
 

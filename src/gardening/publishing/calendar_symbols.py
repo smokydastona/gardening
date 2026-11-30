@@ -21,7 +21,14 @@ SOURCE_LEGEND = (
     ("🌲", "Overwinter / mulch", "Protect crowns with straw or mulch"),
 )
 LABELS = {glyph: label for glyph, label, _ in SOURCE_LEGEND}
-EXTRA_GLYPHS = ("💡", "📖", "📌", "🏞", "✓", "⚠")  # present in source pages but not part of the action legend
+EXTRA_GLYPHS = (
+    "💡",
+    "📖",
+    "📌",
+    "🏞",
+    "✓",
+    "⚠",
+)  # present in source pages but not part of the action legend
 
 
 def tokenize(text: str) -> str:

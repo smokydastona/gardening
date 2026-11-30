@@ -19,7 +19,10 @@ with `git rev-parse HEAD`.
 | Human visual inspection | NOT VERIFIED | 0 / 1,978 pages inspected by a human; rendering is not inspection |
 | Markdown links | PASS | 126 local links checked; zero broken |
 | Compilation and CLI smoke check | PASS | `compileall` and package CLI help completed successfully |
-| Lint / formatting | NOT APPLICABLE | No lint or formatter configuration is present in the repository |
+| Lint / formatting | PASS | Ruff lint and format checks pass for `src`, `scripts`, `tests`, and root build/entry scripts |
+| Fresh dependency bootstrap | PASS | A new Python 3.12 venv installed the lockfile, passed `pip check`, and passed all 312 tests |
+| Dependency graph | PASS | `reports/DEPENDENCY_GRAPH.json` records 3,415 nodes and Python, Markdown, and workflow references |
+| Duplicate audit | PASS | `reports/REDUNDANCY_AUDIT.json` identifies exact duplicate payload/documentation groups without deleting source or historical evidence |
 | Hosted CI | BLOCKED | CPU CI run `46478190014`, Build Encyclopedia run `46478190078`, and Auto-rebuild run `46478190045` completed as `action_required` on commit `78e38f6`; no successful hosted run is attested |
 | Full target-directory migration | PARTIAL | Publication PDFs were organized; root source, editorial, data, and compatibility files remain in their current paths |
 

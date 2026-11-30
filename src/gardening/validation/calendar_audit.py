@@ -6,6 +6,7 @@ review. Layers 3 (independently verified recommendation) and 4 (Errington-specif
 NOT_VERIFIED / NOT_ESTABLISHED until sourced evidence and a named reviewer exist. Flags are candidates for
 human review; none is a correction.
 """
+
 from __future__ import annotations
 
 import csv
@@ -25,8 +26,14 @@ OUT_DIR = Path("reports") / "calendar_audit"
 SOURCE_ID = "ERRINGTON-CALENDAR-PDF"
 SOURCE_PDF = "Errington BC Zone 8a Planting Calendar.pdf"
 SOURCE_TEXT_FIELDS = (
-    "entry_id", "page_number", "source_pdf", "source_pdf_sha256", "page_text_sha256",
-    "text_layer_status", "comparison_method", "review_note",
+    "entry_id",
+    "page_number",
+    "source_pdf",
+    "source_pdf_sha256",
+    "page_text_sha256",
+    "text_layer_status",
+    "comparison_method",
+    "review_note",
 )
 LEGEND = {  # copied from the source calendar's "Full Icon Legend" (ERRINGTON_CALENDAR_FULL_TEXT.md)
     "🌍": "indoor sow (also appears inside the transplant pair 🌍→🌍)",
@@ -46,20 +53,56 @@ EXPECTED = {
 FROST_MONTHS = {"OCTOBER", "NOVEMBER", "DECEMBER", "JANUARY", "FEBRUARY", "MARCH", "APRIL"}
 _SPLIT = re.compile(r"\s*/\s*|\s*,\s*(?![^()]*\))|\s+&\s+|\s+and\s+", re.I)
 LAYER_FIELDS = (
-    "entry_id", "source_id", "page_number", "month", "page_type", "section", "plant_text", "row_text",
-    "indoor_sow", "direct_sow_or_transplant", "harvest_bloom_action", "symbols_decoded", "grouped_row",
-    "member_count", "registry_plant_id", "mechanical_flags", "layer2_reviewed_interpretation",
-    "layer3_verified_recommendation", "layer4_errington_recommendation", "reviewer", "review_date",
+    "entry_id",
+    "source_id",
+    "page_number",
+    "month",
+    "page_type",
+    "section",
+    "plant_text",
+    "row_text",
+    "indoor_sow",
+    "direct_sow_or_transplant",
+    "harvest_bloom_action",
+    "symbols_decoded",
+    "grouped_row",
+    "member_count",
+    "registry_plant_id",
+    "mechanical_flags",
+    "layer2_reviewed_interpretation",
+    "layer3_verified_recommendation",
+    "layer4_errington_recommendation",
+    "reviewer",
+    "review_date",
 )
 MEMBER_FIELDS = ("entry_id", "month", "section", "member_text", "registry_candidates", "status")
 REVIEW_FIELDS = (
-    "calendar_entry_id", "source_id", "original_text", "original_page_or_section",
-    "original_symbol_or_marker", "plant_ids", "plant_identity_status", "action_type",
-    "recommended_month", "recommended_date_start", "recommended_date_end",
-    "recommended_conditions", "source_claims", "source_urls", "source_passages_or_sections",
-    "source_access_status", "regional_applicability", "errington_applicability",
-    "weather_dependency", "soil_dependency", "reviewer_status", "reviewer_identity",
-    "reviewer_qualification", "review_date", "decision", "decision_rationale",
+    "calendar_entry_id",
+    "source_id",
+    "original_text",
+    "original_page_or_section",
+    "original_symbol_or_marker",
+    "plant_ids",
+    "plant_identity_status",
+    "action_type",
+    "recommended_month",
+    "recommended_date_start",
+    "recommended_date_end",
+    "recommended_conditions",
+    "source_claims",
+    "source_urls",
+    "source_passages_or_sections",
+    "source_access_status",
+    "regional_applicability",
+    "errington_applicability",
+    "weather_dependency",
+    "soil_dependency",
+    "reviewer_status",
+    "reviewer_identity",
+    "reviewer_qualification",
+    "review_date",
+    "decision",
+    "decision_rationale",
     "publication_status",
 )
 
@@ -88,19 +131,22 @@ def source_text_audit(root: Path) -> dict:
         page_text = reader.pages[page_number - 1].extract_text() or ""
         row_text = _normalise_source_text(entry["row_text"])
         matches = bool(row_text and row_text in _normalise_source_text(page_text))
-        rows.append({
-            "entry_id": f"CAL-{number:04d}",
-            "page_number": str(page_number),
-            "source_pdf": SOURCE_PDF,
-            "source_pdf_sha256": source_hash,
-            "page_text_sha256": hashlib.sha256(page_text.encode("utf-8")).hexdigest(),
-            "text_layer_status": "MATCHED" if matches else "REQUIRES_PAGE_REVIEW",
-            "comparison_method": "case-insensitive NFKC text; normalized dashes and whitespace; substring",
-            "review_note": (
-                "" if matches else
-                "The full transcription row was not found verbatim in the PDF text layer; inspect the page image."
-            ),
-        })
+        rows.append(
+            {
+                "entry_id": f"CAL-{number:04d}",
+                "page_number": str(page_number),
+                "source_pdf": SOURCE_PDF,
+                "source_pdf_sha256": source_hash,
+                "page_text_sha256": hashlib.sha256(page_text.encode("utf-8")).hexdigest(),
+                "text_layer_status": "MATCHED" if matches else "REQUIRES_PAGE_REVIEW",
+                "comparison_method": "case-insensitive NFKC text; normalized dashes and whitespace; substring",
+                "review_note": (
+                    ""
+                    if matches
+                    else "The full transcription row was not found verbatim in the PDF text layer; inspect the page image."
+                ),
+            }
+        )
     return {
         "rows": rows,
         "summary": {
@@ -159,40 +205,71 @@ def audit(root: Path) -> dict:
         for column, allowed in EXPECTED.items():
             for symbol in LEGEND:
                 if symbol in entry[column] and symbol not in allowed:
-                    flags.append(f"symbol-column-mismatch: {symbol} in {column} (check against the source page image)")
+                    flags.append(
+                        f"symbol-column-mismatch: {symbol} in {column} (check against the source page image)"
+                    )
         if "❄" in entry["row_text"] and entry["month"] not in FROST_MONTHS:
             flags.append("frost-marker-outside-source-frost-months")
         symbols = sorted({s for s in LEGEND if s in entry["row_text"]})
-        layers.append({
-            "entry_id": entry_id, "source_id": SOURCE_ID, "page_number": entry["page_number"], "month": entry["month"],
-            "page_type": entry["page_type"], "section": entry["section"], "plant_text": entry["plant_text"],
-            "row_text": entry["row_text"], "indoor_sow": entry["indoor_sow"],
-            "direct_sow_or_transplant": entry["direct_sow_or_transplant"],
-            "harvest_bloom_action": entry["harvest_bloom_action"],
-            "symbols_decoded": "; ".join(f"{s}={LEGEND[s]}" for s in symbols),
-            "grouped_row": str(grouped).lower(), "member_count": str(len(parts)) if grouped else "1",
-            "registry_plant_id": action["plant_id"], "mechanical_flags": " | ".join(flags),
-            "layer2_reviewed_interpretation": "UNREVIEWED",
-            "layer3_verified_recommendation": "NOT_VERIFIED",
-            "layer4_errington_recommendation": "NOT_ESTABLISHED",
-            "reviewer": "", "review_date": "",
-        })
+        layers.append(
+            {
+                "entry_id": entry_id,
+                "source_id": SOURCE_ID,
+                "page_number": entry["page_number"],
+                "month": entry["month"],
+                "page_type": entry["page_type"],
+                "section": entry["section"],
+                "plant_text": entry["plant_text"],
+                "row_text": entry["row_text"],
+                "indoor_sow": entry["indoor_sow"],
+                "direct_sow_or_transplant": entry["direct_sow_or_transplant"],
+                "harvest_bloom_action": entry["harvest_bloom_action"],
+                "symbols_decoded": "; ".join(f"{s}={LEGEND[s]}" for s in symbols),
+                "grouped_row": str(grouped).lower(),
+                "member_count": str(len(parts)) if grouped else "1",
+                "registry_plant_id": action["plant_id"],
+                "mechanical_flags": " | ".join(flags),
+                "layer2_reviewed_interpretation": "UNREVIEWED",
+                "layer3_verified_recommendation": "NOT_VERIFIED",
+                "layer4_errington_recommendation": "NOT_ESTABLISHED",
+                "reviewer": "",
+                "review_date": "",
+            }
+        )
         for part in parts:
             hits = sorted(index.get(normalise(part), set()))
-            member_rows.append({
-                "entry_id": entry_id, "month": entry["month"], "section": entry["section"], "member_text": part,
-                "registry_candidates": "|".join(hits),
-                "status": "member of a grouped source row; not an individual recommendation; unreviewed",
-            })
-    flag_counts = Counter(f.split(":")[0] for row in layers for f in row["mechanical_flags"].split(" | ") if f)
+            member_rows.append(
+                {
+                    "entry_id": entry_id,
+                    "month": entry["month"],
+                    "section": entry["section"],
+                    "member_text": part,
+                    "registry_candidates": "|".join(hits),
+                    "status": "member of a grouped source row; not an individual recommendation; unreviewed",
+                }
+            )
+    flag_counts = Counter(
+        f.split(":")[0] for row in layers for f in row["mechanical_flags"].split(" | ") if f
+    )
     review_rows = _build_review_register(entries, actions)
-    return {"layers": layers, "members": member_rows, "summary": {
-        "entries": len(layers), "months": len({r["month"] for r in layers}),
-        "grouped_rows": sum(r["grouped_row"] == "true" for r in layers), "members": len(member_rows),
-        "members_without_registry_match": sum(not m["registry_candidates"] for m in member_rows),
-        "flag_counts": dict(sorted(flag_counts.items())),
-        "entries_with_any_flag": sum(bool(r["mechanical_flags"]) for r in layers),
-        "reviewed": 0, "verified": 0}, "review_register": review_rows}
+    return {
+        "layers": layers,
+        "members": member_rows,
+        "summary": {
+            "entries": len(layers),
+            "months": len({r["month"] for r in layers}),
+            "grouped_rows": sum(r["grouped_row"] == "true" for r in layers),
+            "members": len(member_rows),
+            "members_without_registry_match": sum(
+                not m["registry_candidates"] for m in member_rows
+            ),
+            "flag_counts": dict(sorted(flag_counts.items())),
+            "entries_with_any_flag": sum(bool(r["mechanical_flags"]) for r in layers),
+            "reviewed": 0,
+            "verified": 0,
+        },
+        "review_register": review_rows,
+    }
 
 
 def _build_review_register(
@@ -203,38 +280,43 @@ def _build_review_register(
         grouped = action["grouped_plant_text"].lower() == "true"
         plant_id = action["plant_id"].strip()
         symbols = sorted({symbol for symbol in LEGEND if symbol in entry["row_text"]})
-        rows.append({
-            "calendar_entry_id": f"CAL-{number:04d}",
-            "source_id": SOURCE_ID,
-            "original_text": entry["row_text"],
-            "original_page_or_section": f"page {entry['page_number']}; {entry['month']}; {entry['section']}",
-            "original_symbol_or_marker": " ".join(symbols),
-            "plant_ids": plant_id,
-            "plant_identity_status": (
-                "GROUPED_UNRESOLVED" if grouped else
-                "CANDIDATE_UNVERIFIED" if plant_id else "UNRESOLVED"
-            ),
-            "action_type": action["action_types"],
-            "recommended_month": entry["month"],
-            "recommended_date_start": "",
-            "recommended_date_end": "",
-            "recommended_conditions": "",
-            "source_claims": "",
-            "source_urls": "",
-            "source_passages_or_sections": "",
-            "source_access_status": "TRANSCRIPTION_ONLY",
-            "regional_applicability": "NOT_ASSESSED",
-            "errington_applicability": "NOT_ASSESSED",
-            "weather_dependency": "NOT_ASSESSED",
-            "soil_dependency": "NOT_ASSESSED",
-            "reviewer_status": "PENDING",
-            "reviewer_identity": "",
-            "reviewer_qualification": "",
-            "review_date": "",
-            "decision": "UNRESOLVED",
-            "decision_rationale": "No claim-level source review and independent local assessment are recorded.",
-            "publication_status": "WITHHELD_UNVERIFIED",
-        })
+        rows.append(
+            {
+                "calendar_entry_id": f"CAL-{number:04d}",
+                "source_id": SOURCE_ID,
+                "original_text": entry["row_text"],
+                "original_page_or_section": f"page {entry['page_number']}; {entry['month']}; {entry['section']}",
+                "original_symbol_or_marker": " ".join(symbols),
+                "plant_ids": plant_id,
+                "plant_identity_status": (
+                    "GROUPED_UNRESOLVED"
+                    if grouped
+                    else "CANDIDATE_UNVERIFIED"
+                    if plant_id
+                    else "UNRESOLVED"
+                ),
+                "action_type": action["action_types"],
+                "recommended_month": entry["month"],
+                "recommended_date_start": "",
+                "recommended_date_end": "",
+                "recommended_conditions": "",
+                "source_claims": "",
+                "source_urls": "",
+                "source_passages_or_sections": "",
+                "source_access_status": "TRANSCRIPTION_ONLY",
+                "regional_applicability": "NOT_ASSESSED",
+                "errington_applicability": "NOT_ASSESSED",
+                "weather_dependency": "NOT_ASSESSED",
+                "soil_dependency": "NOT_ASSESSED",
+                "reviewer_status": "PENDING",
+                "reviewer_identity": "",
+                "reviewer_qualification": "",
+                "review_date": "",
+                "decision": "UNRESOLVED",
+                "decision_rationale": "No claim-level source review and independent local assessment are recorded.",
+                "publication_status": "WITHHELD_UNVERIFIED",
+            }
+        )
     return rows
 
 
@@ -243,8 +325,15 @@ def validate_review_register(root: Path) -> dict:
     if not path.is_file():
         return {
             "errors": [f"Missing calendar review register: {path.relative_to(root)}"],
-            "summary": {"entries": 0, "verified": 0, "corrected": 0, "rejected": 0,
-                        "unresolved": 0, "approved_for_publication": 0, "ready": False},
+            "summary": {
+                "entries": 0,
+                "verified": 0,
+                "corrected": 0,
+                "rejected": 0,
+                "unresolved": 0,
+                "approved_for_publication": 0,
+                "ready": False,
+            },
         }
     with path.open(newline="", encoding="utf-8") as handle:
         reader = csv.DictReader(handle)
@@ -268,8 +357,11 @@ def validate_review_register(root: Path) -> dict:
     approved_decisions = {"VERIFIED", "CORRECTED", "APPROVED"}
     published_states = {"APPROVED", "PUBLISHED"}
     immutable_source_fields = (
-        "source_id", "original_text", "original_page_or_section",
-        "original_symbol_or_marker", "recommended_month",
+        "source_id",
+        "original_text",
+        "original_page_or_section",
+        "original_symbol_or_marker",
+        "recommended_month",
     )
     missing_sources = 0
     missing_plant_identity = 0
@@ -320,20 +412,32 @@ def validate_review_register(root: Path) -> dict:
             parsed_url = urlsplit(url)
             if parsed_url.scheme != "https" or not parsed_url.netloc:
                 errors.append(f"{entry_id}: source URLs must use a valid https URL")
-        if row.get("reviewer_status", "").strip().upper() != "REVIEWED" or decision in {"", "UNRESOLVED"}:
+        if row.get("reviewer_status", "").strip().upper() != "REVIEWED" or decision in {
+            "",
+            "UNRESOLVED",
+        }:
             incomplete_reviews += 1
         if decision in approved_decisions or publication in published_states:
-            if not row.get("plant_ids", "").strip() or row.get("plant_identity_status", "").upper() != "VERIFIED":
+            if (
+                not row.get("plant_ids", "").strip()
+                or row.get("plant_identity_status", "").upper() != "VERIFIED"
+            ):
                 errors.append(f"{entry_id}: publication requires verified plant identity")
             if not row.get("source_claims", "").strip():
                 errors.append(f"{entry_id}: publication requires explicit source-supported claims")
-            if not row.get("source_urls", "").strip() or not row.get("source_passages_or_sections", "").strip():
+            if (
+                not row.get("source_urls", "").strip()
+                or not row.get("source_passages_or_sections", "").strip()
+            ):
                 errors.append(f"{entry_id}: publication requires source URLs and reviewed passages")
             if row.get("source_access_status", "").upper() != "CONTENT_REVIEWED":
                 errors.append(f"{entry_id}: cited source content has not been reviewed")
             if row.get("reviewer_status", "").upper() != "REVIEWED":
                 errors.append(f"{entry_id}: publication requires completed review")
-            if not row.get("reviewer_identity", "").strip() or not row.get("review_date", "").strip():
+            if (
+                not row.get("reviewer_identity", "").strip()
+                or not row.get("review_date", "").strip()
+            ):
                 errors.append(f"{entry_id}: publication requires reviewer identity and date")
             if not row.get("reviewer_qualification", "").strip():
                 errors.append(f"{entry_id}: publication requires reviewer qualification")
@@ -353,13 +457,18 @@ def validate_review_register(root: Path) -> dict:
         if publication in published_states and decision not in approved_decisions:
             errors.append(f"{entry_id}: published status conflicts with unresolved decision")
         if row.get("reviewer_status", "").upper() == "REVIEWED":
-            if not row.get("reviewer_identity", "").strip() or not row.get("review_date", "").strip():
+            if (
+                not row.get("reviewer_identity", "").strip()
+                or not row.get("review_date", "").strip()
+            ):
                 errors.append(f"{entry_id}: reviewed status requires reviewer identity and date")
 
     decisions = [row.get("decision", "").strip().upper() for row in rows]
     counts = Counter(decisions)
     completed_decisions = {"VERIFIED", "CORRECTED", "REJECTED", "APPROVED"}
-    approved_count = sum(row.get("publication_status", "").strip().upper() in published_states for row in rows)
+    approved_count = sum(
+        row.get("publication_status", "").strip().upper() in published_states for row in rows
+    )
     summary = {
         "entries": len(rows),
         "verified": counts["VERIFIED"],
@@ -385,14 +494,14 @@ Status: `IN_PROGRESS`. This is not a horticultural review. The verbatim transcri
 
 | Measure | Value |
 |---|---:|
-| Entries audited | {summary['entries']} |
-| Months | {summary['months']} |
-| Grouped source rows | {summary['grouped_rows']} |
-| Individual members listed from grouped rows | {summary['members']} |
-| Members with no registry match | {summary['members_without_registry_match']} |
-| Entries with at least one flag | {summary['entries_with_any_flag']} |
-| Entries human-reviewed by this mechanical audit | {summary['reviewed']} |
-| Entries independently verified by this mechanical audit | {summary['verified']} |
+| Entries audited | {summary["entries"]} |
+| Months | {summary["months"]} |
+| Grouped source rows | {summary["grouped_rows"]} |
+| Individual members listed from grouped rows | {summary["members"]} |
+| Members with no registry match | {summary["members_without_registry_match"]} |
+| Entries with at least one flag | {summary["entries_with_any_flag"]} |
+| Entries human-reviewed by this mechanical audit | {summary["reviewed"]} |
+| Entries independently verified by this mechanical audit | {summary["verified"]} |
 
 ## Flags (candidates for human review, not corrections)
 
@@ -426,8 +535,10 @@ def write(root: Path) -> dict:
     result = audit(root)
     out = root / OUT_DIR
     out.mkdir(parents=True, exist_ok=True)
-    for name, fields, rows in (("CALENDAR_LAYERS.csv", LAYER_FIELDS, result["layers"]),
-                               ("CALENDAR_GROUPED_MEMBERS.csv", MEMBER_FIELDS, result["members"])):
+    for name, fields, rows in (
+        ("CALENDAR_LAYERS.csv", LAYER_FIELDS, result["layers"]),
+        ("CALENDAR_GROUPED_MEMBERS.csv", MEMBER_FIELDS, result["members"]),
+    ):
         with (out / name).open("w", newline="", encoding="utf-8") as handle:
             writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
             writer.writeheader()

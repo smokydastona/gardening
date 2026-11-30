@@ -30,19 +30,19 @@ def build_prompt(
     shared = config.shared
     print_settings = shared["print"]
     sections = [
-            version_text(config),
-            f"HISTORICAL STYLE: {style['label']} ({style['period']})",
-            subject_text(subject),
-            f"STYLE TREATMENT: {style['subject_treatment']}",
-            f"ILLUSTRATION TECHNIQUE: {style['technique']}",
-            f"HISTORICAL PIGMENT PALETTE: {palette_text(config, style)}",
-            f"PAPER: {shared['paper']}",
-            composition_text(config),
-            f"SUBJECT-SPECIFIC REQUIREMENTS: {subject_requirements(SubjectKind(subject.kind))}",
-            f"OUTPUT TARGET: {print_settings['width']} x {print_settings['height']} pixels, "
-            f"portrait 2:3. {print_settings['dpi_metadata']} DPI is metadata only; "
-            "do not imply added detail.",
-            f"ACCURACY AND EXCLUSION RULES:\n{constraint_text(config)}",
+        version_text(config),
+        f"HISTORICAL STYLE: {style['label']} ({style['period']})",
+        subject_text(subject),
+        f"STYLE TREATMENT: {style['subject_treatment']}",
+        f"ILLUSTRATION TECHNIQUE: {style['technique']}",
+        f"HISTORICAL PIGMENT PALETTE: {palette_text(config, style)}",
+        f"PAPER: {shared['paper']}",
+        composition_text(config),
+        f"SUBJECT-SPECIFIC REQUIREMENTS: {subject_requirements(SubjectKind(subject.kind))}",
+        f"OUTPUT TARGET: {print_settings['width']} x {print_settings['height']} pixels, "
+        f"portrait 2:3. {print_settings['dpi_metadata']} DPI is metadata only; "
+        "do not imply added detail.",
+        f"ACCURACY AND EXCLUSION RULES:\n{constraint_text(config)}",
     ]
     journal = field_journal_text(style_id)
     if journal:

@@ -159,7 +159,9 @@ def generate_prompts(
                 "Audience: home gardeners. Scientifically accurate, cross sections where "
                 "useful, sequential numbering, accessibility-friendly labeling."
             )
-            emit("figure", fig["figure_id"], _compose("EDUCATIONAL_FIGURE_STANDARD", body), "figure")
+            emit(
+                "figure", fig["figure_id"], _compose("EDUCATIONAL_FIGURE_STANDARD", body), "figure"
+            )
 
     output.mkdir(parents=True, exist_ok=True)
     with (output / "PROMPT_MANIFEST.csv").open("w", newline="", encoding="utf-8") as handle:

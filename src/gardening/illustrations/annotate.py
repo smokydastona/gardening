@@ -47,7 +47,12 @@ def validate_spec(spec: dict) -> None:
         x, y = callout.get("anchor", (None, None))
         if not isinstance(label, str) or not label.strip():
             raise AnnotationError("each callout needs a label")
-        if not (isinstance(x, (int, float)) and isinstance(y, (int, float)) and 0 <= x <= 1 and 0 <= y <= 1):
+        if not (
+            isinstance(x, (int, float))
+            and isinstance(y, (int, float))
+            and 0 <= x <= 1
+            and 0 <= y <= 1
+        ):
             raise AnnotationError(f"callout {label!r} anchor must be fractions in [0, 1]")
         if label in seen:
             raise AnnotationError(f"duplicate callout label {label!r}")
@@ -73,7 +78,9 @@ def annotate(master: Path, spec: dict, output: Path) -> Path:
 
     title = spec["common_name"].strip()
     draw.text((canvas.width / 2, head * 0.35), title, font=title_font, fill=INK, anchor="mm")
-    sub = spec["scientific_name"].strip() + (f"  ·  {spec['family'].strip()}" if spec.get("family") else "")
+    sub = spec["scientific_name"].strip() + (
+        f"  ·  {spec['family'].strip()}" if spec.get("family") else ""
+    )
     draw.text((canvas.width / 2, head * 0.75), sub, font=sci_font, fill=INK, anchor="mm")
 
     columns: dict[str, list[dict]] = {"left": [], "right": []}
@@ -89,7 +96,9 @@ def annotate(master: Path, spec: dict, output: Path) -> Path:
             line_h = label_font.size + 4
             top = max(cursor, head + callout["anchor"][1] * h - line_h * len(lines) / 2)
             if top + line_h * len(lines) > head + h:
-                raise AnnotationError(f"no room for callout {callout['label']!r}; shorten or remove callouts")
+                raise AnnotationError(
+                    f"no room for callout {callout['label']!r}; shorten or remove callouts"
+                )
             for number, line in enumerate(lines):
                 x = 20 if name == "left" else canvas.width - side + 20
                 if draw.textlength(line, font=label_font) > text_width:
@@ -98,19 +107,31 @@ def annotate(master: Path, spec: dict, output: Path) -> Path:
             cursor = top + line_h * len(lines) + 8
             edge = (side - 8) if name == "left" else (canvas.width - side + 8)
             anchor = (side + callout["anchor"][0] * w, head + callout["anchor"][1] * h)
-            draw.line([(edge, top + line_h * len(lines) / 2), anchor], fill=INK, width=max(2, w // 700))
+            draw.line(
+                [(edge, top + line_h * len(lines) / 2), anchor], fill=INK, width=max(2, w // 700)
+            )
             draw.ellipse([anchor[0] - 4, anchor[1] - 4, anchor[0] + 4, anchor[1] + 4], fill=INK)
 
     scale = spec.get("scale_bar")
     if scale:
-        if not scale.get("evidence_source") or not scale.get("fraction_of_width") or not scale.get("label"):
+        if (
+            not scale.get("evidence_source")
+            or not scale.get("fraction_of_width")
+            or not scale.get("label")
+        ):
             raise AnnotationError("scale_bar requires evidence_source, fraction_of_width and label")
         length = scale["fraction_of_width"] * w
         y = head + h + foot * 0.5
         draw.line([(side, y), (side + length, y)], fill=INK, width=3)
         draw.text((side + length + 12, y), scale["label"], font=sci_font, fill=INK, anchor="lm")
     if spec.get("figure_number"):
-        draw.text((canvas.width - 20, canvas.height - foot * 0.5), str(spec["figure_number"]), font=sci_font, fill=INK, anchor="rm")
+        draw.text(
+            (canvas.width - 20, canvas.height - foot * 0.5),
+            str(spec["figure_number"]),
+            font=sci_font,
+            fill=INK,
+            anchor="rm",
+        )
     output.parent.mkdir(parents=True, exist_ok=True)
     canvas.save(output, format="PNG")
     return output

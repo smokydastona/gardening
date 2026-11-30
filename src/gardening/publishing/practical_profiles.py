@@ -4,7 +4,6 @@ import json
 from datetime import date
 from pathlib import Path
 
-
 FIELDS = ("scope", "plant", "care", "harvest", "watch", "regional", "source_title", "source_url")
 REVIEW_STATUSES = {"AI-researched", "AI-reviewed", "Owner-reviewed"}
 OWNER_ATTESTATION = "I checked the cited sources and accept this profile."

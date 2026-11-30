@@ -27,8 +27,24 @@ OUT_CSV = "plant_illustrations/manifests/reference_catalogue.csv"
 OUT_HTML = "plant_illustrations/reports/reference_catalogue.html"
 THUMBS = "plant_illustrations/reports/catalogue_thumbs"
 FIELDS = (
-    "id", "category", "purpose", "title", "creator", "date", "institution", "licence", "copyright_status",
-    "ai_input_permitted", "ai_input_status", "verification", "source_url", "width", "height", "sha256", "file", "plant",
+    "id",
+    "category",
+    "purpose",
+    "title",
+    "creator",
+    "date",
+    "institution",
+    "licence",
+    "copyright_status",
+    "ai_input_permitted",
+    "ai_input_status",
+    "verification",
+    "source_url",
+    "width",
+    "height",
+    "sha256",
+    "file",
+    "plant",
 )
 
 
@@ -40,49 +56,104 @@ def collect(repo: Path) -> list[dict]:
     entries = []
     library = _json(repo / reference_library.MANIFEST, {"records": []})["records"]
     for r in library:
-        entries.append({
-            "id": r["id"], "category": r.get("category", "historical-style"), "purpose": r.get("purpose", ""),
-            "title": r.get("publication", ""), "creator": r.get("creator", ""), "date": r.get("approximate_date", ""),
-            "institution": r.get("institution", ""), "licence": r.get("licence", ""), "copyright_status": r.get("copyright_status", ""),
-            "ai_input_permitted": bool(r.get("ai_input_permitted")), "verification": f"rights verified by {r.get('rights_verified_by', '?')}",
-            "source_url": r.get("source_url", ""), "width": r.get("width", 0), "height": r.get("height", 0),
-            "sha256": r.get("sha256", ""), "file": f"{reference_library.DIRECTORY}/{r.get('file', '')}", "plant": "",
-        })
+        entries.append(
+            {
+                "id": r["id"],
+                "category": r.get("category", "historical-style"),
+                "purpose": r.get("purpose", ""),
+                "title": r.get("publication", ""),
+                "creator": r.get("creator", ""),
+                "date": r.get("approximate_date", ""),
+                "institution": r.get("institution", ""),
+                "licence": r.get("licence", ""),
+                "copyright_status": r.get("copyright_status", ""),
+                "ai_input_permitted": bool(r.get("ai_input_permitted")),
+                "verification": f"rights verified by {r.get('rights_verified_by', '?')}",
+                "source_url": r.get("source_url", ""),
+                "width": r.get("width", 0),
+                "height": r.get("height", 0),
+                "sha256": r.get("sha256", ""),
+                "file": f"{reference_library.DIRECTORY}/{r.get('file', '')}",
+                "plant": "",
+            }
+        )
     for r in _json(repo / historical_acquisition.CANDIDATES, []):
-        entries.append({
-            "id": r["id"], "category": "historical-style", "purpose": r.get("purpose", ""), "title": r.get("publication", ""),
-            "creator": r.get("creator", ""), "date": r.get("approximate_date", ""), "institution": "British Library (digitised)",
-            "licence": r.get("licence", ""), "copyright_status": r.get("copyright_status", ""), "ai_input_permitted": False,
-            "verification": "UNVERIFIED: rights and subject need human review", "source_url": r.get("source_url", ""),
-            "width": r.get("width", 0), "height": r.get("height", 0), "sha256": r.get("sha256", ""),
-            "file": f"{historical_acquisition.UNVERIFIED}/{r.get('file', '')}", "plant": "",
-        })
+        entries.append(
+            {
+                "id": r["id"],
+                "category": "historical-style",
+                "purpose": r.get("purpose", ""),
+                "title": r.get("publication", ""),
+                "creator": r.get("creator", ""),
+                "date": r.get("approximate_date", ""),
+                "institution": "British Library (digitised)",
+                "licence": r.get("licence", ""),
+                "copyright_status": r.get("copyright_status", ""),
+                "ai_input_permitted": False,
+                "verification": "UNVERIFIED: rights and subject need human review",
+                "source_url": r.get("source_url", ""),
+                "width": r.get("width", 0),
+                "height": r.get("height", 0),
+                "sha256": r.get("sha256", ""),
+                "file": f"{historical_acquisition.UNVERIFIED}/{r.get('file', '')}",
+                "plant": "",
+            }
+        )
     queue = _json(repo / acquisition.QUEUE, [])
     for r in queue:
-        entries.append({
-            "id": f"ev-{r['sha256'][:12]}", "category": "botanical-evidence", "purpose": r.get("view_guess", "unclassified"),
-            "title": r.get("original_filename", ""), "creator": r.get("creator", ""), "date": r.get("downloaded_at_utc", "")[:10],
-            "institution": "Wikimedia Commons", "licence": r.get("license", ""), "copyright_status": r.get("licence_class", ""),
-            "ai_input_permitted": bool(r.get("ai_input_permitted")), "verification": "UNVERIFIED: identification and licence need human review",
-            "source_url": r.get("source_url", ""), "width": r.get("width", 0), "height": r.get("height", 0),
-            "sha256": r.get("sha256", ""), "file": r.get("path", ""), "plant": r.get("plant_key", ""),
-        })
+        entries.append(
+            {
+                "id": f"ev-{r['sha256'][:12]}",
+                "category": "botanical-evidence",
+                "purpose": r.get("view_guess", "unclassified"),
+                "title": r.get("original_filename", ""),
+                "creator": r.get("creator", ""),
+                "date": r.get("downloaded_at_utc", "")[:10],
+                "institution": "Wikimedia Commons",
+                "licence": r.get("license", ""),
+                "copyright_status": r.get("licence_class", ""),
+                "ai_input_permitted": bool(r.get("ai_input_permitted")),
+                "verification": "UNVERIFIED: identification and licence need human review",
+                "source_url": r.get("source_url", ""),
+                "width": r.get("width", 0),
+                "height": r.get("height", 0),
+                "sha256": r.get("sha256", ""),
+                "file": r.get("path", ""),
+                "plant": r.get("plant_key", ""),
+            }
+        )
     for entry in entries:
         entry["ai_input_status"] = "AI_INPUT_PENDING_REVIEW"
-    for entry, source in zip(entries[:len(library)], library):
-        entry["ai_input_status"] = "AI_INPUT_PERMITTED" if source.get("ai_input_permitted") else "AI_INPUT_PENDING_REVIEW"
-    for entry, source in zip(entries[-len(queue):] if queue else [], queue):
-        basis = source.get("ai_input_basis") or ("permitted" if source.get("ai_input_permitted") else "unverified")
+    for entry, source in zip(entries[: len(library)], library):
+        entry["ai_input_status"] = (
+            "AI_INPUT_PERMITTED" if source.get("ai_input_permitted") else "AI_INPUT_PENDING_REVIEW"
+        )
+    for entry, source in zip(entries[-len(queue) :] if queue else [], queue):
+        basis = source.get("ai_input_basis") or (
+            "permitted" if source.get("ai_input_permitted") else "unverified"
+        )
         entry["ai_input_status"] = acquisition.ai_input_status(basis)
     return sorted(entries, key=lambda e: (e["category"], e["id"]))
 
 
-def search(entries: list[dict], text: str = "", category: str = "", purpose: str = "", licence: str = "",
-           verified: bool | None = None, min_width: int = 0, min_height: int = 0, period: str = "") -> list[dict]:
+def search(
+    entries: list[dict],
+    text: str = "",
+    category: str = "",
+    purpose: str = "",
+    licence: str = "",
+    verified: bool | None = None,
+    min_width: int = 0,
+    min_height: int = 0,
+    period: str = "",
+) -> list[dict]:
     words = text.lower().split()
     out = []
     for e in entries:
-        hay = " ".join(str(e[f]) for f in ("title", "creator", "institution", "plant", "purpose", "date", "licence")).lower()
+        hay = " ".join(
+            str(e[f])
+            for f in ("title", "creator", "institution", "plant", "purpose", "date", "licence")
+        ).lower()
         if any(w not in hay for w in words):
             continue
         if category and e["category"] != category or purpose and e["purpose"] != purpose:
@@ -149,7 +220,9 @@ def write_catalogue(repo: Path) -> list[dict]:
     entries = collect(repo)
     for e in entries:
         e["thumb"] = _thumbnail(repo, e)
-    (repo / OUT_JSON).write_text(json.dumps(entries, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    (repo / OUT_JSON).write_text(
+        json.dumps(entries, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
     with (repo / OUT_CSV).open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=FIELDS, extrasaction="ignore")
         writer.writeheader()
@@ -167,7 +240,11 @@ def export_zip(repo: Path, ids: list[str], out: Path, include_unverified: bool =
     if unknown:
         raise ValueError(f"unknown reference ids: {', '.join(unknown)}")
     chosen = [by_id[i] for i in ids]
-    skipped = [e["id"] for e in chosen if not e["verification"].startswith("rights verified") and not include_unverified]
+    skipped = [
+        e["id"]
+        for e in chosen
+        if not e["verification"].startswith("rights verified") and not include_unverified
+    ]
     chosen = [e for e in chosen if e["id"] not in skipped]
     csv_buffer = io.StringIO()
     writer = csv.DictWriter(csv_buffer, fieldnames=FIELDS, extrasaction="ignore")
@@ -183,5 +260,8 @@ def export_zip(repo: Path, ids: list[str], out: Path, include_unverified: bool =
             archive.write(source, f"images/{re.sub(r'[^A-Za-z0-9._-]+', '_', source.name)}")
         archive.writestr("provenance.json", json.dumps(chosen, indent=2, ensure_ascii=False))
         archive.writestr("provenance.csv", csv_buffer.getvalue())
-        archive.writestr("README.txt", "Historical-style and decorative images are never botanical anatomy evidence. UNVERIFIED items have not had rights checked by a person.\n")
+        archive.writestr(
+            "README.txt",
+            "Historical-style and decorative images are never botanical anatomy evidence. UNVERIFIED items have not had rights checked by a person.\n",
+        )
     return {"exported": [e["id"] for e in chosen], "skipped_unverified": skipped}

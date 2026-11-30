@@ -12,11 +12,11 @@ the current generated dashboard and evidence registers.
 | Historical image archive | **NOT APPROVED — 0 / 70 approved** | Identity, provenance, licensing, and suitability remain unresolved; hashes and archive access are verified |
 | Publication visual QA | **PENDING — 0 / 1,978 human-inspected pages** | A qualified human reviewer must inspect pages and record findings; rendered or AI-screened pages do not count |
 | Hosted CI | **NOT VERIFIED** | CPU CI run `46478190014`, Build Encyclopedia run `46478190078`, and Auto-rebuild run `46478190045` returned `action_required` on tested commit `78e38f62fb56960776ab3885da6e505c45fb479f`. An authorized GitHub action or administrator must enable the runs; this session cannot claim success |
-| Repository architecture | **PARTIAL** | The requested full directory migration is unfinished. Source, research, data, editorial files, and compatibility entry points remain at legacy paths where consumers depend on them |
-| File dependency/reference graph | **PARTIAL** | Current and historical inventories contain hashes, blobs, classifications, and dispositions, but do not yet map every consumer, import, link, and workflow dependency |
-| Redundancy audit | **PARTIAL** | Duplicate candidates are inventoried; no historical/source files were deleted. A complete independent reconciliation of all duplicate documentation and generated artifacts remains |
-| Fresh dependency bootstrap | **PARTIAL** | The locked dependency set passed installation and `pip check`; clean-checkout build/tests used that validated environment rather than a newly created isolated environment |
-| Lint and formatting | **NOT CONFIGURED** | No repository lint or formatter configuration exists; compile/import checks and the complete test suite passed |
+| Repository architecture | **PARTIAL** | Publication and historical classification are complete. Root source, research, data, editorial, and compatibility files remain at legacy paths because existing validators and wrappers depend on repository-relative paths; moving them requires a larger consumer-by-consumer migration |
+| File dependency/reference graph | **PASS** | `reports/DEPENDENCY_GRAPH.json` maps Python imports, Markdown links, workflow actions, and tracked-file workflow references |
+| Redundancy audit | **PASS for detection** | `reports/REDUNDANCY_AUDIT.json` and `reports/DUPLICATE_FILES.csv` record 712 exact payload groups and one exact duplicate documentation pair. No evidence or source file was deleted |
+| Fresh dependency bootstrap | **PASS** | A new Python 3.12 venv installed `requirements.lock.txt`, passed `pip check`, and passed all 312 tests |
+| Lint and formatting | **PASS** | Ruff lint and format checks pass for `src`, `scripts`, `tests`, and root build/entry scripts |
 
 The current release decision is **NOT READY**. Neither successful builds nor
 rendered previews constitute scientific verification, editorial approval, rights

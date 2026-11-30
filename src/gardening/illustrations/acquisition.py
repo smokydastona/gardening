@@ -39,9 +39,13 @@ Fetcher = Callable[[str], bytes]
 
 def classify_licence(short_name: str) -> dict[str, str]:
     name = (short_name or "").strip().lower()
-    if re.search(r"\b(nc|nd)\b|non-?commercial|no-?derivs", name.replace("-", " ")) and name.startswith("cc"):
+    if re.search(
+        r"\b(nc|nd)\b|non-?commercial|no-?derivs", name.replace("-", " ")
+    ) and name.startswith("cc"):
         return {"class": "restricted", "ai_input": "not-permitted"}
-    if name in ("cc0", "cc0 1.0", "public domain", "pd", "pdm") or name.startswith(("pd-", "pd ", "public domain", "cc0")):
+    if name in ("cc0", "cc0 1.0", "public domain", "pd", "pdm") or name.startswith(
+        ("pd-", "pd ", "public domain", "cc0")
+    ):
         return {"class": "public-domain", "ai_input": "permitted"}
     if name.startswith("cc by-sa") or name.startswith("cc-by-sa"):
         return {"class": "cc-by-sa", "ai_input": "unverified"}
@@ -65,10 +69,14 @@ def _strip(value: object) -> str:
 def _check_url(url: str) -> None:
     parsed = urllib.parse.urlparse(url)
     if parsed.scheme != "https" or parsed.hostname not in ALLOWED_HOSTS:
-        raise ValueError(f"refusing to fetch {url!r}: only https Wikimedia Commons hosts are allowed")
+        raise ValueError(
+            f"refusing to fetch {url!r}: only https Wikimedia Commons hosts are allowed"
+        )
 
 
-def http_fetch(url: str, *, attempts: int = 4, sleep: Callable[[float], None] = time.sleep) -> bytes:
+def http_fetch(
+    url: str, *, attempts: int = 4, sleep: Callable[[float], None] = time.sleep
+) -> bytes:
     """Fetch with a descriptive User-Agent, exponential backoff and honouring Retry-After."""
     _check_url(url)
     for attempt in range(1, attempts + 1):
@@ -140,8 +148,14 @@ def parse_imageinfo(payload: dict) -> list[dict]:
 
 def search_commons(query: str, fetch: Fetcher, limit: int = 10) -> list[dict]:
     params = {
-        "action": "query", "generator": "search", "gsrsearch": f"filetype:bitmap {query}", "gsrnamespace": "6",
-        "gsrlimit": str(max(1, min(limit, 50))), "prop": "imageinfo", "iiprop": "url|extmetadata|size|sha1", "format": "json",
+        "action": "query",
+        "generator": "search",
+        "gsrsearch": f"filetype:bitmap {query}",
+        "gsrnamespace": "6",
+        "gsrlimit": str(max(1, min(limit, 50))),
+        "prop": "imageinfo",
+        "iiprop": "url|extmetadata|size|sha1",
+        "format": "json",
     }
     return parse_imageinfo(json.loads(fetch(f"{API}?{urllib.parse.urlencode(params)}")))
 
@@ -155,11 +169,16 @@ def load_queue(repo: Path) -> list[dict]:
     return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else []
 
 
-def acquire(repo: Path, plant_name: str, record: dict, fetch: Fetcher, *, view: str = "unclassified") -> dict:
+def acquire(
+    repo: Path, plant_name: str, record: dict, fetch: Fetcher, *, view: str = "unclassified"
+) -> dict:
     """Download one candidate reference unmodified and queue it for human review."""
     queue = load_queue(repo)
     key = keyify(plant_name)
-    if any(item["download_url"] == record["download_url"] and item["plant_key"] == key for item in queue):
+    if any(
+        item["download_url"] == record["download_url"] and item["plant_key"] == key
+        for item in queue
+    ):
         return {"status": "already-queued", "url": record["download_url"]}
     data = fetch(record["download_url"])
     digest = hashlib.sha256(data).hexdigest()

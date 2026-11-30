@@ -9,7 +9,6 @@ from pathlib import Path
 
 from gardening.config import find_repository_root
 
-
 VERIFICATION_STATES = {
     "unreviewed",
     "research_required",
@@ -46,7 +45,9 @@ def validate_authoritative_registry(base_dir: Path) -> dict[str, int]:
     ids = [row["plant_id"].strip() for row in rows]
     names = [row["display_name"].strip() for row in rows]
     duplicate_ids = sorted(value for value, count in Counter(ids).items() if value and count > 1)
-    duplicate_names = sorted(value for value, count in Counter(names).items() if value and count > 1)
+    duplicate_names = sorted(
+        value for value, count in Counter(names).items() if value and count > 1
+    )
     if any(not value for value in ids):
         raise ValueError("plant_registry.csv contains a blank plant_id")
     if duplicate_ids:
@@ -55,15 +56,23 @@ def validate_authoritative_registry(base_dir: Path) -> dict[str, int]:
         raise ValueError("Duplicate display_name values: " + ", ".join(duplicate_names))
 
     mismatched = [
-        row["plant_id"]
-        for row in rows
-        if row["plant_id"] != stable_plant_id(row["display_name"])
+        row["plant_id"] for row in rows if row["plant_id"] != stable_plant_id(row["display_name"])
     ]
     if mismatched:
-        raise ValueError("Plant IDs do not match display-name-derived stable IDs: " + ", ".join(mismatched[:20]))
+        raise ValueError(
+            "Plant IDs do not match display-name-derived stable IDs: " + ", ".join(mismatched[:20])
+        )
 
     calendar = read_csv(base_dir / "errington_calendar_entries.csv")
-    calendar_required = {"month", "page_type", "section", "page_number", "plant_text", "plant_normalized", "row_text"}
+    calendar_required = {
+        "month",
+        "page_type",
+        "section",
+        "page_number",
+        "plant_text",
+        "plant_normalized",
+        "row_text",
+    }
     missing_calendar = calendar_required - set(calendar[0])
     if missing_calendar:
         raise ValueError("Calendar CSV missing columns: " + ", ".join(sorted(missing_calendar)))
@@ -90,8 +99,7 @@ def validate_authoritative_registry(base_dir: Path) -> dict[str, int]:
     ]
     if malformed_claims:
         raise ValueError(
-            "CLAIM_SOURCES.csv has rows with misaligned columns: "
-            + ", ".join(malformed_claims)
+            "CLAIM_SOURCES.csv has rows with misaligned columns: " + ", ".join(malformed_claims)
         )
     known_ids = set(ids)
     invalid_claims = []
@@ -111,7 +119,9 @@ def validate_authoritative_registry(base_dir: Path) -> dict[str, int]:
             + ", ".join(orphan_claims)
         )
     duplicate_claims = sorted(
-        value for value, count in Counter(row["claim_id"] for row in claims).items() if value and count > 1
+        value
+        for value, count in Counter(row["claim_id"] for row in claims).items()
+        if value and count > 1
     )
     if duplicate_claims:
         raise ValueError("Duplicate claim_id values: " + ", ".join(duplicate_claims))

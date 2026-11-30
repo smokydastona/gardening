@@ -1,13 +1,12 @@
 from __future__ import annotations
 
 import csv
+import re
 from collections import defaultdict
 from pathlib import Path
-import re
 
 from gardening.config import find_repository_root
 from gardening.illustrations.publication_gate import approved_assets
-
 
 MONTH_ORDER = [
     "JANUARY",
@@ -32,25 +31,166 @@ ILLUSTRATION_MANIFEST_MD = "illustration_asset_manifest.md"
 ILLUSTRATION_MISSING_TXT = "missing_illustrations.txt"
 ILLUSTRATION_EXTENSIONS = (".png", ".jpg", ".jpeg", ".tif", ".tiff", ".webp")
 
-BRASSICA_KEYS = {"ARUGULA", "BROCCOLI", "BRUSSELS_SPROUTS", "CABBAGE", "CAULIFLOWER", "KOHLRABI", "AUBRETIA", "IBERIS", "WALLFLOWER"}
-ROOT_UMBEL_KEYS = {"CARROTS", "PARSNIPS", "DILL", "FENNEL", "PARSLEY", "CHERVIL", "CILANTRO", "CELERY", "CELERIAC", "AMMI_MAJUS", "ORLAYA"}
-ROOT_STORAGE_KEYS = {"BEETS", "RADISH", "TURNIPS", "RUTABAGA", "CELERIAC", "POTATOES", "POTATO", "SWEET_POTATO", "SWEET_POTATOES"}
-ALLIUM_KEYS = {"GARLIC", "LEEKS", "CHIVES", "ALLIUM", "HYACINTH", "HYACINTHS", "DAFFODIL", "DAFFODILS", "TULIP", "TULIPS", "MUSCARI"}
-SOLANUM_KEYS = {"BELL_PEPPER", "PEPPER", "PEPPERS", "EGGPLANT", "TOMATO", "TOMATOES", "POTATO", "POTATOES", "PETUNIAS", "NICOTIANA"}
-CUCURBIT_KEYS = {"CANTALOUPE", "MELONS", "CUCUMBER", "CUCUMBERS", "SUMMER_SQUASH", "WINTER_SQUASH", "ZUCCHINI", "PUMPKIN", "PUMPKINS"}
+BRASSICA_KEYS = {
+    "ARUGULA",
+    "BROCCOLI",
+    "BRUSSELS_SPROUTS",
+    "CABBAGE",
+    "CAULIFLOWER",
+    "KOHLRABI",
+    "AUBRETIA",
+    "IBERIS",
+    "WALLFLOWER",
+}
+ROOT_UMBEL_KEYS = {
+    "CARROTS",
+    "PARSNIPS",
+    "DILL",
+    "FENNEL",
+    "PARSLEY",
+    "CHERVIL",
+    "CILANTRO",
+    "CELERY",
+    "CELERIAC",
+    "AMMI_MAJUS",
+    "ORLAYA",
+}
+ROOT_STORAGE_KEYS = {
+    "BEETS",
+    "RADISH",
+    "TURNIPS",
+    "RUTABAGA",
+    "CELERIAC",
+    "POTATOES",
+    "POTATO",
+    "SWEET_POTATO",
+    "SWEET_POTATOES",
+}
+ALLIUM_KEYS = {
+    "GARLIC",
+    "LEEKS",
+    "CHIVES",
+    "ALLIUM",
+    "HYACINTH",
+    "HYACINTHS",
+    "DAFFODIL",
+    "DAFFODILS",
+    "TULIP",
+    "TULIPS",
+    "MUSCARI",
+}
+SOLANUM_KEYS = {
+    "BELL_PEPPER",
+    "PEPPER",
+    "PEPPERS",
+    "EGGPLANT",
+    "TOMATO",
+    "TOMATOES",
+    "POTATO",
+    "POTATOES",
+    "PETUNIAS",
+    "NICOTIANA",
+}
+CUCURBIT_KEYS = {
+    "CANTALOUPE",
+    "MELONS",
+    "CUCUMBER",
+    "CUCUMBERS",
+    "SUMMER_SQUASH",
+    "WINTER_SQUASH",
+    "ZUCCHINI",
+    "PUMPKIN",
+    "PUMPKINS",
+}
 LEGUME_KEYS = {"BEANS", "PEAS", "SWEET_PEA", "LUPINE"}
 LEAFY_KEYS = {"LETTUCE", "SPINACH", "SWISS_CHARD", "MACHE", "CLAYTONIA"}
 PERENNIAL_EDIBLE_KEYS = {"ASPARAGUS", "RHUBARB", "GLOBE_ARTICHOKE"}
 HERB_WOODY_KEYS = {"ROSEMARY", "THYME", "OREGANO", "LAVENDER", "SALVIA_NEMOROSA"}
 HERB_SOFT_KEYS = {"BASIL", "DILL", "PARSLEY", "CHIVES", "CHERVIL", "CILANTRO", "FENNEL"}
-DAISY_KEYS = {"MARIGOLD", "ZINNIA", "COSMOS", "SUNFLOWER", "CALENDULA", "RUDBECKIA", "ECHINACEA", "GAILLARDIA", "ASTER", "ASTERS", "SCABIOSA", "STRAWFLOWER", "CELOSIA", "DAHLIA"}
-SPIKE_KEYS = {"DELPHINIUM", "SNAPDRAGONS", "ANTIRRHINUM", "STOCKS", "STATICE", "LOBELIA", "LARKSPUR", "FOXGLOVE", "GLADIOLUS"}
-BULB_KEYS = {"TULIP", "TULIPS", "DAFFODIL", "DAFFODILS", "HYACINTH", "HYACINTHS", "MUSCARI", "ALLIUM", "CROCUS", "CAMASSIA", "ANEMONE", "GLADIOLUS"}
-FOLIAGE_PERENNIAL_KEYS = {"HOSTAS", "HOSTA", "DAYLILY", "DAYLILIES", "HEUCHERA", "ASTILBE", "SEDUM", "FERNS", "SWORD_FERN", "ORNAMENTAL_GRASSES"}
-VINE_KEYS = {"WISTERIA", "CLEMATIS_GROUP_3", "CLEMATIS_MONTANA", "HONEYSUCKLE", "MORNING_GLORY", "SWEET_PEA", "GRAPES", "GRAPE"}
+DAISY_KEYS = {
+    "MARIGOLD",
+    "ZINNIA",
+    "COSMOS",
+    "SUNFLOWER",
+    "CALENDULA",
+    "RUDBECKIA",
+    "ECHINACEA",
+    "GAILLARDIA",
+    "ASTER",
+    "ASTERS",
+    "SCABIOSA",
+    "STRAWFLOWER",
+    "CELOSIA",
+    "DAHLIA",
+}
+SPIKE_KEYS = {
+    "DELPHINIUM",
+    "SNAPDRAGONS",
+    "ANTIRRHINUM",
+    "STOCKS",
+    "STATICE",
+    "LOBELIA",
+    "LARKSPUR",
+    "FOXGLOVE",
+    "GLADIOLUS",
+}
+BULB_KEYS = {
+    "TULIP",
+    "TULIPS",
+    "DAFFODIL",
+    "DAFFODILS",
+    "HYACINTH",
+    "HYACINTHS",
+    "MUSCARI",
+    "ALLIUM",
+    "CROCUS",
+    "CAMASSIA",
+    "ANEMONE",
+    "GLADIOLUS",
+}
+FOLIAGE_PERENNIAL_KEYS = {
+    "HOSTAS",
+    "HOSTA",
+    "DAYLILY",
+    "DAYLILIES",
+    "HEUCHERA",
+    "ASTILBE",
+    "SEDUM",
+    "FERNS",
+    "SWORD_FERN",
+    "ORNAMENTAL_GRASSES",
+}
+VINE_KEYS = {
+    "WISTERIA",
+    "CLEMATIS_GROUP_3",
+    "CLEMATIS_MONTANA",
+    "HONEYSUCKLE",
+    "MORNING_GLORY",
+    "SWEET_PEA",
+    "GRAPES",
+    "GRAPE",
+}
 TREE_FRUIT_KEYS = {"APPLE", "PEAR", "PLUM", "CHERRY"}
-BERRY_KEYS = {"STRAWBERRIES", "STRAWBERRY", "RASPBERRIES", "RASPBERRY", "BLUEBERRIES", "BLUEBERRY", "CURRANTS", "CURRANT", "GOOSEBERRIES", "GOOSEBERRY"}
-WOODLAND_NATIVE_KEYS = {"TRILLIUM", "BLEEDING_HEART", "CAMAS", "OSOBERRY", "RED_FLOWERING_CURRANT", "GARRY_OAK"}
+BERRY_KEYS = {
+    "STRAWBERRIES",
+    "STRAWBERRY",
+    "RASPBERRIES",
+    "RASPBERRY",
+    "BLUEBERRIES",
+    "BLUEBERRY",
+    "CURRANTS",
+    "CURRANT",
+    "GOOSEBERRIES",
+    "GOOSEBERRY",
+}
+WOODLAND_NATIVE_KEYS = {
+    "TRILLIUM",
+    "BLEEDING_HEART",
+    "CAMAS",
+    "OSOBERRY",
+    "RED_FLOWERING_CURRANT",
+    "GARRY_OAK",
+}
 
 
 def normalize_key(text: str) -> str:
@@ -67,7 +207,11 @@ def write_csv(path: Path, rows: list[dict[str, str]]) -> None:
 
 
 def months_summary(row: dict[str, str]) -> str:
-    return row["calendar_months"].replace("; ", ", ") if row.get("calendar_months") else "Pending direct local timing match"
+    return (
+        row["calendar_months"].replace("; ", ", ")
+        if row.get("calendar_months")
+        else "Pending direct local timing match"
+    )
 
 
 def source_summary(row: dict[str, str]) -> str:
@@ -109,7 +253,14 @@ def profile_for_row(row: dict[str, str]) -> dict[str, str | list[str]]:
             flower_structure="include a close-up of four-petaled cross-shaped flowers carried in a loose raceme",
             fruit_seed_structure="include narrow siliques or seed pods as the reproductive detail",
             storage_organ="note that there is no separate storage organ unless the stem itself is swollen, as in kohlrabi",
-            callouts=["crown", "outer leaves", "inner edible portion", "flower raceme", "seed pod", "feeder roots"],
+            callouts=[
+                "crown",
+                "outer leaves",
+                "inner edible portion",
+                "flower raceme",
+                "seed pod",
+                "feeder roots",
+            ],
         )
     elif key in ROOT_UMBEL_KEYS:
         profile.update(
@@ -129,7 +280,14 @@ def profile_for_row(row: dict[str, str]) -> dict[str, str | list[str]]:
             flower_structure="include the flower detail only as a secondary inset when it aids identification",
             fruit_seed_structure="show seed structure only if it is a practical recognition feature",
             storage_organ="make the enlarged storage organ the dominant lower-half feature of the plate",
-            callouts=["crown", "storage organ", "shoulder", "feeder roots", "leaf blade", "petiole"],
+            callouts=[
+                "crown",
+                "storage organ",
+                "shoulder",
+                "feeder roots",
+                "leaf blade",
+                "petiole",
+            ],
         )
     elif key in ALLIUM_KEYS:
         profile.update(
@@ -139,7 +297,14 @@ def profile_for_row(row: dict[str, str]) -> dict[str, str | list[str]]:
             flower_structure="include a spherical or clustered inflorescence detail where flowering is characteristic",
             fruit_seed_structure="include seed capsules only when they help distinguish the plant's reproductive stage",
             storage_organ="show bulbs, cloves, or layered storage tissue clearly in cross-section when relevant",
-            callouts=["bulb or clove", "basal plate", "leaf sheath", "scape", "flower cluster", "roots"],
+            callouts=[
+                "bulb or clove",
+                "basal plate",
+                "leaf sheath",
+                "scape",
+                "flower cluster",
+                "roots",
+            ],
         )
     elif key in SOLANUM_KEYS:
         profile.update(
@@ -149,7 +314,14 @@ def profile_for_row(row: dict[str, str]) -> dict[str, str | list[str]]:
             flower_structure="include the star-shaped or fused-petal flower with visible reproductive parts",
             fruit_seed_structure="make the fruit cross-section or mature harvested organ a dedicated diagnostic panel",
             storage_organ="show tubers only when the crop forms underground storage, otherwise state that no separate storage organ is present",
-            callouts=["main stem", "alternate leaf", "flower", "fruit or tuber", "calyx", "root system"],
+            callouts=[
+                "main stem",
+                "alternate leaf",
+                "flower",
+                "fruit or tuber",
+                "calyx",
+                "root system",
+            ],
         )
     elif key in CUCURBIT_KEYS:
         profile.update(
@@ -169,7 +341,14 @@ def profile_for_row(row: dict[str, str]) -> dict[str, str | list[str]]:
             flower_structure="include a papilionaceous flower close-up with banner, wings, and keel labeled",
             fruit_seed_structure="show immature and mature pods with seed arrangement visible",
             storage_organ="note that there is no separate storage organ beyond the seed-bearing pod",
-            callouts=["stem", "leaflet", "tendril or support point", "flower", "pod", "root nodules"],
+            callouts=[
+                "stem",
+                "leaflet",
+                "tendril or support point",
+                "flower",
+                "pod",
+                "root nodules",
+            ],
         )
     elif key in LEAFY_KEYS:
         profile.update(
@@ -189,7 +368,14 @@ def profile_for_row(row: dict[str, str]) -> dict[str, str | list[str]]:
             flower_structure="include the flower or flowering stem as a secondary detail when it is diagnostically useful",
             fruit_seed_structure="show seed detail only if it is relevant to identification or propagation",
             storage_organ="make the crown, rhizome, or perennial storage organ a prominent labeled feature",
-            callouts=["crown", "emerging shoot", "mature foliage", "storage organ", "flower stalk", "roots"],
+            callouts=[
+                "crown",
+                "emerging shoot",
+                "mature foliage",
+                "storage organ",
+                "flower stalk",
+                "roots",
+            ],
         )
     elif key in HERB_WOODY_KEYS or key in HERB_SOFT_KEYS or category == "herb":
         profile.update(
@@ -199,7 +385,13 @@ def profile_for_row(row: dict[str, str]) -> dict[str, str | list[str]]:
             flower_structure="include a close-up of the flowering spike, umbel, or cluster used for recognition",
             fruit_seed_structure="show seed structure when it is a common propagation or culinary feature",
             storage_organ="note that most herbs on this list do not use a major storage organ beyond crown tissue",
-            callouts=["cutting point", "leaf arrangement", "flowering stem", "new shoot", "root crown"],
+            callouts=[
+                "cutting point",
+                "leaf arrangement",
+                "flowering stem",
+                "new shoot",
+                "root crown",
+            ],
         )
     elif key in DAISY_KEYS:
         profile.update(
@@ -219,7 +411,14 @@ def profile_for_row(row: dict[str, str]) -> dict[str, str | list[str]]:
             flower_structure="make the spike or raceme the main detail, with individual florets drawn large enough for label callouts",
             fruit_seed_structure="include the developing capsule or seed head when it is useful for recognition or saving seed",
             storage_organ="show corm or tuber detail only when it is central to the plant's life cycle",
-            callouts=["flower spike", "individual floret", "bud sequence", "stem", "leaf base", "roots"],
+            callouts=[
+                "flower spike",
+                "individual floret",
+                "bud sequence",
+                "stem",
+                "leaf base",
+                "roots",
+            ],
         )
     elif key in BULB_KEYS:
         profile.update(
@@ -229,7 +428,14 @@ def profile_for_row(row: dict[str, str]) -> dict[str, str | list[str]]:
             flower_structure="include the bloom in profile and face view with perianth or floral tube detail",
             fruit_seed_structure="show the seed capsule only as a supporting inset if it aids recognition",
             storage_organ="make the bulb, corm, or tunic cross-section a required lower-plate panel",
-            callouts=["storage organ", "basal plate", "leaf blade", "flower profile", "flower face", "roots"],
+            callouts=[
+                "storage organ",
+                "basal plate",
+                "leaf blade",
+                "flower profile",
+                "flower face",
+                "roots",
+            ],
         )
     elif key in FOLIAGE_PERENNIAL_KEYS or category == "ornamental":
         profile.update(
@@ -239,7 +445,14 @@ def profile_for_row(row: dict[str, str]) -> dict[str, str | list[str]]:
             flower_structure="include the flower stem or bloom only if the species is regularly grown for floral display",
             fruit_seed_structure="show seed heads only when they contribute to winter interest or identification",
             storage_organ="show rhizome, crown division points, or fleshy roots when these matter for maintenance",
-            callouts=["clump base", "leaf blade", "division point", "flower stem", "crown", "roots"],
+            callouts=[
+                "clump base",
+                "leaf blade",
+                "division point",
+                "flower stem",
+                "crown",
+                "roots",
+            ],
         )
     elif key in VINE_KEYS or category == "vine":
         profile.update(
@@ -249,7 +462,14 @@ def profile_for_row(row: dict[str, str]) -> dict[str, str | list[str]]:
             flower_structure="include the characteristic flowering form in a magnified inset suited to identification",
             fruit_seed_structure="include pods, hips, berries, or seed heads where they are part of the plant's seasonal identity",
             storage_organ="note that no separate storage organ is present unless the species forms a perennial crown or rhizome",
-            callouts=["support", "climbing stem", "leaf node", "flower", "fruit or pod", "root base"],
+            callouts=[
+                "support",
+                "climbing stem",
+                "leaf node",
+                "flower",
+                "fruit or pod",
+                "root base",
+            ],
         )
     elif key in TREE_FRUIT_KEYS or key in BERRY_KEYS or category == "fruit":
         profile.update(
@@ -269,7 +489,14 @@ def profile_for_row(row: dict[str, str]) -> dict[str, str | list[str]]:
             flower_structure="include the bloom form or inflorescence that anchors recognition at flowering time",
             fruit_seed_structure="include berries, capsules, nuts, or seed clusters where they are a defining seasonal feature",
             storage_organ="show any rhizome or woody crown only when it affects division, coppice, or habitat value",
-            callouts=["branch", "bud", "leaf arrangement", "flower cluster", "fruit or seed", "root crown"],
+            callouts=[
+                "branch",
+                "bud",
+                "leaf arrangement",
+                "flower cluster",
+                "fruit or seed",
+                "root crown",
+            ],
         )
 
     if subcategory == "annual" and "roots" not in " ".join(profile["callouts"]):
@@ -384,7 +611,11 @@ def build_monthly_reference(base_dir: Path) -> None:
             page_data = month_data.get(page_type)
             if not page_data:
                 continue
-            section_title = "Vegetables and edible crops" if page_type == "edibles" else "Flowers and ornamentals"
+            section_title = (
+                "Vegetables and edible crops"
+                if page_type == "edibles"
+                else "Flowers and ornamentals"
+            )
             parts.extend([f"### {section_title}", ""])
             for section, section_entries in page_data.items():
                 parts.extend([f"#### {section.title()}", ""])
@@ -425,8 +656,7 @@ def build_plant_catalog(base_dir: Path) -> None:
         "",
     ]
     plant_register = {
-        row["common_name"]: row
-        for row in load_csv(base_dir / "plant_verification_register.csv")
+        row["common_name"]: row for row in load_csv(base_dir / "plant_verification_register.csv")
     }
     for category in sorted(grouped):
         parts.extend([f"## {category.title()}", ""])
@@ -440,7 +670,9 @@ def build_plant_catalog(base_dir: Path) -> None:
                     f"{verification['botanical_name_as_recorded']}"
                 )
             if verification["family_as_recorded"]:
-                parts.append(f"- Family as recorded (unverified): {verification['family_as_recorded']}")
+                parts.append(
+                    f"- Family as recorded (unverified): {verification['family_as_recorded']}"
+                )
             parts.append(f"- Source: `{verification['source_id']}` — {verification['source_path']}")
             parts.append(f"- Taxonomy status: `{verification['taxonomy_status']}`")
             parts.append(f"- Profile status: `{verification['profile_status']}`")
@@ -471,7 +703,20 @@ def build_illustration_outputs(base_dir: Path) -> None:
         parts.extend([f"## {category.title()}", ""])
         for row in sorted(grouped[category], key=lambda current: current["display_name"]):
             brief, prompt = build_illustration_brief(row)
-            parts.extend([f"### {row['display_name']}", "", "#### Botanical Illustration Brief", "", brief, "", "#### Botanical Plate Prompt", "", prompt, ""])
+            parts.extend(
+                [
+                    f"### {row['display_name']}",
+                    "",
+                    "#### Botanical Illustration Brief",
+                    "",
+                    brief,
+                    "",
+                    "#### Botanical Plate Prompt",
+                    "",
+                    prompt,
+                    "",
+                ]
+            )
             csv_rows.append(
                 {
                     "category": row["category"],
@@ -531,7 +776,9 @@ def build_illustration_asset_manifest(base_dir: Path) -> None:
         )
 
     write_csv(illustrations_dir / ILLUSTRATION_MANIFEST_CSV, manifest_rows)
-    (illustrations_dir / ILLUSTRATION_MANIFEST_MD).write_text("\n".join(manifest_parts) + "\n", encoding="utf-8")
+    (illustrations_dir / ILLUSTRATION_MANIFEST_MD).write_text(
+        "\n".join(manifest_parts) + "\n", encoding="utf-8"
+    )
     missing_lines = [
         row["expected_filename"] for row in manifest_rows if row["asset_status"] == "missing"
     ]

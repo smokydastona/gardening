@@ -1,4 +1,5 @@
 """Verify that required GitHub Actions workflows actually ran successfully for HEAD."""
+
 from __future__ import annotations
 
 import json
@@ -15,18 +16,14 @@ REQUIRED_WORKFLOWS = (
 
 
 def _command(root: Path, *args: str) -> str:
-    result = subprocess.run(
-        args, cwd=root, check=True, capture_output=True, text=True
-    )
+    result = subprocess.run(args, cwd=root, check=True, capture_output=True, text=True)
     return result.stdout.strip()
 
 
 def _git_state(root: Path) -> tuple[str, str, bool]:
     branch = _command(root, "git", "branch", "--show-current")
     head_sha = _command(root, "git", "rev-parse", "HEAD")
-    worktree_clean = not _command(
-        root, "git", "status", "--porcelain", "--untracked-files=all"
-    )
+    worktree_clean = not _command(root, "git", "status", "--porcelain", "--untracked-files=all")
     return branch, head_sha, worktree_clean
 
 
@@ -48,8 +45,7 @@ def _workflow_result(run: dict, details: dict | None) -> dict:
         and details.get("conclusion") == "success"
         and bool(jobs)
         and all(
-            job.get("status") == "completed" and job.get("conclusion") == "success"
-            for job in jobs
+            job.get("status") == "completed" and job.get("conclusion") == "success" for job in jobs
         )
     )
     job_results = [
@@ -101,9 +97,7 @@ def evaluate_workflows(
         "branch": branch,
         "head_sha": head_sha,
         "required_workflows": list(REQUIRED_WORKFLOWS),
-        "ready": branch == "main" and all(
-            workflows[name]["passed"] for name in REQUIRED_WORKFLOWS
-        ),
+        "ready": branch == "main" and all(workflows[name]["passed"] for name in REQUIRED_WORKFLOWS),
         "workflows": workflows,
     }
 
@@ -113,26 +107,43 @@ def audit(root: Path) -> dict:
     if branch != "main":
         raise ValueError(f"Hosted release checks must run on main; current branch is {branch!r}.")
     if not worktree_clean:
-        raise ValueError("Commit or remove all non-ignored working-tree changes before checking CI.")
-    listing = json.loads(_command(
-        root,
-        "gh", "run", "list", "--branch", branch, "--limit", "100",
-        "--json", "databaseId,name,headSha,status,conclusion,createdAt",
-    ))
+        raise ValueError(
+            "Commit or remove all non-ignored working-tree changes before checking CI."
+        )
+    listing = json.loads(
+        _command(
+            root,
+            "gh",
+            "run",
+            "list",
+            "--branch",
+            branch,
+            "--limit",
+            "100",
+            "--json",
+            "databaseId,name,headSha,status,conclusion,createdAt",
+        )
+    )
     runs_by_name = {}
     for name in REQUIRED_WORKFLOWS:
         matches = [
-            run for run in listing
-            if run.get("name") == name and run.get("headSha") == head_sha
+            run for run in listing if run.get("name") == name and run.get("headSha") == head_sha
         ]
         if not matches:
             runs_by_name[name] = None
             continue
         run = matches[0]
-        details = json.loads(_command(
-            root, "gh", "run", "view", str(run["databaseId"]),
-            "--json", "jobs,headSha,status,conclusion",
-        ))
+        details = json.loads(
+            _command(
+                root,
+                "gh",
+                "run",
+                "view",
+                str(run["databaseId"]),
+                "--json",
+                "jobs,headSha,status,conclusion",
+            )
+        )
         runs_by_name[name] = {**run, "details": details}
     report = evaluate_workflows(branch, head_sha, runs_by_name)
     return {

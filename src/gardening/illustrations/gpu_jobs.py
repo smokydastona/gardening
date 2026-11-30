@@ -6,9 +6,9 @@ and ``ingest`` (CPU only) re-check the evidence, model clearance, hashes and ima
 only then store the images as *pending human review* candidates. Nothing is ever approved here,
 and historical assets are never touched.
 """
+
 from __future__ import annotations
 
-import io
 import json
 import re
 import subprocess
@@ -49,7 +49,9 @@ def _now() -> str:
 
 def _git_head(repo: Path) -> str:
     try:
-        return subprocess.run(["git", "rev-parse", "HEAD"], cwd=repo, capture_output=True, text=True, check=True).stdout.strip()
+        return subprocess.run(
+            ["git", "rev-parse", "HEAD"], cwd=repo, capture_output=True, text=True, check=True
+        ).stdout.strip()
     except (OSError, subprocess.CalledProcessError):
         return ""
 
@@ -95,11 +97,18 @@ def prepare(
     reasons = list(check.problems) + model_issues
     if reasons:
         raise JobError("; ".join(reasons[:8]))
-    spec = build_prompt(check.evidence, row["category"], row.get("subcategory", ""), has_style_reference=False, style_id=style_id)
+    spec = build_prompt(
+        check.evidence,
+        row["category"],
+        row.get("subcategory", ""),
+        has_style_reference=False,
+        style_id=style_id,
+    )
     key = keyify(row["display_name"])
     fingerprint = manager.input_fingerprint(spec, check, list(check.reference_paths))
     references = [
-        {"path": p.relative_to(repo).as_posix(), "sha256": sha256_file(p)} for p in check.reference_paths
+        {"path": p.relative_to(repo).as_posix(), "sha256": sha256_file(p)}
+        for p in check.reference_paths
     ]
     job_id = f"JOB-{key.lower().replace('_', '-')}-{style_id}-{fingerprint[:8]}"
     request = {
@@ -121,7 +130,10 @@ def prepare(
         "steps": steps,
         "guidance_scale": guidance,
         "img2img_strength": strength,
-        "images": [{"index": i, "seed": manager.derive_seed(key, fingerprint, i)} for i in range(1, count + 1)],
+        "images": [
+            {"index": i, "seed": manager.derive_seed(key, fingerprint, i)}
+            for i in range(1, count + 1)
+        ],
         "references": references,
         "input_fingerprint_sha256": fingerprint,
         **evidence_snapshot(check),
@@ -138,7 +150,9 @@ def prepare(
     if write:
         target = repo / JOBS_DIR / job_id
         target.mkdir(parents=True, exist_ok=True)
-        (target / "request.json").write_text(json.dumps(request, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        (target / "request.json").write_text(
+            json.dumps(request, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        )
     return request
 
 
@@ -156,8 +170,22 @@ def load_request(path: Path) -> dict:
 def request_problems(request: object) -> list[str]:
     if not isinstance(request, dict):
         return ["request is not an object"]
-    required = ("schema_version", "job_id", "plant_id", "plant_key", "prompt", "size", "steps", "guidance_scale",
-                "img2img_strength", "images", "references", "model", "input_fingerprint_sha256", "evidence_sha256")
+    required = (
+        "schema_version",
+        "job_id",
+        "plant_id",
+        "plant_key",
+        "prompt",
+        "size",
+        "steps",
+        "guidance_scale",
+        "img2img_strength",
+        "images",
+        "references",
+        "model",
+        "input_fingerprint_sha256",
+        "evidence_sha256",
+    )
     problems = [f"request lacks {f}" for f in required if f not in request]
     if problems:
         return problems
@@ -172,7 +200,9 @@ def request_problems(request: object) -> list[str]:
     return problems
 
 
-def validate_result(repo: Path, results: Path, *, manifest: Path | None = None) -> tuple[dict, dict, list[str]]:
+def validate_result(
+    repo: Path, results: Path, *, manifest: Path | None = None
+) -> tuple[dict, dict, list[str]]:
     """Return (request, result, problems). Any problem means the result must not be ingested."""
     problems: list[str] = []
     request_file = results / "request.json"
@@ -210,7 +240,9 @@ def validate_result(repo: Path, results: Path, *, manifest: Path | None = None) 
                 image.verify()
             with Image.open(file) as image:
                 if f"{image.width}x{image.height}" != request["size"]:
-                    problems.append(f"{file.name}: size {image.width}x{image.height} differs from {request['size']}")
+                    problems.append(
+                        f"{file.name}: size {image.width}x{image.height} differs from {request['size']}"
+                    )
         except OSError:
             problems.append(f"{file.name}: not a valid image")
     row = next((r for r in read_registry(repo) if r["plant_id"] == request["plant_id"]), None)
@@ -220,11 +252,14 @@ def validate_result(repo: Path, results: Path, *, manifest: Path | None = None) 
     check = load_evidence(repo, row)
     if not check.eligible:
         problems.append("evidence gate no longer passes: " + "; ".join(check.problems[:3]))
-    elif evidence_snapshot(check)["evidence_sha256"] != request["evidence_sha256"] or [
-        sha256_file(p) for p in check.reference_paths
-    ] != request["reference_sha256"]:
+    elif (
+        evidence_snapshot(check)["evidence_sha256"] != request["evidence_sha256"]
+        or [sha256_file(p) for p in check.reference_paths] != request["reference_sha256"]
+    ):
         problems.append("evidence or reference photographs changed since the request was prepared")
-    _, model_issues = model_clearance(repo, manifest or repo / DEFAULT_MANIFEST, request["model"]["name"])
+    _, model_issues = model_clearance(
+        repo, manifest or repo / DEFAULT_MANIFEST, request["model"]["name"]
+    )
     problems += model_issues
     return request, result, problems
 
@@ -236,9 +271,17 @@ def ingest(repo: Path, results: Path, *, manifest: Path | None = None) -> list[P
         raise JobError("; ".join(problems[:8]))
     row = next(r for r in read_registry(repo) if r["plant_id"] == request["plant_id"])
     check = load_evidence(repo, row)
-    spec = build_prompt(check.evidence, row["category"], row.get("subcategory", ""), has_style_reference=False, style_id=request["style_id"])
+    spec = build_prompt(
+        check.evidence,
+        row["category"],
+        row.get("subcategory", ""),
+        has_style_reference=False,
+        style_id=request["style_id"],
+    )
     if spec["prompt_sha256"] != request["prompt_sha256"]:
-        raise JobError("the prompt template changed since the request was prepared; prepare a new job")
+        raise JobError(
+            "the prompt template changed since the request was prepared; prepare a new job"
+        )
     stored: list[Path] = []
     for item in result["images"]:
         name = f"{result['backend']}-sdxl-base-p{request['prompt_version']}-{request['style_id']}-i{request['input_fingerprint_sha256'][:8]}-{request['size']}-{item['index']:02d}"
@@ -250,17 +293,44 @@ def ingest(repo: Path, results: Path, *, manifest: Path | None = None) -> list[P
             provider=f"gpu-{result['backend']}",
             model=request["model"]["name"],
             parameters={
-                "engine": request["engine"], "engine_note": request["engine_note"], "job_id": request["job_id"],
-                "steps": request["steps"], "guidance_scale": request["guidance_scale"],
-                "img2img_strength": request["img2img_strength"], "negative_prompt": request["negative_prompt"],
-                "checkpoint_sha256": result["checkpoint_sha256"], "gpu": result["gpu"],
-                "libraries": result.get("libraries", {}), "request_sha256": result["request_sha256"],
+                "engine": request["engine"],
+                "engine_note": request["engine_note"],
+                "job_id": request["job_id"],
+                "steps": request["steps"],
+                "guidance_scale": request["guidance_scale"],
+                "img2img_strength": request["img2img_strength"],
+                "negative_prompt": request["negative_prompt"],
+                "checkpoint_sha256": result["checkpoint_sha256"],
+                "gpu": result["gpu"],
+                "libraries": result.get("libraries", {}),
+                "request_sha256": result["request_sha256"],
             },
             elapsed_seconds=float(item.get("elapsed_seconds", 0.0)),
         )
-        manager._store_candidate(repo, row, check, spec, generation, target, name, None, None, request["size"], "standard",
-                                 request["input_fingerprint_sha256"], item["seed"])
-        manager.journal(repo, {"plant_id": request["plant_id"], "candidate": name, "event": "ingested", "job_id": request["job_id"]})
+        manager._store_candidate(
+            repo,
+            row,
+            check,
+            spec,
+            generation,
+            target,
+            name,
+            None,
+            None,
+            request["size"],
+            "standard",
+            request["input_fingerprint_sha256"],
+            item["seed"],
+        )
+        manager.journal(
+            repo,
+            {
+                "plant_id": request["plant_id"],
+                "candidate": name,
+                "event": "ingested",
+                "job_id": request["job_id"],
+            },
+        )
         stored.append(target)
     return stored
 
@@ -270,5 +340,7 @@ def status(repo: Path) -> list[dict]:
     for request in sorted((repo / JOBS_DIR).glob("JOB-*/request.json")):
         job = request.parent.name
         result = repo / RESULTS_DIR / job / "result.json"
-        rows.append({"job_id": job, "result": "returned" if result.is_file() else "awaiting GPU run"})
+        rows.append(
+            {"job_id": job, "result": "returned" if result.is_file() else "awaiting GPU run"}
+        )
     return rows

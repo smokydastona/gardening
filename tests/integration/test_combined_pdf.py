@@ -52,10 +52,7 @@ def test_combined_reader_preserves_all_sections_and_navigation(tmp_path: Path) -
         assert f"{title}: opening page" in text[component_start]
         assert f"{title}: continued content" in text[component_start + 1]
 
-    links = [
-        annotation.get_object()
-        for annotation in reader.pages[1].get("/Annots", [])
-    ]
+    links = [annotation.get_object() for annotation in reader.pages[1].get("/Annots", [])]
     assert len(links) == len(COMPONENT_PDFS) + 1
     assert all(link["/Subtype"] == "/Link" for link in links)
     assert "Contents" not in text[0]
@@ -64,7 +61,11 @@ def test_combined_reader_preserves_all_sections_and_navigation(tmp_path: Path) -
     assert "gardening handbook" in text[1].casefold()
     quick_links = [annotation.get_object() for annotation in reader.pages[2].get("/Annots", [])]
     assert [reader.get_page_number(link["/A"]["/D"][0]) for link in quick_links] == [
-        4, 6, 8, 10, 3,
+        4,
+        6,
+        8,
+        10,
+        3,
     ]
     first_destination = quick_links[0]["/A"]["/D"]
     quick_links[0]["/A"][NameObject("/D")] = quick_links[1]["/A"]["/D"]
@@ -88,7 +89,9 @@ def test_committed_handbook_matches_committed_components() -> None:
         expected_pages = component.pages[1:] if index == 0 else component.pages
         for number, expected in enumerate(expected_pages, start=2 if index == 0 else 1):
             actual = next(pages, None)
-            assert actual is not None, f"Handbook is shorter than its components ({title} p{number})"
+            assert actual is not None, (
+                f"Handbook is shorter than its components ({title} p{number})"
+            )
             assert (actual.extract_text() or "") == (expected.extract_text() or ""), (
                 f"Handbook is stale: {title} page {number} differs. Run 'gardening build all' and commit the PDFs."
             )
@@ -101,11 +104,7 @@ def test_short_climate_list_stays_with_its_lead_in() -> None:
 
     encyclopedia = PdfReader(str(BASE_DIR / COMPONENT_PDFS[0][1]), strict=True)
     pages = [" ".join((page.extract_text() or "").split()) for page in encyclopedia.pages]
-    relevant = [
-        page
-        for page in pages
-        if "supports a mixed seasonal strategy:" in page
-    ]
+    relevant = [page for page in pages if "supports a mixed seasonal strategy:" in page]
 
     assert len(relevant) == 1
     assert all(

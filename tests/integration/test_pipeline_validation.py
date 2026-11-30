@@ -1,5 +1,6 @@
 import csv
 import hashlib
+from pathlib import Path
 
 import pytest
 from pypdf import PdfWriter
@@ -11,8 +12,12 @@ from build_project_reports import (
     build_illustration_manifest,
     plant_id,
 )
-from validate_pipeline import HASHED_SOURCE_FILES, REQUIRED_INPUTS, validate_inputs, validate_source_hashes
-from pathlib import Path
+from validate_pipeline import (
+    HASHED_SOURCE_FILES,
+    REQUIRED_INPUTS,
+    validate_inputs,
+    validate_source_hashes,
+)
 
 
 def write_source_hashes(base_dir):
@@ -91,7 +96,9 @@ def test_illustration_rebuild_preserves_review_data_and_rejects_record_loss(tmp_
     assert manifest.read_bytes() == before
 
 
-def test_calendar_build_preserves_grouped_transcriptions_without_plant_assignment(tmp_path, monkeypatch) -> None:
+def test_calendar_build_preserves_grouped_transcriptions_without_plant_assignment(
+    tmp_path, monkeypatch
+) -> None:
     monkeypatch.setattr(build_project_reports, "BASE_DIR", tmp_path)
     entries = [
         {
@@ -146,9 +153,7 @@ def test_source_count_guard_detects_record_loss(tmp_path) -> None:
         writer.add_blank_page(width=100, height=100)
     with (tmp_path / "Errington BC Zone 8a Planting Calendar.pdf").open("wb") as handle:
         writer.write(handle)
-    (tmp_path / "plant_registry.csv").write_text(
-        "display_name\nArugula\n", encoding="utf-8"
-    )
+    (tmp_path / "plant_registry.csv").write_text("display_name\nArugula\n", encoding="utf-8")
     (tmp_path / "errington_calendar_entries.csv").write_text(
         "month,page_type,section,page_number,plant_text,plant_normalized,row_text\n"
         "MARCH,edibles,VEGETABLES,4,Arugula,ARUGULA,Arugula\n",
@@ -178,9 +183,7 @@ def test_source_validation_rejects_bad_calendar_month(tmp_path) -> None:
         writer.add_blank_page(width=100, height=100)
     with (tmp_path / "Errington BC Zone 8a Planting Calendar.pdf").open("wb") as handle:
         writer.write(handle)
-    (tmp_path / "plant_registry.csv").write_text(
-        "display_name\nArugula\n", encoding="utf-8"
-    )
+    (tmp_path / "plant_registry.csv").write_text("display_name\nArugula\n", encoding="utf-8")
     (tmp_path / "errington_calendar_entries.csv").write_text(
         "month,page_type,section,page_number,plant_text,plant_normalized,row_text\n"
         "FROSTMONTH,edibles,VEGETABLES,4,Arugula,ARUGULA,Arugula\n",

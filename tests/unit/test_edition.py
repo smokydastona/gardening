@@ -50,8 +50,7 @@ def test_publish_gate_fails_on_unverified_records(tmp_path: Path) -> None:
     )
     (repo / "claims").mkdir()
     (repo / "claims" / "CLAIM_SOURCES.csv").write_text(
-        "claim_id,claim_scope,plant_id,url,access_date,page_or_section\n"
-        "c1,plant,plant-zzz,,,\n",
+        "claim_id,claim_scope,plant_id,url,access_date,page_or_section\nc1,plant,plant-zzz,,,\n",
         encoding="utf-8",
     )
     (repo / "educational_figures").mkdir()

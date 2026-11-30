@@ -108,9 +108,7 @@ def audit_assets(repository: Path, kind: str) -> AssetAudit:
     if any(not identifier for identifier in identifiers):
         audit.errors.append(f"Manifest contains a blank {id_field}")
     duplicates = sorted(
-        identifier
-        for identifier, count in Counter(identifiers).items()
-        if identifier and count > 1
+        identifier for identifier, count in Counter(identifiers).items() if identifier and count > 1
     )
     if duplicates:
         audit.errors.append(f"Duplicate {id_field}: {', '.join(duplicates)}")
@@ -164,8 +162,7 @@ def audit_assets(repository: Path, kind: str) -> AssetAudit:
                 continue
             for source in sources:
                 if not isinstance(source, dict) or not all(
-                    source.get(key)
-                    for key in ("title", "url", "claim", "review_status")
+                    source.get(key) for key in ("title", "url", "claim", "review_status")
                 ):
                     audit.errors.append(
                         f"{figure_id}: source record needs title, URL, claim and review status"
@@ -195,9 +192,7 @@ def audit_assets(repository: Path, kind: str) -> AssetAudit:
             if image_format != "PNG":
                 audit.errors.append(f"{figure_id}: expected PNG, got {image_format}")
             if image_size != [2400, 1600]:
-                audit.errors.append(
-                    f"{figure_id}: expected 2400x1600 pixels, got {image_size}"
-                )
+                audit.errors.append(f"{figure_id}: expected 2400x1600 pixels, got {image_size}")
             if len(image_dpi) != 2 or min(image_dpi) < 299:
                 audit.errors.append(f"{figure_id}: missing 300-DPI image metadata")
 
@@ -241,9 +236,7 @@ def audit_assets(repository: Path, kind: str) -> AssetAudit:
             if sidecar.get("status") != "candidate-pending-review":
                 audit.errors.append(f"{figure_id}: candidate review state is invalid")
         if missing_sources:
-            audit.errors.append(
-                f"{len(missing_sources)} figure(s) lack source references"
-            )
+            audit.errors.append(f"{len(missing_sources)} figure(s) lack source references")
         if unreviewed_sources:
             audit.warnings.append(
                 f"{len(set(unreviewed_sources))} figure(s) have references awaiting page-level source review"
@@ -260,9 +253,7 @@ def audit_assets(repository: Path, kind: str) -> AssetAudit:
                 + ", ".join(claimed_approved)
             )
         if audit.approved_count < len(rows):
-            audit.warnings.append(
-                f"{len(rows) - audit.approved_count} figure(s) remain unapproved"
-            )
+            audit.warnings.append(f"{len(rows) - audit.approved_count} figure(s) remain unapproved")
 
     _verify_files(manifest_path, rows, filename_field, hash_field, audit)
     return audit

@@ -12,8 +12,10 @@ from PIL import Image, ImageDraw, ImageFont
 
 from gardening.config import find_repository_root
 from gardening.normalization.registry import entry_aliases, registry_aliases
-from gardening.publishing.practical_profiles import load_practical_profiles, practical_profile_status
-
+from gardening.publishing.practical_profiles import (
+    load_practical_profiles,
+    practical_profile_status,
+)
 
 BASE = find_repository_root(__file__)
 PAPER = "#f6f0e2"
@@ -28,7 +30,10 @@ PLANT_SECTIONS = (
     ("Vegetables and Perennial Edibles", frozenset({"vegetable", "perennial-edible"})),
     ("Herbs", frozenset({"herb"})),
     ("Fruits and Berries", frozenset({"fruit"})),
-    ("Flowers, Ornamentals, Shrubs, Trees, and Vines", frozenset({"flower", "ornamental", "shrub-tree", "vine"})),
+    (
+        "Flowers, Ornamentals, Shrubs, Trees, and Vines",
+        frozenset({"flower", "ornamental", "shrub-tree", "vine"}),
+    ),
     ("Native Plant Candidates", frozenset({"native"})),
     ("Other Plant Records", frozenset({""})),
 )
@@ -53,7 +58,9 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def category_shape(draw: ImageDraw.ImageDraw, cx: int, ground: int, category: str, name: str) -> None:
+def category_shape(
+    draw: ImageDraw.ImageDraw, cx: int, ground: int, category: str, name: str
+) -> None:
     """Draw a clearly labeled category silhouette; it is not species-identifying art."""
     olive = "#78845d"
     dark = "#3f4a35"
@@ -62,37 +69,65 @@ def category_shape(draw: ImageDraw.ImageDraw, cx: int, ground: int, category: st
         for dx in (-90, 0, 90):
             y = ground - 430 + abs(dx) // 5
             draw.line((cx, ground, cx + dx, y), fill=stem, width=12)
-            draw.ellipse((cx + dx - 48, y - 48, cx + dx + 48, y + 48), fill="#b66b75", outline=dark, width=4)
-        draw.ellipse((cx - 75, ground - 10, cx + 75, ground + 95), fill="#e7d1a0", outline=dark, width=5)
+            draw.ellipse(
+                (cx + dx - 48, y - 48, cx + dx + 48, y + 48), fill="#b66b75", outline=dark, width=4
+            )
+        draw.ellipse(
+            (cx - 75, ground - 10, cx + 75, ground + 95), fill="#e7d1a0", outline=dark, width=5
+        )
     elif category in {"fruit", "berry"}:
         draw.line((cx, ground, cx, ground - 520), fill=stem, width=14)
         for side in (-1, 1):
             for dy in (150, 280, 410):
                 ex = cx + side * (130 + dy // 7)
                 ey = ground - dy
-                draw.ellipse((ex - 90, ey - 38, ex + 90, ey + 38), fill=olive, outline=dark, width=4)
+                draw.ellipse(
+                    (ex - 90, ey - 38, ex + 90, ey + 38), fill=olive, outline=dark, width=4
+                )
         for dx in (-120, 0, 120):
             cy = ground - 470
-            draw.ellipse((cx + dx - 55, cy - 55, cx + dx + 55, cy + 55), fill="#a56b4f", outline=dark, width=4)
+            draw.ellipse(
+                (cx + dx - 55, cy - 55, cx + dx + 55, cy + 55),
+                fill="#a56b4f",
+                outline=dark,
+                width=4,
+            )
     elif category in {"shrub-tree", "native"}:
         draw.line((cx, ground, cx, ground - 560), fill="#795c43", width=28)
-        for dx, dy, r in [(-170, -400, 180), (170, -420, 190), (0, -520, 210), (-250, -270, 140), (250, -260, 150)]:
-            draw.ellipse((cx + dx - r, ground + dy - r, cx + dx + r, ground + dy + r), fill=olive, outline=dark, width=5)
+        for dx, dy, r in [
+            (-170, -400, 180),
+            (170, -420, 190),
+            (0, -520, 210),
+            (-250, -270, 140),
+            (250, -260, 150),
+        ]:
+            draw.ellipse(
+                (cx + dx - r, ground + dy - r, cx + dx + r, ground + dy + r),
+                fill=olive,
+                outline=dark,
+                width=5,
+            )
     elif category in {"vine"}:
         draw.arc((cx - 260, ground - 630, cx + 260, ground - 100), 200, 520, fill=stem, width=14)
         for dy in (170, 300, 430):
             for side in (-1, 1):
                 ex = cx + side * (170 - dy // 5)
                 ey = ground - dy
-                draw.ellipse((ex - 75, ey - 38, ex + 75, ey + 38), fill=olive, outline=dark, width=4)
+                draw.ellipse(
+                    (ex - 75, ey - 38, ex + 75, ey + 38), fill=olive, outline=dark, width=4
+                )
     else:
         draw.line((cx, ground, cx, ground - 520), fill=stem, width=12)
         for side in (-1, 1):
             for dy in (120, 230, 350, 470):
                 ex = cx + side * (60 + dy // 7)
                 ey = ground - dy
-                draw.ellipse((ex - 70, ey - 32, ex + 70, ey + 32), fill=olive, outline=dark, width=4)
-        draw.ellipse((cx - 110, ground - 570, cx + 110, ground - 350), fill="#c99b70", outline=dark, width=4)
+                draw.ellipse(
+                    (ex - 70, ey - 32, ex + 70, ey + 32), fill=olive, outline=dark, width=4
+                )
+        draw.ellipse(
+            (cx - 110, ground - 570, cx + 110, ground - 350), fill="#c99b70", outline=dark, width=4
+        )
 
     # concept roots
     draw.line((cx, ground, cx, ground + 220), fill="#73543d", width=8)
@@ -117,12 +152,36 @@ def produce_plant_candidates() -> list[dict]:
         draw.rectangle((58, 58, 966, 1478), outline=GREEN, width=2)
         title = font(64)
         draw.text((512, 118), name, font=title, fill=INK, anchor="ma")
-        draw.text((512, 180), f"{row.get('latin_name', 'Taxon not verified')}", font=font(34), fill=GREEN, anchor="ma")
+        draw.text(
+            (512, 180),
+            f"{row.get('latin_name', 'Taxon not verified')}",
+            font=font(34),
+            fill=GREEN,
+            anchor="ma",
+        )
         category_shape(draw, 512, 1140, row["category"], name)
 
-        draw.text((512, 1270), "CONCEPT CANDIDATE - NOT BOTANICALLY APPROVED", font=font(28), fill=TERRACOTTA, anchor="ma")
-        draw.text((512, 1320), f"Category: {row['category']}  |  Life cycle: {row.get('life_cycle', 'pending')}", font=font(24), fill=INK, anchor="ma")
-        draw.text((512, 1370), "Human review required: identity, morphology, proportions, labels, rights", font=font(22), fill=INK, anchor="ma")
+        draw.text(
+            (512, 1270),
+            "CONCEPT CANDIDATE - NOT BOTANICALLY APPROVED",
+            font=font(28),
+            fill=TERRACOTTA,
+            anchor="ma",
+        )
+        draw.text(
+            (512, 1320),
+            f"Category: {row['category']}  |  Life cycle: {row.get('life_cycle', 'pending')}",
+            font=font(24),
+            fill=INK,
+            anchor="ma",
+        )
+        draw.text(
+            (512, 1370),
+            "Human review required: identity, morphology, proportions, labels, rights",
+            font=font(22),
+            fill=INK,
+            anchor="ma",
+        )
         draw.text((512, 1420), f"Stable ID: {pid}", font=font(20), fill=GREEN, anchor="ma")
         image.save(path, format="PNG", dpi=(300, 300))
 
@@ -143,16 +202,20 @@ def produce_plant_candidates() -> list[dict]:
             "limitations": "Category silhouette only; do not interpret as a verified botanical specimen.",
         }
         sidecar = path.with_suffix(".json")
-        sidecar.write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        manifest.append({
-            "plant_id": pid,
-            "display_name": name,
-            "filename": path.name,
-            "status": "CANDIDATE_GENERATED",
-            "review_status": "REVIEW_PENDING",
-            "approval_status": "NOT_APPROVED",
-            "sha256": metadata["image_sha256"],
-        })
+        sidecar.write_text(
+            json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
+        manifest.append(
+            {
+                "plant_id": pid,
+                "display_name": name,
+                "filename": path.name,
+                "status": "CANDIDATE_GENERATED",
+                "review_status": "REVIEW_PENDING",
+                "approval_status": "NOT_APPROVED",
+                "sha256": metadata["image_sha256"],
+            }
+        )
 
     with (root / "candidate_manifest.csv").open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(manifest[0]), lineterminator="\n")
@@ -162,42 +225,70 @@ def produce_plant_candidates() -> list[dict]:
 
 
 FIGURES = [
-    ("plant-anatomy","Flowering Plant Anatomy","Whole plant, leaves, stem, flowers, fruit and roots."),
-    ("root-comparison","Taproot and Fibrous Root Comparison","Conceptual comparison; exact species varies."),
-    ("leaf-arrangements","Leaf Arrangement","Alternate, opposite and whorled attachment patterns."),
-    ("flower-anatomy","Flower Anatomy","Sepals, petals, stamens and pistil."),
-    ("pollination","Pollination","Flower, pollen transfer, pollinator and resulting fruit."),
-    ("seed-development","Seed and Fruit Development","Flower, fertilization, fruit and seed sequence."),
-    ("storage-organs","Bulbs, Corms, Tubers and Rhizomes","Four storage organs distinguished."),
-    ("monocot-dicot","Monocot and Dicot Comparison","General contrasts with botanical qualifications."),
-    ("fern-reproduction","Fern Reproduction","Frond, sori, spores and gametophyte sequence."),
-    ("soil-horizons","Soil Horizons","O, A, B, C and bedrock context."),
-    ("soil-texture","Soil Texture Triangle","Sand, silt and clay texture classes."),
-    ("drainage","Drainage and Compaction","Percolation, pore space and a compacted layer."),
-    ("compost","Compost Development","Green, brown, air and moisture inputs."),
-    ("mulching","Mulch Management","Organic mulch, gap at stems, and moisture retention."),
-    ("raised-bed","Raised-Bed Construction","Retaining sides, soil depth and drainage."),
-    ("root-moisture","Root-Zone Moisture","Dry, ideal and waterlogged zones."),
-    ("seed-germination","Germination Sequence","Imbibition, radicle, shoot and cotyledons."),
-    ("indoor-starting","Indoor Seed Starting","Tray, sterile medium, light and labels."),
-    ("hardening-off","Hardening-Off Sequence","Seven-day staged outdoor exposure."),
-    ("transplanting","Transplanting Seedlings","Hole depth, set, backfill and water."),
-    ("stem-cuttings","Stem Cuttings","Cut below a node, remove lower leaves, medium."),
-    ("division","Perennial Division","Lift, separate, replant and water."),
-    ("raised-layout","Raised-Bed Layout","Four-by-four sample layout and access paths."),
-    ("spacing","Spacing Calculation","Length divided by spacing yields plant positions."),
-    ("succession","Succession Planting","Three staggered sowing blocks."),
-    ("rotation","Crop-Rotation Families","Four-season rotation cycle."),
-    ("companion","Companion Planting Qualifications","Benefits vary; avoid unsupported certainty."),
-    ("container","Container Layout","Drainage, root volume and watering."),
-    ("vertical","Vertical Growing","Trellis, tie points and airflow."),
-    ("beneficial-insects","Beneficial Insects","Lady beetle, lacewing, hoverfly and bee."),
-    ("ipm","Integrated Pest Management","Prevent, monitor, identify, act, evaluate."),
-    ("diagnostic","Plant-Problem Decision Tree","Symptoms to water, pests, disease or nutrients."),
-    ("annual-cycle","Annual Growing Cycle","Prepare, sow, grow, harvest and preserve."),
-    ("frost-protection","Frost Protection","Cover, anchor and remove in morning."),
-    ("harvest-maturity","Harvest Maturity Checks","Colour, size, firmness and time of day."),
-    ("native-pollinator","Native-Pollinator Habitat","Nectar, host plants, water and shelter."),
+    (
+        "plant-anatomy",
+        "Flowering Plant Anatomy",
+        "Whole plant, leaves, stem, flowers, fruit and roots.",
+    ),
+    (
+        "root-comparison",
+        "Taproot and Fibrous Root Comparison",
+        "Conceptual comparison; exact species varies.",
+    ),
+    (
+        "leaf-arrangements",
+        "Leaf Arrangement",
+        "Alternate, opposite and whorled attachment patterns.",
+    ),
+    ("flower-anatomy", "Flower Anatomy", "Sepals, petals, stamens and pistil."),
+    ("pollination", "Pollination", "Flower, pollen transfer, pollinator and resulting fruit."),
+    (
+        "seed-development",
+        "Seed and Fruit Development",
+        "Flower, fertilization, fruit and seed sequence.",
+    ),
+    ("storage-organs", "Bulbs, Corms, Tubers and Rhizomes", "Four storage organs distinguished."),
+    (
+        "monocot-dicot",
+        "Monocot and Dicot Comparison",
+        "General contrasts with botanical qualifications.",
+    ),
+    ("fern-reproduction", "Fern Reproduction", "Frond, sori, spores and gametophyte sequence."),
+    ("soil-horizons", "Soil Horizons", "O, A, B, C and bedrock context."),
+    ("soil-texture", "Soil Texture Triangle", "Sand, silt and clay texture classes."),
+    ("drainage", "Drainage and Compaction", "Percolation, pore space and a compacted layer."),
+    ("compost", "Compost Development", "Green, brown, air and moisture inputs."),
+    ("mulching", "Mulch Management", "Organic mulch, gap at stems, and moisture retention."),
+    ("raised-bed", "Raised-Bed Construction", "Retaining sides, soil depth and drainage."),
+    ("root-moisture", "Root-Zone Moisture", "Dry, ideal and waterlogged zones."),
+    ("seed-germination", "Germination Sequence", "Imbibition, radicle, shoot and cotyledons."),
+    ("indoor-starting", "Indoor Seed Starting", "Tray, sterile medium, light and labels."),
+    ("hardening-off", "Hardening-Off Sequence", "Seven-day staged outdoor exposure."),
+    ("transplanting", "Transplanting Seedlings", "Hole depth, set, backfill and water."),
+    ("stem-cuttings", "Stem Cuttings", "Cut below a node, remove lower leaves, medium."),
+    ("division", "Perennial Division", "Lift, separate, replant and water."),
+    ("raised-layout", "Raised-Bed Layout", "Four-by-four sample layout and access paths."),
+    ("spacing", "Spacing Calculation", "Length divided by spacing yields plant positions."),
+    ("succession", "Succession Planting", "Three staggered sowing blocks."),
+    ("rotation", "Crop-Rotation Families", "Four-season rotation cycle."),
+    (
+        "companion",
+        "Companion Planting Qualifications",
+        "Benefits vary; avoid unsupported certainty.",
+    ),
+    ("container", "Container Layout", "Drainage, root volume and watering."),
+    ("vertical", "Vertical Growing", "Trellis, tie points and airflow."),
+    ("beneficial-insects", "Beneficial Insects", "Lady beetle, lacewing, hoverfly and bee."),
+    ("ipm", "Integrated Pest Management", "Prevent, monitor, identify, act, evaluate."),
+    (
+        "diagnostic",
+        "Plant-Problem Decision Tree",
+        "Symptoms to water, pests, disease or nutrients.",
+    ),
+    ("annual-cycle", "Annual Growing Cycle", "Prepare, sow, grow, harvest and preserve."),
+    ("frost-protection", "Frost Protection", "Cover, anchor and remove in morning."),
+    ("harvest-maturity", "Harvest Maturity Checks", "Colour, size, firmness and time of day."),
+    ("native-pollinator", "Native-Pollinator Habitat", "Nectar, host plants, water and shelter."),
 ]
 
 
@@ -219,19 +310,21 @@ def produce_figures() -> list[dict]:
         filename = f"{spec['figure_id']}-{spec['slug']}.png"
         path = root / filename
         sidecar = render(spec, path)
-        records.append({
-            "figure_id": spec["figure_id"],
-            "slug": spec["slug"],
-            "title": spec["title"],
-            "description": spec["caption"],
-            "caption": f"{spec['figure_id']}. {spec['title']}. {spec['caption']}",
-            "accessibility_text": spec["alt_text"],
-            "filename": filename,
-            "sha256": sidecar["image_sha256"],
-            "publication_location": spec["chapter"],
-            "source_references": json.dumps(spec["sources"], ensure_ascii=False),
-            "approval_status": "CANDIDATE_SOURCE_REVIEW_PENDING",
-        })
+        records.append(
+            {
+                "figure_id": spec["figure_id"],
+                "slug": spec["slug"],
+                "title": spec["title"],
+                "description": spec["caption"],
+                "caption": f"{spec['figure_id']}. {spec['title']}. {spec['caption']}",
+                "accessibility_text": spec["alt_text"],
+                "filename": filename,
+                "sha256": sidecar["image_sha256"],
+                "publication_location": spec["chapter"],
+                "source_references": json.dumps(spec["sources"], ensure_ascii=False),
+                "approval_status": "CANDIDATE_SOURCE_REVIEW_PENDING",
+            }
+        )
     with (root / "figure_manifest.csv").open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(records[0]), lineterminator="\n")
         writer.writeheader()
@@ -285,14 +378,15 @@ def produce_supplement(candidate_manifest: list[dict], figures: list[dict]) -> P
     ]
 
     section_by_category = {
-        category: section
-        for section, categories in PLANT_SECTIONS
-        for category in categories
+        category: section for section, categories in PLANT_SECTIONS for category in categories
     }
-    unknown_categories = sorted({
-        row.get("category", "") for row in rows
-        if row.get("category", "") not in section_by_category
-    })
+    unknown_categories = sorted(
+        {
+            row.get("category", "")
+            for row in rows
+            if row.get("category", "") not in section_by_category
+        }
+    )
     if unknown_categories:
         raise ValueError(f"Unrecognized plant categories: {', '.join(unknown_categories)}")
     section_order = {section: index for index, (section, _) in enumerate(PLANT_SECTIONS)}
@@ -315,34 +409,37 @@ def produce_supplement(candidate_manifest: list[dict], figures: list[dict]) -> P
             entry
             for entry in calendar
             if aliases
-            & entry_aliases(
-                entry.get("plant_text", "") or entry.get("plant_normalized", "")
-            )
+            & entry_aliases(entry.get("plant_text", "") or entry.get("plant_normalized", ""))
         ]
-        plant_claims = [
-            claim for claim in claims if claim.get("plant_id") == row.get("plant_id")
-        ]
-        lines.extend([
-            f"### {row['display_name']}",
-            "",
-            f"**Stable plant ID:** `{row['plant_id']}`\\",
-            f"**Category:** {row.get('category') or 'Unresolved'}\\",
-            "**Botanical name as recorded (unverified):** "
-            f"{row.get('latin_name') or 'Unresolved'}\\",
-            "**Family as recorded (unverified):** "
-            f"{row.get('family') or 'Unresolved'}\\",
-            "**Life cycle as recorded (unverified):** "
-            f"{row.get('life_cycle') or 'Unresolved'}\\",
-        ])
+        plant_claims = [claim for claim in claims if claim.get("plant_id") == row.get("plant_id")]
+        lines.extend(
+            [
+                f"### {row['display_name']}",
+                "",
+                f"**Stable plant ID:** `{row['plant_id']}`\\",
+                f"**Category:** {row.get('category') or 'Unresolved'}\\",
+                "**Botanical name as recorded (unverified):** "
+                f"{row.get('latin_name') or 'Unresolved'}\\",
+                f"**Family as recorded (unverified):** {row.get('family') or 'Unresolved'}\\",
+                "**Life cycle as recorded (unverified):** "
+                f"{row.get('life_cycle') or 'Unresolved'}\\",
+            ]
+        )
         profile = profiles.get(row["plant_id"])
         if profile:
             lines.extend([f"**Profile status:** {practical_profile_status(profile)}", ""])
             for label, field in (
-                ("Scope", "scope"), ("Plant", "plant"), ("Care", "care"),
-                ("Harvest", "harvest"), ("Watch", "watch"), ("Errington", "regional"),
+                ("Scope", "scope"),
+                ("Plant", "plant"),
+                ("Care", "care"),
+                ("Harvest", "harvest"),
+                ("Watch", "watch"),
+                ("Errington", "regional"),
             ):
                 lines.extend([f"**{label}:** {profile[field]}", ""])
-            lines.append(f"**Practical source:** [{profile['source_title']}]({profile['source_url']})")
+            lines.append(
+                f"**Practical source:** [{profile['source_title']}]({profile['source_url']})"
+            )
             if profile.get("additional_source_url"):
                 lines.append(f"**Additional source:** {profile['additional_source_url']}")
         else:
@@ -353,15 +450,10 @@ def produce_supplement(candidate_manifest: list[dict], figures: list[dict]) -> P
         lines.extend(["", "**Errington calendar source mentions**", ""])
         if plant_matches:
             for entry in plant_matches:
-                source_name = (
-                    entry.get("plant_text", "")
-                    or entry.get("plant_normalized", "")
-                )
+                source_name = entry.get("plant_text", "") or entry.get("plant_normalized", "")
                 grouped = "/" in source_name or "," in source_name
                 group_note = (
-                    " — grouped source entry; individual timing is unresolved"
-                    if grouped
-                    else ""
+                    " — grouped source entry; individual timing is unresolved" if grouped else ""
                 )
                 transcription = (
                     entry.get("row_text", "")
@@ -401,23 +493,27 @@ def produce_supplement(candidate_manifest: list[dict], figures: list[dict]) -> P
             lines.append("- No claim-level research record is currently linked to this plant.")
         lines.append("")
 
-    lines.extend([
-        "# Educational Figure Library",
-        "",
-        "These are figure concepts, not reviewed teaching diagrams. Their source references",
-        "are incomplete and their artwork is intentionally withheld from the encyclopedia.",
-        "",
-    ])
+    lines.extend(
+        [
+            "# Educational Figure Library",
+            "",
+            "These are figure concepts, not reviewed teaching diagrams. Their source references",
+            "are incomplete and their artwork is intentionally withheld from the encyclopedia.",
+            "",
+        ]
+    )
     for fig in figures:
-        lines.extend([
-            f"## {fig['caption']}",
-            "",
-            f"**Figure ID:** `{fig['figure_id']}`",
-            f"**Description:** {fig['description']}",
-            f"**Accessibility text:** {fig['accessibility_text']}",
-            f"**Status:** {fig['approval_status']}",
-            "",
-        ])
+        lines.extend(
+            [
+                f"## {fig['caption']}",
+                "",
+                f"**Figure ID:** `{fig['figure_id']}`",
+                f"**Description:** {fig['description']}",
+                f"**Accessibility text:** {fig['accessibility_text']}",
+                f"**Status:** {fig['approval_status']}",
+                "",
+            ]
+        )
 
     examples = [
         {
@@ -433,21 +529,21 @@ def produce_supplement(candidate_manifest: list[dict], figures: list[dict]) -> P
                 "Remove persistent weeds and loosen compacted underlying soil only when it is workable and safe to dig.",
                 "Select a suitable fill based on intended crops and site conditions; use a soil test to guide nutrient amendments.",
                 "Estimate geometric volume as length × width × fill depth, then confirm settling and delivery quantity with the supplier.",
-                "Fill, level, water to settle, and recheck drainage and low spots before planting."
+                "Fill, level, water to settle, and recheck drainage and low spots before planting.",
             ],
             "result": "A stable, accessible 32 sq ft bed with documented fill and no assumed nutrient or drainage diagnosis.",
             "mistakes": [
                 "Making the bed too wide to reach its center.",
                 "Filling over a drainage, contamination, or compaction problem without assessment.",
-                "Adding fertilizer or lime without a diagnosis."
+                "Adding fertilizer or lime without a diagnosis.",
             ],
             "troubleshooting": [
                 "Water pools: pause planting and investigate the bed and underlying drainage.",
                 "Fill settles unevenly: top up with the same suitable material and recheck level.",
-                "Access is awkward: adjust the path or bed width before installing permanent irrigation."
+                "Access is awkward: adjust the path or bed width before installing permanent irrigation.",
             ],
             "local": "Use the supplied frost dates only as approximate source anchors; site exposure and soil conditions vary within Errington.",
-            "references": "OSU Extension, Raised Bed Gardening (FS 270), https://extension.oregonstate.edu/catalog/fs-270-raised-bed-gardening; BC Soil Nutrient Management, https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/agricultural-land-and-environment/soil-nutrients/management."
+            "references": "OSU Extension, Raised Bed Gardening (FS 270), https://extension.oregonstate.edu/catalog/fs-270-raised-bed-gardening; BC Soil Nutrient Management, https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/agricultural-land-and-environment/soil-nutrients/management.",
         },
         {
             "title": "Assess and prepare garden soil",
@@ -461,21 +557,21 @@ def produce_supplement(candidate_manifest: list[dict], figures: list[dict]) -> P
                 "Check a small soil handful at working depth; wait if it smears or forms a dense wet mass.",
                 "Inspect a small profile for abrupt fill layers or dense pans without cutting important roots or utilities.",
                 "Submit a representative sample when pH or nutrient decisions are needed.",
-                "Use the report and crop-specific guidance to choose an amendment; otherwise avoid speculative inputs."
+                "Use the report and crop-specific guidance to choose an amendment; otherwise avoid speculative inputs.",
             ],
             "result": "A documented soil condition and a justified next step: wait, sample, amend conservatively, or address a physical site issue.",
             "mistakes": [
                 "Working saturated soil and compacting it further.",
                 "Treating a jar texture test or leaf color as a complete fertility diagnosis.",
-                "Applying lime, fertilizer, manure, or concentrated amendment without evidence."
+                "Applying lime, fertilizer, manure, or concentrated amendment without evidence.",
             ],
             "troubleshooting": [
                 "Soil smears when squeezed: wait for it to dry to a workable condition.",
                 "A sample has mixed soil types: resample distinct areas separately.",
-                "Test results are unclear: ask the laboratory or qualified local advisor to interpret them for the intended crop."
+                "Test results are unclear: ask the laboratory or qualified local advisor to interpret them for the intended crop.",
             ],
             "local": "No property-specific soil condition is established by the Errington calendar; inspect each garden independently.",
-            "references": "BC Soil Nutrient Management, https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/agricultural-land-and-environment/soil-nutrients/management."
+            "references": "BC Soil Nutrient Management, https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/agricultural-land-and-environment/soil-nutrients/management.",
         },
         {
             "title": "Start seeds indoors",
@@ -489,21 +585,21 @@ def produce_supplement(candidate_manifest: list[dict], figures: list[dict]) -> P
                 "Sow at the source-stated depth and label crop, cultivar if known, and date.",
                 "Provide the stated germination conditions and keep the medium evenly moist.",
                 "After emergence, provide adequate light, airflow, and room for seedlings.",
-                "Thin or transplant gently; handle seedlings by a leaf rather than crushing the stem."
+                "Thin or transplant gently; handle seedlings by a leaf rather than crushing the stem.",
             ],
             "result": "Clearly identified seedlings that emerge under the selected source's conditions and remain compact and healthy.",
             "mistakes": [
                 "Applying one depth or temperature to all seeds.",
                 "Keeping containers waterlogged or allowing the surface to dry during germination.",
-                "Using weak light that produces elongated seedlings."
+                "Using weak light that produces elongated seedlings.",
             ],
             "troubleshooting": [
                 "No emergence: check seed age, depth, temperature, and moisture before resowing.",
                 "Seedlings stretch: improve light placement and spacing according to fixture guidance.",
-                "Algae or persistent wetness: improve drainage and reduce excess water; do not abruptly dry emerging seeds."
+                "Algae or persistent wetness: improve drainage and reduce excess water; do not abruptly dry emerging seeds.",
             ],
             "local": "Indoor sowing dates in the supplied calendar are transcriptions, not independently verified plant-specific recommendations.",
-            "references": "Use the seed supplier's crop-specific instructions; regional context: OSU Extension, Growing Vegetables in the Pacific Northwest Coastal Region, https://extension.oregonstate.edu/catalog/em-9695-growing-vegetables-pacific-northwest-coastal-region."
+            "references": "Use the seed supplier's crop-specific instructions; regional context: OSU Extension, Growing Vegetables in the Pacific Northwest Coastal Region, https://extension.oregonstate.edu/catalog/em-9695-growing-vegetables-pacific-northwest-coastal-region.",
         },
         {
             "title": "Calculate plant spacing",
@@ -517,21 +613,21 @@ def produce_supplement(candidate_manifest: list[dict], figures: list[dict]) -> P
                 "Convert bed dimensions and spacing to the same units.",
                 "Estimate a grid with floor(usable length ÷ plant spacing) × floor(usable width ÷ row spacing).",
                 "Mark a small test section and check that mature plants and access will fit.",
-                "Revise the count for the actual cultivar and layout before planting the whole bed."
+                "Revise the count for the actual cultivar and layout before planting the whole bed.",
             ],
             "result": "A layout whose assumptions and source spacing are recorded; the arithmetic is not mistaken for a crop recommendation.",
             "mistakes": [
                 "Using an unsupported universal 12-inch lettuce spacing.",
                 "Treating mature plant spread as the same measure as row spacing.",
-                "Counting to the bed edge without clearance."
+                "Counting to the bed edge without clearance.",
             ],
             "troubleshooting": [
                 "Plants overlap early: compare the source's spacing definition and cultivar size; thin or harvest only as appropriate.",
                 "Rows are difficult to reach: add access before planting the remaining bed.",
-                "The calculation yields too many plants: reduce count for edge clearance and mature canopy."
+                "The calculation yields too many plants: reduce count for edge clearance and mature canopy.",
             ],
             "local": "No single spacing value is established for all Errington sites or cultivars.",
-            "references": "Use the identified cultivar's seed packet or a crop-specific extension reference; this is a calculation method, not crop spacing advice."
+            "references": "Use the identified cultivar's seed packet or a crop-specific extension reference; this is a calculation method, not crop spacing advice.",
         },
         {
             "title": "Transplant seedlings",
@@ -545,21 +641,21 @@ def produce_supplement(candidate_manifest: list[dict], figures: list[dict]) -> P
                 "Set the plant at the depth appropriate to its species.",
                 "Backfill and firm gently so the plant is supported without compressing wet soil.",
                 "Water in when appropriate for the plant and soil; label the planting.",
-                "Check establishment and root-zone moisture over the following days."
+                "Check establishment and root-zone moisture over the following days.",
             ],
             "result": "A stable transplant at species-appropriate depth with roots in contact with moist, aerated soil.",
             "mistakes": [
                 "Planting every species at the same depth.",
                 "Leaving large air gaps or crushing the stem while handling.",
-                "Transplanting an unhardened plant into harsh sun, wind, or frost risk."
+                "Transplanting an unhardened plant into harsh sun, wind, or frost risk.",
             ],
             "troubleshooting": [
                 "Plant wilts: check root-ball moisture, wind, sun exposure, and planting depth before adding water.",
                 "Plant rocks in the hole: firm the surrounding soil gently and support it until established.",
-                "Leaves scorch: provide suitable temporary shade and reassess exposure; do not assume nutrient deficiency."
+                "Leaves scorch: provide suitable temporary shade and reassess exposure; do not assume nutrient deficiency.",
             ],
             "local": "The April 15 source anchor is approximate and is not a universal transplant date.",
-            "references": "OSU Extension, Growing Vegetables in the Pacific Northwest Coastal Region, https://extension.oregonstate.edu/catalog/em-9695-growing-vegetables-pacific-northwest-coastal-region."
+            "references": "OSU Extension, Growing Vegetables in the Pacific Northwest Coastal Region, https://extension.oregonstate.edu/catalog/em-9695-growing-vegetables-pacific-northwest-coastal-region.",
         },
         {
             "title": "Harden off transplants",
@@ -573,21 +669,21 @@ def produce_supplement(candidate_manifest: list[dict], figures: list[dict]) -> P
                 "Inspect leaf condition and moisture before extending the next exposure.",
                 "Gradually increase duration, light, and airflow only while plants tolerate the change.",
                 "Return plants to protection when conditions exceed their known tolerance.",
-                "Plant out only after hardening and site conditions are both suitable."
+                "Plant out only after hardening and site conditions are both suitable.",
             ],
             "result": "Plants tolerate the intended outdoor location without sudden sun or wind injury.",
             "mistakes": [
                 "Treating seven days as a fixed prescription for every crop and weather pattern.",
                 "Leaving trays exposed to strong sun, drying wind, or unexpected cold.",
-                "Assuming hardening off makes a frost-sensitive plant frost-hardy."
+                "Assuming hardening off makes a frost-sensitive plant frost-hardy.",
             ],
             "troubleshooting": [
                 "Bleached or scorched leaves: return to shade and resume more gradually after recovery.",
                 "Leaves wilt outdoors: check moisture and wind exposure; shorten the next session.",
-                "Forecast worsens: delay planting and protect plants rather than completing a schedule by date."
+                "Forecast worsens: delay planting and protect plants rather than completing a schedule by date.",
             ],
             "local": "Outdoor exposure should respond to the actual garden forecast; the local frost anchors are not guarantees.",
-            "references": "OSU Extension, Growing Vegetables in the Pacific Northwest Coastal Region, https://extension.oregonstate.edu/catalog/em-9695-growing-vegetables-pacific-northwest-coastal-region."
+            "references": "OSU Extension, Growing Vegetables in the Pacific Northwest Coastal Region, https://extension.oregonstate.edu/catalog/em-9695-growing-vegetables-pacific-northwest-coastal-region.",
         },
         {
             "title": "Plan succession crops",
@@ -601,21 +697,21 @@ def produce_supplement(candidate_manifest: list[dict], figures: list[dict]) -> P
                 "Read the crop-specific sowing interval and maturity guidance; do not assume a universal 14-day interval.",
                 "Sow the first block and record date, conditions, and quantity.",
                 "Make the next sowing only if the crop source and remaining season support it.",
-                "Compare emergence and harvest timing; adjust the next year's interval from records."
+                "Compare emergence and harvest timing; adjust the next year's interval from records.",
             ],
             "result": "Staggered, traceable sowings sized to household use and actual bed availability.",
             "mistakes": [
                 "Repeating a fixed interval without checking crop or seasonal guidance.",
                 "Sowing more blocks than can be watered, harvested, or used.",
-                "Planting a follow-on crop before the bed is available."
+                "Planting a follow-on crop before the bed is available.",
             ],
             "troubleshooting": [
                 "Later sowing fails to emerge: check temperature, moisture, seed depth, and seasonal suitability.",
                 "Harvests overlap: lengthen the next interval only if the crop's remaining window permits.",
-                "Bed is not free: shift the sowing based on an observable harvest trigger."
+                "Bed is not free: shift the sowing based on an observable harvest trigger.",
             ],
             "local": "Do not infer local sowing windows from a generic calendar when the supplied record is unreviewed.",
-            "references": "Use crop-specific seed-packet or extension timing; the local calendar remains a transcription requiring review."
+            "references": "Use crop-specific seed-packet or extension timing; the local calendar remains a transcription requiring review.",
         },
         {
             "title": "Plan crop rotation by family",
@@ -629,21 +725,21 @@ def produce_supplement(candidate_manifest: list[dict], figures: list[dict]) -> P
                 "Keep crops from the same family together only where useful for planning, not as a biological guarantee.",
                 "Map family locations for each year and move susceptible annual groups when space permits.",
                 "Record exceptions, perennial crops, and the reason a crop remained in place.",
-                "Continue scouting and managing pests; rotation alone does not diagnose or prevent every problem."
+                "Continue scouting and managing pests; rotation alone does not diagnose or prevent every problem.",
             ],
             "result": "A rotation record based on botanical families rather than edible portions, with limitations visible.",
             "mistakes": [
                 "Treating all root crops as one family.",
                 "Assuming family rotation guarantees pest or disease control.",
-                "Assigning a family from an ambiguous common name."
+                "Assigning a family from an ambiguous common name.",
             ],
             "troubleshooting": [
                 "Family is uncertain: leave it unresolved and verify taxonomy before assigning a rotation group.",
                 "Too few beds: rotate only where practical and combine with other prevention strategies.",
-                "A problem recurs despite rotation: identify the causal organism and site conditions rather than extending rotation blindly."
+                "A problem recurs despite rotation: identify the causal organism and site conditions rather than extending rotation blindly.",
             ],
             "local": "The registry's recorded families are not all independently verified; confirm a taxon before using it as a rotation fact.",
-            "references": "Taxonomic family claims require a current botanical source; no family-level control outcome is guaranteed here."
+            "references": "Taxonomic family claims require a current botanical source; no family-level control outcome is guaranteed here.",
         },
         {
             "title": "Support climbing plants",
@@ -657,21 +753,21 @@ def produce_supplement(candidate_manifest: list[dict], figures: list[dict]) -> P
                 "Secure posts or frame in stable ground, checking for overhead or buried hazards.",
                 "Attach mesh or crossbars without sharp exposed ends.",
                 "Guide young stems loosely; do not constrict expanding growth.",
-                "Inspect ties and anchors after wind and as plant weight increases."
+                "Inspect ties and anchors after wind and as plant weight increases.",
             ],
             "result": "A stable, accessible plant with room for growth and no constricting ties.",
             "mistakes": [
                 "Choosing a light support for a heavy mature crop.",
                 "Installing stakes through established roots.",
-                "Tying stems tightly or blocking airflow."
+                "Tying stems tightly or blocking airflow.",
             ],
             "troubleshooting": [
                 "Support leans: unload if safe and reinforce anchors before adding more plant weight.",
                 "Stem is constricted: replace the tie with a loose, soft loop.",
-                "Plant will not climb: verify its growth habit; some plants require tying rather than twining."
+                "Plant will not climb: verify its growth habit; some plants require tying rather than twining.",
             ],
             "local": "Wind exposure varies by garden; inspect supports after local wind events.",
-            "references": "Select support dimensions and anchoring for the identified plant and site; no universal weight rating is assumed."
+            "references": "Select support dimensions and anchoring for the identified plant and site; no universal weight rating is assumed.",
         },
         {
             "title": "Prune a shrub or perennial safely",
@@ -685,21 +781,21 @@ def produce_supplement(candidate_manifest: list[dict], figures: list[dict]) -> P
                 "Use a clean tool suited to the branch; avoid tearing or leaving a long stub.",
                 "Keep cuts outside the branch collar where present; do not flush-cut the trunk.",
                 "Stop before major renovation if species-specific timing or response is unknown.",
-                "Clean tools between plants when disease spread is a concern."
+                "Clean tools between plants when disease spread is a concern.",
             ],
             "result": "Limited, deliberate cuts that preserve the plant's structure and do not claim a species-specific pruning schedule.",
             "mistakes": [
                 "Pruning a spring-flowering plant at an unverified time and removing flower buds.",
                 "Making indiscriminate heavy cuts to an unidentified shrub.",
-                "Cutting flush to the trunk or leaving ragged tears."
+                "Cutting flush to the trunk or leaving ragged tears.",
             ],
             "troubleshooting": [
                 "A cut reveals discolored tissue: stop and seek a diagnosis before removing more.",
                 "Plant fails to flower: review species, pruning date, light, and prior year's growth.",
-                "Branch is too large for hand pruners: use an appropriate saw or consult a qualified arborist."
+                "Branch is too large for hand pruners: use an appropriate saw or consult a qualified arborist.",
             ],
             "local": "The calendar's grouped pruning entries do not establish one timing for all listed tree or shrub species.",
-            "references": "Species-specific pruning guidance is required before timing or renovation cuts."
+            "references": "Species-specific pruning guidance is required before timing or renovation cuts.",
         },
         {
             "title": "Divide a perennial",
@@ -713,21 +809,21 @@ def produce_supplement(candidate_manifest: list[dict], figures: list[dict]) -> P
                 "Separate at natural crowns, rhizomes, or rooted sections as appropriate to the species.",
                 "Retain viable roots and growing points on each division.",
                 "Replant at the species-appropriate depth, water as appropriate, and label.",
-                "Monitor establishment and protect from conditions beyond the plant's tolerance."
+                "Monitor establishment and protect from conditions beyond the plant's tolerance.",
             ],
             "result": "Labeled divisions with viable growing points and minimal time exposed above ground.",
             "mistakes": [
                 "Applying one calendar window to all perennials.",
                 "Making divisions without roots or growing points.",
-                "Leaving lifted material exposed until roots dry."
+                "Leaving lifted material exposed until roots dry.",
             ],
             "troubleshooting": [
                 "Division wilts: check root contact and moisture; reduce stress without waterlogging.",
                 "No growth returns: verify viability, depth, and whether the species is dormant.",
-                "Clump resists separation: stop rather than forcing an unknown root structure."
+                "Clump resists separation: stop rather than forcing an unknown root structure.",
             ],
             "local": "The supplied ornamental calendar has division cues, but they are transcriptions, not universal species advice.",
-            "references": "Use an identified plant's propagation reference for timing and division form."
+            "references": "Use an identified plant's propagation reference for timing and division form.",
         },
         {
             "title": "Plan a berry planting",
@@ -741,21 +837,21 @@ def produce_supplement(candidate_manifest: list[dict], figures: list[dict]) -> P
                 "Compare the site's soil and exposure with a reliable source for the selected berry.",
                 "Check cultivar pollination and mature-size information before setting row spacing.",
                 "Prepare supports or protection before planting if the verified plan requires them.",
-                "Plant at the nursery- or species-specified depth and label each plant."
+                "Plant at the nursery- or species-specified depth and label each plant.",
             ],
             "result": "A species-specific planting plan; this generic example intentionally supplies no unsupported berry spacing or pruning date.",
             "mistakes": [
                 "Treating strawberries, cane berries, currants, and blueberries as having one soil or pruning requirement.",
                 "Planting before checking drainage or mature size.",
-                "Applying fertilizer or mulch against crowns without plant-specific guidance."
+                "Applying fertilizer or mulch against crowns without plant-specific guidance.",
             ],
             "troubleshooting": [
                 "Poor establishment: review planting depth, root condition, moisture, and site match.",
                 "Little fruit: verify age, cultivar, pollination needs, light, and pruning history.",
-                "Crowded row: compare mature size with the plan before moving established plants."
+                "Crowded row: compare mature size with the plan before moving established plants.",
             ],
             "local": "Local timing must be checked for the chosen species; grouped berry entries in the source calendar are not interchangeable.",
-            "references": "Use species- and cultivar-specific extension or nursery guidance; no single berry profile is implied."
+            "references": "Use species- and cultivar-specific extension or nursery guidance; no single berry profile is implied.",
         },
         {
             "title": "Measure irrigation delivery",
@@ -769,21 +865,21 @@ def produce_supplement(candidate_manifest: list[dict], figures: list[dict]) -> P
                 "Compare collected amounts to locate uneven output; clear or repair emitters according to the product instructions.",
                 "Check soil moisture below the surface in several parts of the bed.",
                 "Adjust duration or emitter layout in a small step, then repeat the measurement.",
-                "Record the setting and repeat checks as plants and weather change."
+                "Record the setting and repeat checks as plants and weather change.",
             ],
             "result": "A measured distribution and root-zone check rather than a fixed daily schedule.",
             "mistakes": [
                 "Assuming all emitters deliver the same amount.",
                 "Judging moisture only from the soil surface.",
-                "Using a water-volume conversion as a universal irrigation prescription."
+                "Using a water-volume conversion as a universal irrigation prescription.",
             ],
             "troubleshooting": [
                 "One cup collects much less: check blockage, pressure, or line length.",
                 "Runoff begins: reduce application rate or split the run, then recheck infiltration.",
-                "Soil is wet but plants wilt: investigate roots, drainage, and plant stress rather than adding water automatically."
+                "Soil is wet but plants wilt: investigate roots, drainage, and plant stress rather than adding water automatically.",
             ],
             "local": "Summer dry-spell descriptions are source-reported; respond to measured soil and current conditions.",
-            "references": "OSU Extension, Growing Vegetables in the Pacific Northwest Coastal Region, https://extension.oregonstate.edu/catalog/em-9695-growing-vegetables-pacific-northwest-coastal-region."
+            "references": "OSU Extension, Growing Vegetables in the Pacific Northwest Coastal Region, https://extension.oregonstate.edu/catalog/em-9695-growing-vegetables-pacific-northwest-coastal-region.",
         },
         {
             "title": "Diagnose a plant problem",
@@ -797,21 +893,21 @@ def produce_supplement(candidate_manifest: list[dict], figures: list[dict]) -> P
                 "Map whether one plant, one species, one bed edge, or many plants are affected.",
                 "Check leaf surfaces, stems, root-zone moisture, drainage, and recent weather or management changes.",
                 "Compare several diagnostic features with a reliable source or ask a qualified diagnostic service.",
-                "Choose the least disruptive justified action and record the result for follow-up."
+                "Choose the least disruptive justified action and record the result for follow-up.",
             ],
             "result": "A documented differential and next check, not an unsupported diagnosis from one symptom.",
             "mistakes": [
                 "Treating every yellow leaf as a nutrient deficiency.",
                 "Confusing waterlogged roots with drought.",
-                "Spraying before identifying a target organism."
+                "Spraying before identifying a target organism.",
             ],
             "troubleshooting": [
                 "Symptoms spread quickly: isolate affected material where safe and seek timely diagnostic help.",
                 "No pest is visible: review water, roots, weather, exposure, and recent changes.",
-                "First intervention fails: revisit the diagnosis rather than escalating product use."
+                "First intervention fails: revisit the diagnosis rather than escalating product use.",
             ],
             "local": "A verified Errington-specific pest and disease matrix is not yet available.",
-            "references": "Use current BC plant diagnostic or extension guidance appropriate to the identified plant and symptom."
+            "references": "Use current BC plant diagnostic or extension guidance appropriate to the identified plant and symptom.",
         },
         {
             "title": "Protect a plant from frost",
@@ -825,21 +921,21 @@ def produce_supplement(candidate_manifest: list[dict], figures: list[dict]) -> P
                 "Drape and secure the cover before the event, closing gaps while avoiding damage to the plant.",
                 "Use plastic only with an appropriate support and follow its instructions; do not leave plants sealed in sun.",
                 "Check conditions and remove or vent the cover as temperatures rise.",
-                "Inspect damage after the event before deciding whether pruning or replacement is needed."
+                "Inspect damage after the event before deciding whether pruning or replacement is needed.",
             ],
             "result": "A secured, temporary protection setup with an active removal/venting plan.",
             "mistakes": [
                 "Assuming April 15 or October 15 guarantees frost-free conditions.",
                 "Allowing plastic to touch foliage or overheat plants.",
-                "Leaving an unsecured cover in wind."
+                "Leaving an unsecured cover in wind.",
             ],
             "troubleshooting": [
                 "Cover lifts: secure edges and add support without crushing plants.",
                 "Plants overheat: vent or remove cover promptly when safe.",
-                "Injury appears despite cover: record forecast and site conditions; cover performance varies."
+                "Injury appears despite cover: record forecast and site conditions; cover performance varies.",
             ],
             "local": "The supplied frost dates are approximate anchors; check current forecast and garden microclimate.",
-            "references": "Follow the cover manufacturer's instructions and plant-specific cold-tolerance source."
+            "references": "Follow the cover manufacturer's instructions and plant-specific cold-tolerance source.",
         },
         {
             "title": "Harvest and preserve produce safely",
@@ -853,21 +949,21 @@ def produce_supplement(candidate_manifest: list[dict], figures: list[dict]) -> P
                 "Sort and wash as directed for the chosen preservation method.",
                 "Follow the current tested method exactly, including preparation, processing, and storage steps.",
                 "Label the food with contents and date; store under the method's stated conditions.",
-                "Discard food when safety is uncertain; do not taste it to decide whether it is safe."
+                "Discard food when safety is uncertain; do not taste it to decide whether it is safe.",
             ],
             "result": "Labeled produce processed under a tested procedure; the example does not invent times, temperatures, or canning recipes.",
             "mistakes": [
                 "Using an untested canning recipe or changing proportions and processing time.",
                 "Freezing without following the crop's quality and preparation guidance.",
-                "Assuming appearance or smell proves food safety."
+                "Assuming appearance or smell proves food safety.",
             ],
             "troubleshooting": [
                 "A jar seal fails: follow current food-safety guidance for the specific product and elapsed time; do not assume it is shelf stable.",
                 "Freezer containers are unlabeled: identify contents only if certain; otherwise do not guess.",
-                "Processing instructions are missing: pause and obtain a tested procedure before proceeding."
+                "Processing instructions are missing: pause and obtain a tested procedure before proceeding.",
             ],
             "local": "Harvest dates and maturity depend on the crop and actual season; the supplied calendar is not a food-safety authority.",
-            "references": "National Center for Home Food Preservation, https://nchfp.uga.edu/; follow its current tested recipes and guidance."
+            "references": "National Center for Home Food Preservation, https://nchfp.uga.edu/; follow its current tested recipes and guidance.",
         },
         {
             "title": "Plan a pollinator-supportive garden area",
@@ -881,21 +977,21 @@ def produce_supplement(candidate_manifest: list[dict], figures: list[dict]) -> P
                 "Use authoritative regional sources to select suitable plants and confirm names before purchase.",
                 "Plan a varied sequence of bloom only where supported by regional plant references; do not infer Errington dates from a wider ecoregion.",
                 "Retain suitable undisturbed habitat where safe and compatible with the garden.",
-                "Observe visitors and plant performance over seasons; revise the plan from evidence."
+                "Observe visitors and plant performance over seasons; revise the plan from evidence.",
             ],
             "result": "A site-specific habitat plan with verified plant identities and explicit unknowns.",
             "mistakes": [
                 "Calling every ornamental a native plant or pollinator resource.",
                 "Removing all nesting habitat or applying pesticides prophylactically.",
-                "Treating a regional bloom table as an Errington-specific calendar."
+                "Treating a regional bloom table as an Errington-specific calendar.",
             ],
             "troubleshooting": [
                 "Few visits observed: check bloom availability, weather, observation timing, and plant establishment before assuming failure.",
                 "Plant identity uncertain: do not use it as a native reference until verified.",
-                "Water source attracts pests or becomes stagnant: change or remove it using appropriate local guidance."
+                "Water source attracts pests or becomes stagnant: change or remove it using appropriate local guidance.",
             ],
             "local": "The Eastern Vancouver Island pollinator guide cited in the draft is not available for verification; the plant list remains pending.",
-            "references": "Verify plant identity and native status through E-Flora BC and regional ecological sources before publication."
+            "references": "Verify plant identity and native status through E-Flora BC and regional ecological sources before publication.",
         },
         {
             "title": "Set up a composting trial",
@@ -909,61 +1005,71 @@ def produce_supplement(candidate_manifest: list[dict], figures: list[dict]) -> P
                 "Moisten evenly so the material is damp, not saturated; do not rely on a fixed ratio unless a chosen source specifies one.",
                 "Check odor, moisture, and airflow periodically; turn or loosen if the system is compacted and the method calls for aeration.",
                 "Add dry material if overly wet, or water gradually if too dry.",
-                "Use finished material only when it is mature for the intended application and its source is known."
+                "Use finished material only when it is mature for the intended application and its source is known.",
             ],
             "result": "A monitored batch with documented inputs and an adjustment path, not a guaranteed composting timeline.",
             "mistakes": [
                 "Adding unsuitable food or diseased material without checking local and system guidance.",
                 "Making the pile waterlogged or tightly compacted.",
-                "Assuming color alone proves maturity."
+                "Assuming color alone proves maturity.",
             ],
             "troubleshooting": [
                 "Strong sour or rotten odor: check excess moisture and compaction; add suitable dry structure and aerate if appropriate.",
                 "Pile is dry and inactive: add water gradually and check material mix.",
-                "Wildlife accesses the bin: secure it and revise inputs according to local guidance."
+                "Wildlife accesses the bin: secure it and revise inputs according to local guidance.",
             ],
             "local": "Choose a secure location that does not create runoff or wildlife conflict on the property.",
-            "references": "Use current provincial or municipal composting guidance for accepted materials and wildlife considerations."
+            "references": "Use current provincial or municipal composting guidance for accepted materials and wildlife considerations.",
         },
     ]
 
-    lines.extend([
-        "# Practical worked examples",
-        "",
-        "These examples demonstrate procedures; they do not supply unsupported plant-specific timing, spacing, or treatment recommendations.",
-        "Each example distinguishes the task from its expected outcome and includes actionable troubleshooting.",
-        "",
-    ])
+    lines.extend(
+        [
+            "# Practical worked examples",
+            "",
+            "These examples demonstrate procedures; they do not supply unsupported plant-specific timing, spacing, or treatment recommendations.",
+            "Each example distinguishes the task from its expected outcome and includes actionable troubleshooting.",
+            "",
+        ]
+    )
     for index, example in enumerate(examples, 1):
-        lines.extend([
-            f"## Example {index:02d}: {example['title']}",
-            "",
-            f"**Objective:** {example['objective']}",
-            f"**Difficulty and time:** {example['difficulty']}",
-            f"**Materials:** {example['materials']}",
-            f"**Prerequisites:** {example['prerequisites']}",
-            f"**Preparation:** {example['preparation']}",
-            "",
-            "**Procedure**",
-            "",
-        ])
-        lines.extend(f"{step_index}. {step}" for step_index, step in enumerate(example["procedure"], 1))
-        lines.extend([
-            "",
-            f"**Expected result:** {example['result']}",
-            "",
-            "**Common mistakes**",
-            "",
-        ])
+        lines.extend(
+            [
+                f"## Example {index:02d}: {example['title']}",
+                "",
+                f"**Objective:** {example['objective']}",
+                f"**Difficulty and time:** {example['difficulty']}",
+                f"**Materials:** {example['materials']}",
+                f"**Prerequisites:** {example['prerequisites']}",
+                f"**Preparation:** {example['preparation']}",
+                "",
+                "**Procedure**",
+                "",
+            ]
+        )
+        lines.extend(
+            f"{step_index}. {step}" for step_index, step in enumerate(example["procedure"], 1)
+        )
+        lines.extend(
+            [
+                "",
+                f"**Expected result:** {example['result']}",
+                "",
+                "**Common mistakes**",
+                "",
+            ]
+        )
         lines.extend(f"- {mistake}" for mistake in example["mistakes"])
         lines.extend(["", "**Troubleshooting**", ""])
         lines.extend(f"- {item}" for item in example["troubleshooting"])
-        lines.extend([
-            "",
-            f"**Local considerations:** {example['local']}",
-            f"**References:** {example['references']}",
-            "",
-        ])
+        lines.extend(
+            [
+                "",
+                f"**Local considerations:** {example['local']}",
+                f"**References:** {example['references']}",
+                "",
+            ]
+        )
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return out
 

@@ -20,6 +20,7 @@ dependencies = [
 
 [project.optional-dependencies]
 test = ["pytest==9.2.0"]
+dev = ["pytest==9.2.0", "ruff==0.17.6"]
 
 [project.scripts]
 gardening = "gardening.cli:main"
@@ -34,3 +35,18 @@ where = ["src"]
 testpaths = ["tests"]
 pythonpath = ["src"]
 norecursedirs = [".git", ".venv", "build", "dist"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+exclude = ["build", ".venv", "notebooks", "reports"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"build_all.py" = ["E402"]
+
+[tool.ruff.format]
+quote-style = "double"

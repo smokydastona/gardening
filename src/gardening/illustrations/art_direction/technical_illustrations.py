@@ -1,6 +1,5 @@
 from gardening.illustrations.art_direction.botanical_subjects import SubjectKind
 
-
 _REQUIREMENTS = {
     SubjectKind.BOTANICAL_PLATE: (
         "Depict one principal specimen; include secondary diagnostic views only when "

@@ -3,10 +3,10 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import json
 import subprocess
 from collections import defaultdict
 from pathlib import Path
-
 
 ROOT = Path(__file__).resolve().parents[2]
 INVENTORY_COLUMNS = (
@@ -32,6 +32,8 @@ MIGRATION_COLUMNS = (
     "proposed_destination",
     "disposition",
     "human_review_required",
+    "consumer_count",
+    "consumers",
 )
 MAIN_REF = "main"
 ILLUSTRATION_REF = "tags/archive/illustration-assets-c7bdbde"
@@ -40,6 +42,8 @@ SOURCE_FILES = {
     "Planting Calander-Crops.png",
     "Planting Calander-Ornamentals.png",
 }
+
+
 def git(*args: str, text: bool = True) -> str | bytes:
     result = subprocess.run(
         ["git", *args],
@@ -200,9 +204,7 @@ def _write_inventory(refs: list[str], output_path: Path) -> dict[str, dict[str, 
     for row in records:
         duplicates = sorted(hash_paths[row["sha256"]] - {row["path"]})
         row["duplicate_content_paths"] = "|".join(duplicates)
-        row["same_path_differs_between_refs"] = (
-            "yes" if len(path_hashes[row["path"]]) > 1 else "no"
-        )
+        row["same_path_differs_between_refs"] = "yes" if len(path_hashes[row["path"]]) > 1 else "no"
 
     for ref, tree in trees.items():
         directories: set[str] = set()
@@ -238,6 +240,15 @@ def _write_inventory(refs: list[str], output_path: Path) -> dict[str, dict[str, 
 def _write_migration_manifest(
     trees: dict[str, dict[str, dict[str, str]]], output_path: Path
 ) -> None:
+    dependency_path = ROOT / "reports" / "DEPENDENCY_GRAPH.json"
+    incoming: dict[str, list[str]] = {}
+    if dependency_path.is_file():
+        graph = json.loads(dependency_path.read_text(encoding="utf-8"))
+        for reference in graph.get("references", []):
+            target = str(reference.get("target", "")).strip()
+            source = str(reference.get("source", "")).strip()
+            if target and source:
+                incoming.setdefault(target, []).append(source)
     main = trees.get(MAIN_REF, {})
     historical = trees.get(ILLUSTRATION_REF, {})
     all_paths = sorted(main.keys() | historical.keys())
@@ -269,9 +280,7 @@ def _write_migration_manifest(
             disposition = "retain-main"
         else:
             comparison = "illustration-branch-only"
-            if Path(path).suffix.casefold() == ".png" and path.startswith(
-                "plant_illustrations/"
-            ):
+            if Path(path).suffix.casefold() == ".png" and path.startswith("plant_illustrations/"):
                 disposition = (
                     "preserve-on-archive-tag; do not import without identity, "
                     "provenance, rights, and human review"
@@ -279,8 +288,15 @@ def _write_migration_manifest(
             else:
                 disposition = "preserve-on-archive-tag; retain historical provenance"
         proposed = _proposed_destination(path, old_branch=not in_main)
-        comparison = (
-            "archive-only" if comparison == "illustration-branch-only" else comparison
+        comparison = "archive-only" if comparison == "illustration-branch-only" else comparison
+        consumers = sorted(
+            set(incoming.get(path, []))
+            | {
+                source
+                for target, sources in incoming.items()
+                if target == Path(path).name
+                for source in sources
+            }
         )
         rows.append(
             {
@@ -298,6 +314,8 @@ def _write_migration_manifest(
                     or path.casefold().endswith((".png", ".jpg", ".jpeg", ".pdf"))
                     else "no"
                 ),
+                "consumer_count": len(consumers),
+                "consumers": "|".join(consumers),
             }
         )
     output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -337,10 +355,13 @@ def _write_audit(
     if similarity_path.is_file():
         with similarity_path.open(encoding="utf-8", newline="") as stream:
             similarity_rows = list(csv.DictReader(stream))
-        near_pair_count = sum(
-            bool(row.get("near_duplicate_candidates_at_threshold", "").strip())
-            for row in similarity_rows
-        ) // 2
+        near_pair_count = (
+            sum(
+                bool(row.get("near_duplicate_candidates_at_threshold", "").strip())
+                for row in similarity_rows
+            )
+            // 2
+        )
     report = [
         "# Repository restructuring baseline",
         "",
@@ -404,9 +425,7 @@ def main() -> None:
     if missing := required_refs - set(refs):
         parser.error(f"Required audit refs are missing: {', '.join(sorted(missing))}")
     trees = _write_inventory(refs, args.output_dir / "REPOSITORY_INVENTORY.csv")
-    _write_migration_manifest(
-        trees, args.output_dir / "REPOSITORY_MIGRATION_MANIFEST.csv"
-    )
+    _write_migration_manifest(trees, args.output_dir / "REPOSITORY_MIGRATION_MANIFEST.csv")
     _write_audit(refs, trees, args.output_dir)
     print(f"Inventoried {len(refs)} refs in {args.output_dir}.")
 

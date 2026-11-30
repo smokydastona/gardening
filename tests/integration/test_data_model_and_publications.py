@@ -3,8 +3,8 @@ import shutil
 from pathlib import Path
 
 import pytest
-from pypdf import PdfReader
 from PIL import Image
+from pypdf import PdfReader
 
 from build_publications import (
     build_botanical_collection_pdf,
@@ -48,8 +48,7 @@ def test_claim_source_evidence_columns_are_aligned() -> None:
 
 def test_authoritative_registry_rejects_misaligned_claim_rows(tmp_path: Path) -> None:
     (tmp_path / "plant_registry.csv").write_text(
-        "plant_id,display_name,category,latin_name,family\n"
-        "plant-arugula,Arugula,vegetable,,\n",
+        "plant_id,display_name,category,latin_name,family\nplant-arugula,Arugula,vegetable,,\n",
         encoding="utf-8",
     )
     (tmp_path / "errington_calendar_entries.csv").write_text(
@@ -114,19 +113,23 @@ def test_three_publication_pdf_set(tmp_path: Path) -> None:
         for key, entry in page_map.items()
         if key.startswith("profile-plant-")
     )
-    assert len([
-        annotation
-        for page in reader.pages
-        for annotation in page.get("/Annots", [])
-        if annotation.get_object().get("/Subtype") == "/Link"
-    ]) >= 137
+    assert (
+        len(
+            [
+                annotation
+                for page in reader.pages
+                for annotation in page.get("/Annots", [])
+                if annotation.get_object().get("/Subtype") == "/Link"
+            ]
+        )
+        >= 137
+    )
     assert sum(len(page.images) for page in reader.pages) == 0
 
 
 def test_approved_illustration_is_embedded_in_directory(tmp_path: Path) -> None:
     (tmp_path / "plant_registry.csv").write_text(
-        "plant_id,display_name,latin_name,family\n"
-        "plant-iris,Iris,Iris germanica,Iridaceae\n",
+        "plant_id,display_name,latin_name,family\nplant-iris,Iris,Iris germanica,Iridaceae\n",
         encoding="utf-8",
     )
     (tmp_path / "plant_verification_register.csv").write_text(
@@ -208,10 +211,7 @@ def test_directory_shows_grouped_calendar_sources_without_promoting_timing(
 
     directory = build_directory_pdf(tmp_path)
     reader = PdfReader(str(directory))
-    page_text = [
-        " ".join((page.extract_text() or "").split())
-        for page in reader.pages
-    ]
+    page_text = [" ".join((page.extract_text() or "").split()) for page in reader.pages]
     text = " ".join(page_text)
 
     assert "Source-calendar mentions — transcription only, not verified timing" in text
@@ -226,7 +226,8 @@ def test_directory_shows_grouped_calendar_sources_without_promoting_timing(
 def test_directory_renders_practical_profile_and_keeps_verification_status(tmp_path: Path) -> None:
     (tmp_path / "plant_registry.csv").write_text(
         "plant_id,category,display_name,latin_name,family\n"
-        "plant-beans,vegetable,Beans,Phaseolus vulgaris,Fabaceae\n", encoding="utf-8"
+        "plant-beans,vegetable,Beans,Phaseolus vulgaris,Fabaceae\n",
+        encoding="utf-8",
     )
     (tmp_path / "plant_verification_register.csv").write_text(
         "plant_id,taxonomy_status,cultivar_status,illustration_status\n"
@@ -241,13 +242,23 @@ def test_directory_renders_practical_profile_and_keeps_verification_status(tmp_p
         "plant_id,filename,approval_status\n", encoding="utf-8"
     )
     (tmp_path / "data").mkdir()
-    (tmp_path / "data/practical_plant_profiles.json").write_text(json.dumps({
-        "plant-beans": {
-            "scope": "Snap beans", "plant": "Sow in warm soil", "care": "Water",
-            "harvest": "Pick pods", "watch": "Check leaves", "regional": "Check frost",
-            "source_title": "Extension guide", "source_url": "https://example.test/beans",
-        }
-    }), encoding="utf-8")
+    (tmp_path / "data/practical_plant_profiles.json").write_text(
+        json.dumps(
+            {
+                "plant-beans": {
+                    "scope": "Snap beans",
+                    "plant": "Sow in warm soil",
+                    "care": "Water",
+                    "harvest": "Pick pods",
+                    "watch": "Check leaves",
+                    "regional": "Check frost",
+                    "source_title": "Extension guide",
+                    "source_url": "https://example.test/beans",
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
 
     reader = PdfReader(str(build_directory_pdf(tmp_path)))
     text = " ".join(page.extract_text() or "" for page in reader.pages)
@@ -284,9 +295,14 @@ def test_review_labels_require_explicit_evidence(tmp_path: Path) -> None:
     )
 
     profile = {
-        "scope": "Snap beans", "plant": "Sow in warm soil", "care": "Water",
-        "harvest": "Pick pods", "watch": "Check leaves", "regional": "Check frost",
-        "source_title": "Extension guide", "source_url": "https://example.test/beans",
+        "scope": "Snap beans",
+        "plant": "Sow in warm soil",
+        "care": "Water",
+        "harvest": "Pick pods",
+        "watch": "Check leaves",
+        "regional": "Check frost",
+        "source_title": "Extension guide",
+        "source_url": "https://example.test/beans",
     }
     data = tmp_path / "data"
     data.mkdir()
@@ -296,14 +312,19 @@ def test_review_labels_require_explicit_evidence(tmp_path: Path) -> None:
         path.write_text(json.dumps({"plant-beans": profile}), encoding="utf-8")
 
     write_profile()
-    assert practical_profile_status(load_practical_profiles(tmp_path)["plant-beans"]) == "AI-researched"
+    assert (
+        practical_profile_status(load_practical_profiles(tmp_path)["plant-beans"])
+        == "AI-researched"
+    )
     profile["review_status"] = "AI-reviewed"
     write_profile()
     with pytest.raises(ValueError, match="missing AI review date"):
         load_practical_profiles(tmp_path)
     profile["ai_review_date"] = "2026-11-29"
     write_profile()
-    assert practical_profile_status(load_practical_profiles(tmp_path)["plant-beans"]) == "AI-reviewed"
+    assert (
+        practical_profile_status(load_practical_profiles(tmp_path)["plant-beans"]) == "AI-reviewed"
+    )
     profile["review_status"] = "Owner-reviewed"
     profile["owner_reviewer"] = "Owner"
     profile["owner_review_date"] = "2026-11-29"
@@ -313,7 +334,10 @@ def test_review_labels_require_explicit_evidence(tmp_path: Path) -> None:
         load_practical_profiles(tmp_path)
     profile["owner_attestation"] = OWNER_ATTESTATION
     write_profile()
-    assert practical_profile_status(load_practical_profiles(tmp_path)["plant-beans"]) == "Owner-reviewed"
+    assert (
+        practical_profile_status(load_practical_profiles(tmp_path)["plant-beans"])
+        == "Owner-reviewed"
+    )
 
 
 def test_generated_collection_pdfs_exist(tmp_path: Path) -> None:
@@ -342,9 +366,7 @@ def test_generated_collection_pdfs_exist(tmp_path: Path) -> None:
     assert sum(len(page.images) for page in PdfReader(str(botanical)).pages) == 0
     assert sum(len(page.images) for page in PdfReader(str(figures)).pages) == 0
     assert sum(len(page.images) for page in PdfReader(str(review)).pages) == 36
-    review_text = " ".join(
-        page.extract_text() or "" for page in PdfReader(str(review)).pages
-    )
+    review_text = " ".join(page.extract_text() or "" for page in PdfReader(str(review)).pages)
     assert "search results only" in review_text
     assert "not scientifically reviewed or approved" in review_text
 
@@ -368,7 +390,9 @@ def test_volumes_share_one_portrait_page_and_calendar_is_complete(tmp_path: Path
     for build in (build_monthly_pdf, build_botanical_collection_pdf, build_figure_collection_pdf):
         reader = PdfReader(str(build(tmp_path)))
         for page in reader.pages:
-            assert (float(page.mediabox.width), float(page.mediabox.height)) == pytest.approx(design.BOOK_PAGE_SIZE, abs=0.5)
+            assert (float(page.mediabox.width), float(page.mediabox.height)) == pytest.approx(
+                design.BOOK_PAGE_SIZE, abs=0.5
+            )
         assert reader.outline
     text = " ".join(
         " ".join((p.extract_text() or "").split())

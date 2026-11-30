@@ -90,7 +90,9 @@ def build_matrix(repository: Path) -> list[dict[str, str]]:
     claims = {row["claim_id"]: row for row in _read(repository / "claims" / "CLAIM_SOURCES.csv")}
     category_path = repository / CATEGORY_FILE
     mapping = _read(category_path) if category_path.is_file() else []
-    by_plant: dict[str, dict[str, list[str]]] = {plant: {c: [] for c in CATEGORIES} for plant in plants}
+    by_plant: dict[str, dict[str, list[str]]] = {
+        plant: {c: [] for c in CATEGORIES} for plant in plants
+    }
     for row in mapping:
         claim_id, category = row["claim_id"].strip(), row["category"].strip()
         if category not in CATEGORIES:
@@ -212,19 +214,20 @@ def render_packet(
     ]
     lines += [f"- {label}: {_cell(plant.get(field, ''))}" for field, label in _PACKET_FIELDS]
     lines += ["", "## Calendar references (exact normalized-name match only)", ""]
-    lines += (
-        [f"- {_cell(r['section'])} / {_cell(r['months'])}: {_cell(r['plant_text'])} ({r['entry_count']} entries)" for r in calendar]
-        or ["- none matched; the calendar may name this plant differently."]
-    )
+    lines += [
+        f"- {_cell(r['section'])} / {_cell(r['months'])}: {_cell(r['plant_text'])} ({r['entry_count']} entries)"
+        for r in calendar
+    ] or ["- none matched; the calendar may name this plant differently."]
     lines += ["", "## Claims by category", "", "| Category | Outcome | Claims |", "|---|---|---|"]
     lines += [
-        f"| {category} | {matrix_row[category]} | {matrix_row[category + '_claims']} |" for category in CATEGORIES
+        f"| {category} | {matrix_row[category]} | {matrix_row[category + '_claims']} |"
+        for category in CATEGORIES
     ]
     lines += ["", "## Existing claims", ""]
-    lines += (
-        [f"- `{c['claim_id']}` [{claim_outcome(c)}]: {_cell(c['claim_text'])} (source: {_cell(c['source_title'])}; {_cell(c['url'])})" for c in claims]
-        or ["- none"]
-    )
+    lines += [
+        f"- `{c['claim_id']}` [{claim_outcome(c)}]: {_cell(c['claim_text'])} (source: {_cell(c['source_title'])}; {_cell(c['url'])})"
+        for c in claims
+    ] or ["- none"]
     lines += [
         "",
         "## Reviewer sign-off",

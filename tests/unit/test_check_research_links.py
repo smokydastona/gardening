@@ -10,8 +10,7 @@ import inspect_research_sources as sources
 
 def test_candidate_urls_deduplicates_library_and_includes_blocked_sources():
     urls = links.candidate_urls(
-        "| Source | https://example.org/page | use |\n"
-        "[Source](https://example.org/page)\n"
+        "| Source | https://example.org/page | use |\n[Source](https://example.org/page)\n"
     )
     assert urls.count("https://example.org/page") == 1
     assert set(links.ADDITIONAL_URLS).issubset(urls)
@@ -50,9 +49,7 @@ def test_dns_and_http_errors_are_distinct():
     with patch.object(
         links.urllib.request,
         "urlopen",
-        side_effect=urllib.error.HTTPError(
-            "https://example.org/final", 403, "Forbidden", {}, None
-        ),
+        side_effect=urllib.error.HTTPError("https://example.org/final", 403, "Forbidden", {}, None),
     ):
         result = links.check_url("https://example.org")
     assert result["status"] == "http-error"

@@ -12,7 +12,6 @@ from rapidocr_onnxruntime import RapidOCR
 
 from gardening.config import find_repository_root
 
-
 MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
 IGNORE_TEXT = {
     "ERRINGTON8BPLANTINGCALENDAR",
@@ -120,11 +119,11 @@ def color_counts(image: np.ndarray, y1: int, y2: int, x1: int, x2: int) -> dict[
     sat = hsv[:, :, 1]
     val = hsv[:, :, 2]
 
-    red = ((((hue < 10) | (hue > 170)) & (sat > 70) & (val > 70))).sum()
-    yellow = (((hue > 15) & (hue < 42) & (sat > 70) & (val > 70))).sum()
-    green = (((hue > 42) & (hue < 100) & (sat > 70) & (val > 70))).sum()
-    blue = (((hue > 100) & (hue < 140) & (sat > 70) & (val > 70))).sum()
-    gray = (((sat < 35) & (val > 90) & (val < 220))).sum()
+    red = (((hue < 10) | (hue > 170)) & (sat > 70) & (val > 70)).sum()
+    yellow = ((hue > 15) & (hue < 42) & (sat > 70) & (val > 70)).sum()
+    green = ((hue > 42) & (hue < 100) & (sat > 70) & (val > 70)).sum()
+    blue = ((hue > 100) & (hue < 140) & (sat > 70) & (val > 70)).sum()
+    gray = ((sat < 35) & (val > 90) & (val < 220)).sum()
     return {
         "red": int(red),
         "yellow": int(yellow),
@@ -142,46 +141,59 @@ def write_ocr_tsv(output_path: Path, items: list[OcrItem]) -> None:
             writer.writerow([item.text, item.norm, item.x1, item.y1, item.x2, item.y2])
 
 
-def write_row_colors(output_path: Path, rows: list[OcrItem], month_spans: list[tuple[str, int, int]], image: np.ndarray) -> None:
+def write_row_colors(
+    output_path: Path,
+    rows: list[OcrItem],
+    month_spans: list[tuple[str, int, int]],
+    image: np.ndarray,
+) -> None:
     with output_path.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.writer(handle, lineterminator="\n")
-        writer.writerow([
-            "row_text",
-            "row_normalized",
-            "y1",
-            "y2",
-            "month",
-            "x1",
-            "x2",
-            "red_count",
-            "yellow_count",
-            "green_count",
-            "blue_count",
-            "gray_count",
-        ])
+        writer.writerow(
+            [
+                "row_text",
+                "row_normalized",
+                "y1",
+                "y2",
+                "month",
+                "x1",
+                "x2",
+                "red_count",
+                "yellow_count",
+                "green_count",
+                "blue_count",
+                "gray_count",
+            ]
+        )
 
         for index, row in enumerate(rows):
             top = max(0, row.y1 - 4)
-            bottom = min(image.shape[0], (rows[index + 1].y1 - 2) if index + 1 < len(rows) else row.y2 + 24)
+            bottom = min(
+                image.shape[0], (rows[index + 1].y1 - 2) if index + 1 < len(rows) else row.y2 + 24
+            )
             for month, left, right in month_spans:
                 counts = color_counts(image, top, bottom, left, right)
-                writer.writerow([
-                    row.text,
-                    row.norm,
-                    top,
-                    bottom,
-                    month,
-                    left,
-                    right,
-                    counts["red"],
-                    counts["yellow"],
-                    counts["green"],
-                    counts["blue"],
-                    counts["gray"],
-                ])
+                writer.writerow(
+                    [
+                        row.text,
+                        row.norm,
+                        top,
+                        bottom,
+                        month,
+                        left,
+                        right,
+                        counts["red"],
+                        counts["yellow"],
+                        counts["green"],
+                        counts["blue"],
+                        counts["gray"],
+                    ]
+                )
 
 
-def write_summary(output_path: Path, rows: list[OcrItem], month_spans: list[tuple[str, int, int]]) -> None:
+def write_summary(
+    output_path: Path, rows: list[OcrItem], month_spans: list[tuple[str, int, int]]
+) -> None:
     summary = {
         "months": [month for month, _left, _right in month_spans],
         "rows": [

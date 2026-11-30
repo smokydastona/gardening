@@ -1,4 +1,5 @@
 """Build the authoritative, hash-bound repository scope and publication inventory."""
+
 from __future__ import annotations
 
 import csv
@@ -16,7 +17,6 @@ from pathlib import Path
 from pypdf import PdfReader
 
 from gardening.validation import calendar_audit, visual_qa
-
 
 INVENTORY_PATH = Path("reports/REPOSITORY_INVENTORY.json")
 CURRENT_BASELINE_PATH = Path("reports/IMPLEMENTATION_BASELINE_CURRENT.md")
@@ -71,9 +71,7 @@ def _read_csv(root: Path, relative: str) -> list[dict[str, str]]:
 
 
 def _git(root: Path, *args: str) -> str:
-    result = subprocess.run(
-        ["git", *args], cwd=root, capture_output=True, text=True, check=False
-    )
+    result = subprocess.run(["git", *args], cwd=root, capture_output=True, text=True, check=False)
     return result.stdout.strip() if result.returncode == 0 else ""
 
 
@@ -88,7 +86,9 @@ def _package_versions() -> dict[str, str]:
 
 
 def _counter(rows: list[dict[str, str]], field: str) -> dict[str, int]:
-    return dict(sorted(Counter((row.get(field) or "UNSET").strip() or "UNSET" for row in rows).items()))
+    return dict(
+        sorted(Counter((row.get(field) or "UNSET").strip() or "UNSET" for row in rows).items())
+    )
 
 
 def _asset_hash_summary(root: Path, relative: str) -> dict[str, int]:
@@ -179,7 +179,9 @@ def build_inventory(root: Path) -> dict:
     calendar_review_summary = calendar_review_audit["summary"]
 
     visual_path = root / visual_qa.OUT_PATH
-    visual_report = json.loads(visual_path.read_text(encoding="utf-8")) if visual_path.is_file() else {}
+    visual_report = (
+        json.loads(visual_path.read_text(encoding="utf-8")) if visual_path.is_file() else {}
+    )
     visual_publications = visual_report.get("publications", {})
     pdfs = []
     total_pdf_pages = 0
@@ -228,15 +230,12 @@ def build_inventory(root: Path) -> dict:
             inspected_pages += int(attributed_inspection)
             matching_ai_rows = ai_visual_index.get((relative, str(expected_page)), [])
             ai_row = matching_ai_rows[0] if len(matching_ai_rows) == 1 else None
-            ai_screen_valid = (
-                valid
-                and _valid_ai_visual_screen(
-                    root,
-                    ai_row,
-                    filename=relative,
-                    pdf_sha256=record.get("sha256", ""),
-                    page=page,
-                )
+            ai_screen_valid = valid and _valid_ai_visual_screen(
+                root,
+                ai_row,
+                filename=relative,
+                pdf_sha256=record.get("sha256", ""),
+                page=page,
             )
             ai_screened_pages += int(ai_screen_valid)
             ai_flagged_pages += int(
@@ -262,8 +261,7 @@ def build_inventory(root: Path) -> dict:
                 attributed_inspection
                 and page.get("inspection") == "PASS"
                 and page.get("final_qa") == "APPROVED"
-                and str(page.get("resolution") or "").upper()
-                in {"RESOLVED", "CLOSED", "NONE"}
+                and str(page.get("resolution") or "").upper() in {"RESOLVED", "CLOSED", "NONE"}
             )
             page_evidence.append(
                 {
@@ -312,7 +310,10 @@ def build_inventory(root: Path) -> dict:
         path = root / relative
         if path.is_file():
             source_files[relative] = _sha256(path)
-    for relative in ("plant_illustrations/concept_candidates/candidate_manifest.csv", "educational_figures/figure_manifest.csv"):
+    for relative in (
+        "plant_illustrations/concept_candidates/candidate_manifest.csv",
+        "educational_figures/figure_manifest.csv",
+    ):
         manifest_path = root / relative
         for row in _read_csv(root, relative):
             filename = (row.get("filename") or "").strip()
@@ -324,7 +325,14 @@ def build_inventory(root: Path) -> dict:
     inventory_basis = {
         "commit": _git(root, "rev-parse", "HEAD") or "UNAVAILABLE",
         "source_sha256": dict(sorted(source_files.items())),
-        "pdfs": [{key: value for key, value in item.items() if key in {"path", "status", "page_count", "sha256"}} for item in pdfs],
+        "pdfs": [
+            {
+                key: value
+                for key, value in item.items()
+                if key in {"path", "status", "page_count", "sha256"}
+            }
+            for item in pdfs
+        ],
         "visual_evidence": visual_evidence_basis,
         "ai_visual_screening_evidence": ai_screening_evidence_basis,
     }
@@ -333,9 +341,10 @@ def build_inventory(root: Path) -> dict:
     ).hexdigest()
 
     historical_approved = sum(
-        all((row.get(field) or "").strip().upper() == "ACCEPTED" for field in (
-            "identity_decision", "provenance_decision", "licence_decision"
-        ))
+        all(
+            (row.get(field) or "").strip().upper() == "ACCEPTED"
+            for field in ("identity_decision", "provenance_decision", "licence_decision")
+        )
         and (row.get("publication_suitability") or "").strip().upper() == "APPROVED"
         and bool((row.get("reviewer") or "").strip())
         and bool((row.get("review_date") or "").strip())
@@ -363,25 +372,48 @@ def build_inventory(root: Path) -> dict:
             "educational_figures": len(figures),
             "historical_images": len(historical),
             "botanical_asset_manifest_records": len(plant_assets),
-            "botanical_asset_approved": sum((row.get("approval_status") or "").strip().casefold() == "approved" for row in plant_assets),
+            "botanical_asset_approved": sum(
+                (row.get("approval_status") or "").strip().casefold() == "approved"
+                for row in plant_assets
+            ),
             "botanical_concept_candidates": len(concept_candidates),
-            "botanical_concept_hashes_verified": _asset_hash_summary(root, "plant_illustrations/concept_candidates/candidate_manifest.csv")["hashes_verified"],
-            "educational_figures_approved": sum((row.get("approval_status") or "").strip().casefold() == "approved" for row in figures),
-            "educational_figure_hashes_verified": _asset_hash_summary(root, "educational_figures/figure_manifest.csv")["hashes_verified"],
+            "botanical_concept_hashes_verified": _asset_hash_summary(
+                root, "plant_illustrations/concept_candidates/candidate_manifest.csv"
+            )["hashes_verified"],
+            "educational_figures_approved": sum(
+                (row.get("approval_status") or "").strip().casefold() == "approved"
+                for row in figures
+            ),
+            "educational_figure_hashes_verified": _asset_hash_summary(
+                root, "educational_figures/figure_manifest.csv"
+            )["hashes_verified"],
             "historical_images_approved": historical_approved,
-            "plants_profile_verified": sum((row.get("profile_status") or "").strip().casefold() == "verified" for row in verification),
-            "plants_taxonomy_verified": sum((row.get("taxonomy_status") or "").strip().casefold() == "verified" for row in verification),
+            "plants_profile_verified": sum(
+                (row.get("profile_status") or "").strip().casefold() == "verified"
+                for row in verification
+            ),
+            "plants_taxonomy_verified": sum(
+                (row.get("taxonomy_status") or "").strip().casefold() == "verified"
+                for row in verification
+            ),
             "calendar_entries_verified": calendar_review_summary.get("verified", 0),
             "calendar_entries_corrected": calendar_review_summary.get("corrected", 0),
             "calendar_entries_rejected": calendar_review_summary.get("rejected", 0),
             "calendar_entries_unresolved": calendar_review_summary.get("unresolved", 0),
-            "calendar_entries_reviewed": sum((row.get("reviewer_status") or "").strip().upper() == "REVIEWED" for row in calendar_reviews),
-            "calendar_entries_approved_for_publication": calendar_review_summary.get("approved_for_publication", 0),
+            "calendar_entries_reviewed": sum(
+                (row.get("reviewer_status") or "").strip().upper() == "REVIEWED"
+                for row in calendar_reviews
+            ),
+            "calendar_entries_approved_for_publication": calendar_review_summary.get(
+                "approved_for_publication", 0
+            ),
             "calendar_review_audit_errors": len(calendar_review_audit["errors"]),
             "pdf_files": sum(item["status"] == "PRESENT" for item in pdfs),
             "pdf_pages": total_pdf_pages,
             "pages_render_records": recorded_renders,
-            "pages_render_records_invalidated": len(visual_report.get("invalidated_render_evidence", [])),
+            "pages_render_records_invalidated": len(
+                visual_report.get("invalidated_render_evidence", [])
+            ),
             "pages_rendered_with_valid_preview": valid_renders,
             "pages_visually_inspected_with_valid_preview": inspected_pages,
             "pages_approved_with_valid_preview": approved_pages,
@@ -610,9 +642,7 @@ def render_publication_register(root: Path, inventory: dict) -> dict:
         and build_status.get("inventory_id") == inventory["inventory_id"]
     )
     build_date = (
-        build_status.get("completed_at_utc")
-        if build_matches
-        else inventory["generated_at_utc"]
+        build_status.get("completed_at_utc") if build_matches else inventory["generated_at_utc"]
     )
     publications = []
     for pdf in inventory["pdfs"]:
@@ -642,14 +672,11 @@ def render_publication_register(root: Path, inventory: dict) -> dict:
                     inspected
                     and page.get("inspection") == "PASS"
                     and page.get("final_qa") == "APPROVED"
-                    and str(page.get("resolution") or "").upper()
-                    in {"RESOLVED", "CLOSED", "NONE"}
+                    and str(page.get("resolution") or "").upper() in {"RESOLVED", "CLOSED", "NONE"}
                 )
         page_count = pdf.get("page_count", 0)
         role = pdf["role"]
-        publication_qa = qa_publications.get(
-            relative, qa_publications.get(Path(relative).name, {})
-        )
+        publication_qa = qa_publications.get(relative, qa_publications.get(Path(relative).name, {}))
         structural_valid = (
             pdf.get("status") == "PRESENT"
             and pdf.get("page_count_matches_register") is True
@@ -680,9 +707,7 @@ def render_publication_register(root: Path, inventory: dict) -> dict:
                     if generated_publication and pdf.get("status") == "PRESENT"
                     else "NOT_APPLICABLE"
                 ),
-                "structural_validation": (
-                    "PASS" if structural_valid else "FAIL"
-                ),
+                "structural_validation": ("PASS" if structural_valid else "FAIL"),
                 "visual_qa_status": (
                     "PASS"
                     if page_count and valid_renders == page_count
@@ -700,9 +725,7 @@ def render_publication_register(root: Path, inventory: dict) -> dict:
                 ),
                 "human_inspected_pages": human_inspections,
                 "publication_approval_status": (
-                    "APPROVED"
-                    if page_count and approved_pages == page_count
-                    else "NOT_APPROVED"
+                    "APPROVED" if page_count and approved_pages == page_count else "NOT_APPROVED"
                 ),
             }
         )
@@ -728,12 +751,24 @@ def render_project_status(root: Path, inventory: dict) -> str:
     )
     ci_is_current = hosted_ci.get("commit_sha") == source_commit
     blockers = [
-        ("Botanical profile and taxonomy verification", counts["plants_profile_verified"] < counts["plants"]),
-        ("Calendar review and recommendation resolution", counts["calendar_entries_unresolved"] > 0),
+        (
+            "Botanical profile and taxonomy verification",
+            counts["plants_profile_verified"] < counts["plants"],
+        ),
+        (
+            "Calendar review and recommendation resolution",
+            counts["calendar_entries_unresolved"] > 0,
+        ),
         ("Botanical illustration review and approval", counts["botanical_asset_approved"] == 0),
         ("Educational figure review and approval", counts["educational_figures_approved"] == 0),
-        ("Human inspection of publication pages", counts["pages_visually_inspected_with_valid_preview"] < counts["pdf_pages"]),
-        ("Successful hosted CI on this commit", not (ci_is_current and hosted_ci.get("status") == "PASS")),
+        (
+            "Human inspection of publication pages",
+            counts["pages_visually_inspected_with_valid_preview"] < counts["pdf_pages"],
+        ),
+        (
+            "Successful hosted CI on this commit",
+            not (ci_is_current and hosted_ci.get("status") == "PASS"),
+        ),
     ]
     latest_build = (
         f"PASS — {build_status.get('completed_at_utc')} on `{source_commit}`"
@@ -746,7 +781,11 @@ def render_project_status(root: Path, inventory: dict) -> str:
         else "NOT VERIFIED — no hosted CI attestation matches this source commit"
     )
     handbook = next(
-        (pdf for pdf in inventory["pdfs"] if pdf["path"] == "Errington_Complete_Gardening_Handbook.pdf"),
+        (
+            pdf
+            for pdf in inventory["pdfs"]
+            if pdf["path"] == "Errington_Complete_Gardening_Handbook.pdf"
+        ),
         {},
     )
     lines = [
@@ -794,8 +833,7 @@ def render_project_status(root: Path, inventory: dict) -> str:
         "",
     ]
     lines.extend(
-        f"- **{'PENDING' if is_open else 'PASS'}:** {label}"
-        for label, is_open in blockers
+        f"- **{'PENDING' if is_open else 'PASS'}:** {label}" for label, is_open in blockers
     )
     lines.extend(
         [
@@ -814,7 +852,9 @@ def write_inventory(root: Path) -> dict:
     inventory = build_inventory(root)
     output = root / INVENTORY_PATH
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(inventory, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    output.write_text(
+        json.dumps(inventory, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
     (root / CURRENT_BASELINE_PATH).write_text(render_current_baseline(inventory), encoding="utf-8")
     (root / PUBLICATION_QA_PATH).write_text(
         render_publication_qa_report(inventory), encoding="utf-8"

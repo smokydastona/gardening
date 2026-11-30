@@ -49,7 +49,11 @@ def verify_artifact(root: Path) -> list[str]:
             problems.append(f"{rel}: file too large")
         elif rel.parts[0] == "pending_review" and path.suffix.lower() == ".png":
             problems.extend(_image_problems(path, rel))
-        elif rel.parts[0] == "pending_review" and path.suffix.lower() == ".json" and not path.with_suffix(".png").is_file():
+        elif (
+            rel.parts[0] == "pending_review"
+            and path.suffix.lower() == ".json"
+            and not path.with_suffix(".png").is_file()
+        ):
             problems.append(f"{rel}: sidecar without an image")
     return problems
 

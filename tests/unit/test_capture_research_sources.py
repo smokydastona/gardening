@@ -52,7 +52,9 @@ def test_capture_rejects_oversized_source(tmp_path, monkeypatch):
     monkeypatch.setattr(capture, "OUTPUT", tmp_path)
     monkeypatch.setattr(capture, "SOURCES", {"large": "https://example.test/large"})
     monkeypatch.setattr(capture, "MAX_BYTES", 3)
-    monkeypatch.setattr(capture.urllib.request, "urlopen", lambda *args, **kwargs: Response(b"1234"))
+    monkeypatch.setattr(
+        capture.urllib.request, "urlopen", lambda *args, **kwargs: Response(b"1234")
+    )
 
     assert capture.main() == 1
     result = json.loads((tmp_path / "manifest.json").read_text())["results"][0]

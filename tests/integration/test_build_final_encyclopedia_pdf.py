@@ -1,8 +1,8 @@
 from pathlib import Path
 
-from pypdf import PdfReader
-from PIL import Image
 import pytest
+from PIL import Image
+from pypdf import PdfReader
 from reportlab.pdfgen.canvas import Canvas
 
 import build_final_encyclopedia_pdf as encyclopedia
@@ -64,7 +64,11 @@ def test_pdf_build_has_paginated_contents_metadata_and_markdown_formatting(
     reader = PdfReader(str(output))
     extracted = "\n".join(page.extract_text() or "" for page in reader.pages)
     assert len(reader.pages) >= 5
-    toc_pages = [page.extract_text() or "" for page in reader.pages if "Contents" in (page.extract_text() or "")]
+    toc_pages = [
+        page.extract_text() or ""
+        for page in reader.pages
+        if "Contents" in (page.extract_text() or "")
+    ]
     assert len(toc_pages) == 1
     assert "Source and Verification Policy" in toc_pages[0]
     assert "Nested child" in extracted
@@ -112,20 +116,20 @@ def test_pdf_build_has_paginated_contents_metadata_and_markdown_formatting(
         validate_pipeline.validate_publication_set(tmp_path)
 
 
-def test_illustration_loader_ignores_unapproved_and_fails_for_missing_approved(tmp_path: Path) -> None:
+def test_illustration_loader_ignores_unapproved_and_fails_for_missing_approved(
+    tmp_path: Path,
+) -> None:
     directory = tmp_path / "plant_illustrations"
     directory.mkdir()
     manifest = directory / "illustration_manifest.csv"
     manifest.write_text(
-        "plant_id,filename,approval_status\n"
-        "plant-arugula,ARUGULA.png,pending\n",
+        "plant_id,filename,approval_status\nplant-arugula,ARUGULA.png,pending\n",
         encoding="utf-8",
     )
     assert load_plant_illustrations(tmp_path) == {}
 
     manifest.write_text(
-        "plant_id,filename,approval_status\n"
-        "plant-arugula,ARUGULA.png,approved\n",
+        "plant_id,filename,approval_status\nplant-arugula,ARUGULA.png,approved\n",
         encoding="utf-8",
     )
     with pytest.raises(FileNotFoundError, match="ARUGULA.png"):

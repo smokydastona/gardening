@@ -56,18 +56,26 @@ def test_hosted_ci_rejects_one_failed_job_even_when_run_conclusion_says_success(
 def test_hosted_ci_report_must_match_current_main_commit(tmp_path, monkeypatch):
     monkeypatch.setattr(hosted_ci, "_git_state", lambda root: ("main", "current", True))
     workflows = {
-        name: hosted_ci._workflow_result(_successful_run("current"), _successful_run("current")["details"])
+        name: hosted_ci._workflow_result(
+            _successful_run("current"), _successful_run("current")["details"]
+        )
         for name in hosted_ci.REQUIRED_WORKFLOWS
     }
     report_path = tmp_path / hosted_ci.OUT_PATH
     report_path.parent.mkdir(parents=True)
-    report_path.write_text(json.dumps({
-        "branch": "main",
-        "head_sha": "stale",
-        "workflows": workflows,
-    }))
+    report_path.write_text(
+        json.dumps(
+            {
+                "branch": "main",
+                "head_sha": "stale",
+                "workflows": workflows,
+            }
+        )
+    )
 
     result = hosted_ci.validate_report(tmp_path)
 
     assert result["ready"] is False
-    assert any("does not apply to the current branch and commit" in error for error in result["errors"])
+    assert any(
+        "does not apply to the current branch and commit" in error for error in result["errors"]
+    )

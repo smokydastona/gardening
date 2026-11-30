@@ -129,7 +129,9 @@ def _source_hash(path: Path) -> str:
 
 def _status_counts(statuses: list[VerificationStatus]) -> dict[str, int]:
     counts = Counter(status.value for status in statuses)
-    return {status.value: counts[status.value] for status in VerificationStatus if counts[status.value]}
+    return {
+        status.value: counts[status.value] for status in VerificationStatus if counts[status.value]
+    }
 
 
 def _status_for_plant(
@@ -220,13 +222,17 @@ def build_verification_report(repository: Path) -> dict[str, Any]:
     findings: list[dict[str, str]] = []
     registry_ids = [row["plant_id"].strip() for row in registry]
     if any(not plant_id for plant_id in registry_ids):
-        findings.append(_finding("BLANK_PLANT_ID", "ERROR", "Plant registry contains a blank plant_id."))
+        findings.append(
+            _finding("BLANK_PLANT_ID", "ERROR", "Plant registry contains a blank plant_id.")
+        )
     duplicate_ids = sorted(
         plant_id for plant_id, count in Counter(registry_ids).items() if plant_id and count > 1
     )
     for plant_id in duplicate_ids:
         findings.append(
-            _finding("DUPLICATE_PLANT_ID", "ERROR", f"Duplicate plant ID: {plant_id}", entity_id=plant_id)
+            _finding(
+                "DUPLICATE_PLANT_ID", "ERROR", f"Duplicate plant ID: {plant_id}", entity_id=plant_id
+            )
         )
 
     verification_by_id: dict[str, dict[str, str]] = {}
@@ -234,18 +240,33 @@ def build_verification_report(repository: Path) -> dict[str, Any]:
         plant_id = row["plant_id"].strip()
         if plant_id in verification_by_id:
             findings.append(
-                _finding("DUPLICATE_VERIFICATION_RECORD", "ERROR", "Duplicate plant verification record.", entity_id=plant_id)
+                _finding(
+                    "DUPLICATE_VERIFICATION_RECORD",
+                    "ERROR",
+                    "Duplicate plant verification record.",
+                    entity_id=plant_id,
+                )
             )
         verification_by_id[plant_id] = row
     registry_id_set = set(registry_ids)
     verification_id_set = set(verification_by_id)
     for plant_id in sorted(registry_id_set - verification_id_set):
         findings.append(
-            _finding("MISSING_PLANT_VERIFICATION", "ERROR", "Plant has no verification register row.", entity_id=plant_id)
+            _finding(
+                "MISSING_PLANT_VERIFICATION",
+                "ERROR",
+                "Plant has no verification register row.",
+                entity_id=plant_id,
+            )
         )
     for plant_id in sorted(verification_id_set - registry_id_set):
         findings.append(
-            _finding("ORPHANED_PLANT_VERIFICATION", "ERROR", "Verification row references an unknown plant.", entity_id=plant_id)
+            _finding(
+                "ORPHANED_PLANT_VERIFICATION",
+                "ERROR",
+                "Verification row references an unknown plant.",
+                entity_id=plant_id,
+            )
         )
 
     claim_ids = [row["claim_id"].strip() for row in claims]
@@ -255,7 +276,9 @@ def build_verification_report(repository: Path) -> dict[str, Any]:
     claim_id_set = set(claim_ids)
     for claim_id in duplicate_claim_ids:
         findings.append(
-            _finding("DUPLICATE_CLAIM_ID", "ERROR", f"Duplicate claim ID: {claim_id}", entity_id=claim_id)
+            _finding(
+                "DUPLICATE_CLAIM_ID", "ERROR", f"Duplicate claim ID: {claim_id}", entity_id=claim_id
+            )
         )
     known_claim_plants = {row["plant_id"].strip() for row in registry}
     for claim in claims:
@@ -264,7 +287,12 @@ def build_verification_report(repository: Path) -> dict[str, Any]:
         claim_scope = claim["claim_scope"].strip()
         if claim_scope == "plant" and plant_id not in known_claim_plants:
             findings.append(
-                _finding("ORPHANED_CLAIM", "ERROR", "Claim references an unknown plant.", entity_id=claim_id)
+                _finding(
+                    "ORPHANED_CLAIM",
+                    "ERROR",
+                    "Claim references an unknown plant.",
+                    entity_id=claim_id,
+                )
             )
         elif claim_scope == "project" and plant_id:
             findings.append(
@@ -335,9 +363,9 @@ def build_verification_report(repository: Path) -> dict[str, Any]:
                     dimension=VerificationDimension.SOURCE_PROVENANCE,
                 )
             )
-        evidence_excerpt = claim.get("evidence_excerpt", "").strip() or claim.get(
-            "supporting_passage", ""
-        ).strip()
+        evidence_excerpt = (
+            claim.get("evidence_excerpt", "").strip() or claim.get("supporting_passage", "").strip()
+        )
         if not (claim["page_or_section"].strip() or evidence_excerpt):
             findings.append(
                 _finding(
@@ -462,9 +490,7 @@ def build_verification_report(repository: Path) -> dict[str, Any]:
             elif dimension is VerificationDimension.IMAGE_PROVENANCE_AND_LICENSING:
                 status = VerificationStatus.RESEARCH_REQUIRED
             else:
-                status = _status_for_plant(
-                    verification, dimension, plant_id in taxonomy_conflicts
-                )
+                status = _status_for_plant(verification, dimension, plant_id in taxonomy_conflicts)
             dimensions[dimension.value] = status.value
         plants.append(
             {
@@ -481,9 +507,7 @@ def build_verification_report(repository: Path) -> dict[str, Any]:
         for dimension in plant_dimensions
     }
 
-    grouped_entries = sum(
-        "/" in row["plant_text"] or "," in row["plant_text"] for row in calendar
-    )
+    grouped_entries = sum("/" in row["plant_text"] or "," in row["plant_text"] for row in calendar)
     if len(calendar) != len(calendar_actions):
         findings.append(
             _finding(
@@ -590,7 +614,9 @@ def build_verification_report(repository: Path) -> dict[str, Any]:
         VerificationDimension.SOURCE_INTEGRITY.value: {
             "status": (
                 VerificationStatus.VERIFIED.value
-                if not any("Protected source integrity failed" in item for item in validation_errors)
+                if not any(
+                    "Protected source integrity failed" in item for item in validation_errors
+                )
                 else VerificationStatus.REJECTED.value
             ),
             "scope": "Checksum validation only; does not establish source authenticity.",
@@ -640,12 +666,7 @@ def build_verification_report(repository: Path) -> dict[str, Any]:
             "scope": "This audit does not compare independent clean builds.",
         },
     }
-    claim_status_counts = _status_counts(
-        [normalize_status(claim["status"]) for claim in claims]
-    )
-    project_status_counts = {
-        dimension: item["status"] for dimension, item in project_dimensions.items()
-    }
+    claim_status_counts = _status_counts([normalize_status(claim["status"]) for claim in claims])
     claim_evidence_complete = sum(
         bool(
             claim["claim_text"].strip()
@@ -751,8 +772,7 @@ def build_verification_report(repository: Path) -> dict[str, Any]:
         "project_dimensions": project_dimensions,
         "readiness": {
             "decision": "NOT_READY"
-            if blocker_count or error_count
-            or blocking_dimensions
+            if blocker_count or error_count or blocking_dimensions
             else "READY",
             "blocker_findings": blocker_count,
             "blocked_project_dimensions": blocking_dimensions,

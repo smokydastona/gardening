@@ -12,7 +12,6 @@ from pathlib import Path
 
 from PIL import Image
 
-
 ROOT = Path(__file__).resolve().parents[2]
 # The branch is no longer on the remote; this commit is still fetchable by SHA.
 REF = "c7bdbde9e5fc81c514a40decc7b9bfcdb1f00da5"
@@ -52,10 +51,7 @@ def _dct_basis() -> list[list[float]]:
         scale = math.sqrt((1.0 if frequency == 0 else 2.0) / size)
         basis.append(
             [
-                scale
-                * math.cos(
-                    math.pi * (2 * position + 1) * frequency / (2 * size)
-                )
+                scale * math.cos(math.pi * (2 * position + 1) * frequency / (2 * size))
                 for position in range(size)
             ]
         )
@@ -66,24 +62,16 @@ def _phash(image_bytes: bytes) -> tuple[int, int, int]:
     with Image.open(io.BytesIO(image_bytes)) as source:
         width, height = source.size
         pixels = list(
-            source.convert("L")
-            .resize((32, 32), Image.Resampling.LANCZOS)
-            .get_flattened_data()
+            source.convert("L").resize((32, 32), Image.Resampling.LANCZOS).get_flattened_data()
         )
     basis = _dct_basis()
     row_transform = [
-        [
-            sum(pixels[y * 32 + x] * basis[frequency][x] for x in range(32))
-            for frequency in range(8)
-        ]
+        [sum(pixels[y * 32 + x] * basis[frequency][x] for x in range(32)) for frequency in range(8)]
         for y in range(32)
     ]
     coefficients = [
         [
-            sum(
-                row_transform[y][x_frequency] * basis[y_frequency][y]
-                for y in range(32)
-            )
+            sum(row_transform[y][x_frequency] * basis[y_frequency][y] for y in range(32))
             for x_frequency in range(8)
         ]
         for y_frequency in range(8)
@@ -110,7 +98,8 @@ def audit(ref: str, threshold: int) -> tuple[list[dict[str, str]], int, int]:
         if (
             object_type != "blob"
             or not path.startswith("plant_illustrations/")
-            or Path(path).suffix.casefold() not in {".png", ".jpg", ".jpeg", ".webp", ".tif", ".tiff"}
+            or Path(path).suffix.casefold()
+            not in {".png", ".jpg", ".jpeg", ".webp", ".tif", ".tiff"}
         ):
             continue
         image_bytes = _git("cat-file", "blob", blob, text=False)
@@ -134,16 +123,15 @@ def audit(ref: str, threshold: int) -> tuple[list[dict[str, str]], int, int]:
     near_pair_count = 0
     for index, asset in enumerate(assets):
         distances = [
-            (_distance(asset["perceptual_hash_value"], other["perceptual_hash_value"]), other["source_path"])
+            (
+                _distance(asset["perceptual_hash_value"], other["perceptual_hash_value"]),
+                other["source_path"],
+            )
             for other_index, other in enumerate(assets)
             if other_index != index and other["sha256"] != asset["sha256"]
         ]
         nearest_distance, nearest_path = min(distances, default=("", ""))
-        near_paths = sorted(
-            path
-            for distance, path in distances
-            if distance <= threshold
-        )
+        near_paths = sorted(path for distance, path in distances if distance <= threshold)
         near_pair_count += len(near_paths)
         rows.append(
             {

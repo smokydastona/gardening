@@ -1,5 +1,9 @@
-from parse_errington_calendar import extract_plant_and_remainder, parse_row_columns, parse_section_rows
 from extract_calendar_data import MONTHS, OcrItem, find_month_items
+from parse_errington_calendar import (
+    extract_plant_and_remainder,
+    parse_row_columns,
+    parse_section_rows,
+)
 
 
 def test_extract_plant_and_remainder_week_pattern() -> None:
@@ -9,7 +13,9 @@ def test_extract_plant_and_remainder_week_pattern() -> None:
 
 
 def test_parse_row_columns_direct_sow() -> None:
-    plant, indoor, direct, action = parse_row_columns("Sweet Peas — Direct sow outdoors 🌿 Wk 3–4 —")
+    plant, indoor, direct, action = parse_row_columns(
+        "Sweet Peas — Direct sow outdoors 🌿 Wk 3–4 —"
+    )
     assert plant == "Sweet Peas"
     assert indoor == ""
     assert direct == "Direct sow outdoors 🌿 Wk 3–4"

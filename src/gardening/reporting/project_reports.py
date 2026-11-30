@@ -3,10 +3,8 @@ from __future__ import annotations
 import csv
 import re
 from collections import Counter
-from pathlib import Path
 
 from gardening.config import find_repository_root
-
 
 BASE_DIR = find_repository_root(__file__)
 MONTHS = (
@@ -148,7 +146,10 @@ def action_types_for_entry(entry: dict[str, str]) -> list[str]:
         ("transplanting", r"\btransplant(?:ing)?\b|\bplant out\b"),
         ("harvesting", r"\bharvest(?:ing)?\b|\bpick(?:ing)?\b"),
         ("flowering", r"\bbloom(?:ing)?\b|\bflower(?:ing)?\b"),
-        ("pruning", r"\bprun(?:e|ing)\b|\bdeadhead(?:ing)?\b|\bcut(?:ting)?\s+(?:back|off|out|away|down|tatty|damaged|dead)\b"),
+        (
+            "pruning",
+            r"\bprun(?:e|ing)\b|\bdeadhead(?:ing)?\b|\bcut(?:ting)?\s+(?:back|off|out|away|down|tatty|damaged|dead)\b",
+        ),
         ("dividing", r"\bdivid(?:e|ing)\b"),
         ("propagation", r"\bpropagat(?:e|ion|ing)\b|\bcuttings?\b|\blayering\b"),
         ("planting", r"\bplant(?:ing)?\b|\bset out\b"),
@@ -159,10 +160,14 @@ def action_types_for_entry(entry: dict[str, str]) -> list[str]:
     for action, pattern in checks:
         if re.search(pattern, full_text):
             found.add(action)
-    if full_text and not found and re.search(
-        r"\b(dormant|dormancy|buds? (?:beginning|swelling)|nothing this month|"
-        r"no (?:work|task|activity)|emerging|leafing out|growth (?:begins|slows))\b",
-        full_text,
+    if (
+        full_text
+        and not found
+        and re.search(
+            r"\b(dormant|dormancy|buds? (?:beginning|swelling)|nothing this month|"
+            r"no (?:work|task|activity)|emerging|leafing out|growth (?:begins|slows))\b",
+            full_text,
+        )
     ):
         found.add("seasonal-observation")
     maintenance_pattern = (
@@ -280,19 +285,27 @@ def build_plant_register(
                 "publication_date": "Unknown",
                 "access_date": "2026-11-22",
                 "page_or_section": (
-                    "not available in chart image"
-                    if source_is_local
-                    else row.get("category", "")
+                    "not available in chart image" if source_is_local else row.get("category", "")
                 ),
-                "evidence_type": "chart-list transcription" if source_is_local else "project-scope record",
+                "evidence_type": "chart-list transcription"
+                if source_is_local
+                else "project-scope record",
                 "relevant_transcription": row.get("source_name", row["display_name"]),
                 "editorial_interpretation": "Registry item retained; no plant-level claim independently reviewed.",
                 "confidence": "unassessed",
-                "source_status": "source-transcribed" if source_is_local else "source-attributed-to-handoff",
-                "taxonomy_status": "requires-resolution" if resolved_taxonomy else "pending-verification",
-                "cultivar_status": "requires-resolution" if resolved_taxonomy else "pending-verification",
+                "source_status": "source-transcribed"
+                if source_is_local
+                else "source-attributed-to-handoff",
+                "taxonomy_status": "requires-resolution"
+                if resolved_taxonomy
+                else "pending-verification",
+                "cultivar_status": "requires-resolution"
+                if resolved_taxonomy
+                else "pending-verification",
                 "profile_status": "pending-verification",
-                "timing_status": "source-record-exists-not-reviewed" if has_calendar_record else "pending-verification",
+                "timing_status": "source-record-exists-not-reviewed"
+                if has_calendar_record
+                else "pending-verification",
                 "illustration_status": (
                     "illustration-approved"
                     if plant_id(row["display_name"]) in approved_plant_ids
@@ -365,9 +378,7 @@ def build_status_reports(
     month_counts = Counter(row["month"] for row in entries)
     grouped = sum("/" in row["plant_text"] or "," in row["plant_text"] for row in entries)
     claim_rows = read_csv("claims/CLAIM_SOURCES.csv")
-    claimed_plant_ids = {
-        row["plant_id"] for row in claim_rows if row.get("plant_id", "").strip()
-    }
+    claimed_plant_ids = {row["plant_id"] for row in claim_rows if row.get("plant_id", "").strip()}
     unreviewed_source_claims = len(registry) - len(claimed_plant_ids)
 
     verification_lines = [
@@ -426,9 +437,7 @@ def build_status_reports(
             "",
         ]
     )
-    (BASE_DIR / "CALENDAR_REVIEW_REPORT.md").write_text(
-        "\n".join(month_lines), encoding="utf-8"
-    )
+    (BASE_DIR / "CALENDAR_REVIEW_REPORT.md").write_text("\n".join(month_lines), encoding="utf-8")
 
     illustration_lines = [
         "# Illustration audit",
@@ -466,9 +475,7 @@ def build_status_reports(
         "against the stable plant ID. Preserve originals when rejecting an image.",
         "",
     ]
-    (BASE_DIR / "ILLUSTRATION_AUDIT.md").write_text(
-        "\n".join(illustration_lines), encoding="utf-8"
-    )
+    (BASE_DIR / "ILLUSTRATION_AUDIT.md").write_text("\n".join(illustration_lines), encoding="utf-8")
 
 
 def main() -> None:
@@ -499,7 +506,9 @@ def main() -> None:
         "ILLUSTRATION_AUDIT.md",
     ):
         path = BASE_DIR / relative
-        path.write_text(path.read_text(encoding="utf-8").rstrip() + "\n\n" + snapshot, encoding="utf-8")
+        path.write_text(
+            path.read_text(encoding="utf-8").rstrip() + "\n\n" + snapshot, encoding="utf-8"
+        )
     print(
         f"Built provenance registers for {len(registry)} plants and "
         f"{len(entries)} calendar transcriptions."

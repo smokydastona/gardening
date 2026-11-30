@@ -13,12 +13,29 @@ from pathlib import Path
 
 from gardening.illustrations.publication_gate import sha256_file
 
-PURPOSES = ("historical-style", "composition", "colour", "paper-printing", "engraving-technique", "plate-typography")
+PURPOSES = (
+    "historical-style",
+    "composition",
+    "colour",
+    "paper-printing",
+    "engraving-technique",
+    "plate-typography",
+)
 MANIFEST = "plant_illustrations/manifests/historical_reference_library.json"
 DIRECTORY = "plant_illustrations/historical_style_references"
 REQUIRED = (
-    "id", "file", "source_url", "creator", "publication", "approximate_date", "copyright_status",
-    "licence", "downloaded_at", "sha256", "intended_purpose", "rights_verified_by",
+    "id",
+    "file",
+    "source_url",
+    "creator",
+    "publication",
+    "approximate_date",
+    "copyright_status",
+    "licence",
+    "downloaded_at",
+    "sha256",
+    "intended_purpose",
+    "rights_verified_by",
 )
 PERMISSIVE = ("public domain", "cc0", "pdm")
 
@@ -31,7 +48,11 @@ def validate_library(repo: Path) -> list[str]:
         manifest = json.loads(path.read_text(encoding="utf-8"))
     except ValueError as error:
         return [f"manifest unreadable: {error}"]
-    if not isinstance(manifest, dict) or manifest.get("schema_version") != 1 or not isinstance(manifest.get("records"), list):
+    if (
+        not isinstance(manifest, dict)
+        or manifest.get("schema_version") != 1
+        or not isinstance(manifest.get("records"), list)
+    ):
         return ["manifest must have schema_version 1 and a records list"]
     problems: list[str] = []
     seen_ids: set[str] = set()
@@ -42,13 +63,23 @@ def validate_library(repo: Path) -> list[str]:
         if not isinstance(record, dict):
             problems.append("a record is not an object")
             continue
-        problems += [f"{ident}: {f} missing" for f in REQUIRED if not isinstance(record.get(f), str) or not record[f].strip()]
+        problems += [
+            f"{ident}: {f} missing"
+            for f in REQUIRED
+            if not isinstance(record.get(f), str) or not record[f].strip()
+        ]
         if record.get("purpose") not in PURPOSES:
-            problems.append(f"{ident}: purpose must be one of {PURPOSES}; historical references are never anatomy evidence")
+            problems.append(
+                f"{ident}: purpose must be one of {PURPOSES}; historical references are never anatomy evidence"
+            )
         if record.get("ai_input_permitted") is not True:
             problems.append(f"{ident}: AI-input permission not recorded as true")
-        elif not str(record.get("licence", "")).lower().startswith(PERMISSIVE) and not record.get("permission_basis"):
-            problems.append(f"{ident}: non-public-domain licence needs an explicit permission_basis")
+        elif not str(record.get("licence", "")).lower().startswith(PERMISSIVE) and not record.get(
+            "permission_basis"
+        ):
+            problems.append(
+                f"{ident}: non-public-domain licence needs an explicit permission_basis"
+            )
         try:
             date.fromisoformat(str(record.get("downloaded_at", ""))[:10])
         except ValueError:

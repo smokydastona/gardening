@@ -3,6 +3,7 @@
 The sheet lists every concept candidate with its gate blockers and blank decision columns for a human reviewer.
 Approval still requires a hash-bound sidecar that passes ``publication_gate.publication_problem``.
 """
+
 from __future__ import annotations
 
 import csv
@@ -14,8 +15,26 @@ from gardening.illustrations.publication_gate import ORGANS
 CANDIDATES = "plant_illustrations/concept_candidates/candidate_manifest.csv"
 MATRIX = "reports/PLANT_CLAIM_MATRIX.csv"
 OUTPUT = "reports/ILLUSTRATION_REVIEW_SHEET.csv"
-DECISIONS = ["reviewer", "reviewed_at_utc", "identity", "style", *ORGANS, "overall_suitability", "rights_cleared", "notes"]
-FIELDS = ["plant_id", "display_name", "file", "sha256", "file_ok", "taxonomy_outcome", "blockers", *DECISIONS]
+DECISIONS = [
+    "reviewer",
+    "reviewed_at_utc",
+    "identity",
+    "style",
+    *ORGANS,
+    "overall_suitability",
+    "rights_cleared",
+    "notes",
+]
+FIELDS = [
+    "plant_id",
+    "display_name",
+    "file",
+    "sha256",
+    "file_ok",
+    "taxonomy_outcome",
+    "blockers",
+    *DECISIONS,
+]
 
 
 def _read(path: Path) -> list[dict[str, str]]:
@@ -27,7 +46,9 @@ def build(repo: Path, write: bool = True) -> list[dict[str, str]]:
     repo = Path(repo)
     manifest = repo / CANDIDATES
     if not manifest.exists():
-        candidates = sorted((repo / "plant_illustrations/concept_candidates").glob("*manifest*.csv"))
+        candidates = sorted(
+            (repo / "plant_illustrations/concept_candidates").glob("*manifest*.csv")
+        )
         if not candidates:
             raise FileNotFoundError("candidate manifest not found")
         manifest = candidates[0]
@@ -42,9 +63,18 @@ def build(repo: Path, write: bool = True) -> list[dict[str, str]]:
             blockers.insert(0, f"taxonomy {outcome.lower()}")
         if not ok:
             blockers.insert(0, "file missing or hash mismatch")
-        rows.append({"plant_id": item["plant_id"], "display_name": item["display_name"], "file": image.name,
-                     "sha256": item["sha256"], "file_ok": "yes" if ok else "NO", "taxonomy_outcome": outcome,
-                     "blockers": "; ".join(blockers), **{k: "" for k in DECISIONS}})
+        rows.append(
+            {
+                "plant_id": item["plant_id"],
+                "display_name": item["display_name"],
+                "file": image.name,
+                "sha256": item["sha256"],
+                "file_ok": "yes" if ok else "NO",
+                "taxonomy_outcome": outcome,
+                "blockers": "; ".join(blockers),
+                **{k: "" for k in DECISIONS},
+            }
+        )
     if write:
         out = repo / OUTPUT
         out.parent.mkdir(parents=True, exist_ok=True)

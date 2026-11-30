@@ -44,7 +44,10 @@ def test_educational_figure_uses_shared_art_direction_and_print_metadata(tmp_pat
         assert image.getpixel((0, 0)) == (240, 230, 210)
         assert image.info["dpi"][0] == pytest.approx(300, abs=1)
         assert image.size == (2400, 1600)
-    assert json.loads(output.with_suffix(".json").read_text())["image_sha256"] == sidecar["image_sha256"]
+    assert (
+        json.loads(output.with_suffix(".json").read_text())["image_sha256"]
+        == sidecar["image_sha256"]
+    )
 
 
 def test_educational_figure_rejects_unknown_style(tmp_path):
@@ -101,8 +104,6 @@ def test_complete_figure_inventory_has_valid_candidate_specs():
     spec_path = Path("educational_figures/diagrams/specs/production_specs.json")
     specs = json.loads(spec_path.read_text(encoding="utf-8"))["figures"]
     assert len(specs) == 36
-    assert [spec["figure_id"] for spec in specs] == [
-        f"FIG-{number:03d}" for number in range(1, 37)
-    ]
+    assert [spec["figure_id"] for spec in specs] == [f"FIG-{number:03d}" for number in range(1, 37)]
     for spec in specs:
         validate(spec)
