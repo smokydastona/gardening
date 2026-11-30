@@ -191,6 +191,31 @@ def build_parser() -> argparse.ArgumentParser:
     visual_qa.set_defaults(
         handler=lambda args: _audit_visual_qa(args.repo, args.require_ready)
     )
+    render_visual_qa = commands.add_parser(
+        "render-visual-qa",
+        help="Render every inventoried PDF page for print-scale visual review",
+    )
+    render_visual_qa.add_argument(
+        "--dpi",
+        type=int,
+        default=300,
+        help="Render resolution; must be at least 300 DPI",
+    )
+    render_visual_qa.set_defaults(
+        handler=lambda args: _render_visual_qa(args.repo, args.dpi)
+    )
+    hosted_ci = commands.add_parser(
+        "audit-hosted-ci",
+        help="Verify successful hosted workflow jobs for the current main commit",
+    )
+    hosted_ci.add_argument(
+        "--require-ready",
+        action="store_true",
+        help="Exit non-zero unless all required workflows passed with at least one successful job",
+    )
+    hosted_ci.set_defaults(
+        handler=lambda args: _audit_hosted_ci(args.repo, args.require_ready)
+    )
     test = commands.add_parser("test", help="Run the repository test suite")
     _external_command(test, ("-m", "pytest"), forward_args=True)
 
@@ -305,6 +330,10 @@ def build_parser() -> argparse.ArgumentParser:
     calendar_review.set_defaults(
         handler=lambda args: _audit_calendar_review_register(args.repo, args.require_ready)
     )
+    calendar_source_text = calendar_commands.add_parser(
+        "source-text-audit", help="Compare calendar transcriptions with the source PDF text layer"
+    )
+    calendar_source_text.set_defaults(handler=_audit_calendar_source_text)
 
     illustrations = commands.add_parser("illustrations", help="Illustration workflow")
     illustration_commands = illustrations.add_subparsers(
@@ -647,6 +676,22 @@ def _audit_calendar_review_register(repository: Path, require_ready: bool) -> in
     return 0
 
 
+def _audit_calendar_source_text(args: argparse.Namespace) -> int:
+    from gardening.validation import calendar_audit
+
+    try:
+        summary = calendar_audit.write_source_text_audit(args.repo)
+    except (OSError, ValueError, KeyError) as error:
+        LOGGER.error("Calendar source text audit failed: %s", error)
+        return 2
+    print(
+        f"Calendar source text: {summary['entries']} entries; {summary['matched']} matched; "
+        f"{summary['requires_page_review']} require page-image review. "
+        f"Report: {calendar_audit.OUT_DIR / 'CALENDAR_SOURCE_TEXT_CHECK.csv'}"
+    )
+    return 0
+
+
 def _audit_visual_qa(repository: Path, require_ready: bool) -> int:
     from gardening.validation import visual_qa
 
@@ -667,6 +712,45 @@ def _audit_visual_qa(repository: Path, require_ready: bool) -> int:
         return 2
     if require_ready and not summary["ready"]:
         LOGGER.error("Print-size page inspection and approval remain incomplete.")
+        return 1
+    return 0
+
+
+def _render_visual_qa(repository: Path, dpi: int) -> int:
+    from gardening.validation import visual_qa
+
+    try:
+        summary = visual_qa.render_pages(repository, dpi=dpi)
+    except (OSError, ValueError) as error:
+        LOGGER.error("PDF QA rendering failed: %s", error)
+        return 2
+    print(
+        f"Rendered {summary['pages_rendered']} pages across {summary['publications']} PDFs "
+        f"at {summary['dpi']} DPI. Pages remain uninspected until a reviewer records findings."
+    )
+    return 0
+
+
+def _audit_hosted_ci(repository: Path, require_ready: bool) -> int:
+    from gardening.validation import hosted_ci
+
+    try:
+        report = hosted_ci.write_report(repository)
+        result = hosted_ci.validate_report(repository)
+    except (OSError, ValueError, subprocess.SubprocessError) as error:
+        LOGGER.error("Hosted CI audit failed: %s", error)
+        return 2
+    for name in hosted_ci.REQUIRED_WORKFLOWS:
+        workflow = report["workflows"][name]
+        status = "PASS" if workflow["passed"] else "NOT PASSED"
+        print(
+            f"{name}: {status}; run={workflow['run_id']}; "
+            f"conclusion={workflow['conclusion']}; jobs={workflow['job_count']}."
+        )
+    for error in result["errors"]:
+        print(f"BLOCKER: {error}", file=sys.stderr)
+    if require_ready and not result["ready"]:
+        LOGGER.error("Hosted CI evidence is incomplete or failed.")
         return 1
     return 0
 

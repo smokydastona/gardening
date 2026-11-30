@@ -25,13 +25,35 @@ hashes and approval states, and reports the current PDF files and page counts. I
 `reports/CURRENT_RELEASE_STATUS.md` and `reports/PLANT_SCOPE_RECONCILIATION.csv`. It does
 not run tests or CI and does not infer scientific verification or human approval.
 
-`gardening calendar review-audit` writes and validates the per-entry calendar evidence
-register at `reports/calendar_audit/CALENDAR_REVIEW_REGISTER.csv`. Its `--require-ready`
-option fails until every recommendation has source-backed review and publication approval.
+`gardening calendar review-audit` creates the per-entry evidence register at
+`reports/calendar_audit/CALENDAR_REVIEW_REGISTER.csv` only if it does not exist, then
+validates it without overwriting review decisions. Source changes or incomplete records
+must be reconciled in the existing register. Its `--require-ready` option fails until
+every recommendation has source-backed review and publication approval.
+`gardening calendar source-text-audit` compares each of the 359 transcribed rows with
+the source PDF text layer and writes a PDF-hash-bound result to
+`reports/calendar_audit/CALENDAR_SOURCE_TEXT_CHECK.csv`. This check can identify transcription
+differences but cannot verify table layout, gardening claims, or local applicability; it does not
+change the review or publication status of any recommendation. Preliminary image findings for the
+three discrepant source rows are separately recorded in
+`reports/calendar_audit/CALENDAR_SOURCE_PAGE_FINDINGS.csv`; they identify transcription/layout
+follow-up only and are not horticultural review or publication approval.
 `gardening audit-visual-qa` refreshes `reports/PAGE_VISUAL_QA.json` against the current PDF
-hashes and page counts for the six reader PDFs and the internal figure-review package. It
-records all pages as unverified until they have readable print-scale renders and human
-page-by-page review; `--require-ready` enforces that gate.
+hashes and page counts for every tracked PDF, including legacy/source PDFs and internal
+review artifacts. It fails if a tracked PDF has no explicit inventory role and records all
+pages as unverified until they have readable print-scale renders and human page-by-page
+review; `--require-ready` enforces that gate.
+`gardening render-visual-qa` produces 300-DPI JPEG previews for every inventoried page under
+ignored `build/pdf_qa/`. Rendering does not mark a page inspected or approved; a reviewer must
+visually inspect the exact rendered page and record hash-bound findings.
+
+After committing all changes and waiting for GitHub Actions to finish on that exact `main`
+commit, run `gardening audit-hosted-ci --require-ready`. It checks the current commit's CPU
+CI, Build Encyclopedia, and Auto-rebuild deliverables runs and requires a completed successful
+conclusion with at least one successful job in each. Missing runs, failed jobs, zero-job
+`action_required` runs, stale commits, and a dirty worktree do not pass. Its local
+`reports/HOSTED_CI_STATUS.json` output is ignored because a CI record cannot remain current
+after another commit. CPU CI runs on pushes to `main` as well as pull requests.
 
 ## Reader-facing deliverable
 

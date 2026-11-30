@@ -3,12 +3,30 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
+from PIL import Image
 from pypdf import PdfWriter
 
 from gardening.validation import visual_qa
 
+TRACKED_PDF_PATHS = {
+    "Errington BC Zone 8a Planting Calendar.pdf",
+    "Errington_Botanical_Illustration_Collection.pdf",
+    "Errington_Complete_Gardening_Handbook.pdf",
+    "Errington_Educational_Figure_Collection.pdf",
+    "Errington_Educational_Figure_Review.pdf",
+    "Errington_Gardening_Encyclopedia.pdf",
+    "Errington_Illustrated_Plant_Directory.pdf",
+    "Errington_Image_Review_Checklist.pdf",
+    "Errington_Monthly_Gardening_Guide.pdf",
+    "Vegetable_Gardening_Encyclopedia_With_Sp.pdf",
+    "reports/historical_review/CONTACT_SHEET.pdf",
+}
+ROOT = Path(__file__).resolve().parents[2]
+
 
 def _write_pdf(path: Path, page_count: int = 1) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
     writer = PdfWriter()
     for _ in range(page_count):
         writer.add_blank_page(width=612, height=792)
@@ -40,6 +58,29 @@ def test_visual_qa_inventory_binds_every_current_pdf_page_without_approving_it(t
         report["publications"]["Errington_Educational_Figure_Review.pdf"]["role"]
         == "internal review artifact"
     )
+    assert {item[1] for item in visual_qa.PUBLICATIONS} == TRACKED_PDF_PATHS
+    assert "Vegetable_Gardening_Encyclopedia_With_Sp.pdf" in report["publications"]
+    assert "Errington BC Zone 8a Planting Calendar.pdf" in report["publications"]
+    assert "reports/historical_review/CONTACT_SHEET.pdf" in report["publications"]
+
+
+def test_visual_qa_fails_if_a_tracked_pdf_has_no_inventory_role(tmp_path, monkeypatch):
+    for _, filename, _ in visual_qa.PUBLICATIONS:
+        _write_pdf(tmp_path / filename)
+    visual_qa.write_report(tmp_path)
+    monkeypatch.setattr(
+        visual_qa,
+        "_tracked_pdfs",
+        lambda root: {filename for _, filename, _ in visual_qa.PUBLICATIONS} | {"new.pdf"},
+    )
+
+    result = visual_qa.validate_report(tmp_path)
+
+    assert "Tracked PDF has no visual QA role: new.pdf" in result["errors"]
+
+
+def test_repository_inventory_accounts_for_every_tracked_pdf():
+    assert visual_qa._tracked_pdfs(ROOT) == TRACKED_PDF_PATHS
 
 
 def test_visual_qa_inventory_detects_pdf_changes_after_snapshot(tmp_path):
@@ -52,6 +93,30 @@ def test_visual_qa_inventory_detects_pdf_changes_after_snapshot(tmp_path):
 
     assert any("PDF hash differs" in error for error in result["errors"])
     assert any("page count differs" in error for error in result["errors"])
+
+
+def test_visual_qa_requires_existing_pdf_and_rendered_preview(tmp_path):
+    for _, filename, _ in visual_qa.PUBLICATIONS:
+        _write_pdf(tmp_path / filename)
+    report = visual_qa.write_report(tmp_path)
+    for publication in report["publications"].values():
+        publication["pages"][0].update(
+            rendered=True, render_scale_dpi=300, preview="preview.png",
+            inspection="PASS", final_qa="APPROVED", resolution="NONE",
+            reviewer="Reviewer", review_date="2026-01-15",
+        )
+    report_path = tmp_path / visual_qa.OUT_PATH
+    report_path.write_text(json.dumps(report), encoding="utf-8")
+
+    assert not visual_qa.validate_report(tmp_path)["summary"]["ready"]
+    Image.new("RGB", (10, 10), "white").save(tmp_path / "preview.png")
+    assert not visual_qa.validate_report(tmp_path)["summary"]["ready"]
+    Image.new("RGB", (2550, 3300), "white").save(tmp_path / "preview.png")
+    assert visual_qa.validate_report(tmp_path)["summary"]["ready"]
+    (tmp_path / visual_qa.PUBLICATIONS[0][1]).unlink()
+    result = visual_qa.validate_report(tmp_path)
+    assert any("publication PDF is missing" in error for error in result["errors"])
+    assert not result["summary"]["ready"]
 
 
 def test_visual_qa_refresh_preserves_matching_reviews_and_archives_reviewed_old_pages(tmp_path):
@@ -100,3 +165,30 @@ def test_visual_qa_does_not_archive_stale_pending_placeholders_as_reviews(tmp_pa
     refreshed = visual_qa.write_report(tmp_path)
 
     assert refreshed["superseded_snapshots"] == []
+
+
+def test_visual_qa_renders_print_scale_but_does_not_mark_pages_inspected(tmp_path, monkeypatch):
+    monkeypatch.setattr(
+        visual_qa,
+        "PUBLICATIONS",
+        (("Synthetic PDF", "synthetic.pdf", "test fixture"),),
+    )
+    _write_pdf(tmp_path / "synthetic.pdf")
+
+    with pytest.raises(ValueError, match="at least 300 DPI"):
+        visual_qa.render_pages(tmp_path, dpi=144)
+    result = visual_qa.render_pages(tmp_path, dpi=300)
+    report = json.loads((tmp_path / visual_qa.OUT_PATH).read_text(encoding="utf-8"))
+    page = report["publications"]["synthetic.pdf"]["pages"][0]
+    preview = tmp_path / page["preview"]
+
+    assert result == {"publications": 1, "pages_rendered": 1, "dpi": 300}
+    assert page["rendered"] is True
+    assert page["render_scale_dpi"] == 300
+    assert page["inspection"] == "NOT_INSPECTED"
+    assert page["final_qa"] == "NOT_VERIFIED"
+    with Image.open(preview) as image:
+        assert image.width >= 2550 and image.height >= 3300
+    audit = visual_qa.validate_report(tmp_path)
+    assert audit["summary"]["pages_inspected"] == 0
+    assert audit["summary"]["ready"] is False

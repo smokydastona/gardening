@@ -39,9 +39,11 @@ def test_calendar_audit_splits_grouped_rows_and_rejects_misalignment(tmp_path):
         calendar_audit.audit(tmp_path)
 
 
-def test_calendar_review_register_is_complete_but_never_promotes_unreviewed_entries():
-    summary = calendar_audit.write(ROOT)
-    result = calendar_audit.validate_review_register(ROOT)
+def test_calendar_review_register_is_complete_but_never_promotes_unreviewed_entries(tmp_path):
+    for name in ("errington_calendar_entries.csv", "calendar_actions.csv", "plant_registry.csv"):
+        shutil.copyfile(ROOT / name, tmp_path / name)
+    summary = calendar_audit.write(tmp_path)
+    result = calendar_audit.validate_review_register(tmp_path)
     assert summary["entries"] == 359
     assert result["errors"] == []
     assert result["summary"]["entries"] == 359
@@ -51,11 +53,53 @@ def test_calendar_review_register_is_complete_but_never_promotes_unreviewed_entr
     assert result["summary"]["missing_source_evidence"] == 359
     assert result["summary"]["ready"] is False
     register = list(csv.DictReader(
-        (ROOT / calendar_audit.OUT_DIR / "CALENDAR_REVIEW_REGISTER.csv").open(encoding="utf-8")
+        (tmp_path / calendar_audit.OUT_DIR / "CALENDAR_REVIEW_REGISTER.csv").open(encoding="utf-8")
     ))
     assert len(register) == 359
     assert {row["reviewer_status"] for row in register} == {"PENDING"}
     assert {row["publication_status"] for row in register} == {"WITHHELD_UNVERIFIED"}
+
+
+def test_calendar_audit_preserves_existing_review_register_even_if_invalid(tmp_path):
+    for name in ("errington_calendar_entries.csv", "calendar_actions.csv", "plant_registry.csv"):
+        shutil.copyfile(ROOT / name, tmp_path / name)
+    calendar_audit.write(tmp_path)
+    path = tmp_path / calendar_audit.OUT_DIR / "CALENDAR_REVIEW_REGISTER.csv"
+    with path.open(newline="", encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    rows[0]["decision_rationale"] = "Review in progress; preserve this finding."
+    rows[0]["review_date"] = "invalid"
+    with path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=calendar_audit.REVIEW_FIELDS, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+    before = path.read_bytes()
+
+    calendar_audit.write(tmp_path)
+
+    assert path.read_bytes() == before
+    result = calendar_audit.validate_review_register(tmp_path)
+    assert any("review_date must be a valid ISO date" in error for error in result["errors"])
+
+
+def test_calendar_source_text_audit_hash_binds_rows_and_flags_transcription_differences(tmp_path):
+    shutil.copyfile(ROOT / "errington_calendar_entries.csv", tmp_path / "errington_calendar_entries.csv")
+    shutil.copyfile(ROOT / calendar_audit.SOURCE_PDF, tmp_path / calendar_audit.SOURCE_PDF)
+
+    summary = calendar_audit.write_source_text_audit(tmp_path)
+
+    assert summary["entries"] == 359
+    assert summary["matched"] == 356
+    assert summary["requires_page_review"] == 3
+    rows = list(csv.DictReader(
+        (tmp_path / calendar_audit.OUT_DIR / "CALENDAR_SOURCE_TEXT_CHECK.csv").open(encoding="utf-8")
+    ))
+    by_id = {row["entry_id"]: row for row in rows}
+    assert {by_id[entry_id]["text_layer_status"] for entry_id in ("CAL-0061", "CAL-0074", "CAL-0320")} == {
+        "REQUIRES_PAGE_REVIEW"
+    }
+    assert len({row["source_pdf_sha256"] for row in rows}) == 1
+    assert {row["text_layer_status"] for row in rows} == {"MATCHED", "REQUIRES_PAGE_REVIEW"}
 
 
 def test_calendar_review_register_detects_duplicates_invalid_dates_and_unsupported_approval(tmp_path):

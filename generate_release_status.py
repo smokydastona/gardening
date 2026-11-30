@@ -344,6 +344,12 @@ def generate_status(base_dir: Path = BASE_DIR) -> str:
     calendar_review_summary = calendar_review["summary"]
     visual_review = visual_qa.validate_report(base_dir)
     visual_review_summary = visual_review["summary"]
+    visual_pdf_lines = [
+        f"| `{filename}` | {record.get('role', 'UNCLASSIFIED')} | "
+        f"{record.get('page_count', 'unknown')} | "
+        f"`{record.get('sha256', 'not recorded')}` |"
+        for filename, record in sorted(visual_review.get("publications", {}).items())
+    ]
     review_lines = [
         f"- Calendar entry-level review register: {calendar_review_summary['entries']} records; "
         f"{calendar_review_summary['verified']} verified, {calendar_review_summary['corrected']} corrected, "
@@ -464,6 +470,15 @@ def generate_status(base_dir: Path = BASE_DIR) -> str:
             "|---|---|",
             *pdf_lines,
             "",
+            f"PDF inventory and page-review snapshot: **{visual_review_summary['publications']} "
+            f"documents, {visual_review_summary['pages']} pages, "
+            f"{visual_review_summary['pages_inspected']} inspected**. This includes reader PDFs, "
+            "legacy/source PDFs, and internal review artifacts; it is not print approval.",
+            "",
+            "| PDF | Inventory role | Pages | SHA-256 |",
+            "|---|---|---:|---|",
+            *visual_pdf_lines,
+            "",
             "## Outstanding release gates",
             "",
             "- Independently verify the taxonomy, horticultural claims, local timing, and "
@@ -476,8 +491,9 @@ def generate_status(base_dir: Path = BASE_DIR) -> str:
             "page-by-page print and visual QA.",
             "- Broken-reference checking is limited to PDF table-of-contents destinations; "
             "manuscript cross-references are not checked by this report.",
-            "- Tests are not run by this report. Hosted CI is not queried; verify test and CI "
-            "results for the current revision separately.",
+            "- Tests are not run by this report. Verify hosted jobs for the exact current "
+            "commit with `gardening audit-hosted-ci --require-ready`; missing runs, "
+            "`action_required`, zero-job runs, stale commits, and failed jobs do not pass.",
             "- Obtain qualified human botanical, horticultural, rights, and publication review.",
             *(
                 [f"- Missing or unreadable required PDFs: {', '.join(missing_pdfs)}."]

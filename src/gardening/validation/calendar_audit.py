@@ -9,16 +9,25 @@ human review; none is a correction.
 from __future__ import annotations
 
 import csv
+import hashlib
 import re
+import unicodedata
 from collections import Counter
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from pypdf import PdfReader
+
 from gardening.validation.plan_reconciliation import normalise
 
 OUT_DIR = Path("reports") / "calendar_audit"
 SOURCE_ID = "ERRINGTON-CALENDAR-PDF"
+SOURCE_PDF = "Errington BC Zone 8a Planting Calendar.pdf"
+SOURCE_TEXT_FIELDS = (
+    "entry_id", "page_number", "source_pdf", "source_pdf_sha256", "page_text_sha256",
+    "text_layer_status", "comparison_method", "review_note",
+)
 LEGEND = {  # copied from the source calendar's "Full Icon Legend" (ERRINGTON_CALENDAR_FULL_TEXT.md)
     "🌍": "indoor sow (also appears inside the transplant pair 🌍→🌍)",
     "🌿": "direct sow outdoors",
@@ -58,6 +67,51 @@ REVIEW_FIELDS = (
 def _read(path: Path) -> list[dict[str, str]]:
     with path.open(newline="", encoding="utf-8") as handle:
         return list(csv.DictReader(handle))
+
+
+def _normalise_source_text(text: str) -> str:
+    text = unicodedata.normalize("NFKC", text).casefold()
+    text = re.sub(r"[\u2010-\u2015\u2212]", "-", text)
+    return " ".join(text.split())
+
+
+def source_text_audit(root: Path) -> dict:
+    entries = _read(root / "errington_calendar_entries.csv")
+    source_path = root / SOURCE_PDF
+    source_hash = hashlib.sha256(source_path.read_bytes()).hexdigest()
+    reader = PdfReader(source_path)
+    rows = []
+    for number, entry in enumerate(entries, 1):
+        page_number = int(entry["page_number"])
+        if page_number < 1 or page_number > len(reader.pages):
+            raise ValueError(f"Calendar entry {number} references missing PDF page {page_number}.")
+        page_text = reader.pages[page_number - 1].extract_text() or ""
+        row_text = _normalise_source_text(entry["row_text"])
+        matches = bool(row_text and row_text in _normalise_source_text(page_text))
+        rows.append({
+            "entry_id": f"CAL-{number:04d}",
+            "page_number": str(page_number),
+            "source_pdf": SOURCE_PDF,
+            "source_pdf_sha256": source_hash,
+            "page_text_sha256": hashlib.sha256(page_text.encode("utf-8")).hexdigest(),
+            "text_layer_status": "MATCHED" if matches else "REQUIRES_PAGE_REVIEW",
+            "comparison_method": "case-insensitive NFKC text; normalized dashes and whitespace; substring",
+            "review_note": (
+                "" if matches else
+                "The full transcription row was not found verbatim in the PDF text layer; inspect the page image."
+            ),
+        })
+    return {
+        "rows": rows,
+        "summary": {
+            "entries": len(rows),
+            "matched": sum(row["text_layer_status"] == "MATCHED" for row in rows),
+            "requires_page_review": sum(
+                row["text_layer_status"] == "REQUIRES_PAGE_REVIEW" for row in rows
+            ),
+            "source_pdf_sha256": source_hash,
+        },
+    }
 
 
 def members(plant_text: str) -> list[str]:
@@ -337,8 +391,8 @@ Status: `IN_PROGRESS`. This is not a horticultural review. The verbatim transcri
 | Individual members listed from grouped rows | {summary['members']} |
 | Members with no registry match | {summary['members_without_registry_match']} |
 | Entries with at least one flag | {summary['entries_with_any_flag']} |
-| Entries human-reviewed | {summary['reviewed']} |
-| Entries independently verified | {summary['verified']} |
+| Entries human-reviewed by this mechanical audit | {summary['reviewed']} |
+| Entries independently verified by this mechanical audit | {summary['verified']} |
 
 ## Flags (candidates for human review, not corrections)
 
@@ -351,12 +405,12 @@ Status: `IN_PROGRESS`. This is not a horticultural review. The verbatim transcri
 1. Verbatim transcription: unchanged.
 2. Symbols decoded with the source calendar's own legend; grouped rows split into members. A member is not an
    individual recommendation.
-3. Independently verified recommendation: `NOT_VERIFIED` for every entry.
-4. Errington-specific recommendation: `NOT_ESTABLISHED` for every entry.
+3. This mechanical audit does not determine independently verified recommendations.
+4. This mechanical audit does not establish Errington-specific recommendations.
 
 The per-entry evidence and decision fields are in `CALENDAR_REVIEW_REGISTER.csv`. Missing source review,
 unresolved plant identity, unsupported claims, and incomplete reviewer states remain explicit; they are not
-treated as passed checks.
+treated as passed checks. This file is created only when absent and is not reset when the audit is rerun.
 
 ## Open source ambiguities
 
@@ -373,11 +427,29 @@ def write(root: Path) -> dict:
     out = root / OUT_DIR
     out.mkdir(parents=True, exist_ok=True)
     for name, fields, rows in (("CALENDAR_LAYERS.csv", LAYER_FIELDS, result["layers"]),
-                               ("CALENDAR_GROUPED_MEMBERS.csv", MEMBER_FIELDS, result["members"]),
-                               ("CALENDAR_REVIEW_REGISTER.csv", REVIEW_FIELDS, result["review_register"])):
+                               ("CALENDAR_GROUPED_MEMBERS.csv", MEMBER_FIELDS, result["members"])):
         with (out / name).open("w", newline="", encoding="utf-8") as handle:
             writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
             writer.writeheader()
             writer.writerows(rows)
+    review_path = out / "CALENDAR_REVIEW_REGISTER.csv"
+    try:
+        with review_path.open("x", newline="", encoding="utf-8") as handle:
+            writer = csv.DictWriter(handle, fieldnames=REVIEW_FIELDS, lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(result["review_register"])
+    except FileExistsError:
+        pass
     (out / "CALENDAR_AUDIT.md").write_text(_markdown(result["summary"]), encoding="utf-8")
+    return result["summary"]
+
+
+def write_source_text_audit(root: Path) -> dict:
+    result = source_text_audit(root)
+    out = root / OUT_DIR
+    out.mkdir(parents=True, exist_ok=True)
+    with (out / "CALENDAR_SOURCE_TEXT_CHECK.csv").open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=SOURCE_TEXT_FIELDS, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(result["rows"])
     return result["summary"]

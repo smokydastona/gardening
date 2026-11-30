@@ -11,8 +11,8 @@ Status: `IN_PROGRESS`. This is not a horticultural review. The verbatim transcri
 | Individual members listed from grouped rows | 462 |
 | Members with no registry match | 169 |
 | Entries with at least one flag | 180 |
-| Entries human-reviewed | 0 |
-| Entries independently verified | 0 |
+| Entries human-reviewed by this mechanical audit | 0 |
+| Entries independently verified by this mechanical audit | 0 |
 
 ## Flags (candidates for human review, not corrections)
 
@@ -28,12 +28,12 @@ Status: `IN_PROGRESS`. This is not a horticultural review. The verbatim transcri
 1. Verbatim transcription: unchanged.
 2. Symbols decoded with the source calendar's own legend; grouped rows split into members. A member is not an
    individual recommendation.
-3. Independently verified recommendation: `NOT_VERIFIED` for every entry.
-4. Errington-specific recommendation: `NOT_ESTABLISHED` for every entry.
+3. This mechanical audit does not determine independently verified recommendations.
+4. This mechanical audit does not establish Errington-specific recommendations.
 
 The per-entry evidence and decision fields are in `CALENDAR_REVIEW_REGISTER.csv`. Missing source review,
 unresolved plant identity, unsupported claims, and incomplete reviewer states remain explicit; they are not
-treated as passed checks.
+treated as passed checks. This file is created only when absent and is not reset when the audit is rerun.
 
 ## Open source ambiguities
 

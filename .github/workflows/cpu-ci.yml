@@ -4,6 +4,9 @@ name: CPU CI
 # Passing this workflow proves only that tests and gates pass; it approves nothing.
 
 on:
+  push:
+    branches:
+      - main
   pull_request:
     paths:
       - 'src/**'

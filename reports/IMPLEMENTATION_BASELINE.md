@@ -89,3 +89,32 @@ Before the current publication-readiness changes:
 | `Errington_Educational_Figure_Collection.pdf` | 39 | `6bb1f77a5119b375f848e552107d38fc30c41b284d889dc18bc8eef143bd248e` |
 
 `Errington_Educational_Figure_Review.pdf` was an internal review artifact rather than a reader PDF; its baseline SHA-256 was `84d768ccd92f90faadfdf6610615a2b508607c19b4d9f3396475119951830dee`.
+
+## Follow-up audit response — 2026-11-30
+
+The current checkout contains 11 tracked PDF files, not only the six reader PDFs and the
+figure-review package. The refreshed `reports/PAGE_VISUAL_QA.json` explicitly inventories all
+11: five reader components, the combined handbook, the current source calendar PDF, the image
+review checklist, the legacy/alternate vegetable encyclopedia, the educational-figure review
+package, and the historical illustration contact sheet. Total: 1,940 pages, 0 inspected,
+0 approved. Each record includes its current SHA-256 and per-page MediaBox dimensions.
+
+The source calendar PDF has malformed creation-date metadata; the inventory records this as
+`INVALID_PDF_METADATA` rather than failing or inventing a generation date. The legacy
+vegetable encyclopedia remains an unresolved alternate edition and is included rather than
+silently omitted.
+
+The review tooling now preserves existing calendar decisions when regenerating mechanical
+audits, checks every tracked PDF has a role, and requires a real 300-DPI-or-larger preview
+before a PDF page can pass its programmatic QA gate. A hosted-CI audit command requires CPU
+CI, Build Encyclopedia, and Auto-rebuild deliverables to have successful, non-empty jobs for
+the current clean `main` commit; `action_required` and zero-job runs fail. CPU CI now triggers
+on pushes to `main`. None of these safeguards substitute for independent subject-matter,
+rights, or page-level human review.
+
+The current local suite passes 302 tests. The latest hosted Build Encyclopedia and
+Auto-rebuild runs on baseline `ee33a8248844b8600efa85a02b7d5332b2d99e31` both completed
+with `action_required` and zero jobs; those are not passes. This worktree's subsequent changes
+have no hosted run yet. The new `gardening audit-hosted-ci --require-ready` command requires
+all three configured workflows to finish successfully for the exact clean `main` commit before
+CI evidence is accepted.

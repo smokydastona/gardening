@@ -1098,7 +1098,7 @@ def test_gpu_backend_detection_and_notebooks_share_one_interface():
 def test_cpu_ci_is_cpu_only_and_secret_free():
     text = (WORKFLOWS / "cpu-ci.yml").read_text()
     wf = load("cpu-ci.yml")
-    assert "pull_request" in wf["on"] and "push" not in wf["on"]
+    assert "pull_request" in wf["on"] and wf["on"]["push"]["branches"] == ["main"]
     assert wf["permissions"] == {"contents": "read"}
     for job in wf["jobs"].values():
         assert job["runs-on"] == "ubuntu-latest"

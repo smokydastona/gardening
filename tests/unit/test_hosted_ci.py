@@ -1,0 +1,73 @@
+from __future__ import annotations
+
+import json
+
+from gardening.validation import hosted_ci
+
+
+def _successful_run(head_sha: str) -> dict:
+    return {
+        "databaseId": 123,
+        "headSha": head_sha,
+        "status": "completed",
+        "conclusion": "success",
+        "details": {
+            "headSha": head_sha,
+            "status": "completed",
+            "conclusion": "success",
+            "jobs": [{"name": "tests", "status": "completed", "conclusion": "success"}],
+        },
+    }
+
+
+def test_hosted_ci_requires_successful_nonempty_jobs_for_all_required_workflows():
+    good = {name: _successful_run("abc123") for name in hosted_ci.REQUIRED_WORKFLOWS}
+    assert hosted_ci.evaluate_workflows("main", "abc123", good)["ready"] is True
+
+    action_required = dict(good)
+    action_required["Build Encyclopedia"] = {
+        **_successful_run("abc123"),
+        "details": {
+            "headSha": "abc123",
+            "status": "completed",
+            "conclusion": "action_required",
+            "jobs": [],
+        },
+    }
+    result = hosted_ci.evaluate_workflows("main", "abc123", action_required)
+    assert result["ready"] is False
+    assert result["workflows"]["Build Encyclopedia"]["passed"] is False
+    assert result["workflows"]["Build Encyclopedia"]["job_count"] == 0
+
+
+def test_hosted_ci_rejects_one_failed_job_even_when_run_conclusion_says_success():
+    runs = {name: _successful_run("abc123") for name in hosted_ci.REQUIRED_WORKFLOWS}
+    runs["CPU CI"]["details"]["jobs"].append(
+        {"name": "evidence", "status": "completed", "conclusion": "failure"}
+    )
+
+    result = hosted_ci.evaluate_workflows("main", "abc123", runs)
+
+    assert result["ready"] is False
+    assert result["workflows"]["CPU CI"]["conclusion"] == "success"
+    assert result["workflows"]["CPU CI"]["passed"] is False
+
+
+def test_hosted_ci_report_must_match_current_main_commit(tmp_path, monkeypatch):
+    monkeypatch.setattr(hosted_ci, "_git_state", lambda root: ("main", "current", True))
+    workflows = {
+        name: hosted_ci._workflow_result(_successful_run("current"), _successful_run("current")["details"])
+        for name in hosted_ci.REQUIRED_WORKFLOWS
+    }
+    report_path = tmp_path / hosted_ci.OUT_PATH
+    report_path.parent.mkdir(parents=True)
+    report_path.write_text(json.dumps({
+        "branch": "main",
+        "head_sha": "stale",
+        "workflows": workflows,
+    }))
+
+    result = hosted_ci.validate_report(tmp_path)
+
+    assert result["ready"] is False
+    assert any("does not apply to the current branch and commit" in error for error in result["errors"])

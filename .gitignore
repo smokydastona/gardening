@@ -8,3 +8,4 @@ dist/
 *.log
 *.egg-info/
 .coverage
+reports/HOSTED_CI_STATUS.json
