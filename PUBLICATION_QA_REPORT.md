@@ -3,11 +3,11 @@
 **Release decision: NOT_READY.** Automated build and render evidence do not imply
 scientific verification, rights clearance, or human visual approval.
 
-- Generated UTC: `2026-11-30T14:42:08+00:00`
+- Generated UTC: `2026-11-30T14:43:49+00:00`
 - Branch: `copilot/production-readiness-20261130`
-- Source commit: `51ea787e365279470ed845a1f112aada43263209`
+- Source commit: `c26213534af05b1fcdfddab1ef83e79f2cbac2f1`
 - Worktree dirty when generated: `True`
-- Inventory ID: `09a5e6f81e51e43c21afb6485c9a35f257c88e9abc4cea8d509cdc19203113dd`
+- Inventory ID: `8901a17ce99e35b65c5c9dde59536631ac0e2826f0035aa042cbdb455faef9ee`
 - Authoritative inventory: `reports/REPOSITORY_INVENTORY.json`
 
 ## Current scope and gates
