@@ -10,7 +10,7 @@ the current generated dashboard and evidence registers.
 | Botanical illustrations | **NOT APPROVED — 0 approved** | Resolve identity, provenance, rights, and human review for each candidate |
 | Educational figures | **NOT APPROVED — 0 / 36 approved** | Complete source, accessibility, and human publication review |
 | Historical image archive | **NOT APPROVED — 0 / 70 approved** | Identity, provenance, licensing, and suitability remain unresolved; hashes and archive access are verified |
-| Publication visual QA | **PENDING — 0 / 1,978 human-inspected pages** | A qualified human reviewer must inspect pages and record findings; rendered or AI-screened pages do not count |
+| Publication visual QA | **PENDING — 0 / 1,970 human-inspected pages** | A qualified human reviewer must inspect pages and record findings; rendered or AI-screened pages do not count |
 | Hosted CI | **NOT VERIFIED** | CPU CI run `46484776520`, Build Encyclopedia run `46484776553`, and Auto-rebuild run `46484776670` returned `action_required` on tested commit `7fcd163f7092c055d412eb0b5b7437b3befd35f6`. An authorized GitHub action or administrator must enable the runs; this session cannot claim success |
 | Repository architecture | **PARTIAL** | Publication and historical classification are complete. Root source, research, data, editorial, and compatibility files remain at legacy paths because existing validators and wrappers depend on repository-relative paths; moving them requires a larger consumer-by-consumer migration |
 | File dependency/reference graph | **PASS** | `reports/DEPENDENCY_GRAPH.json` maps Python imports, Markdown links, workflow actions, and tracked-file workflow references |

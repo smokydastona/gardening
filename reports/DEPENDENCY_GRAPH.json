@@ -24862,6 +24862,7 @@
       "python_imports": [
         "build_encyclopedia_outputs",
         "csv",
+        "gardening.publishing.content",
         "json",
         "produce_publication_assets",
         "re"
@@ -25327,7 +25328,7 @@
       "workflow_references": []
     }
   },
-  "reference_count": 452,
+  "reference_count": 453,
   "references": [
     {
       "kind": "workflow-action",
@@ -27376,6 +27377,11 @@
     },
     {
       "kind": "python-import",
+      "source": "tests/integration/test_build_encyclopedia_outputs.py",
+      "target": "src/gardening/publishing/content"
+    },
+    {
+      "kind": "python-import",
       "source": "tests/integration/test_combined_pdf.py",
       "target": "src/gardening/publishing/combined_pdf"
     },
@@ -27591,6 +27597,6 @@
     }
   ],
   "schema_version": 1,
-  "source_commit": "7fcd163f7092c055d412eb0b5b7437b3befd35f6\n",
+  "source_commit": "5e8b99679edcdd807833a386bd8819d0457d74ce\n",
   "tracked_file_count": 3421
 }

@@ -1,9 +1,9 @@
 # Final validation report
 
-Validation was performed on the clean checkout of main commit
-`7fcd163f7092c055d412eb0b5b7437b3befd35f6`. This report is a documentation
-commit after that tested source revision. The current report commit is discoverable
-with `git rev-parse HEAD`.
+Validation was performed against source commit
+`b45c7ba39fe95573271451d2e0ba0403a9f03f19`. Generated publication outputs were
+rebuilt from that revision. The report and render-evidence refresh are subsequent
+documentation and generated-artifact changes.
 
 | Area | Result | Evidence |
 |---|---|---|
@@ -11,31 +11,35 @@ with `git rev-parse HEAD`.
 | Pull requests | PASS | No open PRs; nine dependency PRs and PR #13 were closed after their unique changes were accounted for |
 | Historical illustration archive | PASS | Tag targets `c7bdbde9e5fc81c514a40decc7b9bfcdb1f00da5`; all 70 image hashes and Git blob IDs match |
 | Source integrity | PASS | Seven protected source hashes match `SOURCE_SHA256SUMS.txt`; 137 plant and 359 calendar records retained |
-| Clean-checkout test suite | PASS | 313 tests passed |
+| Test suite | PASS | 314 tests passed |
 | Locked dependencies | PASS | Combined updates installed; `pip check` reported no broken requirements |
-| Clean-checkout publication build | PASS | Five components and root handbook built; metadata, structure, bookmarks, and internal links validated |
+| Publication build | PASS | Five components and root handbook rebuilt; metadata, structure, bookmarks, and internal links validated |
 | PDF links | PASS | 459 handbook internal links; zero broken links across active publications |
-| Page renders | PASS | 1,978 / 1,978 pages have hash-valid renders at 300 DPI |
-| Human visual inspection | NOT VERIFIED | 0 / 1,978 pages inspected by a human; rendering is not inspection |
+| Page renders | PASS | 1,970 / 1,970 pages have hash-valid renders at 300 DPI |
+| Human visual inspection | NOT VERIFIED | 0 / 1,970 pages inspected by a human; rendering is not inspection |
 | Markdown links | PASS | 126 local links checked; zero broken |
 | Compilation and CLI smoke check | PASS | `compileall` and package CLI help completed successfully |
 | Lint / formatting | PASS | Ruff lint and format checks pass for `src`, `scripts`, `tests`, and root build/entry scripts |
 | Fresh dependency bootstrap | PASS | A new Python 3.12 venv installed the lockfile, passed `pip check`, and passed all 312 tests |
 | Dependency graph | PASS | `reports/DEPENDENCY_GRAPH.json` records 3,421 nodes and Python, Markdown, and workflow references |
 | Duplicate audit | PASS | `reports/REDUNDANCY_AUDIT.json` identifies exact duplicate payload/documentation groups without deleting source or historical evidence |
-| Hosted CI | BLOCKED | CPU CI run `46484776520`, Build Encyclopedia run `46484776553`, and Auto-rebuild run `46484776670` completed as `action_required` on commit `7fcd163`; no successful hosted run is attested |
+| Hosted CI | BLOCKED | Latest inspected runs on the prior pushed commit returned `action_required`; current source still requires an authorized hosted run after publication |
 | Full target-directory migration | PARTIAL | Publication PDFs were organized; root source, editorial, data, and compatibility files remain in their current paths |
 
 ## Publication results
 
 The primary reader edition remains at
-`Errington_Complete_Gardening_Handbook.pdf` (700 pages; SHA-256
-`be0781b47e794bca280e5b6b05d9b68903ccec5e460427b685647e5828af3ad4`). The
+`Errington_Complete_Gardening_Handbook.pdf` (696 pages; SHA-256
+`7d91e4ff570a055ae8855d7a68fd6efb4e2d124eec9db8581c1eb6959d4c42eb`). The
 five component PDFs are under `publications/components/`; review and historical
 editions are separately classified. The machine-readable register contains 11
 PDF records with role, version, build date, source commit, checksum, page count,
 metadata and structure checks, render evidence, human inspection, and approval
 state.
+
+The editorial readability pass consolidates calendar-wide timing caveats, replaces
+repeated grouped-entry prose with a keyed marker, and presents the three independent
+plant-review states on one line. It changes no verification or approval state.
 
 The release decision remains **NOT READY**. No scientific, rights, human-review,
 or publication approval was inferred from a successful software build.

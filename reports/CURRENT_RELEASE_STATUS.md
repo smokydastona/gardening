@@ -3,8 +3,8 @@
 **Release decision: NOT READY FOR PUBLICATION.** This report reads current source, verification, asset, and PDF records. It does not treat populated fields or generated artwork as independent verification or approval.
 
 Regenerate with `python generate_release_status.py`.
-Repository inventory: `reports/REPOSITORY_INVENTORY.json` (ID `161e474a8eb9cee6ef77b771de9eec24fd8ab180d4c6c479bbcd37ecf9a87768`, generated 2026-11-30T18:33:14+00:00; branch `main`; source commit `7fcd163f7092c055d412eb0b5b7437b3befd35f6`). Source SHA-256 values are listed in the machine-readable inventory.
-Current scope inventory: 137 plants, 359 calendar entries, 36 educational figures, 70 historical images, 11 tracked publications and 1978 PDF pages. Valid current 300-DPI renders: 1978; human-inspected: 0; AI-screened: 106 (0 flagged; 1872 without valid AI screening). AI screening is not human inspection or publication approval.
+Repository inventory: `reports/REPOSITORY_INVENTORY.json` (ID `86544a889255fdb9277e38d4baf62955bb383a84d7bd91670b7d656d892cb772`, generated 2026-11-30T18:45:38+00:00; branch `main`; source commit `b45c7ba39fe95573271451d2e0ba0403a9f03f19`). Source SHA-256 values are listed in the machine-readable inventory.
+Current scope inventory: 137 plants, 359 calendar entries, 36 educational figures, 70 historical images, 11 tracked publications and 1970 PDF pages. Valid current 300-DPI renders: 960; human-inspected: 0; AI-screened: 106 (0 flagged; 1864 without valid AI screening). AI screening is not human inspection or publication approval.
 
 ## Source and scope
 
@@ -27,7 +27,7 @@ Current scope inventory: 137 plants, 359 calendar entries, 36 educational figure
 - Claim evidence extracts or source locations recorded: 19 of 21; current claim statuses: `{'CONFLICTING_EVIDENCE': 6, 'REQUIRES_HUMAN_REVIEW': 15}`.
 - Verification audit blockers: 26; structural errors: 0. See `reports/VERIFICATION_AUDIT.json`.
 - Calendar entry-level review register: 359 records; 0 verified, 0 corrected, 0 rejected, 359 unresolved, 0 approved for publication. Missing source evidence: 359; unverified plant identities: 359; release-ready: False.
-- Current PDF visual QA inventory: 11 publications and 1978 pages; 1978 rendered previews hash-verified; 0 pages inspected. Hash/page snapshot errors: 0; release-ready: False.
+- Current PDF visual QA inventory: 11 publications and 1970 pages; 960 rendered previews hash-verified; 0 pages inspected. Hash/page snapshot errors: 0; release-ready: False.
 
 ## Assets and publications
 
@@ -42,22 +42,22 @@ PDF publication-set structural validation: **PASS** (The complete reader edition
 
 | PDF role | Current file check |
 |---|---|
-| Validated component / build input | `publications/components/Errington_Gardening_Encyclopedia.pdf` — Present; 318 pages |
+| Validated component / build input | `publications/components/Errington_Gardening_Encyclopedia.pdf` — Present; 314 pages |
 | Validated component / build input | `publications/components/Errington_Monthly_Gardening_Guide.pdf` — Present; 44 pages |
 | Validated component / build input | `publications/components/Errington_Illustrated_Plant_Directory.pdf` — Present; 157 pages |
 | Validated component / build input | `publications/components/Errington_Botanical_Illustration_Collection.pdf` — Present; 140 pages |
 | Validated component / build input | `publications/components/Errington_Educational_Figure_Collection.pdf` — Present; 39 pages |
-| Primary reader-facing edition | `Errington_Complete_Gardening_Handbook.pdf` — Present; 700 pages |
+| Primary reader-facing edition | `Errington_Complete_Gardening_Handbook.pdf` — Present; 696 pages |
 
-PDF inventory and page-review snapshot: **11 documents, 1978 pages, 0 inspected**. This includes reader PDFs, legacy/source PDFs, and internal review artifacts; it is not print approval.
+PDF inventory and page-review snapshot: **11 documents, 1970 pages, 0 inspected**. This includes reader PDFs, legacy/source PDFs, and internal review artifacts; it is not print approval.
 
 | PDF | Inventory role | Pages | SHA-256 |
 |---|---|---:|---|
 | `Errington BC Zone 8a Planting Calendar.pdf` | historical source document; not a current recommendation | 89 | `12c570c5f225fa9dcfeba3af7f9b01a655acf86961341a58e8b89778d9860ca7` |
-| `Errington_Complete_Gardening_Handbook.pdf` | primary reader edition | 700 | `be0781b47e794bca280e5b6b05d9b68903ccec5e460427b685647e5828af3ad4` |
+| `Errington_Complete_Gardening_Handbook.pdf` | primary reader edition | 696 | `7d91e4ff570a055ae8855d7a68fd6efb4e2d124eec9db8581c1eb6959d4c42eb` |
 | `publications/components/Errington_Botanical_Illustration_Collection.pdf` | component | 140 | `5d655ada1828f9b65b7e65319e8ddf06ae1ff4eafe441dee4db763b483ea5b97` |
 | `publications/components/Errington_Educational_Figure_Collection.pdf` | component | 39 | `6bb1f77a5119b375f848e552107d38fc30c41b284d889dc18bc8eef143bd248e` |
-| `publications/components/Errington_Gardening_Encyclopedia.pdf` | component | 318 | `8f36e4f75129a7d6e9d8ac5b04773d478dd9acbd28aa05f4dd22d6b0b3700f66` |
+| `publications/components/Errington_Gardening_Encyclopedia.pdf` | component | 314 | `17685cf013be671a9591ad1ee7296f01a6c654e1bafa2993b67b2d527552c9ad` |
 | `publications/components/Errington_Illustrated_Plant_Directory.pdf` | component | 157 | `3ef1cf62d2d3e915e0fa3cdb1452d4f508470ad7fac694c1d6d37217e0f3f3cf` |
 | `publications/components/Errington_Monthly_Gardening_Guide.pdf` | component | 44 | `e7b28eaa8cb5263db06da37908dcb3e1abdde5fc41c0fb0b62ca24b0e5c6a27c` |
 | `publications/historical/Vegetable_Gardening_Encyclopedia_With_Sp.pdf` | legacy/alternate publication; current publication status unresolved | 261 | `35aa5f9e536f0751da9850dce0e276f5c5205252627fbfe9109ebaf36acc23d9` |

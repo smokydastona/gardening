@@ -3,11 +3,11 @@
 **Release decision: NOT_READY.** Automated build and render evidence do not imply
 scientific verification, rights clearance, or human visual approval.
 
-- Generated UTC: `2026-11-30T18:33:14+00:00`
+- Generated UTC: `2026-11-30T18:47:36+00:00`
 - Branch: `main`
-- Source commit: `7fcd163f7092c055d412eb0b5b7437b3befd35f6`
+- Source commit: `b45c7ba39fe95573271451d2e0ba0403a9f03f19`
 - Worktree dirty when generated: `True`
-- Inventory ID: `161e474a8eb9cee6ef77b771de9eec24fd8ab180d4c6c479bbcd37ecf9a87768`
+- Inventory ID: `e8d23e64a2d1d33ad6cc5fa1a7946f569a643fa9e3db0e9176882737669cbf37`
 - Authoritative inventory: `reports/REPOSITORY_INVENTORY.json`
 
 ## Current scope and gates
@@ -19,7 +19,7 @@ scientific verification, rights clearance, or human visual approval.
 | Botanical artwork | 137 candidates; 0 approved | BLOCKED |
 | Educational figures | 36 figures; 0 approved | BLOCKED |
 | Historical-image rights | 70 records; 0 approved | BLOCKED |
-| PDF rendering and inspection | 1978 pages across 11 PDFs; 1978 hash-verified renders; 0 human-inspected; 0 approved; 106 AI-screened, 0 AI flags, 1872 not AI-screened | BLOCKED |
+| PDF rendering and inspection | 1970 pages across 11 PDFs; 1970 hash-verified renders; 0 human-inspected; 0 approved; 106 AI-screened, 0 AI flags, 1864 not AI-screened | BLOCKED |
 
 Calendar status counts are recorded as follows:
 
@@ -32,12 +32,12 @@ Calendar status counts are recorded as follows:
 
 | PDF | Role | Pages | SHA-256 |
 |---|---|---:|---|
-| `publications/components/Errington_Gardening_Encyclopedia.pdf` | component | 318 | `8f36e4f75129a7d6e9d8ac5b04773d478dd9acbd28aa05f4dd22d6b0b3700f66` |
+| `publications/components/Errington_Gardening_Encyclopedia.pdf` | component | 314 | `17685cf013be671a9591ad1ee7296f01a6c654e1bafa2993b67b2d527552c9ad` |
 | `publications/components/Errington_Monthly_Gardening_Guide.pdf` | component | 44 | `e7b28eaa8cb5263db06da37908dcb3e1abdde5fc41c0fb0b62ca24b0e5c6a27c` |
 | `publications/components/Errington_Illustrated_Plant_Directory.pdf` | component | 157 | `3ef1cf62d2d3e915e0fa3cdb1452d4f508470ad7fac694c1d6d37217e0f3f3cf` |
 | `publications/components/Errington_Botanical_Illustration_Collection.pdf` | component | 140 | `5d655ada1828f9b65b7e65319e8ddf06ae1ff4eafe441dee4db763b483ea5b97` |
 | `publications/components/Errington_Educational_Figure_Collection.pdf` | component | 39 | `6bb1f77a5119b375f848e552107d38fc30c41b284d889dc18bc8eef143bd248e` |
-| `Errington_Complete_Gardening_Handbook.pdf` | primary reader edition | 700 | `be0781b47e794bca280e5b6b05d9b68903ccec5e460427b685647e5828af3ad4` |
+| `Errington_Complete_Gardening_Handbook.pdf` | primary reader edition | 696 | `7d91e4ff570a055ae8855d7a68fd6efb4e2d124eec9db8581c1eb6959d4c42eb` |
 | `publications/review/Errington_Educational_Figure_Review.pdf` | internal review artifact | 39 | `ff41145f542c6c7762b128ee245c9e3408e9250de8e7632943065911ec558152` |
 | `Errington BC Zone 8a Planting Calendar.pdf` | historical source document; not a current recommendation | 89 | `12c570c5f225fa9dcfeba3af7f9b01a655acf86961341a58e8b89778d9860ca7` |
 | `publications/review/Errington_Image_Review_Checklist.pdf` | internal review artifact | 174 | `0c708b210931f0e20d0cf4742e7c9eb37f18783e92492fe4c8d0a010fbbe20e0` |

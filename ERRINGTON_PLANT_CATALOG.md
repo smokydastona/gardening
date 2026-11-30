@@ -1,6 +1,6 @@
 # Errington Plant Registry
 
-This index preserves the 137 source records. Names and taxonomy already present in the registry are not independently verified. Calendar matches are source transcriptions, not plant-specific growing recommendations; grouped source rows may include crops with different requirements. Generic profile scaffolds are intentionally omitted.
+This index preserves the 137 source records. Names and taxonomy already present in the registry are not independently verified. Calendar matches are source transcriptions, not plant-specific growing recommendations; grouped source rows may include crops with different requirements. Generic profile scaffolds are intentionally omitted. Each record's review states are independent and are not approval indicators.
 
 ## Flower
 
@@ -10,9 +10,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Allium hollandicum
 - Family as recorded (unverified): Amaryllidaceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Ammi majus
 
@@ -20,9 +18,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Ammi majus
 - Family as recorded (unverified): Apiaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Anemone
 
@@ -30,9 +26,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Anemone coronaria
 - Family as recorded (unverified): Ranunculaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Antirrhinum
 
@@ -40,9 +34,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Antirrhinum majus
 - Family as recorded (unverified): Plantaginaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Asters
 
@@ -50,9 +42,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Symphyotrichum novi-belgii
 - Family as recorded (unverified): Asteraceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `requires-resolution`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `requires-resolution`; profile `pending-verification`; local timing `pending-verification`
 
 ### Aubretia
 
@@ -60,9 +50,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Aubrieta deltoidea
 - Family as recorded (unverified): Brassicaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Borage
 
@@ -70,9 +58,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Borago officinalis
 - Family as recorded (unverified): Boraginaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Calendula
 
@@ -80,9 +66,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Calendula officinalis
 - Family as recorded (unverified): Asteraceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Camassia
 
@@ -90,9 +74,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Camassia quamash
 - Family as recorded (unverified): Asparagaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Celosia
 
@@ -100,9 +82,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Celosia argentea
 - Family as recorded (unverified): Amaranthaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Cleome
 
@@ -110,9 +90,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Cleome hassleriana
 - Family as recorded (unverified): Cleomaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Cornflower
 
@@ -120,9 +98,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Centaurea cyanus
 - Family as recorded (unverified): Asteraceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Cosmos
 
@@ -130,9 +106,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Cosmos bipinnatus
 - Family as recorded (unverified): Asteraceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Crocus
 
@@ -140,9 +114,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Crocus vernus
 - Family as recorded (unverified): Iridaceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Daffodil
 
@@ -150,9 +122,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Narcissus pseudonarcissus
 - Family as recorded (unverified): Amaryllidaceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Dahlia
 
@@ -160,9 +130,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Dahlia pinnata
 - Family as recorded (unverified): Asteraceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `source-record-exists-not-reviewed`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `source-record-exists-not-reviewed`
 
 ### Daylily
 
@@ -170,9 +138,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Hemerocallis × hybrida
 - Family as recorded (unverified): Asphodelaceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Delphinium
 
@@ -180,9 +146,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Delphinium elatum
 - Family as recorded (unverified): Ranunculaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `source-record-exists-not-reviewed`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `source-record-exists-not-reviewed`
 
 ### Echinacea
 
@@ -190,9 +154,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Echinacea purpurea
 - Family as recorded (unverified): Asteraceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Gaillardia
 
@@ -200,9 +162,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Gaillardia aristata
 - Family as recorded (unverified): Asteraceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `source-record-exists-not-reviewed`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `source-record-exists-not-reviewed`
 
 ### Gladiolus
 
@@ -210,9 +170,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Gladiolus × hortulanus
 - Family as recorded (unverified): Iridaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Hellebores
 
@@ -220,9 +178,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Helleborus orientalis
 - Family as recorded (unverified): Ranunculaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `source-record-exists-not-reviewed`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `source-record-exists-not-reviewed`
 
 ### Hyacinth
 
@@ -230,9 +186,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Hyacinthus orientalis
 - Family as recorded (unverified): Asparagaceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Hyacinths
 
@@ -240,9 +194,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Hyacinthus orientalis
 - Family as recorded (unverified): Asparagaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Iberis
 
@@ -250,9 +202,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Iberis sempervirens
 - Family as recorded (unverified): Brassicaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Impatiens
 
@@ -260,9 +210,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Impatiens walleriana
 - Family as recorded (unverified): Balsaminaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `source-record-exists-not-reviewed`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `source-record-exists-not-reviewed`
 
 ### Iris
 
@@ -270,9 +218,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Iris × germanica
 - Family as recorded (unverified): Iridaceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `requires-resolution`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `requires-resolution`; profile `pending-verification`; local timing `pending-verification`
 
 ### Larkspur
 
@@ -280,9 +226,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Consolida ajacis
 - Family as recorded (unverified): Ranunculaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `source-record-exists-not-reviewed`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `source-record-exists-not-reviewed`
 
 ### Lavender
 
@@ -290,9 +234,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Lavandula angustifolia
 - Family as recorded (unverified): Lamiaceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `source-record-exists-not-reviewed`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `source-record-exists-not-reviewed`
 
 ### Lobelia
 
@@ -300,9 +242,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Lobelia erinus
 - Family as recorded (unverified): Campanulaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `source-record-exists-not-reviewed`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `source-record-exists-not-reviewed`
 
 ### Marigold
 
@@ -310,9 +250,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Tagetes patula
 - Family as recorded (unverified): Asteraceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `source-record-exists-not-reviewed`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `source-record-exists-not-reviewed`
 
 ### Muscari
 
@@ -320,9 +258,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Muscari armeniacum
 - Family as recorded (unverified): Asparagaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Nasturtium
 
@@ -330,9 +266,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Tropaeolum majus
 - Family as recorded (unverified): Tropaeolaceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Nicotiana
 
@@ -340,9 +274,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Nicotiana alata
 - Family as recorded (unverified): Solanaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Nigella
 
@@ -350,9 +282,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Nigella damascena
 - Family as recorded (unverified): Ranunculaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Orlaya
 
@@ -360,9 +290,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Orlaya grandiflora
 - Family as recorded (unverified): Apiaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Pansy
 
@@ -370,9 +298,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Viola × wittrockiana
 - Family as recorded (unverified): Violaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `requires-resolution`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `requires-resolution`; profile `pending-verification`; local timing `pending-verification`
 
 ### Peony
 
@@ -380,9 +306,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Paeonia lactiflora
 - Family as recorded (unverified): Paeoniaceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `requires-resolution`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `requires-resolution`; profile `pending-verification`; local timing `pending-verification`
 
 ### Petunias
 
@@ -390,9 +314,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Petunia × atkinsiana
 - Family as recorded (unverified): Solanaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `source-record-exists-not-reviewed`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `source-record-exists-not-reviewed`
 
 ### Poppy
 
@@ -400,9 +322,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Papaver rhoeas
 - Family as recorded (unverified): Papaveraceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `requires-resolution`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `requires-resolution`; profile `pending-verification`; local timing `pending-verification`
 
 ### Primula
 
@@ -410,9 +330,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Primula vulgaris
 - Family as recorded (unverified): Primulaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Rudbeckia
 
@@ -420,9 +338,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Rudbeckia hirta
 - Family as recorded (unverified): Asteraceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Salvia nemorosa
 
@@ -430,9 +346,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Salvia nemorosa
 - Family as recorded (unverified): Lamiaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `source-record-exists-not-reviewed`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `source-record-exists-not-reviewed`
 
 ### Scabiosa
 
@@ -440,9 +354,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Scabiosa atropurpurea
 - Family as recorded (unverified): Caprifoliaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Snapdragons
 
@@ -450,9 +362,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Antirrhinum majus
 - Family as recorded (unverified): Plantaginaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `source-record-exists-not-reviewed`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `source-record-exists-not-reviewed`
 
 ### Snowdrops
 
@@ -460,9 +370,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Galanthus nivalis
 - Family as recorded (unverified): Amaryllidaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `source-record-exists-not-reviewed`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `source-record-exists-not-reviewed`
 
 ### Statice
 
@@ -470,9 +378,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Limonium sinuatum
 - Family as recorded (unverified): Plumbaginaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `source-record-exists-not-reviewed`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `source-record-exists-not-reviewed`
 
 ### Stocks
 
@@ -480,9 +386,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Matthiola incana
 - Family as recorded (unverified): Brassicaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Strawflower
 
@@ -490,9 +394,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Xerochrysum bracteatum
 - Family as recorded (unverified): Asteraceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Sunflower
 
@@ -500,9 +402,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Helianthus annuus
 - Family as recorded (unverified): Asteraceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `source-record-exists-not-reviewed`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `source-record-exists-not-reviewed`
 
 ### Sweet Pea
 
@@ -510,9 +410,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Lathyrus odoratus
 - Family as recorded (unverified): Fabaceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `source-record-exists-not-reviewed`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `source-record-exists-not-reviewed`
 
 ### Tulip
 
@@ -520,9 +418,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Tulipa gesneriana
 - Family as recorded (unverified): Liliaceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Wallflower
 
@@ -530,9 +426,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Erysimum cheiri
 - Family as recorded (unverified): Brassicaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Zinnia
 
@@ -540,9 +434,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Zinnia elegans
 - Family as recorded (unverified): Asteraceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ## Fruit
 
@@ -552,9 +444,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Malus domestica
 - Family as recorded (unverified): Rosaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Blueberries
 
@@ -562,9 +452,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Vaccinium corymbosum
 - Family as recorded (unverified): Ericaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `source-record-exists-not-reviewed`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `source-record-exists-not-reviewed`
 
 ### Cherry
 
@@ -572,9 +460,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Prunus avium
 - Family as recorded (unverified): Rosaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Currants
 
@@ -582,9 +468,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Ribes rubrum
 - Family as recorded (unverified): Grossulariaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Gooseberries
 
@@ -592,9 +476,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Ribes uva-crispa
 - Family as recorded (unverified): Grossulariaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `source-record-exists-not-reviewed`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `source-record-exists-not-reviewed`
 
 ### Grapes
 
@@ -602,9 +484,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Vitis vinifera
 - Family as recorded (unverified): Vitaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Pear
 
@@ -612,9 +492,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Pyrus communis
 - Family as recorded (unverified): Rosaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Plum
 
@@ -622,9 +500,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Prunus domestica
 - Family as recorded (unverified): Rosaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Raspberries
 
@@ -632,9 +508,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Rubus idaeus
 - Family as recorded (unverified): Rosaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `source-record-exists-not-reviewed`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `source-record-exists-not-reviewed`
 
 ### Strawberries
 
@@ -642,9 +516,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Fragaria × ananassa
 - Family as recorded (unverified): Rosaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `source-record-exists-not-reviewed`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `source-record-exists-not-reviewed`
 
 ## Herb
 
@@ -654,9 +526,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Ocimum basilicum
 - Family as recorded (unverified): Lamiaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `source-record-exists-not-reviewed`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `source-record-exists-not-reviewed`
 
 ### Chervil
 
@@ -664,9 +534,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Anthriscus cerefolium
 - Family as recorded (unverified): Apiaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Chives
 
@@ -674,9 +542,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Allium schoenoprasum
 - Family as recorded (unverified): Amaryllidaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `source-record-exists-not-reviewed`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `source-record-exists-not-reviewed`
 
 ### Cilantro
 
@@ -684,9 +550,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Coriandrum sativum
 - Family as recorded (unverified): Apiaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `source-record-exists-not-reviewed`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `source-record-exists-not-reviewed`
 
 ### Dill
 
@@ -694,9 +558,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Anethum graveolens
 - Family as recorded (unverified): Apiaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `source-record-exists-not-reviewed`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `source-record-exists-not-reviewed`
 
 ### Fennel
 
@@ -704,9 +566,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Foeniculum vulgare
 - Family as recorded (unverified): Apiaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Oregano
 
@@ -714,9 +574,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Origanum vulgare
 - Family as recorded (unverified): Lamiaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Parsley
 
@@ -724,9 +582,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Petroselinum crispum
 - Family as recorded (unverified): Apiaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `source-record-exists-not-reviewed`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `source-record-exists-not-reviewed`
 
 ### Rosemary
 
@@ -734,9 +590,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Salvia rosmarinus
 - Family as recorded (unverified): Lamiaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Thyme
 
@@ -744,9 +598,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Thymus vulgaris
 - Family as recorded (unverified): Lamiaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ## Native
 
@@ -756,9 +608,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Dicentra formosa
 - Family as recorded (unverified): Papaveraceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Camas
 
@@ -766,9 +616,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Camassia quamash
 - Family as recorded (unverified): Asparagaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Osoberry
 
@@ -776,9 +624,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Oemleria cerasiformis
 - Family as recorded (unverified): Rosaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Red-flowering Currant
 
@@ -786,9 +632,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Ribes sanguineum
 - Family as recorded (unverified): Grossulariaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Sword Fern
 
@@ -796,9 +640,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Polystichum munitum
 - Family as recorded (unverified): Dryopteridaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Trillium
 
@@ -806,9 +648,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Trillium ovatum
 - Family as recorded (unverified): Melanthiaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ## Ornamental
 
@@ -818,9 +658,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Astilbe × arendsii
 - Family as recorded (unverified): Saxifragaceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Ferns
 
@@ -828,9 +666,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Fern species / multiple genera
 - Family as recorded (unverified): Multiple families
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `requires-resolution`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `requires-resolution`; profile `pending-verification`; local timing `pending-verification`
 
 ### Heuchera
 
@@ -838,9 +674,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Heuchera sanguinea
 - Family as recorded (unverified): Saxifragaceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Hostas
 
@@ -848,9 +682,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Hosta spp.
 - Family as recorded (unverified): Asparagaceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `requires-resolution`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `requires-resolution`; profile `pending-verification`; local timing `pending-verification`
 
 ### Ornamental Grasses
 
@@ -858,9 +690,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Ornamental grass species / multiple genera
 - Family as recorded (unverified): Poaceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `requires-resolution`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `requires-resolution`; profile `pending-verification`; local timing `pending-verification`
 
 ### Sedum
 
@@ -868,9 +698,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Hylotelephium telephium
 - Family as recorded (unverified): Crassulaceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ## Perennial-Edible
 
@@ -880,9 +708,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Cynara cardunculus var. scolymus
 - Family as recorded (unverified): Asteraceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `source-record-exists-not-reviewed`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `source-record-exists-not-reviewed`
 
 ### Rhubarb
 
@@ -890,9 +716,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Rheum × hybridum
 - Family as recorded (unverified): Polygonaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `source-record-exists-not-reviewed`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `source-record-exists-not-reviewed`
 
 ## Shrub-Tree
 
@@ -902,9 +726,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Rhododendron spp.
 - Family as recorded (unverified): Ericaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `requires-resolution`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `requires-resolution`; profile `pending-verification`; local timing `pending-verification`
 
 ### Buddleja
 
@@ -912,9 +734,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Buddleja davidii
 - Family as recorded (unverified): Scrophulariaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Camellia
 
@@ -922,9 +742,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Camellia japonica
 - Family as recorded (unverified): Theaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Deutzia
 
@@ -932,9 +750,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Deutzia gracilis
 - Family as recorded (unverified): Hydrangeaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Forsythia
 
@@ -942,9 +758,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Forsythia × intermedia
 - Family as recorded (unverified): Oleaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `source-record-exists-not-reviewed`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `source-record-exists-not-reviewed`
 
 ### Garry Oak
 
@@ -952,9 +766,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Quercus garryana
 - Family as recorded (unverified): Fagaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `requires-resolution`
-- Profile status: `pending-verification`
-- Local timing status: `source-record-exists-not-reviewed`
+- Review status: taxonomy `requires-resolution`; profile `pending-verification`; local timing `source-record-exists-not-reviewed`
 
 ### Hydrangea paniculata
 
@@ -962,9 +774,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Hydrangea paniculata
 - Family as recorded (unverified): Hydrangeaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Kerria
 
@@ -972,9 +782,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Kerria japonica
 - Family as recorded (unverified): Rosaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Magnolia
 
@@ -982,9 +790,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Magnolia stellata
 - Family as recorded (unverified): Magnoliaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Philadelphus
 
@@ -992,9 +798,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Philadelphus coronarius
 - Family as recorded (unverified): Hydrangeaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Pieris
 
@@ -1002,9 +806,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Pieris japonica
 - Family as recorded (unverified): Ericaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Rhododendron
 
@@ -1012,9 +814,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Rhododendron spp.
 - Family as recorded (unverified): Ericaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `requires-resolution`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `requires-resolution`; profile `pending-verification`; local timing `pending-verification`
 
 ### Roses
 
@@ -1022,9 +822,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Rosa spp.
 - Family as recorded (unverified): Rosaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `requires-resolution`
-- Profile status: `pending-verification`
-- Local timing status: `source-record-exists-not-reviewed`
+- Review status: taxonomy `requires-resolution`; profile `pending-verification`; local timing `source-record-exists-not-reviewed`
 
 ### Spiraea
 
@@ -1032,9 +830,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Spiraea japonica
 - Family as recorded (unverified): Rosaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Witch Hazel
 
@@ -1042,9 +838,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Hamamelis virginiana
 - Family as recorded (unverified): Hamamelidaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ## Vegetable
 
@@ -1054,9 +848,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Eruca vesicaria subsp. sativa
 - Family as recorded (unverified): Brassicaceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Asparagus
 
@@ -1064,9 +856,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Asparagus officinalis
 - Family as recorded (unverified): Asparagaceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `source-record-exists-not-reviewed`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `source-record-exists-not-reviewed`
 
 ### Beans
 
@@ -1074,9 +864,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Phaseolus vulgaris
 - Family as recorded (unverified): Fabaceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `requires-resolution`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `requires-resolution`; profile `pending-verification`; local timing `pending-verification`
 
 ### Beets
 
@@ -1084,9 +872,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Beta vulgaris
 - Family as recorded (unverified): Amaranthaceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Bell Pepper
 
@@ -1094,9 +880,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Capsicum annuum
 - Family as recorded (unverified): Solanaceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Broccoli
 
@@ -1104,9 +888,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Brassica oleracea var. italica
 - Family as recorded (unverified): Brassicaceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Brussels Sprouts
 
@@ -1114,9 +896,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Brassica oleracea var. gemmifera
 - Family as recorded (unverified): Brassicaceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `source-record-exists-not-reviewed`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `source-record-exists-not-reviewed`
 
 ### Cabbage
 
@@ -1124,9 +904,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Brassica oleracea var. capitata
 - Family as recorded (unverified): Brassicaceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Cantaloupe
 
@@ -1134,9 +912,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Cucumis melo
 - Family as recorded (unverified): Cucurbitaceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Carrots
 
@@ -1144,9 +920,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Daucus carota subsp. sativus
 - Family as recorded (unverified): Apiaceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `source-record-exists-not-reviewed`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `source-record-exists-not-reviewed`
 
 ### Cauliflower
 
@@ -1154,9 +928,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Brassica oleracea var. botrytis
 - Family as recorded (unverified): Brassicaceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Celery
 
@@ -1164,9 +936,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Apium graveolens var. dulce
 - Family as recorded (unverified): Apiaceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Corn
 
@@ -1174,9 +944,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Zea mays
 - Family as recorded (unverified): Poaceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `source-record-exists-not-reviewed`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `source-record-exists-not-reviewed`
 
 ### Cucumber
 
@@ -1184,9 +952,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Cucumis sativus
 - Family as recorded (unverified): Cucurbitaceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Eggplant
 
@@ -1194,9 +960,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Solanum melongena
 - Family as recorded (unverified): Solanaceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Garlic
 
@@ -1204,9 +968,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Allium sativum
 - Family as recorded (unverified): Amaryllidaceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `source-record-exists-not-reviewed`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `source-record-exists-not-reviewed`
 
 ### Kohlrabi
 
@@ -1214,9 +976,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Brassica oleracea var. gongylodes
 - Family as recorded (unverified): Brassicaceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Leeks
 
@@ -1224,9 +984,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Allium ampeloprasum
 - Family as recorded (unverified): Amaryllidaceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `source-record-exists-not-reviewed`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `source-record-exists-not-reviewed`
 
 ### Lettuce
 
@@ -1234,9 +992,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Lactuca sativa
 - Family as recorded (unverified): Asteraceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Melons
 
@@ -1244,9 +1000,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Cucumis melo
 - Family as recorded (unverified): Cucurbitaceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `requires-resolution`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `requires-resolution`; profile `pending-verification`; local timing `pending-verification`
 
 ### Okra
 
@@ -1254,9 +1008,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Abelmoschus esculentus
 - Family as recorded (unverified): Malvaceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Parsnips
 
@@ -1264,9 +1016,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Pastinaca sativa
 - Family as recorded (unverified): Apiaceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `source-record-exists-not-reviewed`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `source-record-exists-not-reviewed`
 
 ### Peas
 
@@ -1274,9 +1024,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Pisum sativum
 - Family as recorded (unverified): Fabaceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `source-record-exists-not-reviewed`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `source-record-exists-not-reviewed`
 
 ### Potatoes
 
@@ -1284,9 +1032,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Solanum tuberosum
 - Family as recorded (unverified): Solanaceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Spinach
 
@@ -1294,9 +1040,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Spinacia oleracea
 - Family as recorded (unverified): Amaranthaceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Summer Squash
 
@@ -1304,9 +1048,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Cucurbita pepo
 - Family as recorded (unverified): Cucurbitaceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Sweet Potato
 
@@ -1314,9 +1056,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Ipomoea batatas
 - Family as recorded (unverified): Convolvulaceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Swiss Chard
 
@@ -1324,9 +1064,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Beta vulgaris subsp. cicla
 - Family as recorded (unverified): Amaranthaceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Tomatoes
 
@@ -1334,9 +1072,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Solanum lycopersicum
 - Family as recorded (unverified): Solanaceae
 - Source: `ERRINGTON-CHART-IMAGES` — Planting Calander-Crops.png; Planting Calander-Ornamentals.png
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `source-record-exists-not-reviewed`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `source-record-exists-not-reviewed`
 
 ## Vine
 
@@ -1346,9 +1082,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Clematis spp. (pruning Group 3)
 - Family as recorded (unverified): Ranunculaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `pending-verification`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `pending-verification`
 
 ### Clematis montana
 
@@ -1356,9 +1090,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Clematis montana
 - Family as recorded (unverified): Ranunculaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `source-record-exists-not-reviewed`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `source-record-exists-not-reviewed`
 
 ### Honeysuckle
 
@@ -1366,9 +1098,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Lonicera spp.
 - Family as recorded (unverified): Caprifoliaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `requires-resolution`
-- Profile status: `pending-verification`
-- Local timing status: `source-record-exists-not-reviewed`
+- Review status: taxonomy `requires-resolution`; profile `pending-verification`; local timing `source-record-exists-not-reviewed`
 
 ### Morning Glory
 
@@ -1376,9 +1106,7 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Ipomoea purpurea
 - Family as recorded (unverified): Convolvulaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `source-record-exists-not-reviewed`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `source-record-exists-not-reviewed`
 
 ### Wisteria
 
@@ -1386,6 +1114,4 @@ This index preserves the 137 source records. Names and taxonomy already present 
 - Botanical name as recorded (unverified): Wisteria sinensis
 - Family as recorded (unverified): Fabaceae
 - Source: `PROJECT-HANDOFF` — ERRINGTON_ENCYCLOPEDIA_HANDOFF.md
-- Taxonomy status: `pending-verification`
-- Profile status: `pending-verification`
-- Local timing status: `source-record-exists-not-reviewed`
+- Review status: taxonomy `pending-verification`; profile `pending-verification`; local timing `source-record-exists-not-reviewed`
