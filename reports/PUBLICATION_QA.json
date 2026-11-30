@@ -6,8 +6,8 @@
       "internal_link_count": 459,
       "metadata_author": "Errington Gardening Encyclopedia Editorial Project",
       "page_dimensions": "441.0x666.0",
-      "pdf_bytes": 5550738,
-      "pdf_pages": 696
+      "pdf_bytes": 25704022,
+      "pdf_pages": 969
     },
     "publications/components/Errington_Botanical_Illustration_Collection.pdf": {
       "bookmark_count": 139,
@@ -15,8 +15,8 @@
       "internal_link_count": 0,
       "metadata_author": "Errington Gardening Encyclopedia Editorial Project",
       "page_dimensions": "441.0x666.0",
-      "pdf_bytes": 180057,
-      "pdf_pages": 140
+      "pdf_bytes": 7382231,
+      "pdf_pages": 277
     },
     "publications/components/Errington_Educational_Figure_Collection.pdf": {
       "bookmark_count": 38,
@@ -24,7 +24,7 @@
       "internal_link_count": 0,
       "metadata_author": "Errington Gardening Encyclopedia Editorial Project",
       "page_dimensions": "441.0x666.0",
-      "pdf_bytes": 78893,
+      "pdf_bytes": 5826771,
       "pdf_pages": 39
     },
     "publications/components/Errington_Gardening_Encyclopedia.pdf": {
@@ -42,8 +42,8 @@
       "internal_link_count": 412,
       "metadata_author": "Errington Gardening Encyclopedia Editorial Project",
       "page_dimensions": "441.0x666.0",
-      "pdf_bytes": 547831,
-      "pdf_pages": 157
+      "pdf_bytes": 7752142,
+      "pdf_pages": 293
     },
     "publications/components/Errington_Monthly_Gardening_Guide.pdf": {
       "bookmark_count": 16,
@@ -55,6 +55,6 @@
       "pdf_pages": 44
     }
   },
-  "repository_inventory_id": "430d205bd46ad488954cf98dce7444c966252c8c84277441f36fcda7c95f19cc",
+  "repository_inventory_id": "c29ae593b097edadaa36e22f17f782b7d72b448120d163fd00e2826233538c05",
   "status": "PASS"
 }

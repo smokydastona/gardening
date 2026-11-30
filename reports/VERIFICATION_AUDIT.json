@@ -749,7 +749,7 @@
     }
   ],
   "inputs_sha256": {
-    "Errington_Complete_Gardening_Handbook.pdf": "7d91e4ff570a055ae8855d7a68fd6efb4e2d124eec9db8581c1eb6959d4c42eb",
+    "Errington_Complete_Gardening_Handbook.pdf": "c80c42019df26b20b34fa67f18ea8e7e77f2ea195b9ca9d17c1ccf1cb713dcee",
     "SOURCE_SHA256SUMS.txt": "dae2566ddc34e5868c4b2345e32f243717bf91736ba38c4b20ce4befeb03082d",
     "calendar_actions.csv": "dcbda05d8f36a382638bee5cd3fc1bbeea5d1864cea2e36c834ed4bdf6321789",
     "claims/CLAIM_SOURCES.csv": "5f6e43b63a06f1d6ad1ff94ca1c8772ae21aa6f9bf4ccd6fd2f54b9243a3b43b",
@@ -758,10 +758,10 @@
     "plant_illustrations/concept_candidates/candidate_manifest.csv": "fa9acfaba13b8ce0a4cadc34e6ef26709b8661e1fc199bdb12905bf60830df7e",
     "plant_registry.csv": "5aba284b476990c144b568b7e5f829c2a11e622aa612f0016676f53e9a189f89",
     "plant_verification_register.csv": "c8c22849fd6ff3c6cafa6de61ac083f9c0227ddc80e02c170943097d854012a2",
-    "publications/components/Errington_Botanical_Illustration_Collection.pdf": "5d655ada1828f9b65b7e65319e8ddf06ae1ff4eafe441dee4db763b483ea5b97",
-    "publications/components/Errington_Educational_Figure_Collection.pdf": "6bb1f77a5119b375f848e552107d38fc30c41b284d889dc18bc8eef143bd248e",
+    "publications/components/Errington_Botanical_Illustration_Collection.pdf": "d526e11521d68404f844e3d5c3189adda892d6701b85d686c52a49ae1390dfed",
+    "publications/components/Errington_Educational_Figure_Collection.pdf": "4f0a2d382fcc88965f3d6291c9f7852a543488ad9fae40e94486f3e65618f21d",
     "publications/components/Errington_Gardening_Encyclopedia.pdf": "17685cf013be671a9591ad1ee7296f01a6c654e1bafa2993b67b2d527552c9ad",
-    "publications/components/Errington_Illustrated_Plant_Directory.pdf": "3ef1cf62d2d3e915e0fa3cdb1452d4f508470ad7fac694c1d6d37217e0f3f3cf",
+    "publications/components/Errington_Illustrated_Plant_Directory.pdf": "c8bdb5181eee47391b85241829830fbe9f303529930996f74da8479bc47b3676",
     "publications/components/Errington_Monthly_Gardening_Guide.pdf": "e7b28eaa8cb5263db06da37908dcb3e1abdde5fc41c0fb0b62ca24b0e5c6a27c"
   },
   "plant_dimension_status_counts": {
@@ -3331,7 +3331,7 @@
     "errors": 0,
     "note": "A successful audit or build does not establish scientific, licensing, or human approval."
   },
-  "repository_inventory_id": "430d205bd46ad488954cf98dce7444c966252c8c84277441f36fcda7c95f19cc",
+  "repository_inventory_id": "c29ae593b097edadaa36e22f17f782b7d72b448120d163fd00e2826233538c05",
   "schema_version": "1.0",
   "scope": {
     "calendar_entries": 359,
@@ -3360,8 +3360,8 @@
         "internal_link_count": 459,
         "metadata_author": "Errington Gardening Encyclopedia Editorial Project",
         "page_dimensions": "441.0x666.0",
-        "pdf_bytes": 5550738,
-        "pdf_pages": 696
+        "pdf_bytes": 25704022,
+        "pdf_pages": 969
       },
       "publications/components/Errington_Botanical_Illustration_Collection.pdf": {
         "bookmark_count": 139,
@@ -3369,8 +3369,8 @@
         "internal_link_count": 0,
         "metadata_author": "Errington Gardening Encyclopedia Editorial Project",
         "page_dimensions": "441.0x666.0",
-        "pdf_bytes": 180057,
-        "pdf_pages": 140
+        "pdf_bytes": 7382231,
+        "pdf_pages": 277
       },
       "publications/components/Errington_Educational_Figure_Collection.pdf": {
         "bookmark_count": 38,
@@ -3378,7 +3378,7 @@
         "internal_link_count": 0,
         "metadata_author": "Errington Gardening Encyclopedia Editorial Project",
         "page_dimensions": "441.0x666.0",
-        "pdf_bytes": 78893,
+        "pdf_bytes": 5826771,
         "pdf_pages": 39
       },
       "publications/components/Errington_Gardening_Encyclopedia.pdf": {
@@ -3396,8 +3396,8 @@
         "internal_link_count": 412,
         "metadata_author": "Errington Gardening Encyclopedia Editorial Project",
         "page_dimensions": "441.0x666.0",
-        "pdf_bytes": 547831,
-        "pdf_pages": 157
+        "pdf_bytes": 7752142,
+        "pdf_pages": 293
       },
       "publications/components/Errington_Monthly_Gardening_Guide.pdf": {
         "bookmark_count": 16,

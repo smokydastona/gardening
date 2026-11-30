@@ -1,9 +1,9 @@
 # Final validation report
 
 Validation was performed against source commit
-`1043d9d46173bd1882f626bb83201f48383876cc`. The publication build and all
-generated reports were refreshed from that revision; page renders remain
-uninspected evidence, not approval.
+`a1a36d5712266642e96ab3341c567db537b66a1b`. The publication build and all
+generated reports were refreshed from that revision; the candidate artwork and
+figure renders remain unapproved review material, not approval.
 
 | Area | Result | Evidence |
 |---|---|---|
@@ -15,8 +15,8 @@ uninspected evidence, not approval.
 | Locked dependencies | PASS | Combined updates installed; `pip check` reported no broken requirements |
 | Publication build | PASS | Five components and root handbook rebuilt; metadata, structure, bookmarks, and internal links validated |
 | PDF links | PASS | 459 handbook internal links; zero broken links across active publications |
-| Page renders | PASS | 1,970 / 1,970 pages have hash-valid renders at 300 DPI |
-| Human visual inspection | NOT VERIFIED | 0 / 1,970 pages inspected by a human; rendering is not inspection |
+| Page renders | PASS | 2,516 / 2,516 pages have hash-valid renders at 300 DPI |
+| Human visual inspection | NOT VERIFIED | 0 / 2,516 pages inspected by a human; rendering is not inspection |
 | Markdown links | PASS | 126 local links checked; zero broken |
 | Compilation and CLI smoke check | PASS | `compileall` and package CLI help completed successfully |
 | Lint / formatting | PASS | Ruff lint and format checks pass for `src`, `scripts`, `tests`, and root build/entry scripts |
@@ -29,13 +29,18 @@ uninspected evidence, not approval.
 ## Publication results
 
 The primary reader edition remains at
-`Errington_Complete_Gardening_Handbook.pdf` (696 pages; SHA-256
-`7d91e4ff570a055ae8855d7a68fd6efb4e2d124eec9db8581c1eb6959d4c42eb`). The
+`Errington_Complete_Gardening_Handbook.pdf` (969 pages; SHA-256
+`c80c42019df26b20b34fa67f18ea8e7e77f2ea195b9ca9d17c1ccf1cb713dcee`). The
 five component PDFs are under `publications/components/`; review and historical
 editions are separately classified. The machine-readable register contains 11
 PDF records with role, version, build date, source commit, checksum, page count,
 metadata and structure checks, render evidence, human inspection, and approval
 state.
+
+Volume III includes 137 hash-verified plant candidate plates, Volume IV includes
+137 matching candidate plates for review, and Volume V includes all 36 rendered
+educational figure candidates. Every candidate is explicitly labeled pending
+review and remains unapproved.
 
 The editorial readability pass consolidates calendar-wide timing caveats, replaces
 repeated grouped-entry prose with a keyed marker, and presents the three independent
