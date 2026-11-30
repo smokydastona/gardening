@@ -22,7 +22,7 @@
     "historical_images_approved": 0,
     "pages_approved_with_valid_preview": 0,
     "pages_render_records": 1970,
-    "pages_render_records_invalidated": 959,
+    "pages_render_records_invalidated": 2929,
     "pages_rendered_with_valid_preview": 1970,
     "pages_visually_inspected_with_valid_preview": 0,
     "pdf_files": 11,
@@ -31,8 +31,8 @@
     "plants_profile_verified": 0,
     "plants_taxonomy_verified": 0
   },
-  "generated_at_utc": "2026-11-30T06:35:14+00:00",
-  "inventory_id": "77cd53d0e5a5cf6bcc534fc50b2e61bba02d89dbce3994b358130321760ea4d3",
+  "generated_at_utc": "2026-11-30T13:57:55+00:00",
+  "inventory_id": "6634a31ad33f53c1d35d7a1c76ddef68a88dbbf1fb5a44915faf86dbc0a30bc9",
   "pdfs": [
     {
       "page_count": 315,
@@ -158,7 +158,7 @@
   ],
   "repository": {
     "branch": "main",
-    "commit_sha": "0d0c0da933cc4c3157748dead1a27907f9851b23",
+    "commit_sha": "3b411e39ada7dfb6be4e49438a89b6f2fd5c2c1b",
     "dependencies": {
       "Pillow": "13.0.0",
       "pypdf": "6.14.2",
@@ -166,7 +166,7 @@
       "pytest": "9.0.3",
       "reportlab": "5.0.0"
     },
-    "platform": "Linux-6.12.115-adc.2-x86_64-with-glibc2.39",
+    "platform": "Linux-6.12.115-adc.6-x86_64-with-glibc2.39",
     "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
     "worktree_dirty": true
   },
