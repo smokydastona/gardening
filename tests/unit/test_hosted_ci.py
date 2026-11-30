@@ -54,7 +54,11 @@ def test_hosted_ci_rejects_one_failed_job_even_when_run_conclusion_says_success(
 
 
 def test_hosted_ci_report_must_match_current_main_commit(tmp_path, monkeypatch):
-    monkeypatch.setattr(hosted_ci, "_git_state", lambda root: ("main", "current", True))
+    monkeypatch.setattr(
+        hosted_ci,
+        "_git_state",
+        lambda root, *, ignore_status_report=False: ("main", "current", ignore_status_report),
+    )
     workflows = {
         name: hosted_ci._workflow_result(
             _successful_run("current"), _successful_run("current")["details"]
@@ -79,3 +83,29 @@ def test_hosted_ci_report_must_match_current_main_commit(tmp_path, monkeypatch):
     assert any(
         "does not apply to the current branch and commit" in error for error in result["errors"]
     )
+
+
+def test_hosted_ci_report_validation_ignores_only_its_generated_status_file(tmp_path, monkeypatch):
+    observed = {}
+
+    def git_state(root, *, ignore_status_report=False):
+        observed["ignore_status_report"] = ignore_status_report
+        return "main", "current", ignore_status_report
+
+    monkeypatch.setattr(hosted_ci, "_git_state", git_state)
+    workflows = {
+        name: hosted_ci._workflow_result(
+            _successful_run("current"), _successful_run("current")["details"]
+        )
+        for name in hosted_ci.REQUIRED_WORKFLOWS
+    }
+    report_path = tmp_path / hosted_ci.OUT_PATH
+    report_path.parent.mkdir(parents=True)
+    report_path.write_text(
+        json.dumps({"branch": "main", "head_sha": "current", "workflows": workflows})
+    )
+
+    result = hosted_ci.validate_report(tmp_path)
+
+    assert result["ready"] is True
+    assert observed["ignore_status_report"] is True

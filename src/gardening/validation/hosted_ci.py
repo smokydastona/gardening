@@ -20,10 +20,13 @@ def _command(root: Path, *args: str) -> str:
     return result.stdout.strip()
 
 
-def _git_state(root: Path) -> tuple[str, str, bool]:
+def _git_state(root: Path, *, ignore_status_report: bool = False) -> tuple[str, str, bool]:
     branch = _command(root, "git", "branch", "--show-current")
     head_sha = _command(root, "git", "rev-parse", "HEAD")
-    worktree_clean = not _command(root, "git", "status", "--porcelain", "--untracked-files=all")
+    status_command = ["git", "status", "--porcelain", "--untracked-files=all"]
+    if ignore_status_report:
+        status_command.extend(["--", ".", f":(exclude){OUT_PATH.as_posix()}"])
+    worktree_clean = not _command(root, *status_command)
     return branch, head_sha, worktree_clean
 
 
@@ -161,7 +164,7 @@ def validate_report(root: Path) -> dict:
             "workflows": {},
         }
     report = json.loads(path.read_text(encoding="utf-8"))
-    branch, head_sha, worktree_clean = _git_state(root)
+    branch, head_sha, worktree_clean = _git_state(root, ignore_status_report=True)
     errors = []
     if branch != "main":
         errors.append(f"Hosted CI report is being checked on non-main branch {branch!r}.")
