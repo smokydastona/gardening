@@ -9,8 +9,8 @@ An ancestor's history remains reachable from `main`, but this is not asset appro
 |---|---|---:|---|
 | `main` | `6f644db097eeb637319318d088ef00b28a0b43b5` | 0/0 | Canonical |
 | `ci/verify-cpu-ci-match` | `f96ed8c2bfcc23634eff19cdcb05ba2927a77d41` | 49/1 | Retain; PR #13 tests the PR path filter and remains open |
-| `copilot/botanical-illustration-studio` | `f687abdea7ab0eead044038648c10267d460556e` | 96/0 | Ancestor of main; eligible for retirement |
-| `copilot/production-readiness-20261130` | `d90dd779ff22fec28d91065b5b9dde18b49b8296` | 4/0 | Ancestor of main; PR #15 merged; eligible for retirement |
+| `copilot/botanical-illustration-studio` | `f687abdea7ab0eead044038648c10267d460556e` | 96/0 | Retired after confirming the tip is an ancestor of main and no PR is open |
+| `copilot/production-readiness-20261130` | `d90dd779ff22fec28d91065b5b9dde18b49b8296` | 4/0 | Retired after confirming ancestry and merged PR #15 |
 | `dependabot/github_actions/actions/checkout-7.0.1` | `d1000e8971dfc9f45bd8e8b509183110110b5781` | 47/1 | Retain PR #4 pending integrated validation |
 | `dependabot/github_actions/actions/download-artifact-8.0.2` | `f418d29ac4b9c03b120169956253f57d6395e828` | 42/1 | Retain PR #5 pending integrated validation |
 | `dependabot/github_actions/actions/setup-python-7.1.0` | `ce2176aecb0b4e3a1a525a6c3c673ebea85d4a8d` | 47/1 | Retain PR #7 pending integrated validation |
@@ -32,6 +32,10 @@ The historical illustration commit is an ancestor of `main`. The existing
 sequences, two duplicate groups and seven possible near-duplicate pairs. Identity, rights,
 and approval remain unresolved. Keep its explicit recovery branch until asset preservation
 and access are independently reconfirmed during consolidation.
+
+The two merged Copilot branches were retired on 2026-11-30 with their expected tips
+checked at deletion. Their commits remain reachable from `main`. The other 12 branches
+in the snapshot remain, including the historical recovery branch.
 
 No dependency update is integrated by this audit. Nine open dependency PRs each contain a
 unique commit; review breaking changes and test the combined lock and publication build
