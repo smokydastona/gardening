@@ -25,7 +25,7 @@ Regenerate with `python generate_release_status.py`.
 - Claim evidence extracts or source locations recorded: 19 of 21; current claim statuses: `{'CONFLICTING_EVIDENCE': 6, 'REQUIRES_HUMAN_REVIEW': 15}`.
 - Verification audit blockers: 26; structural errors: 0. See `reports/VERIFICATION_AUDIT.json`.
 - Calendar entry-level review register: 359 records; 0 verified, 0 corrected, 0 rejected, 359 unresolved, 0 approved for publication. Missing source evidence: 359; unverified plant identities: 359; release-ready: False.
-- Current PDF visual QA inventory: 11 publications and 1956 pages; 0 pages inspected. Hash/page snapshot errors: 0; release-ready: False.
+- Current PDF visual QA inventory: 11 publications and 1970 pages; 0 pages inspected. Hash/page snapshot errors: 0; release-ready: False.
 
 ## Assets and publications
 
@@ -40,23 +40,23 @@ PDF publication-set structural validation: **PASS** (The complete reader edition
 
 | PDF role | Current file check |
 |---|---|
-| Validated component / build input | `Errington_Gardening_Encyclopedia.pdf` — Present; 308 pages |
+| Validated component / build input | `Errington_Gardening_Encyclopedia.pdf` — Present; 315 pages |
 | Validated component / build input | `Errington_Monthly_Gardening_Guide.pdf` — Present; 44 pages |
 | Validated component / build input | `Errington_Illustrated_Plant_Directory.pdf` — Present; 156 pages |
 | Validated component / build input | `Errington_Botanical_Illustration_Collection.pdf` — Present; 140 pages |
 | Validated component / build input | `Errington_Educational_Figure_Collection.pdf` — Present; 39 pages |
-| Primary reader-facing edition | `Errington_Complete_Gardening_Handbook.pdf` — Present; 689 pages |
+| Primary reader-facing edition | `Errington_Complete_Gardening_Handbook.pdf` — Present; 696 pages |
 
-PDF inventory and page-review snapshot: **11 documents, 1956 pages, 0 inspected**. This includes reader PDFs, legacy/source PDFs, and internal review artifacts; it is not print approval.
+PDF inventory and page-review snapshot: **11 documents, 1970 pages, 0 inspected**. This includes reader PDFs, legacy/source PDFs, and internal review artifacts; it is not print approval.
 
 | PDF | Inventory role | Pages | SHA-256 |
 |---|---|---:|---|
 | `Errington BC Zone 8a Planting Calendar.pdf` | historical source document; not a current recommendation | 89 | `12c570c5f225fa9dcfeba3af7f9b01a655acf86961341a58e8b89778d9860ca7` |
 | `Errington_Botanical_Illustration_Collection.pdf` | component | 140 | `5d655ada1828f9b65b7e65319e8ddf06ae1ff4eafe441dee4db763b483ea5b97` |
-| `Errington_Complete_Gardening_Handbook.pdf` | primary reader edition | 689 | `bdeb09ba636c3516b18f51e0aa64b074eec2f3cb3130facfbf03a0dad9b41de0` |
+| `Errington_Complete_Gardening_Handbook.pdf` | primary reader edition | 696 | `a630b9ecada4a26d401079164e3a3ca1383b92cbc8db3870d266e4f53e1c4b52` |
 | `Errington_Educational_Figure_Collection.pdf` | component | 39 | `6bb1f77a5119b375f848e552107d38fc30c41b284d889dc18bc8eef143bd248e` |
 | `Errington_Educational_Figure_Review.pdf` | internal review artifact | 39 | `ff41145f542c6c7762b128ee245c9e3408e9250de8e7632943065911ec558152` |
-| `Errington_Gardening_Encyclopedia.pdf` | component | 308 | `2b6d21736156d85d33c65dfc442d3a7fc019adc35a568b02e1054a87b90b390b` |
+| `Errington_Gardening_Encyclopedia.pdf` | component | 315 | `c2e2fb76a879ba9cdbb92e8424e7dc27d8a97b71547b3c004930e891114c9d85` |
 | `Errington_Illustrated_Plant_Directory.pdf` | component | 156 | `8d54ad34eee98f131cd95be44770fc7706b1a61168486c6c702d1fc969b18ed0` |
 | `Errington_Image_Review_Checklist.pdf` | internal review artifact | 174 | `0c708b210931f0e20d0cf4742e7c9eb37f18783e92492fe4c8d0a010fbbe20e0` |
 | `Errington_Monthly_Gardening_Guide.pdf` | component | 44 | `e7b28eaa8cb5263db06da37908dcb3e1abdde5fc41c0fb0b62ca24b0e5c6a27c` |

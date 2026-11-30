@@ -542,9 +542,10 @@ losses, and next-season changes. Separate observations from interpretations.
 
 ## Sources and scope for this working addition
 
-Indexed source summaries were consulted on 2026-11-23 and 2026-11-28. Network access did not
-allow direct page retrieval during this update. These links are research leads and general
-horticultural references; direct source review, claim-level evidence capture, and human
+These references were first added from indexed source summaries on 2026-11-23 and 2026-11-28.
+The source-led appendix below records the specific pages and PDFs retrieved through the relay
+on 2026-11-30; it does not retroactively verify every reference in this list. These remain
+research leads and general horticultural references; claim-level evidence capture and human
 review are still required before publication. Their geography is not Errington unless
 explicitly stated.
 
@@ -660,8 +661,9 @@ catalog entries, not reports of pages or files checked during this update. Title
 summaries are included only where identifiable from the supplied material. URLs are retained
 as supplied; the incomplete link below is deliberately not repaired.
 
-**Inspection coverage (2026-11-30):** No PDF body was inspected and no PDF-derived gardening
-advice was added. A browser navigation to
+**Inspection coverage (2026-11-30):** None of the 67 complete PDFs in this original
+supplemental bibliography was successfully inspected, and no advice from those PDFs is
+included here. A browser navigation to
 <https://goert.ca/wp/wp-content/uploads/GOERT-Gardeners-Handbook-2011.pdf> failed with
 `net::ERR_BLOCKED_BY_CLIENT`; a direct web fetch and an ordinary `curl --head --location`
 retry then failed DNS resolution (`No address associated with hostname` /
@@ -672,11 +674,9 @@ a short cached excerpt for the GOERT PDF; it is not a substitute for inspecting 
 was not used as a basis for gardening recommendations. Direct fetch attempts for the GOERT and
 Oregon State PDFs failed before any PDF bytes were retrieved. A normal DNS-resolution check
 for all 59 unique hosts associated with the 67 complete resource URLs and one truncated URL
-also failed (`No address associated with hostname`). None of the 67 complete source PDFs has
-been inspected. The repository relay was not used: its workflow commits fetched response
-bodies to `main`, and reuse terms for these sources are unverified. No workflow was registered
-in this session. Catalog descriptions and rights notes below are from the supplied material
-only.
+also failed (`No address associated with hostname`). A later artifact-only relay was used for
+the separate source set in the appendix below; this does not change the inspection status of
+these 67 PDFs. Catalog descriptions and rights notes below are from the supplied material only.
 
 #### Regional gardening, seed, soil, greenhouse, and breeding references
 
@@ -865,5 +865,207 @@ The supplied list labels some items as open access, public domain, or Creative C
 Those are user-provided descriptions, not independent license determinations. In particular,
 a free-to-read or downloadable file, a search result, or educational use does not by itself
 grant redistribution or adaptation rights. Check the exact edition, creator, and rights notice
-before reusing any content. No linked PDF was downloaded, merged, or reproduced for this
-catalog.
+before reusing any content. The catalog does not reproduce or merge linked works. Subsequent
+relay retrievals and synthesized notes are identified separately in the source-led appendix
+below; those retrievals do not establish reuse rights.
+
+## Appendix: Source-led additions from the 2026-11-30 relay
+
+The first relay fetched HTML for 32 links and returned failures for 6 of the 38 records.
+A second relay retrieved two PDFs and two HTML pages, and returned two further 403s.
+The notes synthesize those retrieved bodies, not other linked PDFs, book chapters or
+pages. Some successful responses are publication or book landing pages rather than the
+full text; their descriptions are useful leads, not evidence for detailed instructions.
+The register below identifies each page, URL, and retrieval status. References such as
+[R18] point to that register and the named page or section. Retrieval does not establish
+independent local verification, current availability, or permission to reproduce material.
+No new local frost dates or planting schedules are established here.
+
+### Regional context, plant science, and seed
+
+- **Use regional books as a starting point, not a local weather record.** The Washington
+  State University Pacific Northwest handbook page [R01] is a regional handbook landing
+  page, not an Errington climate observation. Measure conditions in the garden and keep
+  the calendar's frost anchors provisional.
+- **Look at the whole plant and soil system.** The Minnesota plant-science book landing
+  page [R02] organizes its subject around plant structures, growth requirements,
+  genetics and propagation. The Iowa soil-science book pages [R07, R08] distinguish
+  physical, chemical and biological properties; the SARE soil guide page [R09] connects
+  those properties with organic matter and management. Use these as paths for further
+  chapter-level study rather than treating an amendment as a universal cure.
+- **Plan seed production separately from a food harvest.** The Organic Seed Alliance
+  guide's introductory page [R06] describes choosing varieties, maintaining traits,
+  and harvesting, processing and storing seed, with a Pacific Northwest basis but
+  adaptation needed elsewhere. Before saving a particular crop, consult its full
+  crop-specific instructions. The plant-breeding book landing page [R10] distinguishes
+  clonal, synthetic, pure-line and hybrid cultivars; do not assume seed from every
+  named cultivar will reproduce the parent.
+
+### Cover crops, habitat, pests, and irrigation
+
+- **Choose the cover crop for the job and site.** BC's cover-crops page [R18,
+  introduction and species descriptions] distinguishes grasses, legumes and other
+  broadleaves and notes that performance varies with soil and climate. Select for the
+  intended purpose, such as protecting bare soil, then check the species factsheet and
+  how the crop will be managed before planting. The SARE cover-crop book [R41, pp.
+  12–14] recommends defining the objective and the available place and time, including
+  how the cover will be seeded and managed, before trying options.
+- **Make flowering habitat deliberate.** The pollinator bulletin [R39, pp. 5–6]
+  describes flowering broadleaves as bee forage and grasses as potentially useful for
+  other goals, including habitat for some predators. Check whether a proposed cover
+  can host pests or diseases of the following crop [R39, p. 6]; plan flowering and
+  termination around both habitat and the next planting. The SARE and Xerces pages
+  [R19, R40] describe the same bulletin, not independent evidence. Cover crops do not
+  replace all other habitat needs [R39, p. 13].
+- **Identify before intervening.** BC's home-garden pest page [R11] links to a guide
+  emphasizing prevention and integrated pest management, alongside resources for
+  identifying beneficial insects. Use it as a regional diagnostic starting point;
+  neither damage nor the presence of an insect alone establishes the cause.
+- **Size water delivery to the system.** The Kentucky drip-irrigation publication page
+  [R22] identifies flow and system-design calculations as its subject, but its detailed
+  bulletin was not retrieved. Check the full design and current equipment instructions
+  before choosing components. The Kentucky culinary-herbs page [R21] identifies an
+  archived publication but supplies no herb-growing instructions in its HTML; consult
+  the actual publication before adding those details.
+
+### Rainwater and rainscaping
+
+- A roof collection system needs a catchment, conveyance, debris screening, storage,
+  and a safe overflow; pumps or further treatment depend on the layout and intended use
+  [R29, system components; R30, introduction]. Clean screens and first-flush devices
+  regularly, and cover tanks and screen vents to discourage pests [R29, leaf screens,
+  first flush and storage].
+- Roof runoff is not automatically drinking water. Consider roof and storage materials,
+  contamination, treatment and the intended use; check current BC and local rules and
+  food-safety guidance before using it on food crops. The Oregon and Ontario sources
+  [R29, R30] describe their own jurisdictions, not BC legal requirements.
+- A rain garden directs runoff to soil and plants rather than storage [R16]. Plan its
+  location, planting, installation and maintenance together; don't transfer the Arizona
+  arid-land assumptions in the landscape-water guide page [R15] to Errington rainfall.
+  The Arizona page describes system components and design, but the linked guide itself
+  was not retrieved.
+
+### Hydroponics and propagation
+
+- Hydroponics supplies plant nutrients in water rather than soil. Roots may be supported
+  in liquid or in a soilless medium [R12, introduction]. For a small home system, use
+  drinking-quality water, a fertilizer formulated for hydroponics, and monitor water
+  levels; plants also need light and oxygen [R32, water and nutrients]. Keep the nutrient
+  solution cool and out of sunlight, and use food-grade materials in contact with it
+  [R33, essential aspects]. Controlled conditions require monitoring, not an assumption
+  that every system saves a fixed quantity of water or produces year-round.
+- **Grafting:** choose compatible stock and scion, and align their cambium so the parts
+  can unite [R14, introduction and rootstock]. The WSU grafting publication page [R13]
+  describes an archived handbook with a plant-by-plant table, but its full text was not
+  retrieved. Confirm species, method and appropriate local timing before cutting; do not
+  turn Mississippi seasonal examples [R14] into Errington dates.
+- **Cuttings:** the PNW stem-cuttings publication page [R34] describes a guide for
+  shrubs, vines and trees and a plant-specific rooting reference. Its linked full guide
+  was not retrieved, so check the plant and method there before propagating.
+
+### Orchard pruning
+
+Training builds a manageable framework; pruning is not simply cutting the top off a
+tree. On a branch removal cut, preserve the raised branch collar without leaving a
+stub or making a flush cut [R35, branch collar]. A thinning cut removes a branch at
+its origin; a heading cut shortens it and can stimulate nearby shoots [R36, pruning
+cuts]. Choose the system and timing for the fruit species and local disease risk.
+Maine's season guidance [R36] is not an Errington schedule; the PNW guide [R35]
+also distinguishes sweet cherry timing from other fruit trees.
+
+### Worm bins and biochar
+
+- Use composting worms such as red wigglers in a ventilated, draining bin with bedding
+  and food scraps; protect the bin from temperature extremes [R23, materials; R24,
+  choosing worms and bedding]. Worm composting is a cool process and does not reliably
+  destroy weed seeds [R23, comparison with conventional composting].
+- Biochar properties vary with feedstock and production conditions [R25, properties].
+  Check the source material and avoid contaminated feedstocks such as treated or painted
+  wood; biochar is not a substitute for fertilizer [R26]. Its effects depend on the
+  material and site: the stormwater evidence review [R27] reports mixed results for
+  nutrient removal, so don't assume it will prevent nutrient losses in a garden.
+
+### Store the harvest by crop
+
+Start with sound produce and monitor storage temperature and humidity rather than
+assuming one cellar fits every crop [R20, storage conditions; R37, factors affecting
+storage]. Keep apples and pears separate from vegetables: ripening fruit releases
+ethylene, and strong vegetable odours can transfer [R37]. Alaska's storage guide [R38,
+storage requirements] separates moist conditions for many roots from dry conditions for
+onions and winter squash. Consult crop-specific tables: for example Missouri [R37]
+warns against storing sweet potatoes below 50°F (10°C). Prevent freezing and do not
+apply Alaska's climate or cellar design directly to an Errington site.
+
+### Relay source register
+
+All statuses are the relay's HTTP results on **2026-11-30**, not present-day checks.
+Titles below are the retrieved page or publication titles; descriptions identify
+landing pages where full instructions were not in the HTML. For failures, the observed
+error-page title is given and any target description is explicitly unverified.
+
+1. **[R01] The Pacific Northwest Gardener’s Handbook: Growing for the Future** — WSU, handbook landing page; HTTP 200. <https://extension.wsu.edu/pnw-gardeners-handbook/>
+2. **[R02] The Science of Plants** — University of Minnesota, book landing page; HTTP 200. <https://open.lib.umn.edu/horticulture/>
+3. **[R03] Temporarily Down for Maintenance** — Gutenberg error-page title; intended work title not established; HTTP 503. <https://www.gutenberg.org/files/9550/9550-h/9550-h.htm>
+4. **[R04] Temporarily Down for Maintenance** — Gutenberg error-page title; intended subject-list title not established; HTTP 503. <https://www.gutenberg.org/ebooks/subject/1242?sort_order=title>
+5. **[R05] 403 Forbidden** — OER Commons error-page title; intended gardening-browse page title not established; HTTP 403. <https://oercommons.org/browse?f.keyword=gardening>
+6. **[R06] A Seed Saving Guide for Gardeners and Farmers** — Organic Seed Alliance, introductory publication page; HTTP 200. <https://seedalliance.org/publications/seed-saving-guide/>
+7. **[R07] Introduction to Soil Science, Second Edition** — Iowa State University Digital Press, book landing page; HTTP 200. <https://iastate.pressbooks.pub/isudp-2025-201/>
+8. **[R08] Introduction to Soil Science** — Iowa State University Digital Press, earlier-edition landing page; HTTP 200. <https://iastate.pressbooks.pub/introsoilscience/>
+9. **[R09] Building Soils for Better Crops** — SARE, fourth-edition publication landing page; HTTP 200. <https://www.sare.org/resources/building-soils-for-better-crops/>
+10. **[R10] Plant Breeding Methods** — Iowa State University Digital Press, book landing page; HTTP 200. <https://iastate.pressbooks.pub/plantbreedingmethods/>
+11. **[R11] Pest Management in the Home and Garden** — Province of British Columbia, resource index; HTTP 200. <https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/animals-and-crops/plant-health/insects-and-plant-diseases/home-garden>
+12. **[R12] Controlled Environment Agriculture: Hydroponic Farming** — University of Missouri Extension; HTTP 200. <https://extension.missouri.edu/publications/g6986>
+13. **[R13] Archived - Propagation of Plants by Grafting and Budding** — WSU Extension Publications, archived publication landing page; HTTP 200. <https://pubs.extension.wsu.edu/product/propagation-of-plants-by-grafting-and-budding/>
+14. **[R14] Basic Grafting Techniques** — Mississippi State University Extension; HTTP 200. <https://extension.msstate.edu/publications/basic-grafting-techniques>
+15. **[R15] Harvesting Rainwater for Landscape Use** — University of Arizona Cooperative Extension, publication landing page; HTTP 200. <https://extension.arizona.edu/publication/harvesting-rainwater-landscape-use>
+16. **[R16] Rainscaping Education Program** — Purdue Extension, program page; HTTP 200. <https://extension.purdue.edu/rainscaping/>
+17. **[R17] 404 Error - Page Not Found** — SARE error-page title; intended *Managing Cover Crops Profitably* page not retrieved; HTTP 404. <https://www.sare.org/resources/managing-cover-crops-profitably/>
+18. **[R18] Cover crops** — Province of British Columbia; HTTP 200. <https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/agricultural-land-and-environment/soil-nutrients/management/cover-crops>
+19. **[R19] Cover Cropping for Pollinators and Beneficial Insects** — SARE, bulletin landing page; HTTP 200. <https://www.sare.org/resources/cover-cropping-for-pollinators-and-beneficial-insects/>
+20. **[R20] Bulletin #4135, Storage Conditions: Fruits and Vegetables** — University of Maine Cooperative Extension; HTTP 200. <https://extension.umaine.edu/publications/4135e/>
+21. **[R21] Culinary Herbs** — University of Kentucky Extension Publications, archived publication landing page; HTTP 200. <https://publications.mgcafe.uky.edu/ho-74>
+22. **[R22] Go with the Flow: Simple Calculations for Drip Irrigation** — University of Kentucky Extension Publications, archived publication landing page; HTTP 200. <https://publications.mgcafe.uky.edu/ho-122>
+23. **[R23] Composting with worms** — Oregon State University Extension; HTTP 200. <https://extension.oregonstate.edu/catalog/em-9034-composting-worms>
+24. **[R24] Vermicomposting** — Utah State University Extension; HTTP 200. <https://extension.usu.edu/yardandgarden/research/vermicomposting>
+25. **[R25] Biochar: Properties and Potential** — Penn State Extension; HTTP 200. <https://extension.psu.edu/biochar-properties-and-potential>
+26. **[R26] Biochars and Their Uses in Agriculture** — Cornell Cooperative Extension; HTTP 200. <https://warren.cce.cornell.edu/gardening-landscape/warren-county-master-gardener-articles/-biochars-and-their-uses-in-agriculture>
+27. **[R27] Biochar** — LID SWM Planning and Design Guide, stormwater evidence review; HTTP 200. <https://wiki.sustainabletechnologies.ca/wiki/Biochar>
+28. **[R28] Just a moment...** — Oklahoma State error-page title; intended rainwater-system fact-sheet title not established; HTTP 403. <https://extension.okstate.edu/fact-sheets/design-of-rainwater-harvesting-systems-in-oklahoma>
+29. **[R29] Harvesting Rainwater for Use in the Garden** — Oregon State University Extension; HTTP 200. <https://extension.oregonstate.edu/catalog/em-9101-harvesting-rainwater-use-garden>
+30. **[R30] Rainwater harvesting** — LID SWM Planning and Design Guide, Ontario-oriented systems page; HTTP 200. <https://wiki.sustainabletechnologies.ca/wiki/Rainwater_harvesting>
+31. **[R31] Just a moment...** — Oklahoma State error-page title; intended hydroponics fact-sheet title not established; HTTP 403. <https://extension.okstate.edu/fact-sheets/hydroponics>
+32. **[R32] Hydroponics at Home** — University of New Hampshire Extension; HTTP 200. <https://extension.unh.edu/resource/hydroponics-home>
+33. **[R33] Hydro hints: What is hydroponics?** — Oregon State University Extension; HTTP 200. <https://extension.oregonstate.edu/catalog/em-9453-hydro-hints-what-hydroponics>
+34. **[R34] Propagating Shrubs, Vines, and Trees from Stem Cuttings** — Oregon State University Extension, publication landing page; HTTP 200. <https://extension.oregonstate.edu/catalog/pub/pnw-152-propagating-shrubs-vines-trees-stem-cuttings>
+35. **[R35] Training and pruning your home orchard** — Oregon State University Extension; HTTP 200. <https://extension.oregonstate.edu/catalog/pnw-400-training-pruning-your-home-orchard>
+36. **[R36] Pruning** — University of Maine Cooperative Extension: Tree Fruits; HTTP 200. <https://extension.umaine.edu/fruit/growing-fruit-trees-in-maine/pruning/>
+37. **[R37] Home Storage of Fruits and Vegetables in Root Cellars** — University of Missouri Extension; HTTP 200. <https://extension.missouri.edu/publications/mp562>
+38. **[R38] Vegetable Storage in Root Cellars** — University of Alaska Fairbanks Cooperative Extension Service; HTTP 200. <https://www.uaf.edu/ces/publications/database/food/vegetable-storage.php>
+
+The six failed records [R03–R05, R17, R28, R31] are source gaps, not evidence of
+the inaccessible works' contents. Their target titles cannot be verified from these
+error responses; do not substitute the error-page titles as work titles.
+
+### Replacement and mirror relay
+
+The second relay's results below are from **2026-11-30**. The successful mirror does
+not change the 404 recorded for the original SARE URL, nor do the attempted print PDFs
+change the two original Oklahoma State 403s. Titles of blocked works remain unverified.
+
+- **[R39] Cover Cropping for Pollinators and Beneficial Insects** — NRCS-hosted
+  16-page SARE bulletin, HTTP 200 PDF; <https://nrcspad.sc.egov.usda.gov/DistributionCenter/pdf.aspx?productID=1229>.
+- **[R40] Cover Cropping for Pollinators and Beneficial Insects** — Xerces Society,
+  bulletin landing page, HTTP 200 HTML; <https://xerces.org/publications/guidelines/cover-cropping-for-pollinators-and-beneficial-insects>.
+- **[R41] Managing Cover Crops Profitably, Third Edition** — SARE, University of
+  Maryland repository mirror, HTTP 200 PDF after redirect; third printing, June 2012.
+  <https://drum.lib.umd.edu/bitstreams/3cc4afe3-22c7-4461-a77a-a642c6800ce4/download>.
+- **[R42] Just a moment...** — Oklahoma State error-page title; intended rainwater
+  harvesting print PDF title unverified, HTTP 403;
+  <https://extension.okstate.edu/fact-sheets/print-publications/bae/design-of-rainwater-harvesting-systems-in-oklahoma-bae-1757.pdf>.
+- **[R43] Just a moment...** — Oklahoma State error-page title; intended hydroponics
+  print PDF title unverified, HTTP 403;
+  <https://extension.okstate.edu/fact-sheets/print-publications/hla/hydroponics-hla-6442.pdf>.
+- **[R44] Internet Archive: Digital Library of Free & Borrowable Texts, Movies, Music & Wayback Machine** —
+  HTTP 200 HTML at <https://archive.org>; the generic home page is not a retrieved
+  book and does not verify any named title.
+  No specific collection URL or book content was supplied in this relay.
