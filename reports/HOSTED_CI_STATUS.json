@@ -1,6 +1,6 @@
 {
   "branch": "main",
-  "head_sha": "a5a648fb16ee25b0941253f4a2deb7c1fdb040d6",
+  "head_sha": "42861da3698a7c4e90069111d41fc9675c29e737",
   "required_workflows": [
     "CPU CI",
     "Build Encyclopedia",
@@ -9,8 +9,8 @@
   "ready": false,
   "workflows": {
     "CPU CI": {
-      "run_id": 46493011694,
-      "head_sha": "a5a648fb16ee25b0941253f4a2deb7c1fdb040d6",
+      "run_id": 46493201228,
+      "head_sha": "42861da3698a7c4e90069111d41fc9675c29e737",
       "status": "completed",
       "conclusion": "action_required",
       "job_count": 0,
@@ -19,18 +19,18 @@
       "reason": "A completed success conclusion and at least one successful job are required."
     },
     "Build Encyclopedia": {
-      "run_id": 46493011466,
-      "head_sha": "a5a648fb16ee25b0941253f4a2deb7c1fdb040d6",
-      "status": "completed",
-      "conclusion": "action_required",
+      "run_id": null,
+      "head_sha": "42861da3698a7c4e90069111d41fc9675c29e737",
+      "status": "not_found",
+      "conclusion": null,
       "job_count": 0,
       "jobs": [],
       "passed": false,
-      "reason": "A completed success conclusion and at least one successful job are required."
+      "reason": "No run exists for this workflow at the current commit."
     },
     "Auto-rebuild deliverables": {
-      "run_id": 46493011656,
-      "head_sha": "a5a648fb16ee25b0941253f4a2deb7c1fdb040d6",
+      "run_id": 46493200587,
+      "head_sha": "42861da3698a7c4e90069111d41fc9675c29e737",
       "status": "completed",
       "conclusion": "action_required",
       "job_count": 0,
@@ -39,5 +39,5 @@
       "reason": "A completed success conclusion and at least one successful job are required."
     }
   },
-  "checked_at": "2026-11-30T19:14:37.520500+00:00"
+  "checked_at": "2026-11-30T19:15:35.846077+00:00"
 }
