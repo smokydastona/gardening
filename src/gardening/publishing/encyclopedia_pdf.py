@@ -594,6 +594,24 @@ class GardenNote(Flowable):
         self.canv.restoreState()
 
 
+class TopicRule(Flowable):
+    def __init__(self, width: float, color: colors.Color) -> None:
+        super().__init__()
+        self.width = width
+        self.height = 5
+        self.color = color
+
+    def draw(self) -> None:
+        self.canv.saveState()
+        self.canv.setStrokeColor(design.RULE_COLOR)
+        self.canv.setLineWidth(0.7)
+        self.canv.line(0, 1, self.width, 1)
+        self.canv.setStrokeColor(self.color)
+        self.canv.setLineWidth(2.2)
+        self.canv.line(0, 1, min(34, self.width), 1)
+        self.canv.restoreState()
+
+
 def add_section_opener(
     story: list,
     styles: dict[str, ParagraphStyle],
@@ -603,6 +621,11 @@ def add_section_opener(
 ) -> None:
     story.append(Spacer(1, 0.55 * inch))
     story.append(Paragraph("Errington Encyclopedia", styles["SectionKicker"]))
+    heading.style = ParagraphStyle(
+        f"SectionTitle-{index}",
+        parent=styles["SectionTitle"],
+        textColor=design.chapter_color(section["title"]),
+    )
     story.append(heading)
     story.append(Paragraph(paragraph_text(section["deck"]), styles["SectionDeck"]))
     story.append(GardenNote(SECTION_NOTES[section["title"]], index))
@@ -740,6 +763,7 @@ def add_markdown_lines(
     ast = MARKDOWN(text)
     note_index = 0
     heading_count = 0
+    heading_style_index = 0
     for token in ast:
         kind = token["type"]
         if kind == "blank_line":
@@ -748,7 +772,22 @@ def add_markdown_lines(
             level = token.get("attrs", {}).get("level", 1)
             style_name = "H1" if level == 1 else "H2" if level == 2 else "H3"
             heading_text = inline(token.get("children", []))
-            heading = Paragraph(heading_text, styles[style_name])
+            heading_style_index += 1
+            color = (
+                design.month_color(heading_text)
+                if level == 2
+                and section_title == "Monthly Reference"
+                and heading_text in MONTH_NAMES
+                else design.chapter_color(heading_text)
+            )
+            heading_style = ParagraphStyle(
+                f"{style_name}-{heading_style_index}",
+                parent=styles[style_name],
+                textColor=color,
+            )
+            heading = Paragraph(heading_text, heading_style)
+            if level == 2:
+                story.append(TopicRule(doc_width, color))
             if (
                 level == 2
                 and section_title == "Monthly Reference"

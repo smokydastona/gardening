@@ -236,7 +236,7 @@ Netting and fencing require maintenance and safe access; follow applicable wildl
 ### Twelve-month almanac
 
 Use the Monthly Reference for the source's full twelve-month entries, page numbers, and
-action labels. Those mechanically classified rows are not independently reviewed; grouped
+action labels. Those rows are mechanically classified; grouped
 plant names must stay grouped. Use this repeatable checklist each month rather than copying a
 date into a plant-specific recommendation:
 

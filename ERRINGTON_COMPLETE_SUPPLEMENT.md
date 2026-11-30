@@ -3,13 +3,16 @@
 This section brings together the repository's plant inventory, matching calendar
 transcriptions, available plant-claim research notes, educational figure concepts,
 and practical worked examples. A source transcription or recorded name is not a
-verified recommendation. Plant-specific soil, water, spacing, pest, and disease
-guidance is not independently reviewed in this repository.
+verified recommendation. Practical profiles, where provided, are source-attributed
+working guidance drafted from extension search excerpts; the full guides have not
+yet been checked.
+AI-researched means sources were used to draft the profile; AI-reviewed means
+the AI also checked it for consistency and unsupported claims. Owner-reviewed
+means the owner recorded acceptance after checking the sources.
 
 ## How to use the plant index
 
-Use the monthly reference for the complete source transcription. The entries below
-are a cross-reference, not additional planting advice. Calendar matches are shown
+Use the monthly reference for the complete source transcription. Calendar matches below are shown
 verbatim with their source month and page. When a source row names multiple plants,
 the whole grouped row is retained; it does not establish a separate timing for each
 plant. All recorded taxonomy remains unverified; names marked for resolution need further research.
@@ -46,7 +49,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Asparagus officinalis\
 **Family as recorded (unverified):** Asparagaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-reviewed
+
+**Scope:** Garden asparagus grown from crowns or seed.
+
+**Plant:** Choose a permanent, well-drained bed. Plant one-year-old crowns in a furrow about 15–20 cm deep in heavy soil or 25–30 cm in sandy soil, about 30 cm apart. Cover with 5–8 cm of soil and fill the furrow gradually as ferns grow.
+
+**Care:** Water after planting and keep the bed weeded. Provide roughly 2.5 cm of water a week when rain is insufficient. Leave unharvested spears to develop into ferns that feed the crowns.
+
+**Harvest:** Do not harvest the first spring after planting crowns. If plants grew strongly, harvest 15–20 cm spears for only two weeks in the second spring; then let the ferns grow. Seed-grown plants need longer to establish.
+
+**Watch:** Check spears and ferns for asparagus beetles and feeding damage. Poor drainage can damage crowns; investigate declining plants rather than assuming a cause.
+
+**Errington:** In Errington, wait until the bed is workable rather than planting into cold, waterlogged soil; observe drainage at your own site.
+
+**Practical source:** [Growing asparagus in home gardens, University of Minnesota Extension](https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-asparagus)
 
 **Errington calendar source mentions**
 
@@ -71,7 +88,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Phaseolus vulgaris\
 **Family as recorded (unverified):** Fabaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-reviewed
+
+**Scope:** Common snap beans (Phaseolus vulgaris); other beans may need different care.
+
+**Plant:** Direct sow after frost risk has passed and the soil has warmed; seed can rot in cold soil. Choose well-drained soil amended with compost. Install a trellis at planting for climbing pole beans.
+
+**Care:** Keep soil supplied with moisture, particularly in dry weather; about 2.5 cm of rain or water per week is a starting point. Check the soil rather than watering on a fixed schedule.
+
+**Harvest:** Pick snap pods while tender and keep picking to encourage further harvest. Pole beans can bear repeatedly through the season; sow bush beans in succession for a longer harvest.
+
+**Watch:** Inspect young leaves and pods for beetle damage. Identify the pest before choosing a treatment.
+
+**Errington:** For Errington, use soil warmth and local frost forecasts rather than a fixed date; a wet spring bed can remain cold after the air warms.
+
+**Practical source:** [Growing beans in home gardens, University of Minnesota Extension](https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-beans)
 
 **Errington calendar source mentions**
 
@@ -90,7 +121,22 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Beta vulgaris\
 **Family as recorded (unverified):** Amaranthaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Table beets grown for roots and greens.
+
+**Plant:** Direct sow in a prepared bed and keep the seedbed evenly moist until seedlings emerge. Beet seeds may take 10–15 days to germinate.
+
+**Care:** Thin seedlings to leave room for roots to grow. Use the thinnings in salads and keep the bed weeded.
+
+**Harvest:** Lift roots when they reach a useful size; young greens can also be harvested. A later sowing can provide a fall crop.
+
+**Watch:** Check leaves for holes or spots and roots for damage; use a plant-diagnostic guide to identify the cause before treating.
+
+**Errington:** Use the coastal Oregon guide as a regional analogue, not as exact Errington dates; work soil only when it is not waterlogged.
+
+**Practical source:** [Beets, Oregon State University Extension](https://extension.oregonstate.edu/imported-publication/beets)
+**Additional source:** https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/beet/index.html
 
 **Errington calendar source mentions**
 
@@ -119,7 +165,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Capsicum annuum\
 **Family as recorded (unverified):** Solanaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Sweet bell peppers grown for fruit.
+
+**Plant:** Start seed indoors about eight weeks before planting out, or buy healthy transplants. Gradually acclimate seedlings; transplant after frost danger has passed and nights stay above 10 °C.
+
+**Care:** Provide a sunny, warm site and consistent soil moisture. Water the soil thoroughly rather than spraying foliage.
+
+**Harvest:** Clip fruit from the plant when it reaches mature size. Bell peppers can be used green or allowed to develop their mature color.
+
+**Watch:** Check for aphids, fruit sunscald, and blossom-end rot; uneven soil moisture can contribute to the latter.
+
+**Errington:** In Errington, choose a warm, sheltered position and wait for settled warm weather; cool nights can slow peppers.
+
+**Practical source:** [Growing peppers, University of Minnesota Extension](https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-peppers)
 
 **Errington calendar source mentions**
 
@@ -136,7 +196,22 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Brassica oleracea var. italica\
 **Family as recorded (unverified):** Brassicaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Heading broccoli grown for flower buds and side shoots.
+
+**Plant:** Start seedlings indoors or buy healthy transplants; gradually acclimate them to sun and wind before planting. You can also direct sow for a later crop, keeping the seedbed moist as seedlings emerge.
+
+**Care:** Provide steady soil moisture and weed around young plants. A light row cover can protect young brassicas from some insect pests.
+
+**Harvest:** Cut the main head when it is usable-sized and the buds are still tight. Leave the plant in place and pick the smaller side shoots that follow.
+
+**Watch:** Inspect leaves for cabbageworm and looper caterpillars; cabbage maggots can damage roots. Identify the cause before treating.
+
+**Errington:** In Errington, choose a cool-season planting window and adjust to actual conditions; broccoli does not generally perform well in hot weather.
+
+**Practical source:** [Growing broccoli in home gardens, University of Minnesota Extension](https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-broccoli)
+**Additional source:** https://extension.oregonstate.edu/catalog/ec-871-vegetable-gardening-oregon
 
 **Errington calendar source mentions**
 
@@ -154,7 +229,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Brassica oleracea var. gemmifera\
 **Family as recorded (unverified):** Brassicaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Brussels sprouts grown for the small heads along the stalk.
+
+**Plant:** Start seedlings indoors or use transplants; gradually acclimate them to sun and wind before planting. Plan for a long growing season and cool weather at maturity.
+
+**Care:** Water consistently so sprouts develop tightly; check sandy soil more frequently during dry periods.
+
+**Harvest:** Sprouts develop from the bottom of the stalk upward. Pick usable-sized sprouts as they mature; cool weather improves quality.
+
+**Watch:** Inspect leaves for cabbageworm and looper caterpillars and check developing sprouts for aphids.
+
+**Errington:** Use your cultivar's maturity time and Errington's actual growing conditions to plan a cool-season harvest, rather than copying Minnesota dates.
+
+**Practical source:** [Growing Brussels sprouts in home gardens, University of Minnesota Extension](https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-brussels-sprouts)
 
 **Errington calendar source mentions**
 
@@ -174,7 +263,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Brassica oleracea var. capitata\
 **Family as recorded (unverified):** Brassicaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Heading cabbage.
+
+**Plant:** Start seed indoors or buy transplants. Harden young plants gradually before setting them in the garden; allow room for mature heads.
+
+**Care:** Keep soil moisture consistent throughout growth. Uneven watering can reduce quality; heavy rain after maturity can split heads.
+
+**Harvest:** Cut heads above the outer leaves when they reach a usable size, before they split.
+
+**Watch:** Look for cabbageworm and looper caterpillars on leaves and investigate stunting that may indicate root damage.
+
+**Errington:** Plan for cool-season growth and use the actual conditions in your Errington garden rather than Minnesota's planting dates.
+
+**Practical source:** [Growing cabbage in home gardens, University of Minnesota Extension](https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-cabbage)
 
 **Errington calendar source mentions**
 
@@ -191,7 +294,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Cucumis melo\
 **Family as recorded (unverified):** Cucurbitaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Cantaloupe and related muskmelons grown for fruit.
+
+**Plant:** Plant in a hot, sunny position with fertile, well-drained soil; wait for warm soil and settled weather before setting plants outside.
+
+**Care:** Water deeply at soil level, keeping foliage as dry as practical. Flowers require pollination for fruit to develop.
+
+**Harvest:** Fruit ripens at different times. Check each melon for the ripeness signs of its cultivar rather than harvesting the entire crop at once.
+
+**Watch:** Inspect leaves and flowers for cucumber beetle damage. Poor pollination can cause small or misshapen fruit.
+
+**Errington:** Warmth is limiting in many coastal gardens; use a sheltered, sunny Errington site and select a cultivar suited to your season.
+
+**Practical source:** [Growing melons in the home garden, University of Minnesota Extension](https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-melons-in-the-home-garden)
 
 **Errington calendar source mentions**
 
@@ -208,7 +325,22 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Daucus carota subsp. sativus\
 **Family as recorded (unverified):** Apiaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Carrots grown for edible roots.
+
+**Plant:** Direct sow in loose, well-drained soil; avoid transplanting. Keep the surface moist while seed germinates, which can take up to three weeks.
+
+**Care:** Thin seedlings to roughly 5–10 cm apart, allowing more room for large varieties. Weed carefully and water deeply when rainfall is insufficient. Cover exposed root shoulders with soil to prevent greening.
+
+**Harvest:** Pull roots when they reach a useful size; make successive sowings for a longer supply of young carrots.
+
+**Watch:** Compacted soil and dry conditions can produce misshapen or tough roots. Watch for carrot rust fly and identify damage before choosing a control.
+
+**Errington:** Wait until the Errington bed is workable rather than digging wet soil; heavy soil should drain freely and not be compacted.
+
+**Practical source:** [Growing carrots and parsnips in home gardens, University of Minnesota Extension](https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-carrots-and-parsnips)
+**Additional source:** https://extension.oregonstate.edu/catalog/pub/em9032
 
 **Errington calendar source mentions**
 
@@ -238,7 +370,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Brassica oleracea var. botrytis\
 **Family as recorded (unverified):** Brassicaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Cauliflower grown for its compact flower head.
+
+**Plant:** Start seedlings indoors or use transplants; gradually harden them off. Choose a suitable cultivar and plant in rich soil.
+
+**Care:** Keep the soil consistently moist; drought stress reduces head quality. White varieties may need their leaves tied loosely over the head to blanch it; colored types need light to develop color.
+
+**Harvest:** Cut the head at a usable size before flower buds open.
+
+**Watch:** Inspect young leaves for flea beetles and cabbageworm caterpillars; cabbage maggots can damage roots.
+
+**Errington:** Choose a cool growing window for Errington and adapt the start date to your site and cultivar.
+
+**Practical source:** [Growing cauliflower in home gardens, University of Minnesota Extension](https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-cauliflower)
 
 **Errington calendar source mentions**
 
@@ -272,7 +418,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Zea mays\
 **Family as recorded (unverified):** Poaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Sweet corn grown for fresh ears.
+
+**Plant:** Direct sow in warm soil in a block of at least four short rows rather than a single long row, so wind-blown pollen can reach the silks. Check the seed packet for the variety's soil-temperature needs.
+
+**Care:** Keep the seedbed moist during germination and water during dry periods. Some sweet-corn types require isolation from other types; check the seed supplier's instructions.
+
+**Harvest:** Pick when the silks are browning and kernels near the center of the ear are full and release milky juice when squeezed.
+
+**Watch:** Inspect developing ears for insect damage and leaves for rust; resistant varieties are available.
+
+**Errington:** In Errington, choose an early cultivar suitable for your site's warmth and wait for soil to warm before sowing.
+
+**Practical source:** [Growing sweet corn in home gardens, University of Minnesota Extension](https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-sweet-corn)
 
 **Errington calendar source mentions**
 
@@ -292,7 +452,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Cucumis sativus\
 **Family as recorded (unverified):** Cucurbitaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Garden cucumbers; choose slicing or pickling varieties as needed.
+
+**Plant:** Direct sow after frost risk has passed and soil is warm, or set out carefully hardened transplants. A trellis supports vines and saves space.
+
+**Care:** Water deeply at soil level, keeping foliage as dry as practical. Trellised plants and sandy soil may need more frequent watering.
+
+**Harvest:** Pick regularly at the size appropriate to the variety. Avoid harvesting when vines are wet to reduce disease spread.
+
+**Watch:** Inspect for beetle damage, powdery mildew, or sudden wilt; identify the cause before treating.
+
+**Errington:** Errington's cool spring soil can delay growth. Wait for warmth and use a sheltered, sunny site.
+
+**Practical source:** [Growing cucumbers in home gardens, University of Minnesota Extension](https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-cucumbers)
 
 **Errington calendar source mentions**
 
@@ -311,7 +485,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Solanum melongena\
 **Family as recorded (unverified):** Solanaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Eggplant grown for fruit.
+
+**Plant:** Start seed indoors about eight weeks before planting out or buy sturdy transplants. Gradually harden plants off, then transplant when frost danger has passed and nighttime temperatures stay above 10 °C; install supports at planting.
+
+**Care:** Provide a warm, sunny position and consistent soil moisture. Water deeply at soil level rather than wetting foliage.
+
+**Harvest:** Clip fruit from the plant with shears once it reaches the cultivar's mature size.
+
+**Watch:** Inspect leaves for the small round holes made by flea beetles. Uneven moisture can contribute to bitter fruit and blossom-end rot.
+
+**Errington:** Eggplant needs warmth and may be challenging in a cool Errington summer; select a sheltered, sunny position and a suitable cultivar.
+
+**Practical source:** [Growing eggplant in home gardens, University of Minnesota Extension](https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-eggplant)
 
 **Errington calendar source mentions**
 
@@ -330,7 +518,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Allium sativum\
 **Family as recorded (unverified):** Amaryllidaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Bulbing garlic grown from cloves.
+
+**Plant:** In fall, separate healthy planting cloves shortly before planting. Set them pointed end up, about 15 cm apart, with the clove base 5–8 cm below the surface.
+
+**Care:** Control weeds early; mulch can help suppress them. Use firm cloves from a reputable planting-stock supplier.
+
+**Harvest:** Harvest timing varies by variety and climate. Cure lifted plants in a warm, dry, airy place for three to four weeks before trimming and storing. Hardneck scapes can be cut when they begin to curl.
+
+**Watch:** Inspect cloves for damage or decay before planting; bulb mites and other problems can be carried in planting stock.
+
+**Errington:** For Errington, plant in fall according to local soil and weather conditions; Minnesota's frost-relative dates are not local measurements.
+
+**Practical source:** [Growing garlic in home gardens, University of Minnesota Extension](https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-garlic)
 
 **Errington calendar source mentions**
 
@@ -351,7 +553,22 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Cynara cardunculus var. scolymus\
 **Family as recorded (unverified):** Asteraceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Globe artichokes grown for unopened flower buds.
+
+**Plant:** Plant starts in full sun and loose, well-amended, well-drained soil. Give each plant roughly 90–150 cm of space.
+
+**Care:** Water and mulch regularly. In mild conditions plants may return as short-lived perennials; cut back and mulch for winter protection.
+
+**Harvest:** Cut the edible flower buds before they begin to open. Buds left on the plant open into large purple flowers.
+
+**Watch:** Check for slug damage, particularly on young growth in damp conditions. Do not assume a plant will overwinter at every site.
+
+**Errington:** Western Oregon is a useful coastal analogue, not a guarantee of Errington winter survival. Observe drainage and exposure on your property.
+
+**Practical source:** [How to grow artichokes in Oregon, Oregon State University Extension](https://extension.oregonstate.edu/news/how-grow-artichokes-oregon)
+**Additional source:** https://extension.oregonstate.edu/catalog/em-9155-how-control-slugs-your-garden
 
 **Errington calendar source mentions**
 
@@ -368,7 +585,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Brassica oleracea var. gongylodes\
 **Family as recorded (unverified):** Brassicaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Kohlrabi grown for its swollen stem.
+
+**Plant:** Direct sow or set out hardened transplants in well-drained soil. Use a short-season cultivar for a spring crop or a suitable variety for fall.
+
+**Care:** Keep young plants watered, particularly in sandy soil, and thin them to give stems room to swell.
+
+**Harvest:** Harvest ordinary varieties when the swollen stem is about 5–8 cm across, before it becomes woody. Giant varieties are an exception; follow the cultivar instructions.
+
+**Watch:** Look for flea beetle holes and cabbageworm caterpillars on young foliage. Rotate away from related brassica crops.
+
+**Errington:** Use cool-season growing periods and actual Errington weather, rather than copying the guide's Minnesota dates.
+
+**Practical source:** [Growing kohlrabi in home gardens, University of Minnesota Extension](https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-kohlrabi)
 
 **Errington calendar source mentions**
 
@@ -385,7 +616,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Allium ampeloprasum\
 **Family as recorded (unverified):** Amaryllidaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Leeks grown for their edible white shafts and leaves.
+
+**Plant:** Start seed indoors and harden off transplants before setting them in well-drained, organic-rich soil. Most varieties need a long growing season.
+
+**Care:** Hill soil around the stems or gradually fill a planting furrow to lengthen the white shaft. Water the soil during dry spells; roots are shallow.
+
+**Harvest:** Lift or gently pull usable-sized leeks. They tolerate cold and can be harvested after the first frosts.
+
+**Watch:** Investigate yellowing and wilting; onion maggots can bore into leek stems. Avoid excessive water that encourages fungal disease.
+
+**Errington:** Choose a cultivar for your Errington site's season and drainage; cold tolerance does not guarantee survival in every winter.
+
+**Practical source:** [Growing leeks in home gardens, University of Minnesota Extension](https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-leeks)
 
 **Errington calendar source mentions**
 
@@ -406,7 +651,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Lactuca sativa\
 **Family as recorded (unverified):** Asteraceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Leaf and heading lettuces.
+
+**Plant:** Direct sow when the soil is workable or start transplants indoors. Space plants according to whether you want baby leaves or full heads.
+
+**Care:** Lettuce has shallow roots: keep soil consistently moist, checking more often in sandy soil. Sow successive small crops for a longer supply.
+
+**Harvest:** Pick individual leaves at a usable size, leaving the center to grow, or cut the entire plant. Harvest before prolonged heat makes leaves bitter and encourages bolting.
+
+**Watch:** Check for slugs, snails, and flea beetle holes. Irregular moisture can contribute to browned leaf edges.
+
+**Errington:** For Errington, use cool spring and fall conditions and adapt sowing to actual soil moisture; protect seedlings if frost is forecast.
+
+**Practical source:** [Growing lettuce, endive and radicchio in home gardens, University of Minnesota Extension](https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-lettuce-endive-and-radicchio)
 
 **Errington calendar source mentions**
 
@@ -461,7 +720,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Pastinaca sativa\
 **Family as recorded (unverified):** Apiaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Parsnips grown for edible roots.
+
+**Plant:** Direct sow in a deep, sandy or loamy bed with good drainage; avoid heavy clay or silt. Keep the seedbed moist and expect germination to take up to three weeks.
+
+**Care:** Thin seedlings so roots have room to grow, weed carefully, and water deeply when rain is insufficient.
+
+**Harvest:** Dig in late fall or early spring, before spring growth sends up a flower stalk. Loosen the long roots with a spading fork to avoid breaking them.
+
+**Watch:** Parsnip leaves can cause a rash, particularly in bright sunlight. Wear gloves, long sleeves, and long pants while handling plants.
+
+**Errington:** In wet Errington winters, check that the bed drains well; observe your own soil and weather before leaving roots in the ground.
+
+**Practical source:** [Growing carrots and parsnips in home gardens, University of Minnesota Extension](https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-carrots-and-parsnips)
 
 **Errington calendar source mentions**
 
@@ -486,7 +759,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Pisum sativum\
 **Family as recorded (unverified):** Fabaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Garden peas; harvest use depends on whether the variety is shelling, snap, or snow pea.
+
+**Plant:** Direct sow in workable soil for a cool-season crop. Place tall varieties beside a trellis and cover seed with about 2.5 cm of soil.
+
+**Care:** Keep soil moist during dry spells, watering the soil rather than the vines. Mulch to conserve moisture and limit weeds.
+
+**Harvest:** For shelling peas, pick promptly when the peas fill the pod but are still sweet and tender. Follow the variety's guidance for edible-podded peas.
+
+**Watch:** Inspect for aphids and powdery mildew; resistant varieties are available for some pea diseases.
+
+**Errington:** In Errington, sow when soil is workable, not waterlogged; actual spring conditions vary across gardens.
+
+**Practical source:** [Growing peas in home gardens, University of Minnesota Extension](https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-peas)
 
 **Errington calendar source mentions**
 
@@ -505,7 +792,22 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Solanum tuberosum\
 **Family as recorded (unverified):** Solanaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Garden potatoes grown from seed tubers.
+
+**Plant:** Plant certified disease-free seed potatoes in well-drained soil once it has warmed. Avoid poorly drained ground where tubers are more prone to disease.
+
+**Care:** As stems grow, hill soil around them to keep developing tubers covered and protected from light.
+
+**Harvest:** Dig small new potatoes during growth or mature tubers after the plants dry down. Cure mature tubers in a ventilated place away from light, then store in cool, dark conditions.
+
+**Watch:** Inspect plants for leaf spots or wilting. Avoid eating green or severely sprouted potatoes: these can contain elevated toxic glycoalkaloids.
+
+**Errington:** In Errington, wait for workable soil and protect harvested tubers from light and wet storage conditions.
+
+**Practical source:** [Growing potatoes in home gardens, University of Minnesota Extension](https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-potatoes)
+**Additional source:** https://www.canada.ca/en/health-canada/services/food-nutrition/reports-publications/food-safety/glycoalkaloids-foods.html
 
 **Errington calendar source mentions**
 
@@ -523,7 +825,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Rheum × hybridum\
 **Family as recorded (unverified):** Polygonaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Perennial rhubarb grown for edible leaf stalks.
+
+**Plant:** Choose a permanent bed with deep, rich, well-drained soil. Set crowns 2.5–5 cm below the soil surface and allow about 90–120 cm between plants.
+
+**Care:** Water deeply in dry weather, especially while new plants establish. Divide established plants when they begin producing many small stalks.
+
+**Harvest:** Wait until at least the second year and take only three or four stalks in that first harvest year. Leave plenty of stalks to feed the plant.
+
+**Watch:** Eat only the leaf stalks: rhubarb leaves are toxic to people and animals. Remove and discard leaves before use.
+
+**Errington:** In Errington, check that the permanent bed drains through the wet season and water during prolonged summer dryness.
+
+**Practical source:** [Grow your own rhubarb, Oregon State University Extension](https://extension.oregonstate.edu/catalog/ec-797-grow-your-own-rhubarb)
 
 **Errington calendar source mentions**
 
@@ -550,7 +866,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Spinacia oleracea\
 **Family as recorded (unverified):** Amaranthaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Spinach grown for leaves.
+
+**Plant:** Direct sow in workable soil; make small successive sowings for spring leaves and consider a later sowing for a cool fall crop.
+
+**Care:** Add well-rotted compost and keep soil evenly moist. Water thoroughly when rainfall is insufficient; sandy soil may need more frequent watering.
+
+**Harvest:** Pick individual leaves as soon as they are usable, leaving smaller leaves to grow, or cut the whole plant at soil level.
+
+**Watch:** Look for slug damage and pale tunnels made by leafminers. Hot weather and long days encourage bolting.
+
+**Errington:** In Errington, favor cool growing periods and observe local conditions instead of using Minnesota's planting dates.
+
+**Practical source:** [Growing spinach and Swiss chard in home gardens, University of Minnesota Extension](https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-spinach-and-swiss-chard)
 
 **Errington calendar source mentions**
 
@@ -571,7 +901,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Cucurbita pepo\
 **Family as recorded (unverified):** Cucurbitaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Summer squash, including zucchini.
+
+**Plant:** Direct sow after frost danger has passed and the soil is warm; allow enough room for the variety's growth. Transplant carefully if starting indoors, as roots are sensitive.
+
+**Care:** Water deeply at soil level. Remove row covers when flowering begins so pollinators can reach flowers.
+
+**Harvest:** Pick fruit while tender, before skins and seeds become hard. Harvest frequently and remove overgrown fruit.
+
+**Watch:** Poor fruit set can result from inadequate pollination, especially in cold, rainy weather. Inspect damaged or wilting plants before deciding on a treatment.
+
+**Errington:** In Errington, use a warm, sheltered site and wait for warm soil rather than following Minnesota's calendar dates.
+
+**Practical source:** [Growing summer squash and zucchini in home gardens, University of Minnesota Extension](https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-summer-squash-and-zucchini)
 
 **Errington calendar source mentions**
 
@@ -605,7 +949,22 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Beta vulgaris subsp. cicla\
 **Family as recorded (unverified):** Amaranthaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Swiss chard grown for leaves and leaf stalks.
+
+**Plant:** Direct sow or plant seedlings in a prepared bed. Thin direct-sown plants to approximately 10–15 cm apart.
+
+**Care:** Keep plants watered during dry spells; chard may survive drought but will stop producing and expanding leaves until moisture returns.
+
+**Harvest:** Pick individual leaves at a usable size and leave the plant to produce more. Baby leaves can be picked repeatedly.
+
+**Watch:** Check for slug damage and leafminer tunnels. A lightweight mesh cover can protect young plants from flea beetles and leafminers.
+
+**Errington:** In Errington, check the bed's actual drainage and moisture rather than relying on a fixed watering schedule.
+
+**Practical source:** [Growing spinach and Swiss chard in home gardens, University of Minnesota Extension](https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-spinach-and-swiss-chard)
+**Additional source:** https://extension.oregonstate.edu/catalog/pub/em9032
 
 **Errington calendar source mentions**
 
@@ -622,7 +981,22 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Solanum lycopersicum\
 **Family as recorded (unverified):** Solanaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-reviewed
+
+**Scope:** Garden tomatoes; choose a cultivar suited to your growing season.
+
+**Plant:** Start from seed indoors or buy transplants. Gradually acclimate plants outdoors, then plant after frost risk has passed in a sunny, well-drained bed. Space for airflow and install a sturdy cage or trellis.
+
+**Care:** Water deeply and consistently rather than letting soil dry out completely. Keep lower foliage away from the soil and provide support as plants grow.
+
+**Harvest:** Pick ripe fruit carefully; mature-green or partly ripe fruit can also be harvested before cold weather. Early-maturing cultivars are useful where cool weather shortens the season.
+
+**Watch:** Inspect leaves and fruit regularly for spots, rot, or other damage; identify the problem before treatment. Keep graft unions above the soil when planting grafted tomatoes.
+
+**Errington:** Errington's conditions vary by property. Use a warm, sheltered site and local frost forecasts; cool, wet conditions can slow transplants.
+
+**Practical source:** [Grow your own tomatoes and tomatillos; Tips help Oregon gardeners grow better tomatoes, Oregon State University Extension](https://extension.oregonstate.edu/pub/ec-1333)
+**Additional source:** https://extension.oregonstate.edu/news/tips-help-oregon-gardeners-grow-better-tomatoes
 
 **Errington calendar source mentions**
 
@@ -644,7 +1018,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Ocimum basilicum\
 **Family as recorded (unverified):** Lamiaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Basil grown for aromatic leaves.
+
+**Plant:** Sow after frost danger has passed or use transplants in a sunny bed. Cover direct-sown seed shallowly and keep it moist during germination.
+
+**Care:** Keep young plants weeded and thin or transplant seedlings to give them room. Mulch helps retain soil moisture.
+
+**Harvest:** Snip young leaves as needed. When taking a stem, cut just above a pair of leaves so new growth can develop.
+
+**Watch:** Basil downy mildew can produce fluffy growth beneath leaves; choose a resistant variety where available and identify symptoms before treating.
+
+**Errington:** For Errington, wait for warm conditions and protect basil from frost; a sheltered sunny position helps in cool weather.
+
+**Practical source:** [Growing basil in home gardens, University of Minnesota Extension](https://extension.umn.edu/garden-and-home/yard-and-garden/yard-and-garden-problems/growing-basil)
 
 **Errington calendar source mentions**
 
@@ -667,7 +1055,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Anthriscus cerefolium\
 **Family as recorded (unverified):** Apiaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Chervil is an annual herb grown for leaves.
+
+**Plant:** Sow in well-drained, moderately fertile soil. Follow seed-packet directions for depth and spacing.
+
+**Care:** Keep seedlings moist as they establish and remove weeds that compete with young plants.
+
+**Harvest:** Pick leaves once there is enough foliage to sustain growth; herb leaves are generally most flavorful before flowers open.
+
+**Watch:** Confirm the plant's identity before eating; other members of the carrot family can be dangerous if mistaken for edible herbs.
+
+**Errington:** Adapt sowing to actual weather and soil moisture at your Errington site rather than transferring another region's dates.
+
+**Practical source:** [Growing herbs, Oregon State University Extension](https://extension.oregonstate.edu/sites/extd8/files/documents/12281/growingherbs.pdf)
 
 **Errington calendar source mentions**
 
@@ -685,7 +1087,22 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Allium schoenoprasum\
 **Family as recorded (unverified):** Amaryllidaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Culinary chives, a clump-forming perennial.
+
+**Plant:** Plant in a sunny, well-drained bed. Established clumps can be divided in early spring to make more plants.
+
+**Care:** Water young plants to establish, keeping the soil moist rather than soggy. Allow space for the clump to grow.
+
+**Harvest:** Cut leaves or flower stalks just above soil level as needed. The flowers are edible and mildly onion-flavored.
+
+**Watch:** Inspect foliage for discoloration or insect damage; identify the cause before treatment.
+
+**Errington:** Chives tolerate cool conditions, but watering and division timing should follow the actual conditions at your Errington site.
+
+**Practical source:** [Perennial herbs, Oregon State University Extension](https://extension.oregonstate.edu/imported-publication/herbs-perennial)
+**Additional source:** https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-herbs
 
 **Errington calendar source mentions**
 
@@ -707,7 +1124,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Coriandrum sativum\
 **Family as recorded (unverified):** Apiaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Cilantro leaves and coriander seed from the same plant.
+
+**Plant:** Direct sow in fertile soil; the long taproot makes transplanting difficult. Sow small batches every few weeks for a continuing leaf harvest.
+
+**Care:** For leaves in warm weather, use a cooler or partly shaded location. Hot, long days encourage rapid flowering.
+
+**Harvest:** Pick leaves while plants are growing, or allow some plants to flower and produce coriander seed.
+
+**Watch:** Bolting is a normal response to warm, long days, not necessarily a disease. If leafy harvest is the goal, make new sowings in cooler conditions.
+
+**Errington:** In Errington, adapt sowings to the weather at your site and favor cool periods for leafy growth.
+
+**Practical source:** [How to grow cilantro for leaves or coriander seeds, Oregon State University Extension](https://extension.oregonstate.edu/news/how-grow-cilantro-leaves-or-coriander-seeds)
 
 **Errington calendar source mentions**
 
@@ -728,7 +1159,22 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Anethum graveolens\
 **Family as recorded (unverified):** Apiaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Annual dill grown for leaves and seed.
+
+**Plant:** Direct sow where it will grow after frost risk has passed; dill does not transplant easily. Choose sun and shelter from strong wind.
+
+**Care:** Keep the bed weeded and relatively moist; stake tall plants if needed. Sow small batches every few weeks for a longer supply.
+
+**Harvest:** Cut foliage before flower clusters open. For seed, cut flower stalks as seed begins to turn tan and dry them in a ventilated place.
+
+**Watch:** Tall, hollow stems can blow over in wind. Inspect foliage for aphids and identify the pest before treating.
+
+**Errington:** Use your Errington site's frost forecasts and exposure to decide when to sow and whether support is needed.
+
+**Practical source:** [Growing dill in home gardens, University of Minnesota Extension](https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-dill)
+**Additional source:** https://extension.oregonstate.edu/sites/extd8/files/documents/12281/growingherbs.pdf
 
 **Errington calendar source mentions**
 
@@ -750,7 +1196,22 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Foeniculum vulgare\
 **Family as recorded (unverified):** Apiaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Fennel may be grown for aromatic foliage or for a swollen Florence fennel base; choose the appropriate variety.
+
+**Plant:** Direct sow in well-drained soil where plants will grow; fennel does not transplant well. Allow space according to the variety.
+
+**Care:** Keep the soil supplied with moisture and weed around young plants. Compost can help prepare the bed.
+
+**Harvest:** Pick foliage as needed or follow the cultivar's instructions for harvesting swollen bases or seeds.
+
+**Watch:** Inspect foliage for aphids and remove unwanted seed heads before they spread. Confirm plant identity before using any wild-looking umbellifer.
+
+**Errington:** Use the plant label to distinguish bulb and herb types; monitor self-seeding and local conditions in your Errington garden.
+
+**Practical source:** [Growing herbs, Oregon State University Extension](https://extension.oregonstate.edu/sites/extd8/files/documents/12281/growingherbs.pdf)
+**Additional source:** https://extension.oregonstate.edu/catalog/em-9035-invasive-species-what-gardeners-need-know
 
 **Errington calendar source mentions**
 
@@ -768,7 +1229,22 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Origanum vulgare\
 **Family as recorded (unverified):** Lamiaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Culinary oregano, an herbaceous perennial.
+
+**Plant:** Plant in a sunny, well-drained bed and allow room for the variety to spread.
+
+**Care:** Keep young plants evenly moist without waterlogging. Top growth may die back in fall and return from the roots.
+
+**Harvest:** Snip leafy growth once the plant is large enough to keep growing; leave much of the plant intact.
+
+**Watch:** Check for aphids or other damage and confirm the cause before treating. Persistent wet soil can harm herbs.
+
+**Errington:** Monitor actual winter wetness in your Errington bed; a raised or well-drained position can help.
+
+**Practical source:** [Perennial herbs, Oregon State University Extension](https://extension.oregonstate.edu/imported-publication/herbs-perennial)
+**Additional source:** https://extension.oregonstate.edu/sites/extd8/files/documents/12281/growingherbs.pdf
 
 **Errington calendar source mentions**
 
@@ -786,7 +1262,22 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Petroselinum crispum\
 **Family as recorded (unverified):** Apiaceae\
 **Life cycle as recorded (unverified):** Biennial, often grown as an annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Parsley is biennial but often grown for foliage as an annual.
+
+**Plant:** Direct sow in organic-rich, well-drained soil in sun or light shade. Mark the row and keep it moist: seed can take two to five weeks to germinate.
+
+**Care:** Thin seedlings to give mature plants room and water deeply during dry weather.
+
+**Harvest:** Snip outer stalks close to the ground, leaving the center to continue growing.
+
+**Watch:** Parsley eventually sends up a seed stalk as it completes its biennial life cycle. Check foliage for aphids and identify the cause of damage before treating.
+
+**Errington:** Spring soil and winter survival vary in Errington; observe your own site instead of relying on Minnesota dates.
+
+**Practical source:** [Growing parsley in home gardens, University of Minnesota Extension](https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-parsley)
+**Additional source:** https://extension.oregonstate.edu/sites/extd8/files/documents/12281/growingherbs.pdf
 
 **Errington calendar source mentions**
 
@@ -810,7 +1301,22 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Salvia rosmarinus\
 **Family as recorded (unverified):** Lamiaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Culinary rosemary, a woody perennial herb.
+
+**Plant:** Start with a plant in a sunny position with excellent drainage, including during winter. A container allows relocation if the site is too wet or exposed.
+
+**Care:** Water to establish without leaving soil soggy. Leave enough growth after cutting for the plant to recover.
+
+**Harvest:** Snip small amounts of the aromatic foliage as needed; rosemary's evergreen stems can provide leaves through the year in suitable conditions.
+
+**Watch:** Wet winter soil can damage or kill rosemary. Cold tolerance depends on the plant and site; protect it during severe weather.
+
+**Errington:** Errington winter drainage and exposure vary between properties; a sunny sheltered position and free-draining soil are especially important.
+
+**Practical source:** [Five cold-hardy herbs to grow, Oregon State University Extension](https://extension.oregonstate.edu/sites/extd8/files/documents/11191/cold-hardy-herbs.pdf)
+**Additional source:** https://extension.oregonstate.edu/imported-publication/herbs-perennial
 
 **Errington calendar source mentions**
 
@@ -830,7 +1336,22 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Thymus vulgaris\
 **Family as recorded (unverified):** Lamiaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Culinary thyme; growth habit varies by variety.
+
+**Plant:** Plant in a sunny, well-drained site; most herbs need at least six hours of direct sun. Creeping types can be propagated by division.
+
+**Care:** Keep first-year plants evenly moist but not soggy. Once established, check the soil before watering.
+
+**Harvest:** Cut small leafy sprigs when there is enough growth for the plant to recover; avoid removing more than one-third at once.
+
+**Watch:** Poor drainage is a concern for herbs, especially during wet weather. Check struggling plants before adding more water.
+
+**Errington:** Choose a well-drained Errington site and monitor winter wetness rather than assuming every cultivar will overwinter.
+
+**Practical source:** [Perennial herbs, Oregon State University Extension](https://extension.oregonstate.edu/imported-publication/herbs-perennial)
+**Additional source:** https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-herbs
 
 **Errington calendar source mentions**
 
@@ -852,7 +1373,22 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Malus domestica\
 **Family as recorded (unverified):** Rosaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Cultivated apple trees; mature size depends on rootstock and cultivar.
+
+**Plant:** Choose a cultivar suited to your site and check its pollination partner requirements before buying. Keep a dwarf tree's graft union above the soil when planting.
+
+**Care:** Train young trees lightly; on established trees remove dead, damaged, and crossing growth. Avoid removing more than one-third of the tree in a year.
+
+**Harvest:** Thin crowded fruit clusters to improve fruit size and pick according to the cultivar's maturity.
+
+**Watch:** Apple scab and powdery mildew can affect home orchards; choose resistant cultivars where available and identify symptoms before treatment.
+
+**Errington:** Western Oregon orchard guidance is a regional analogue. Select cultivars, pollinizers, and disease management for your Errington conditions.
+
+**Practical source:** [Growing tree fruits and nuts at home, Oregon State University Extension](https://extension.oregonstate.edu/catalog/pub/ec-819-growing-tree-fruits-nuts-home-orchard)
+**Additional source:** https://extension.oregonstate.edu/news/thinking-about-apple-tree-start-variety-pruning-spray-basics
 
 **Errington calendar source mentions**
 
@@ -878,7 +1414,22 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Vaccinium corymbosum\
 **Family as recorded (unverified):** Ericaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Cultivated northern highbush blueberries; other types may differ.
+
+**Plant:** Choose a well-drained site and test soil pH; blueberries prefer acidic soil, approximately pH 4.5–5.5. Plant at about the original container depth and water thoroughly.
+
+**Care:** Apply about 5–8 cm of organic mulch initially, replenishing as it decomposes. Supply water during dry weather, especially from flowering through fruit development, and periodically check soil pH.
+
+**Harvest:** Pick ripe berries according to the cultivar's ripening period. Prune during winter dormancy, adjusting the amount removed to the age and condition of the bush.
+
+**Watch:** Investigate poor growth and check soil pH rather than adding amendments blindly. Keep plants watered without leaving roots waterlogged.
+
+**Errington:** Oregon guidance is a regional analogue; soil pH, drainage, and irrigation needs must be checked at the Errington planting site.
+
+**Practical source:** [Growing blueberries in your home garden, Oregon State University Extension](https://extension.oregonstate.edu/pub/ec-1304)
+**Additional source:** https://extension.oregonstate.edu/sites/extd8/files/documents/12281/growingblueberries.pdf
 
 **Errington calendar source mentions**
 
@@ -899,7 +1450,22 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Prunus avium\
 **Family as recorded (unverified):** Rosaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Sweet cherry trees; sour cherries have different growth and pruning needs.
+
+**Plant:** Choose a well-drained position and confirm pollination requirements: some sweet cherries are self-fruitful while others need a compatible partner.
+
+**Care:** Train young trees to a sound framework and prune lightly. Oregon guidance notes that summer pruning can reduce bacterial infection risk in sweet cherries.
+
+**Harvest:** Pick sweet cherries when fully colored and good-tasting. Protect fruit from birds with properly maintained, wildlife-safe netting where needed.
+
+**Watch:** Sweet cherries do poorly in wet or clayey soil. Rain near harvest can crack fruit; check for damaged fruit and disease.
+
+**Errington:** Wet spring and harvest conditions vary across Errington; choose a site with good drainage and a suitable cultivar.
+
+**Practical source:** [Growing tree fruits and nuts at home, Oregon State University Extension](https://extension.oregonstate.edu/catalog/pub/ec-819-growing-tree-fruits-nuts-home-orchard)
+**Additional source:** https://extension.oregonstate.edu/catalog/pub/pnw-400-training-pruning-your-home-orchard
 
 **Errington calendar source mentions**
 
@@ -918,7 +1484,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Ribes rubrum\
 **Family as recorded (unverified):** Grossulariaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Cultivated fruiting currants; pruning differs between red and black types.
+
+**Plant:** Choose a cultivar suited to your site and give bushes room to grow. Coastal Oregon guidance recommends roughly 90–120 cm between red currants and more for black currants.
+
+**Care:** In late winter dormancy, remove damaged or diseased canes. Red currants fruit on older spurs, so retain a range of young and older productive wood; check the cultivar before pruning black currants.
+
+**Harvest:** Pick red currants in whole clusters; black currants can be picked as individual berries when ripe.
+
+**Watch:** Inspect for aphids, fruit flies, powdery mildew, and leaf spots; resistant cultivars are available for mildew.
+
+**Errington:** The Oregon coast is a useful growing analogue, but choose cultivars and timing for conditions at your Errington site.
+
+**Practical source:** [Growing berries on the Oregon coast: gooseberries and currants, Oregon State University Extension](https://extension.oregonstate.edu/catalog/pub/em9182)
 
 **Errington calendar source mentions**
 
@@ -937,7 +1517,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Ribes uva-crispa\
 **Family as recorded (unverified):** Grossulariaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Cultivated fruiting gooseberries; plants may have thorns.
+
+**Plant:** Allow roughly 90–120 cm between bushes and select a cultivar appropriate for the site.
+
+**Care:** Prune during winter dormancy, removing damaged or diseased canes and keeping an open center. Retain productive younger wood as fruit forms on older spurs.
+
+**Harvest:** Pick berries individually as they ripen; ripening may extend over several weeks.
+
+**Watch:** Check for powdery mildew, leaf spots, aphids, and fruit-fly damage. Handle thorny varieties carefully.
+
+**Errington:** Use Oregon coastal guidance as an analogue and observe your Errington garden's actual exposure and drainage.
+
+**Practical source:** [Growing berries on the Oregon coast: gooseberries and currants, Oregon State University Extension](https://extension.oregonstate.edu/catalog/pub/em9182)
 
 **Errington calendar source mentions**
 
@@ -958,7 +1552,22 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Vitis vinifera\
 **Family as recorded (unverified):** Vitaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Table grapes; cultivar and training system determine pruning details.
+
+**Plant:** Select a sunny site and an early-ripening cultivar suited to the season. Install a sturdy trellis.
+
+**Care:** Train young growth to the support. Prune established vines during dormancy, retaining suitable one-year-old canes or spurs for the next crop.
+
+**Harvest:** Taste fruit for ripeness rather than relying only on color; cultivar and weather influence maturity.
+
+**Watch:** Inspect leaves and fruit for powdery mildew. European grapes can be more disease-sensitive and less cold-hardy than some American types.
+
+**Errington:** Choose a cultivar that can ripen in your Errington site's warmth; Oregon's growing regions are analogues, not local measurements.
+
+**Practical source:** [Growing table grapes, Oregon State University Extension](https://extension.oregonstate.edu/catalog/pub/ec-1639-growing-table-grapes)
+**Additional source:** https://extension.oregonstate.edu/catalog/em-9534-pruning-training-grapes-oregon
 
 **Errington calendar source mentions**
 
@@ -975,7 +1584,22 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Pyrus communis\
 **Family as recorded (unverified):** Rosaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** European pears; Asian pears have different ripening requirements.
+
+**Plant:** Choose a cultivar and compatible pollinizer where required. Plant at the correct depth and keep graft unions above soil.
+
+**Care:** Train young trees with a strong framework and prune lightly during establishment. Thin crowded fruit clusters when necessary.
+
+**Harvest:** Pick European pears mature but before fully ripe, then ripen off the tree. Some varieties need a period of cool storage to ripen properly.
+
+**Watch:** Remove dead or diseased growth and inspect fruit for damage. Confirm the variety before deciding when to harvest and how long to store.
+
+**Errington:** Use western Oregon as a regional analogue and select cultivars and pollinizers for the conditions at your Errington site.
+
+**Practical source:** [Growing tree fruits and nuts at home, Oregon State University Extension](https://extension.oregonstate.edu/catalog/pub/ec-819-growing-tree-fruits-nuts-home-orchard)
+**Additional source:** https://extension.oregonstate.edu/food/preservation/preserving-pears
 
 **Errington calendar source mentions**
 
@@ -1001,7 +1625,22 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Prunus domestica\
 **Family as recorded (unverified):** Rosaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Garden plums; European, Japanese, and hybrid cultivars have differing pollination needs.
+
+**Plant:** Check the cultivar's pollinizer requirements before planting and allow room for mature growth.
+
+**Care:** Train young trees with a strong, open framework and prune lightly during the first years. Remove dead limbs and prune mature trees enough to manage size and prevent breakage.
+
+**Harvest:** Pick fruit when it tastes ripe; fruit intended for drying or canning can be left until fully ripe.
+
+**Watch:** Remove old fruit from trees and ground and inspect for disease. Identify problems before choosing a treatment.
+
+**Errington:** Choose cultivars and pollinizers suited to your Errington site's spring conditions; western Oregon guidance is an analogue.
+
+**Practical source:** [Training and pruning your home orchard, Oregon State University Extension](https://extension.oregonstate.edu/catalog/pnw-400-training-pruning-your-home-orchard)
+**Additional source:** https://extension.oregonstate.edu/catalog/pub/ec-819-growing-tree-fruits-nuts-home-orchard
 
 **Errington calendar source mentions**
 
@@ -1020,7 +1659,22 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Rubus idaeus\
 **Family as recorded (unverified):** Rosaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Cultivated raspberries; pruning depends on whether the variety bears on summer canes or new canes.
+
+**Plant:** Choose full sun and fertile, well-drained soil. Use a raised mound if necessary for drainage and support summer-bearing canes.
+
+**Care:** Maintain a manageable row and remove weak, damaged, or diseased canes. Identify the fruiting type before pruning: removing all canes eliminates the next summer crop on summer-bearing plants.
+
+**Harvest:** Pick fully colored berries gently when they separate easily from the central receptacle. Harvest regularly as fruit ripens.
+
+**Watch:** Avoid poorly drained sites and check canes for damage or disease before pruning.
+
+**Errington:** Western Oregon is a useful regional analogue, but pruning and harvest timing depend on your Errington site and cultivar.
+
+**Practical source:** [Growing raspberries in your home garden, Oregon State University Extension](https://extension.oregonstate.edu/pub/ec-1306)
+**Additional source:** https://extension.oregonstate.edu/sites/extd8/files/documents/12281/growingraspberries.pdf
 
 **Errington calendar source mentions**
 
@@ -1040,7 +1694,22 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Fragaria × ananassa\
 **Family as recorded (unverified):** Rosaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Cultivated strawberries; runner management depends on the growing system and variety.
+
+**Plant:** Choose a well-drained bed; a raised bed can help in poorly drained soil. Set bare-root plants with the midpoint of the crown at soil level, spread roots without bending them, and water after planting.
+
+**Care:** Hand-weed carefully around shallow roots. Runners can root to form new plants; remove unwanted runners to keep paths and plant spacing manageable.
+
+**Harvest:** Pick fully red fruit for best flavor, handling berries gently. Check more often during warm or rainy weather; picking with the cap helps storage.
+
+**Watch:** Rain during flowering and fruit development can increase fruit rot. Remove old dead foliage and maintain an open canopy to help reduce gray mold.
+
+**Errington:** A coastal Oregon guide is a regional analogue, not an observation of your Errington garden. Check drainage, rain exposure, and the cultivar's suitability on your site.
+
+**Practical source:** [Growing strawberries in your home garden, Oregon State University Extension](https://extension.oregonstate.edu/pub/ec-1307)
+**Additional source:** https://extension.oregonstate.edu/catalog/pub/em9178
 
 **Errington calendar source mentions**
 
@@ -1227,7 +1896,22 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Buddleja davidii\
 **Family as recorded (unverified):** Scrophulariaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Butterfly bush, Buddleja davidii; invasive risk varies by cultivar and jurisdiction.
+
+**Plant:** Prefer a locally appropriate native or non-invasive alternative instead of introducing a spreading butterfly bush.
+
+**Care:** If an existing plant is being removed, prevent seed spread and monitor for regrowth; cut stems can resprout.
+
+**Harvest:** This shrub is grown for flowers, not food. Remove flowering growth before it produces seed when managing an existing plant.
+
+**Watch:** Butterfly bush has escaped gardens in coastal British Columbia and can replace native vegetation. Dispose of removed material responsibly; do not dump garden waste in natural areas.
+
+**Errington:** The Invasive Species Council of British Columbia documents escape along coastal forest edges and waterways; check current local guidance before planting.
+
+**Practical source:** [Butterfly bush, Invasive Species Council of British Columbia](https://bcinvasives.ca/invasives/butterfly-bush/)
+**Additional source:** https://extension.oregonstate.edu/catalog/pub/ec-1589-invasive-weeds-forestland-butterfly-bush
 
 **Errington calendar source mentions**
 
@@ -1413,7 +2097,22 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Crocus vernus\
 **Family as recorded (unverified):** Iridaceae\
 **Life cycle as recorded (unverified):** Perennial; grown from a bulb, corm, or storage organ\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Spring-flowering crocus; other crocus species may flower at different times.
+
+**Plant:** Plant spring-flowering corms in fall, pointed side up, in a sunny position with good drainage. Follow the package for depth and spacing.
+
+**Care:** Water after planting and avoid soil that stays waterlogged in winter. Leave foliage to mature after flowering.
+
+**Harvest:** Enjoy the early flowers in the garden.
+
+**Watch:** Do not assume all plants called crocus are edible: autumn crocus is a different, highly toxic plant.
+
+**Errington:** Plant in workable soil and check winter drainage at your Errington site.
+
+**Practical source:** [Plant spring-blooming bulbs in fall, Oregon State University Extension](https://extension.oregonstate.edu/news/plant-spring-blooming-bulbs-fall-years-low-maintenance-color)
+**Additional source:** https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/autumn-crocus
 
 **Errington calendar source mentions**
 
@@ -1433,7 +2132,22 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Narcissus pseudonarcissus\
 **Family as recorded (unverified):** Amaryllidaceae\
 **Life cycle as recorded (unverified):** Perennial; grown from a bulb, corm, or storage organ\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Daffodils grown from spring-flowering bulbs.
+
+**Plant:** Plant bulbs in fall, pointed side up, in sun and well-drained soil. Follow the package for planting depth and spacing.
+
+**Care:** Avoid places where water pools in winter; raised ground can improve drainage. Water after planting.
+
+**Harvest:** Enjoy spring blooms; allow the foliage to mature after flowering rather than removing it immediately.
+
+**Watch:** Bulbs can rot in waterlogged soil. Daffodils are toxic if eaten; keep bulbs away from children and pets.
+
+**Errington:** For Errington, prioritize winter drainage and plant when the soil is workable; Oregon dates are not site measurements.
+
+**Practical source:** [Plant spring-blooming bulbs in fall, Oregon State University Extension](https://extension.oregonstate.edu/news/plant-spring-blooming-bulbs-fall-years-low-maintenance-color)
+**Additional source:** https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/daffodil
 
 **Errington calendar source mentions**
 
@@ -1452,7 +2166,22 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Dahlia pinnata\
 **Family as recorded (unverified):** Asteraceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Garden dahlias grown from tubers.
+
+**Plant:** Plant tubers in a sunny, well-drained position after frost risk has passed and soil is consistently warm. Install stakes at planting for tall varieties.
+
+**Care:** Avoid soggy soil; tubers can rot. Once plants emerge, provide even moisture when the soil dries and tie tall stems to supports.
+
+**Harvest:** Enjoy or cut flowers through the growing season. After frost, tubers may be lifted and stored, or left in suitable protected ground.
+
+**Watch:** Watch for slugs on young growth and for tuber rot in wet soil. Overwintering in the ground is uncertain in poorly drained or exposed sites.
+
+**Errington:** For Errington, decide whether to lift tubers based on your own winter drainage and frost exposure, not a zone label alone.
+
+**Practical source:** [Dahlias in Oregon, Oregon State University Extension](https://extension.oregonstate.edu/catalog/fs-95-dahlias-oregon)
+**Additional source:** https://extension.oregonstate.edu/es/node/164181/printable/print
 
 **Errington calendar source mentions**
 
@@ -1473,7 +2202,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Hemerocallis × hybrida\
 **Family as recorded (unverified):** Asphodelaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Daylilies, Hemerocallis cultivars.
+
+**Plant:** Plant in well-drained, moisture-retentive soil. Full sun gives the best flowering, although light shade is tolerated.
+
+**Care:** Water thoroughly during establishment and dry periods. Divide established clumps in early spring or after flowering when needed.
+
+**Harvest:** Enjoy flowers in the garden; some cultivars may rebloom when spent flowers are removed.
+
+**Watch:** Avoid placing daylilies immediately under trees or shrubs that compete for water and nutrients.
+
+**Errington:** In Errington, give the plants sun and check moisture during summer drought; cultivar performance varies.
+
+**Practical source:** [Daylilies, University of Minnesota Extension](https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/daylilies)
 
 **Errington calendar source mentions**
 
@@ -1690,7 +2433,22 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Hosta spp.\
 **Family as recorded (unverified):** Asparagaceae\
 **Life cycle as recorded (unverified):** Perennial or variable; species-level resolution required\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Hostas are foliage perennials; mature size depends on the cultivar.
+
+**Plant:** Choose filtered or dappled shade. Place bare-root divisions with the crown level with the soil and allow for mature spread.
+
+**Care:** Water divisions until established; plants under shallow-rooted trees or in dry shade may need extra water. Divide in spring if more plants are wanted.
+
+**Harvest:** Use for foliage and flowers in the garden; division is optional and is not required for plant health.
+
+**Watch:** Check leaves for slug damage and move stressed plants to more shade or supply water as appropriate.
+
+**Errington:** In Errington, check summer soil moisture even in shade; winter drainage and tree-root competition vary by site.
+
+**Practical source:** [Hostas, University of Minnesota Extension](https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-hostas-in-minnesota)
+**Additional source:** https://extension.oregonstate.edu/catalog/em-9155-how-control-slugs-your-garden
 
 **Errington calendar source mentions**
 
@@ -1743,7 +2501,22 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Hydrangea paniculata\
 **Family as recorded (unverified):** Hydrangeaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Panicle hydrangea, Hydrangea paniculata.
+
+**Plant:** Allow space for the cultivar's mature size. Panicle hydrangeas can grow in full sun when soil moisture is maintained.
+
+**Care:** Keep soil moist during dry weather. This species flowers on new wood, so prune for size in late winter or early spring if needed.
+
+**Harvest:** Enjoy the elongated flower clusters as they change color; pruning is optional when the plant has enough room.
+
+**Watch:** Do not apply this pruning advice to every hydrangea: some species flower on old wood and need different timing.
+
+**Errington:** Check soil moisture during dry Errington summers and match the cultivar to the actual space and exposure.
+
+**Practical source:** [Hydrangeas bring beauty and variety to Oregon gardens, Oregon State University Extension](https://extension.oregonstate.edu/news/hydrangeas-bring-beauty-variety-oregon-gardens)
+**Additional source:** https://extension.oregonstate.edu/gardening/flowers-shrubs-trees/general-care-hydrangeas
 
 **Errington calendar source mentions**
 
@@ -1908,7 +2681,22 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Tagetes patula\
 **Family as recorded (unverified):** Asteraceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Garden marigolds, including French and African types; check the cultivar's mature size.
+
+**Plant:** Choose full sun. Sow directly once soil is warm or plant transplants after frost danger has passed.
+
+**Care:** Give larger African varieties more space. Remove spent flowers to encourage more blooms and keep rotting flowers from remaining on the plant.
+
+**Harvest:** Enjoy blooms in the garden or allow selected flower heads to set seed.
+
+**Watch:** Spent flowers can rot in humid weather. Inspect young plants for slug damage rather than assuming marigolds repel every pest.
+
+**Errington:** Wait for warm conditions in Errington; wet coastal weather may make removal of spent blooms useful.
+
+**Practical source:** [Marigolds, University of Minnesota Extension](https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/marigolds)
+**Additional source:** https://extension.oregonstate.edu/catalog/em-9155-how-control-slugs-your-garden
 
 **Errington calendar source mentions**
 
@@ -2081,7 +2869,22 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Paeonia lactiflora\
 **Family as recorded (unverified):** Paeoniaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Herbaceous garden peonies; tree peonies require different pruning.
+
+**Plant:** Select a permanent site with adequate light, drainage, and room for mature growth. Established plants can thrive for decades without division.
+
+**Care:** Cut herbaceous peony foliage back annually after the growing season to help reduce disease. Do not cut tree peonies back in the same way.
+
+**Harvest:** Enjoy flowers in the garden or cut blooms. If moving or dividing an established plant, divide in fall rather than during active spring growth.
+
+**Watch:** Inspect leaves for powdery mildew and ensure adequate airflow. Peonies may take time to settle and flower after division.
+
+**Errington:** Allow for Errington's actual winter wetness and give plants good drainage; Minnesota's calendar dates are not property-specific.
+
+**Practical source:** [Dividing peonies, University of Minnesota Extension](https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/peonies)
+**Additional source:** https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/powdery-mildew-in-the-flower-garden
 
 **Errington calendar source mentions**
 
@@ -2413,7 +3216,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Helianthus annuus\
 **Family as recorded (unverified):** Asteraceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Annual sunflower; height and seed use vary by cultivar.
+
+**Plant:** Direct sow or start seed indoors and plant out after seedlings develop true leaves. Allow spacing appropriate to mature height.
+
+**Care:** Water regularly around flowering; tall, top-heavy varieties may need a sheltered position or support.
+
+**Harvest:** Grow for flowers or, where the cultivar is suitable, allow seed heads to mature for seed.
+
+**Watch:** Older leaves may develop fungal spots. Inspect the plant and identify the problem before treatment.
+
+**Errington:** Select a cultivar that can mature in your Errington garden's available sun and season.
+
+**Practical source:** [Sunflowers, University of Minnesota Extension](https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/sunflowers)
 
 **Errington calendar source mentions**
 
@@ -2458,7 +3275,22 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Tulipa gesneriana\
 **Family as recorded (unverified):** Liliaceae\
 **Life cycle as recorded (unverified):** Perennial; grown from a bulb, corm, or storage organ\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Garden tulips grown from spring-flowering bulbs.
+
+**Plant:** Plant bulbs in fall, pointed side up, in a sunny, well-drained bed. Follow the package for the cultivar's depth and spacing.
+
+**Care:** Water after planting and avoid winter waterlogging. After bloom, leave foliage until it has matured.
+
+**Harvest:** Enjoy or cut the spring flowers; performance in later years varies with cultivar and site.
+
+**Watch:** Check for bulb rot in wet soil. Tulip bulbs and plant parts are toxic to pets if eaten.
+
+**Errington:** Use a free-draining Errington site and observe winter moisture rather than assuming a bulb will return every year.
+
+**Practical source:** [Plant spring-blooming bulbs in fall, Oregon State University Extension](https://extension.oregonstate.edu/news/plant-spring-blooming-bulbs-fall-years-low-maintenance-color)
+**Additional source:** https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/tulip
 
 **Errington calendar source mentions**
 
@@ -2532,7 +3364,22 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Zinnia elegans\
 **Family as recorded (unverified):** Asteraceae\
 **Life cycle as recorded (unverified):** Annual\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Garden zinnias, warm-season annual flowers.
+
+**Plant:** Choose full sun and well-drained soil. Direct sow in warm soil after frost danger or use transplants; allow space for the cultivar's mature habit.
+
+**Care:** Water at soil level and give plants room for airflow. Keep young plants watered while they establish without leaving soil soggy.
+
+**Harvest:** Enjoy the flowers in the garden or cut them; their blooms attract pollinators, including butterflies.
+
+**Watch:** Zinnias can develop powdery mildew. Look for resistant varieties and avoid crowding.
+
+**Errington:** Wait for warm soil at your Errington site and select a sunny position with good air movement.
+
+**Practical source:** [Zinnia, University of Minnesota Extension](https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/zinnia)
+**Additional source:** https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/powdery-mildew-in-the-flower-garden
 
 **Errington calendar source mentions**
 
@@ -2558,7 +3405,22 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Dicentra formosa\
 **Family as recorded (unverified):** Papaveraceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Pacific bleeding heart, Dicentra formosa; other garden bleeding hearts have different habits.
+
+**Plant:** Use a nursery-propagated plant in moist shade with organic-rich woodland soil.
+
+**Care:** Maintain moisture while establishing; plants can spread in suitable conditions. Foliage may die back naturally during a dry summer.
+
+**Harvest:** Enjoy the spring flowers in the woodland garden rather than collecting plants from the wild.
+
+**Watch:** Natural summer dieback is not necessarily disease. Confirm the plant's identity and investigate conditions before treatment.
+
+**Errington:** Pacific Northwest woodland guidance is an analogue; observe shade and moisture at your Errington site.
+
+**Practical source:** [Pacific Northwest native plants for the woodland garden, Oregon State University Extension](https://extension.oregonstate.edu/gardening/flowers-shrubs-trees/pacific-northwest-native-plants-woodland-garden)
+**Additional source:** https://extension.oregonstate.edu/catalog/em-9697-incorporating-pacific-northwest-native-plants-your-water-wise-landscapes
 
 **Errington calendar source mentions**
 
@@ -2576,7 +3438,22 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Camassia quamash\
 **Family as recorded (unverified):** Asparagaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Camas is a group of Camassia species; this guidance concerns common camas, Camassia quamash, where identity is confirmed.
+
+**Plant:** Use nursery-propagated plants or bulbs from a responsible source. Common camas grows in moist meadows that can dry later in the season.
+
+**Care:** Match the planting site to its seasonal moisture pattern and allow foliage to complete its growth cycle.
+
+**Harvest:** Enjoy the flowers as a meadow plant and pollinator resource. Do not collect or eat unidentified bulbs.
+
+**Watch:** Death camas is highly poisonous and has caused human poisonings when mistaken for edible camas or onion. Do not rely on a common name to identify bulbs.
+
+**Errington:** Pacific Northwest habitat guidance is an analogue; confirm the species and your Errington site's moisture before planting.
+
+**Practical source:** [Common camas, Oregon State University Extension](https://extension.oregonstate.edu/catalog/em-9487-camassia-quamash-common-or-small-camas)
+**Additional source:** https://extension.oregonstate.edu/catalog/pub/pnw-104-meadow-deathcamas-pacific-northwest
 
 **Errington calendar source mentions**
 
@@ -2595,7 +3472,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Oemleria cerasiformis\
 **Family as recorded (unverified):** Rosaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Osoberry or Indian plum, Oemleria cerasiformis.
+
+**Plant:** Choose a woodland setting and allow room for the shrub's mature growth. Use a nursery-propagated plant.
+
+**Care:** Use leaf mulch or composted wood chips in the woodland bed and water while the plant establishes.
+
+**Harvest:** Grow as a woodland shrub and enjoy its seasonal growth; confirm plant identity before using any fruit.
+
+**Watch:** Inspect for water stress during establishment; shade and summer moisture vary considerably between woodland sites.
+
+**Errington:** Oregon woodland planting advice is an analogue, not an observation of your Errington property.
+
+**Practical source:** [Pacific Northwest native plants for the woodland garden, Oregon State University Extension](https://extension.oregonstate.edu/gardening/flowers-shrubs-trees/pacific-northwest-native-plants-woodland-garden)
 
 **Errington calendar source mentions**
 
@@ -2613,7 +3504,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Ribes sanguineum\
 **Family as recorded (unverified):** Grossulariaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Red-flowering currant, Ribes sanguineum, a landscape shrub distinct from cultivated fruiting red currants.
+
+**Plant:** Allow for the mature size of this shrub in a sunny border; select a plant suited to the available space.
+
+**Care:** Water young plants while they establish and watch for wilting in dry weather. Prune with the shrub's flowering habit in mind, rather than applying fruit-currant pruning automatically.
+
+**Harvest:** Grow for the ornamental spring flowers and garden habitat.
+
+**Watch:** Do not confuse this ornamental species with the cultivated red currant described in the fruit directory.
+
+**Errington:** Pacific Northwest native-garden advice is an analogue; observe your Errington site's summer moisture and exposure.
+
+**Practical source:** [Northwest native plants for the sunny border, Oregon State University Extension](https://extension.oregonstate.edu/catalog/em-9696-northwest-native-plants-sunny-border)
 
 **Errington calendar source mentions**
 
@@ -2631,7 +3536,22 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Polystichum munitum\
 **Family as recorded (unverified):** Dryopteridaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Western sword fern, Polystichum munitum.
+
+**Plant:** Choose a shaded woodland position and nursery-propagated plants. Add leaf mulch or composted wood chips to woodland soil.
+
+**Care:** Water through establishment and monitor the soil during dry weather. Older foliage can be trimmed in spring.
+
+**Harvest:** Use this evergreen fern for year-round woodland structure rather than as an edible crop.
+
+**Watch:** Observe for wilting or damaged fronds and investigate water or site conditions before treatment.
+
+**Errington:** Pacific Northwest woodland guidance is relevant as an analogue; monitor your own Errington shade and moisture.
+
+**Practical source:** [Pacific Northwest native plants for the woodland garden, Oregon State University Extension](https://extension.oregonstate.edu/gardening/flowers-shrubs-trees/pacific-northwest-native-plants-woodland-garden)
+**Additional source:** https://extension.oregonstate.edu/pub/ec-1577
 
 **Errington calendar source mentions**
 
@@ -2648,7 +3568,21 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Trillium ovatum\
 **Family as recorded (unverified):** Melanthiaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Growing profile:** Plant-specific light, water, soil, hardiness, size, planting, cultivation, pests, harvest, and storage remain pending verification.
+**Profile status:** AI-researched
+
+**Scope:** Western white trillium, Trillium ovatum, where the plant's identity is confirmed.
+
+**Plant:** Choose a shaded woodland position with organic-rich soil and obtain nursery-propagated plants rather than digging from the wild.
+
+**Care:** Maintain woodland leaf mulch and monitor soil moisture; let foliage complete its seasonal growth.
+
+**Harvest:** Enjoy flowers in place rather than gathering plants from natural populations.
+
+**Watch:** Some trilliums are dug from wild places for sale. Ask the seller how the plants were propagated.
+
+**Errington:** Woodland guidance from the Pacific Northwest is an analogue; preserve existing native plants and match your Errington site's shade and moisture.
+
+**Practical source:** [Pacific Northwest native plants for the woodland garden, Oregon State University Extension](https://extension.oregonstate.edu/gardening/flowers-shrubs-trees/pacific-northwest-native-plants-woodland-garden)
 
 **Errington calendar source mentions**
 

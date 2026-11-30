@@ -1,6 +1,6 @@
 # Publication design system
 
-Status: shared design tokens, supporting-volume front matter, plant indexes, post-pagination profile page maps, and reader-edition quick navigation are implemented. The publication remains `NOT_READY`.
+Status: shared design tokens, topic-color accents, supporting-volume front matter, plant indexes, source-calendar cross-references, post-pagination profile page maps, and reader-edition quick navigation are implemented. The publication remains `NOT_READY`.
 
 ## Page standard
 All five volumes and the combined handbook use one portrait book page, 6.125 × 9.25 in (the existing encyclopedia
@@ -15,6 +15,10 @@ ReenieBeanie display face are retained.
 punctuation, paragraph breaks, and Markdown list indentation. Source CSVs and manuscripts are not rewritten by the
 PDF layout layer. ReportLab paragraphs and table-cell paragraphs wrap within their assigned content widths.
 
+Chapter headings use a restrained topic palette for climate, soil, vegetables, flowers, fruit, native plants, and
+pollinator topics. The monthly guide adds a twelve-month color ribbon with the current month highlighted. These colors
+are navigational cues, not verification or category claims.
+
 ## Templates and Volume I
 Volumes II–V use the shared cover, title, and publication-information flowables from `design.add_volume_front_matter`.
 These pages identify the documents as working review editions and do not invent copyright ownership, publication dates,
@@ -22,7 +26,9 @@ or asset permissions. Volume I now consumes the shared page size, margins, colou
 whitespace normalizer; its existing cover treatment and pre-owned-book notes remain in place.
 
 ## Navigation (implemented)
-Each supporting volume has running headers, page numbers, and PDF bookmarks. The plant directory includes clickable
+Each supporting volume has running headers, page numbers, and PDF bookmarks. Plant directory profiles include up to
+three matching source-calendar rows, with month, source section and page, while explicitly labeling the timing as an
+unverified transcription and flagging grouped rows. The plant directory includes clickable
 common-name and recorded scientific-name indexes for all registry rows, plus a category index labelled as registry
 grouping rather than topical coverage. Every index points to a stable plant-record bookmark. Taxonomy status remains
 visible and names are not silently corrected.
@@ -44,9 +50,10 @@ For the current in-progress build, all six PDFs (1,039 pages total) were rendere
 mark any page as visually verified. An earlier overview scan applied to the previous build only. A complete print-size
 human review is still required.
 
-The combined edition now starts with its own unnumbered cover, then contents and quick reference. Its contents lists
-physical PDF page numbers; component folios continue to use their original local physical page numbers, restarting in
-each volume. Supporting-volume covers omit their folios, while interior folios include the cover in the count.
+The combined edition starts with the illustrated encyclopedia cover, then contents and quick reference. The source
+cover is not duplicated inside Volume I. Its contents lists physical PDF page numbers; component folios continue to use
+their original local physical page numbers, restarting in each volume. Supporting-volume covers omit their folios,
+while interior folios include the cover in the count.
 
 ## Calendar (implemented)
 Source rows are untouched (359). Each printed row shows source category and source page, source wording, and the

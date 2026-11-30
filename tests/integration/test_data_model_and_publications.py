@@ -23,6 +23,17 @@ def test_authoritative_registry_counts_and_claim_links() -> None:
     assert result["claim_records"] >= 1
 
 
+def test_chapter_palette_distinguishes_editorial_topics() -> None:
+    from gardening.publishing import design
+
+    assert design.chapter_color("Climate and frost risk") == design.CHAPTER_COLORS["climate"]
+    assert design.chapter_color("Soil texture and compost") == design.CHAPTER_COLORS["soil"]
+    assert design.chapter_color("Native pollinator habitat") == design.CHAPTER_COLORS["native"]
+    assert design.chapter_color("Unclassified section") == design.ACCENT_COLOR
+    assert design.month_color("Jan") == design.month_color("January")
+    assert design.month_color("January") != design.month_color("July")
+
+
 def test_claim_source_evidence_columns_are_aligned() -> None:
     claims = read_csv(Path("claims/CLAIM_SOURCES.csv"))
     kew_claim = next(claim for claim in claims if claim["claim_id"] == "arugula-identity-kew")
@@ -122,6 +133,10 @@ def test_approved_illustration_is_embedded_in_directory(tmp_path: Path) -> None:
         "plant-iris,pending-verification,pending-verification,illustration-approved\n",
         encoding="utf-8",
     )
+    (tmp_path / "errington_calendar_entries.csv").write_text(
+        "month,page_type,section,page_number,plant_text,row_text\n",
+        encoding="utf-8",
+    )
     illustrations = tmp_path / "plant_illustrations"
     illustrations.mkdir()
     (illustrations / "illustration_manifest.csv").write_text(
@@ -154,6 +169,135 @@ def test_approved_illustration_is_embedded_in_directory(tmp_path: Path) -> None:
     reader = PdfReader(str(directory))
     assert reader.metadata["/Title"] == "Errington Illustrated Plant Directory"
     assert any(page.images for page in reader.pages)
+
+
+def test_directory_shows_grouped_calendar_sources_without_promoting_timing(
+    tmp_path: Path,
+) -> None:
+    (tmp_path / "plant_registry.csv").write_text(
+        "plant_id,category,display_name,source_name,normalized_name,latin_name,family\n"
+        "plant-apple,fruit,Apple,Apple,Apple,Malus domestica,Rosaceae\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "plant_verification_register.csv").write_text(
+        "plant_id,taxonomy_status,cultivar_status,illustration_status\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "errington_calendar_entries.csv").write_text(
+        "month,page_type,section,page_number,plant_text,row_text\n"
+        "MAY,edibles,FRUITS & BERRIES,24,Apple / Pear,"
+        "Apple / Pear — source-listed dormant pruning window\n",
+        encoding="utf-8",
+    )
+    illustrations = tmp_path / "plant_illustrations"
+    illustrations.mkdir()
+    (illustrations / "illustration_manifest.csv").write_text(
+        "plant_id,filename,approval_status\n",
+        encoding="utf-8",
+    )
+
+    directory = build_directory_pdf(tmp_path)
+    reader = PdfReader(str(directory))
+    page_text = [
+        " ".join((page.extract_text() or "").split())
+        for page in reader.pages
+    ]
+    text = " ".join(page_text)
+
+    assert "Source-calendar mentions — transcription only, not verified timing" in text
+    assert "May · Fruits & Berries · source p. 24 · grouped entry" in text
+    assert "Apple / Pear — source-listed dormant pruning window" in text
+    apple_profile = next(
+        page for page in page_text if "Recorded botanical name: Malus domestica" in page
+    )
+    assert "Apple" in apple_profile and "grouped entry" in apple_profile
+
+
+def test_directory_renders_practical_profile_and_keeps_verification_status(tmp_path: Path) -> None:
+    (tmp_path / "plant_registry.csv").write_text(
+        "plant_id,category,display_name,latin_name,family\n"
+        "plant-beans,vegetable,Beans,Phaseolus vulgaris,Fabaceae\n", encoding="utf-8"
+    )
+    (tmp_path / "plant_verification_register.csv").write_text(
+        "plant_id,taxonomy_status,cultivar_status,illustration_status\n"
+        "plant-beans,requires-resolution,pending-verification,pending-review\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "errington_calendar_entries.csv").write_text(
+        "month,page_type,section,page_number,plant_text,row_text\n", encoding="utf-8"
+    )
+    (tmp_path / "plant_illustrations").mkdir()
+    (tmp_path / "plant_illustrations/illustration_manifest.csv").write_text(
+        "plant_id,filename,approval_status\n", encoding="utf-8"
+    )
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data/practical_plant_profiles.json").write_text(json.dumps({
+        "plant-beans": {
+            "scope": "Snap beans", "plant": "Sow in warm soil", "care": "Water",
+            "harvest": "Pick pods", "watch": "Check leaves", "regional": "Check frost",
+            "source_title": "Extension guide", "source_url": "https://example.test/beans",
+        }
+    }), encoding="utf-8")
+
+    reader = PdfReader(str(build_directory_pdf(tmp_path)))
+    text = " ".join(page.extract_text() or "" for page in reader.pages)
+
+    assert "Sow in warm soil" in text
+    assert "Profile status: AI-researched" in text
+    assert "https://example.test/beans" in text
+    assert "requires-resolution" in text
+
+
+def test_practical_profiles_reference_registry_and_retain_food_safety() -> None:
+    from gardening.publishing.practical_profiles import load_practical_profiles
+
+    profiles = load_practical_profiles(Path("."))
+    plant_ids = {row["plant_id"] for row in read_csv(Path("plant_registry.csv"))}
+
+    assert profiles.keys() <= plant_ids
+    assert "leaves are toxic" in profiles["plant-rhubarb"]["watch"]
+    assert "rash" in profiles["plant-parsnips"]["watch"]
+    assert "glycoalkaloids" in profiles["plant-potatoes"]["watch"]
+
+
+def test_review_labels_require_explicit_evidence(tmp_path: Path) -> None:
+    from gardening.publishing.practical_profiles import (
+        OWNER_ATTESTATION,
+        load_practical_profiles,
+        practical_profile_status,
+    )
+
+    profile = {
+        "scope": "Snap beans", "plant": "Sow in warm soil", "care": "Water",
+        "harvest": "Pick pods", "watch": "Check leaves", "regional": "Check frost",
+        "source_title": "Extension guide", "source_url": "https://example.test/beans",
+    }
+    data = tmp_path / "data"
+    data.mkdir()
+    path = data / "practical_plant_profiles.json"
+
+    def write_profile() -> None:
+        path.write_text(json.dumps({"plant-beans": profile}), encoding="utf-8")
+
+    write_profile()
+    assert practical_profile_status(load_practical_profiles(tmp_path)["plant-beans"]) == "AI-researched"
+    profile["review_status"] = "AI-reviewed"
+    write_profile()
+    with pytest.raises(ValueError, match="missing AI review date"):
+        load_practical_profiles(tmp_path)
+    profile["ai_review_date"] = "2026-11-29"
+    write_profile()
+    assert practical_profile_status(load_practical_profiles(tmp_path)["plant-beans"]) == "AI-reviewed"
+    profile["review_status"] = "Owner-reviewed"
+    profile["owner_reviewer"] = "Owner"
+    profile["owner_review_date"] = "2026-11-29"
+    profile["owner_attestation"] = "Not yet accepted"
+    write_profile()
+    with pytest.raises(ValueError, match="missing owner review evidence"):
+        load_practical_profiles(tmp_path)
+    profile["owner_attestation"] = OWNER_ATTESTATION
+    write_profile()
+    assert practical_profile_status(load_practical_profiles(tmp_path)["plant-beans"]) == "Owner-reviewed"
 
 
 def test_generated_collection_pdfs_exist(tmp_path: Path) -> None:

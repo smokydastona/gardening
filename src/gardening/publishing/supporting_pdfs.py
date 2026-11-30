@@ -14,13 +14,25 @@ from reportlab.lib.units import inch
 from reportlab.lib.utils import ImageReader
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import Image, SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak
+from reportlab.platypus import (
+    Flowable,
+    Image,
+    KeepTogether,
+    PageBreak,
+    Paragraph,
+    SimpleDocTemplate,
+    Spacer,
+    Table,
+    TableStyle,
+)
 
 from gardening.config import find_repository_root
+from gardening.normalization.registry import entry_aliases, registry_aliases
 from gardening.publishing import design
 from gardening.publishing.calendar_symbols import SOURCE_LEGEND, tokenize
 from gardening.publishing.combined_pdf import build_combined_pdf
 from gardening.publishing.encyclopedia_pdf import load_plant_illustrations
+from gardening.publishing.practical_profiles import load_practical_profiles, practical_profile_status
 
 
 BASE_DIR = find_repository_root(__file__)
@@ -74,6 +86,34 @@ class VolumeDocument(SimpleDocTemplate):
             self.page_map[key] = {"title": title, "page": self.page}
 
 
+class MonthRibbon(Flowable):
+    def __init__(self, month: str, width: float) -> None:
+        super().__init__()
+        self.month = month
+        self.width = width
+        self.height = 22
+
+    def draw(self) -> None:
+        month_names = [name.title()[:3] for name in MONTHS]
+        cell_width = self.width / len(month_names)
+        current = self.month.title()[:3]
+        self.canv.saveState()
+        self.canv.setFont("Times-Bold", 6.5)
+        for index, name in enumerate(month_names):
+            x = index * cell_width
+            self.canv.setFillColor(design.month_color(name))
+            self.canv.setFillAlpha(0.22)
+            self.canv.rect(x, 2, cell_width, 14, stroke=0, fill=1)
+            self.canv.setFillAlpha(1)
+            self.canv.setFillColor(design.INK_COLOR)
+            self.canv.drawCentredString(x + cell_width / 2, 6, name)
+            if name == current:
+                self.canv.setStrokeColor(design.month_color(name))
+                self.canv.setLineWidth(1.5)
+                self.canv.rect(x + 0.6, 2.6, cell_width - 1.2, 12.8, stroke=1, fill=0)
+        self.canv.restoreState()
+
+
 def publication_styles():
     return design.volume_styles()
 
@@ -81,6 +121,18 @@ def publication_styles():
 def read_csv(path: Path) -> list[dict[str, str]]:
     with path.open(encoding="utf-8-sig", newline="") as handle:
         return list(csv.DictReader(handle))
+
+
+def _calendar_mentions(
+    plant: dict[str, str],
+    entries: list[dict[str, str]],
+) -> list[dict[str, str]]:
+    aliases = registry_aliases(plant)
+    return [
+        entry
+        for entry in entries
+        if aliases & entry_aliases(entry.get("plant_text", ""))
+    ]
 
 
 def _front_matter(story: list, volume: str, title: str, description: str, styles: dict) -> None:
@@ -186,7 +238,13 @@ def build_monthly_pdf(base_dir: Path) -> Path:
         if month_index:
             story.append(PageBreak())
         month_rows = [row for row in entries if row["month"] == month]
-        story.append(Paragraph(month.title(), styles["h1"]))
+        story.append(MonthRibbon(month, doc.width))
+        month_style = ParagraphStyle(
+            "VolH1",
+            parent=styles["h1"],
+            textColor=design.month_color(month.title()),
+        )
+        story.append(Paragraph(month.title(), month_style))
         story.append(Paragraph(f"{len(month_rows)} source rows. Source categories are shown under each plant name.",
                                styles["small"]))
         if not month_rows:
@@ -218,7 +276,9 @@ def build_monthly_pdf(base_dir: Path) -> Path:
 
 def build_directory_pdf(base_dir: Path) -> Path:
     registry = read_csv(base_dir / "plant_registry.csv")
+    profiles = load_practical_profiles(base_dir)
     verifications = {row["plant_id"]: row for row in read_csv(base_dir / "plant_verification_register.csv")}
+    calendar_entries = read_csv(base_dir / "errington_calendar_entries.csv")
     illustrations = load_plant_illustrations(base_dir)
     output = base_dir / "Errington_Illustrated_Plant_Directory.pdf"
     title = (
@@ -241,8 +301,15 @@ def build_directory_pdf(base_dir: Path) -> Path:
         Paragraph(
             f"{len(illustrations)} of {len(registry)} records have approved illustrations. "
             "Unapproved concept art is withheld. Botanical names and profiles remain "
-            "unverified unless noted.",
+            "unverified unless noted. Practical guidance is drafted from extension search "
+            "excerpts; the full sources have not yet been reviewed.",
             styles["body"],
+        ),
+        Paragraph(
+            "AI-researched: drafted using cited sources. AI-reviewed: additionally checked "
+            "by AI for consistency and unsupported claims. Owner-reviewed: accepted by the "
+            "owner after checking the sources.",
+            styles["small"],
         ),
         Spacer(1, 12),
     ])
@@ -289,16 +356,104 @@ def build_directory_pdf(base_dir: Path) -> Path:
         if letter_group != current_letter:
             current_letter = letter_group
             story.append(Paragraph(f"{letter_group}", styles["h1"]))
-        profile_heading = Paragraph(escape(row["display_name"]), styles["h2"])
+        profile_heading = Paragraph(
+            escape(row["display_name"]),
+            ParagraphStyle(
+                "VolH2",
+                parent=styles["h2"],
+                textColor=design.chapter_color(
+                    row.get("category", "") or row["display_name"]
+                ),
+            ),
+        )
         profile_heading._bookmark_key = anchors[plant_id]
-        story.append(profile_heading)
-        story.append(Paragraph(
-            f"Recorded botanical name: {row.get('latin_name','unknown')}<br/>"
-            f"Family as recorded: {row.get('family','unknown')}<br/>"
-            f"Taxonomy: {verification.get('taxonomy_status','unreviewed')}<br/>"
-            f"Cultivar: {verification.get('cultivar_status','unreviewed')}<br/>"
-            f"Illustration: {verification.get('illustration_status','pending-review')}",
-            styles["body"]))
+        profile_items = [
+            profile_heading,
+            Paragraph(
+                f"Recorded botanical name: {row.get('latin_name','unknown')}<br/>"
+                f"Family as recorded: {row.get('family','unknown')}<br/>"
+                f"Taxonomy: {verification.get('taxonomy_status','unreviewed')}<br/>"
+                f"Cultivar: {verification.get('cultivar_status','unreviewed')}<br/>"
+                f"Illustration: {verification.get('illustration_status','pending-review')}",
+                styles["body"],
+            ),
+        ]
+        profile = profiles.get(plant_id)
+        if profile:
+            profile_items.append(Paragraph(
+                f"<b>Profile status:</b> {escape(practical_profile_status(profile))}",
+                styles["body"],
+            ))
+            for label, field in (
+                ("Scope", "scope"), ("Plant", "plant"), ("Care", "care"),
+                ("Harvest", "harvest"), ("Watch", "watch"), ("Errington", "regional"),
+            ):
+                profile_items.append(Paragraph(
+                    f"<b>{label}:</b> {escape(profile[field])}", styles["body"]
+                ))
+            for url in (profile["source_url"], profile.get("additional_source_url", "")):
+                if url:
+                    profile_items.append(Paragraph(
+                        f'<b>Source:</b> <link href="{escape(url)}">{escape(url)}</link>',
+                        styles["small"],
+                    ))
+        mentions = _calendar_mentions(row, calendar_entries)
+        profile_items.append(Paragraph(
+            "Source-calendar mentions — transcription only, not verified timing",
+            styles["h2"],
+        ))
+        if mentions:
+            mention_rows = [[
+                Paragraph("Month / source", styles["cell_head"]),
+                Paragraph("Source wording", styles["cell_head"]),
+            ]]
+            for entry in mentions[:2]:
+                grouped = "/" in entry.get("plant_text", "") or "," in entry.get("plant_text", "")
+                source_label = (
+                    f"{(entry.get('month') or 'Unresolved').title()} · "
+                    f"{(entry.get('section') or 'Unclassified').title()} · source p. "
+                    f"{entry.get('page_number') or 'unresolved'}"
+                )
+                if grouped:
+                    source_label += " · grouped entry"
+                mention_rows.append([
+                    Paragraph(escape(source_label), styles["cell"]),
+                    Paragraph(escape(tokenize(entry.get("row_text", ""))), styles["cell"]),
+                ])
+            mention_table = Table(
+                mention_rows,
+                colWidths=[1.75 * inch, 3.15 * inch],
+                repeatRows=1,
+                hAlign="LEFT",
+            )
+            mention_table.setStyle(TableStyle([
+                ("BACKGROUND", (0, 0), (-1, 0), design.chapter_color(row.get("category", ""))),
+                ("GRID", (0, 0), (-1, -1), 0.25, design.GRID_COLOR),
+                ("BACKGROUND", (0, 1), (-1, -1), colors.HexColor("#faf7ef")),
+                ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                ("LEFTPADDING", (0, 0), (-1, -1), 4),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 4),
+                ("TOPPADDING", (0, 0), (-1, -1), 3),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
+            ]))
+            profile_items.append(mention_table)
+            if len(mentions) > 2:
+                additional_mentions = "; ".join(
+                    f"{(entry.get('month') or 'Unresolved').title()} p."
+                    f"{entry.get('page_number') or 'unresolved'}"
+                    f"{' (grouped)' if '/' in entry.get('plant_text', '') or ',' in entry.get('plant_text', '') else ''}"
+                    for entry in mentions[2:]
+                )
+                profile_items.append(Paragraph(
+                    f"Additional Volume II source pages: {escape(additional_mentions)}",
+                    styles["small"],
+                ))
+        else:
+            profile_items.append(Paragraph(
+                "No matching plant-specific source row was found in the current transcription.",
+                styles["small"],
+            ))
+        story.append(KeepTogether(profile_items))
         illustration = illustrations.get(plant_id)
         if illustration:
             reader = ImageReader(str(illustration))

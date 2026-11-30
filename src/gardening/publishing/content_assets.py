@@ -12,6 +12,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from gardening.config import find_repository_root
 from gardening.normalization.registry import entry_aliases, registry_aliases
+from gardening.publishing.practical_profiles import load_practical_profiles, practical_profile_status
 
 
 BASE = find_repository_root(__file__)
@@ -259,6 +260,7 @@ def produce_figures() -> list[dict]:
 def produce_supplement(candidate_manifest: list[dict], figures: list[dict]) -> Path:
     rows = read_csv("plant_registry.csv")
     calendar = read_csv("errington_calendar_entries.csv")
+    profiles = load_practical_profiles(BASE)
     claim_path = BASE / "claims" / "CLAIM_SOURCES.csv"
     claims = read_csv("claims/CLAIM_SOURCES.csv") if claim_path.is_file() else []
 
@@ -269,13 +271,16 @@ def produce_supplement(candidate_manifest: list[dict], figures: list[dict]) -> P
         "This section brings together the repository's plant inventory, matching calendar",
         "transcriptions, available plant-claim research notes, educational figure concepts,",
         "and practical worked examples. A source transcription or recorded name is not a",
-        "verified recommendation. Plant-specific soil, water, spacing, pest, and disease",
-        "guidance is not independently reviewed in this repository.",
+        "verified recommendation. Practical profiles, where provided, are source-attributed",
+        "working guidance drafted from extension search excerpts; the full guides have not",
+        "yet been checked.",
+        "AI-researched means sources were used to draft the profile; AI-reviewed means",
+        "the AI also checked it for consistency and unsupported claims. Owner-reviewed",
+        "means the owner recorded acceptance after checking the sources.",
         "",
         "## How to use the plant index",
         "",
-        "Use the monthly reference for the complete source transcription. The entries below",
-        "are a cross-reference, not additional planting advice. Calendar matches are shown",
+        "Use the monthly reference for the complete source transcription. Calendar matches below are shown",
         "verbatim with their source month and page. When a source row names multiple plants,",
         "the whole grouped row is retained; it does not establish a separate timing for each",
         "plant. All recorded taxonomy remains unverified; names marked for resolution need further research.",
@@ -334,12 +339,24 @@ def produce_supplement(candidate_manifest: list[dict], figures: list[dict]) -> P
             f"{row.get('family') or 'Unresolved'}\\",
             "**Life cycle as recorded (unverified):** "
             f"{row.get('life_cycle') or 'Unresolved'}\\",
-            "**Growing profile:** Plant-specific light, water, soil, hardiness, size, "
-            "planting, cultivation, pests, harvest, and storage remain pending verification.",
-            "",
-            "**Errington calendar source mentions**",
-            "",
         ])
+        profile = profiles.get(row["plant_id"])
+        if profile:
+            lines.extend([f"**Profile status:** {practical_profile_status(profile)}", ""])
+            for label, field in (
+                ("Scope", "scope"), ("Plant", "plant"), ("Care", "care"),
+                ("Harvest", "harvest"), ("Watch", "watch"), ("Errington", "regional"),
+            ):
+                lines.extend([f"**{label}:** {profile[field]}", ""])
+            lines.append(f"**Practical source:** [{profile['source_title']}]({profile['source_url']})")
+            if profile.get("additional_source_url"):
+                lines.append(f"**Additional source:** {profile['additional_source_url']}")
+        else:
+            lines.append(
+                "**Growing profile:** Plant-specific light, water, soil, hardiness, size, "
+                "planting, cultivation, pests, harvest, and storage remain pending verification."
+            )
+        lines.extend(["", "**Errington calendar source mentions**", ""])
         if plant_matches:
             for entry in plant_matches:
                 source_name = (

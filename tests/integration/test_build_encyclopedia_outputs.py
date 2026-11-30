@@ -1,4 +1,5 @@
 import csv
+import json
 import re
 
 import produce_publication_assets
@@ -70,6 +71,7 @@ def test_monthly_reference_classifies_actions_and_removes_inline_pictogram_artif
     assert "[DIRECT SOWING / FROST RISK]" in output
     assert "🌸" not in output
     assert "REVIEW ACTION" not in output
+    assert "not independently reviewed" not in output.lower()
 
 
 def test_worked_examples_keep_fields_semantically_correct_and_have_troubleshooting(tmp_path, monkeypatch) -> None:
@@ -173,3 +175,33 @@ def test_supplement_groups_and_alphabetizes_without_promoting_native_status(
     assert text.index("## Herbs") < text.index("### Basil") < text.index("## Native Plant Candidates")
     assert text.index("## Native Plant Candidates") < text.index("### Trillium")
     assert "native status, is a project classification" in text
+
+
+def test_supplement_includes_practical_guidance_without_claiming_verification(
+    tmp_path, monkeypatch
+) -> None:
+    monkeypatch.setattr(produce_publication_assets, "BASE", tmp_path)
+    (tmp_path / "plant_registry.csv").write_text(
+        "plant_id,category,display_name\nplant-beans,vegetable,Beans\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "errington_calendar_entries.csv").write_text(
+        "plant_normalized,month,row_text\n", encoding="utf-8"
+    )
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data/practical_plant_profiles.json").write_text(json.dumps({
+        "plant-beans": {
+            "scope": "Snap beans", "plant": "Sow in warm soil", "care": "Water",
+            "harvest": "Pick pods", "watch": "Check leaves", "regional": "Check frost",
+            "source_title": "Extension guide", "source_url": "https://example.test/beans",
+        }
+    }), encoding="utf-8")
+
+    text = produce_publication_assets.produce_supplement([], []).read_text(encoding="utf-8")
+
+    assert "**Plant:** Sow in warm soil" in text
+    assert "**Profile status:** AI-researched" in text
+    assert "[Extension guide](https://example.test/beans)" in text
+    assert "**Growing profile:** Plant-specific" not in text
+    assert "the full guides have not" in text
+    assert "not independently reviewed" not in text.lower()

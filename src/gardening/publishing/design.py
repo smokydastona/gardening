@@ -26,6 +26,25 @@ MUTED_COLOR = colors.HexColor("#7b756c")
 RULE_COLOR = colors.HexColor("#cbb99b")
 GRID_COLOR = colors.HexColor("#b9ad96")
 
+CHAPTER_COLORS = {
+    "climate": colors.HexColor("#46647b"),
+    "soil": colors.HexColor("#896a48"),
+    "vegetable": colors.HexColor("#4f6b46"),
+    "flower": colors.HexColor("#806080"),
+    "fruit": colors.HexColor("#9a4f4d"),
+    "native": colors.HexColor("#5f7257"),
+    "pollinator": colors.HexColor("#a9782c"),
+}
+
+MONTH_COLORS = tuple(
+    colors.HexColor(value)
+    for value in (
+        "#607887", "#758a88", "#73866a", "#7c8e66",
+        "#68834f", "#80904e", "#9b8545", "#a36f45",
+        "#a35e49", "#8b5a4b", "#695f5a", "#4e6574",
+    )
+)
+
 BODY_FONT = "Times-Roman"
 BODY_BOLD_FONT = "Times-Bold"
 BODY_ITALIC_FONT = "Times-Italic"
@@ -36,6 +55,42 @@ BODY_SIZE = 10.5
 TABLE_SIZE = 9.0
 CAPTION_SIZE = 9.0
 MIN_TEXT_SIZE = 9.0
+
+
+def chapter_color(topic: str) -> colors.Color:
+    """Return a restrained topic color without changing source wording or status."""
+    normalized = topic.casefold()
+    topic_terms = (
+        ("native", ("native", "ecological")),
+        ("pollinator", ("pollinator", "beneficial insect")),
+        ("climate", ("climate", "frost", "weather", "microclimate")),
+        ("soil", ("soil", "compost", "bed building")),
+        ("fruit", ("fruit", "berry", "harvest", "preservation")),
+        ("flower", ("flower", "ornamental", "bloom", "bulb")),
+        ("vegetable", ("vegetable", "crop", "herb", "edible")),
+    )
+    for palette_key, terms in topic_terms:
+        if any(term in normalized for term in terms):
+            return CHAPTER_COLORS[palette_key]
+    return ACCENT_COLOR
+
+
+def month_color(month: str) -> colors.Color:
+    """Return a consistent seasonal navigation color for a calendar month."""
+    month_names = (
+        "january february march april may june july august september october november december"
+    ).split()
+    normalized = month.casefold()
+    if len(normalized) == 3:
+        normalized = next(
+            (name for name in month_names if name.startswith(normalized)),
+            normalized,
+        )
+    try:
+        month_index = month_names.index(normalized)
+    except ValueError:
+        return ACCENT_COLOR
+    return MONTH_COLORS[month_index]
 
 
 def draw_book_cover(canvas, title: str, subtitle: str, volume: str) -> None:

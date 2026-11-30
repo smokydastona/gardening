@@ -94,6 +94,18 @@ Being current is not the same as being publication-ready: the release decision i
 
 ## Claim-level plant verification
 
+Source-attributed practical growing profiles are stored separately in
+`data/practical_plant_profiles.json` and appear in the plant field index and directory.
+They are editorial guidance, not claim verification or property-specific observations.
+The current profiles were drafted using search-result excerpts of the linked extension
+guides; the full guides could not be retrieved. AI-researched means drafted with cited
+sources. AI-reviewed additionally records an AI consistency and support check with
+`ai_review_date`; this is not a human expert sign-off. Owner-reviewed requires
+`owner_reviewer`, `owner_review_date`, and an `owner_attestation` that the owner checked
+the sources and accepted the profile. The attestation must read `I checked the cited
+sources and accept this profile.` Do not infer owner acceptance from a user request.
+Profiles without practical content remain explicitly pending.
+
 Verification is tracked per claim, not per plant. `claims/CLAIM_SOURCES.csv` holds each claim with its source, access date,
 exact supporting passage, reviewer and status; `claims/CLAIM_CATEGORIES.csv` assigns each claim to one of seven categories
 (accepted name and authority, synonyms and common names, BC native/introduced status, Errington regional suitability,

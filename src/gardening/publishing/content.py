@@ -341,7 +341,7 @@ def build_monthly_reference(base_dir: Path) -> None:
         "",
         "## How to read this calendar",
         "",
-        "These are source transcriptions, not independently reviewed recommendations. The "
+        "These entries transcribe the source calendar; adapt them to your garden. The "
         "regional planning baseline is Canadian Plant Hardiness Zone 8a (1991–2020); sheltered "
         "sites may behave more like 8b and exposed or frost-prone sites worse. The supplied "
         "chart images are labelled 8b and are retained as source statements only. April 15 and "

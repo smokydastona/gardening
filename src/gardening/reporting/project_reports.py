@@ -218,7 +218,7 @@ def build_calendar_outputs(entries: list[dict[str, str]], registry: list[dict[st
             }
         )
 
-        reasons = ["source transcription and timing not independently reviewed"]
+        reasons = ["source transcription and timing await verification"]
         if grouped:
             reasons.append("grouped plant names; individual timing not established")
         if not registry_row:
