@@ -255,6 +255,9 @@ def test_practical_profiles_reference_registry_and_retain_food_safety() -> None:
     plant_ids = {row["plant_id"] for row in read_csv(Path("plant_registry.csv"))}
 
     assert profiles.keys() == plant_ids
+    assert all("review_status" in profile for profile in profiles.values())
+    assert all(profile["review_status"] == "AI-reviewed" for profile in profiles.values())
+    assert all(profile["ai_review_date"] == "2026-11-30" for profile in profiles.values())
     assert "leaves are toxic" in profiles["plant-rhubarb"]["watch"]
     assert "rash" in profiles["plant-parsnips"]["watch"]
     assert "glycoalkaloids" in profiles["plant-potatoes"]["watch"]

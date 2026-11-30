@@ -757,10 +757,10 @@
   ],
   "inputs_sha256": {
     "Errington_Botanical_Illustration_Collection.pdf": "5d655ada1828f9b65b7e65319e8ddf06ae1ff4eafe441dee4db763b483ea5b97",
-    "Errington_Complete_Gardening_Handbook.pdf": "cd1ae032b09a4de62e286942e3a8ceadc8e74648bee7ef6be62fe1022ea51dde",
+    "Errington_Complete_Gardening_Handbook.pdf": "7456888b84da3033a649add8e3d55a195ddefcf68ebd82f335fff50728a4cf55",
     "Errington_Educational_Figure_Collection.pdf": "184ef00e86d7494aa569f09076e4498d3c2b427402008f9a3401775956dc3eba",
-    "Errington_Gardening_Encyclopedia.pdf": "d261b6eafe0c8a662f8db3c72d699ffcc92979caa0b35a85ee68a5b69a371584",
-    "Errington_Illustrated_Plant_Directory.pdf": "1d289ca2a2c396cce0b972ea7b024fe23a855d8c3e654299d5fd4dd30ed2d268",
+    "Errington_Gardening_Encyclopedia.pdf": "8bb8457207df6ae2fac7cef9aff97dbbda412c3d91de0202ab6d6df60e6f254d",
+    "Errington_Illustrated_Plant_Directory.pdf": "8d54ad34eee98f131cd95be44770fc7706b1a61168486c6c702d1fc969b18ed0",
     "Errington_Monthly_Gardening_Guide.pdf": "e7b28eaa8cb5263db06da37908dcb3e1abdde5fc41c0fb0b62ca24b0e5c6a27c",
     "SOURCE_SHA256SUMS.txt": "dae2566ddc34e5868c4b2345e32f243717bf91736ba38c4b20ce4befeb03082d",
     "calendar_actions.csv": "dcbda05d8f36a382638bee5cd3fc1bbeea5d1864cea2e36c834ed4bdf6321789",
@@ -3375,7 +3375,7 @@
         "internal_link_count": 459,
         "metadata_author": "Errington Gardening Encyclopedia Editorial Project",
         "page_dimensions": "441.0x666.0",
-        "pdf_bytes": 5454539,
+        "pdf_bytes": 5454291,
         "pdf_pages": 678
       },
       "Errington_Educational_Figure_Collection.pdf": {
@@ -3393,7 +3393,7 @@
         "internal_link_count": 36,
         "metadata_author": "Errington Gardening Encyclopedia Editorial Project",
         "page_dimensions": "441.0x666.0",
-        "pdf_bytes": 4391723,
+        "pdf_bytes": 4392041,
         "pdf_pages": 297
       },
       "Errington_Illustrated_Plant_Directory.pdf": {
@@ -3402,7 +3402,7 @@
         "internal_link_count": 412,
         "metadata_author": "Errington Gardening Encyclopedia Editorial Project",
         "page_dimensions": "441.0x666.0",
-        "pdf_bytes": 547824,
+        "pdf_bytes": 547258,
         "pdf_pages": 156
       },
       "Errington_Monthly_Gardening_Guide.pdf": {

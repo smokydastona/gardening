@@ -3456,7 +3456,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Eruca vesicaria subsp. sativa\
 **Family as recorded (unverified):** Brassicaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Arugula grown for young leaves; botanical naming in the source registry remains unresolved.
 
@@ -3562,7 +3562,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Beta vulgaris\
 **Family as recorded (unverified):** Amaranthaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Table beets grown for roots and greens.
 
@@ -3606,7 +3606,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Capsicum annuum\
 **Family as recorded (unverified):** Solanaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Sweet bell peppers grown for fruit.
 
@@ -3637,7 +3637,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Brassica oleracea var. italica\
 **Family as recorded (unverified):** Brassicaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Heading broccoli grown for flower buds and side shoots.
 
@@ -3670,7 +3670,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Brassica oleracea var. gemmifera\
 **Family as recorded (unverified):** Brassicaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Brussels sprouts grown for the small heads along the stalk.
 
@@ -3704,7 +3704,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Brassica oleracea var. capitata\
 **Family as recorded (unverified):** Brassicaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Heading cabbage.
 
@@ -3735,7 +3735,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Cucumis melo\
 **Family as recorded (unverified):** Cucurbitaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Cantaloupe and related muskmelons grown for fruit.
 
@@ -3766,7 +3766,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Daucus carota subsp. sativus\
 **Family as recorded (unverified):** Apiaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Carrots grown for edible roots.
 
@@ -3811,7 +3811,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Brassica oleracea var. botrytis\
 **Family as recorded (unverified):** Brassicaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Cauliflower grown for its compact flower head.
 
@@ -3842,7 +3842,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Apium graveolens var. dulce\
 **Family as recorded (unverified):** Apiaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Stalk celery, Apium graveolens var. dulce; blanching methods vary by cultivar.
 
@@ -3873,7 +3873,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Zea mays\
 **Family as recorded (unverified):** Poaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Sweet corn grown for fresh ears.
 
@@ -3907,7 +3907,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Cucumis sativus\
 **Family as recorded (unverified):** Cucurbitaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Garden cucumbers; choose slicing or pickling varieties as needed.
 
@@ -3940,7 +3940,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Solanum melongena\
 **Family as recorded (unverified):** Solanaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Eggplant grown for fruit.
 
@@ -3973,7 +3973,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Allium sativum\
 **Family as recorded (unverified):** Amaryllidaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Bulbing garlic grown from cloves.
 
@@ -4008,7 +4008,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Cynara cardunculus var. scolymus\
 **Family as recorded (unverified):** Asteraceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Globe artichokes grown for unopened flower buds.
 
@@ -4040,7 +4040,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Brassica oleracea var. gongylodes\
 **Family as recorded (unverified):** Brassicaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Kohlrabi grown for its swollen stem.
 
@@ -4071,7 +4071,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Allium ampeloprasum\
 **Family as recorded (unverified):** Amaryllidaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Leeks grown for their edible white shafts and leaves.
 
@@ -4106,7 +4106,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Lactuca sativa\
 **Family as recorded (unverified):** Asteraceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Leaf and heading lettuces.
 
@@ -4141,7 +4141,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Cucumis melo\
 **Family as recorded (unverified):** Cucurbitaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Muskmelons and related Cucumis melo cultivars.
 
@@ -4172,7 +4172,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Abelmoschus esculentus\
 **Family as recorded (unverified):** Malvaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Okra, Abelmoschus esculentus, a frost-tender warm-season vegetable.
 
@@ -4203,7 +4203,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Pastinaca sativa\
 **Family as recorded (unverified):** Apiaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Parsnips grown for edible roots.
 
@@ -4242,7 +4242,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Pisum sativum\
 **Family as recorded (unverified):** Fabaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Garden peas; harvest use depends on whether the variety is shelling, snap, or snow pea.
 
@@ -4275,7 +4275,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Solanum tuberosum\
 **Family as recorded (unverified):** Solanaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Garden potatoes grown from seed tubers.
 
@@ -4308,7 +4308,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Rheum × hybridum\
 **Family as recorded (unverified):** Polygonaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Perennial rhubarb grown for edible leaf stalks.
 
@@ -4349,7 +4349,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Spinacia oleracea\
 **Family as recorded (unverified):** Amaranthaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Spinach grown for leaves.
 
@@ -4384,7 +4384,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Cucurbita pepo\
 **Family as recorded (unverified):** Cucurbitaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Summer squash, including zucchini.
 
@@ -4415,7 +4415,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Ipomoea batatas\
 **Family as recorded (unverified):** Convolvulaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Sweet potato, Ipomoea batatas, grown from rooted slips; it is not an ordinary potato.
 
@@ -4446,7 +4446,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Beta vulgaris subsp. cicla\
 **Family as recorded (unverified):** Amaranthaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Swiss chard grown for leaves and leaf stalks.
 
@@ -4515,7 +4515,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Ocimum basilicum\
 **Family as recorded (unverified):** Lamiaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Basil grown for aromatic leaves.
 
@@ -4552,7 +4552,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Anthriscus cerefolium\
 **Family as recorded (unverified):** Apiaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Chervil is an annual herb grown for leaves.
 
@@ -4584,7 +4584,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Allium schoenoprasum\
 **Family as recorded (unverified):** Amaryllidaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Culinary chives, a clump-forming perennial.
 
@@ -4621,7 +4621,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Coriandrum sativum\
 **Family as recorded (unverified):** Apiaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Cilantro leaves and coriander seed from the same plant.
 
@@ -4656,7 +4656,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Anethum graveolens\
 **Family as recorded (unverified):** Apiaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Annual dill grown for leaves and seed.
 
@@ -4693,7 +4693,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Foeniculum vulgare\
 **Family as recorded (unverified):** Apiaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Fennel may be grown for aromatic foliage or for a swollen Florence fennel base; choose the appropriate variety.
 
@@ -4726,7 +4726,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Origanum vulgare\
 **Family as recorded (unverified):** Lamiaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Culinary oregano, an herbaceous perennial.
 
@@ -4759,7 +4759,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Petroselinum crispum\
 **Family as recorded (unverified):** Apiaceae\
 **Life cycle as recorded (unverified):** Biennial, often grown as an annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Parsley is biennial but often grown for foliage as an annual.
 
@@ -4798,7 +4798,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Salvia rosmarinus\
 **Family as recorded (unverified):** Lamiaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Culinary rosemary, a woody perennial herb.
 
@@ -4833,7 +4833,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Thymus vulgaris\
 **Family as recorded (unverified):** Lamiaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Culinary thyme; growth habit varies by variety.
 
@@ -4870,7 +4870,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Malus domestica\
 **Family as recorded (unverified):** Rosaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Cultivated apple trees; mature size depends on rootstock and cultivar.
 
@@ -4911,7 +4911,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Vaccinium corymbosum\
 **Family as recorded (unverified):** Ericaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Cultivated northern highbush blueberries; other types may differ.
 
@@ -4947,7 +4947,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Prunus avium\
 **Family as recorded (unverified):** Rosaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Sweet cherry trees; sour cherries have different growth and pruning needs.
 
@@ -4981,7 +4981,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Ribes rubrum\
 **Family as recorded (unverified):** Grossulariaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Cultivated fruiting currants; pruning differs between red and black types.
 
@@ -5014,7 +5014,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Ribes uva-crispa\
 **Family as recorded (unverified):** Grossulariaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Cultivated fruiting gooseberries; plants may have thorns.
 
@@ -5049,7 +5049,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Vitis vinifera\
 **Family as recorded (unverified):** Vitaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Table grapes; cultivar and training system determine pruning details.
 
@@ -5081,7 +5081,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Pyrus communis\
 **Family as recorded (unverified):** Rosaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** European pears; Asian pears have different ripening requirements.
 
@@ -5122,7 +5122,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Prunus domestica\
 **Family as recorded (unverified):** Rosaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Garden plums; European, Japanese, and hybrid cultivars have differing pollination needs.
 
@@ -5156,7 +5156,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Rubus idaeus\
 **Family as recorded (unverified):** Rosaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Cultivated raspberries; pruning depends on whether the variety bears on summer canes or new canes.
 
@@ -5191,7 +5191,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Fragaria × ananassa\
 **Family as recorded (unverified):** Rosaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Cultivated strawberries; runner management depends on the growing system and variety.
 
@@ -5229,7 +5229,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Allium hollandicum\
 **Family as recorded (unverified):** Amaryllidaceae\
 **Life cycle as recorded (unverified):** Perennial; grown from a bulb, corm, or storage organ\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Ornamental onion, Allium hollandicum; not a recommendation to eat ornamental bulbs.
 
@@ -5266,7 +5266,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Ammi majus\
 **Family as recorded (unverified):** Apiaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Bishop's flower, Ammi majus; confirm identification of this carrot-family ornamental.
 
@@ -5297,7 +5297,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Anemone coronaria\
 **Family as recorded (unverified):** Ranunculaceae\
 **Life cycle as recorded (unverified):** Perennial; grown from a bulb, corm, or storage organ\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Poppy anemone, Anemone coronaria; other anemones have different growing habits.
 
@@ -5328,7 +5328,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Antirrhinum majus\
 **Family as recorded (unverified):** Plantaginaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Garden snapdragon, Antirrhinum majus; the Snapdragons directory entry describes the same species.
 
@@ -5359,7 +5359,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Symphyotrichum novi-belgii\
 **Family as recorded (unverified):** Asteraceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** New York aster, Symphyotrichum novi-belgii; other asters differ.
 
@@ -5393,7 +5393,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Astilbe × arendsii\
 **Family as recorded (unverified):** Saxifragaceae\
 **Life cycle as recorded (unverified):** Perennial or variable; species-level resolution required\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Hybrid astilbe, Astilbe × arendsii.
 
@@ -5424,7 +5424,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Aubrieta deltoidea\
 **Family as recorded (unverified):** Brassicaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Aubrieta deltoidea, a low evergreen flowering perennial.
 
@@ -5455,7 +5455,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Rhododendron spp.\
 **Family as recorded (unverified):** Ericaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Azaleas are rhododendrons; evergreen and deciduous cultivars differ in habit and size.
 
@@ -5487,7 +5487,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Borago officinalis\
 **Family as recorded (unverified):** Boraginaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Borage, Borago officinalis, grown here as an ornamental annual.
 
@@ -5519,7 +5519,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Buddleja davidii\
 **Family as recorded (unverified):** Scrophulariaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Butterfly bush, Buddleja davidii; invasive risk varies by cultivar and jurisdiction.
 
@@ -5553,7 +5553,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Calendula officinalis\
 **Family as recorded (unverified):** Asteraceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Pot marigold, Calendula officinalis, distinct from Tagetes marigolds.
 
@@ -5587,7 +5587,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Camassia quamash\
 **Family as recorded (unverified):** Asparagaceae\
 **Life cycle as recorded (unverified):** Perennial; grown from a bulb, corm, or storage organ\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Common camas, Camassia quamash; the Camas entry refers to the same species when identification is confirmed.
 
@@ -5619,7 +5619,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Camellia japonica\
 **Family as recorded (unverified):** Theaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Japanese camellia, Camellia japonica; cultivar hardiness varies.
 
@@ -5650,7 +5650,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Celosia argentea\
 **Family as recorded (unverified):** Amaranthaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Cockscomb or plumed celosia, Celosia argentea.
 
@@ -5681,7 +5681,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Clematis spp. (pruning Group 3)\
 **Family as recorded (unverified):** Ranunculaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Late-flowering clematis confirmed as pruning group 3; not all clematis belong to this group.
 
@@ -5712,7 +5712,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Clematis montana\
 **Family as recorded (unverified):** Ranunculaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Clematis montana, a vigorous early-flowering group 1 clematis.
 
@@ -5743,7 +5743,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Cleome hassleriana\
 **Family as recorded (unverified):** Cleomaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Cleome or spider flower, Cleome hassleriana.
 
@@ -5777,7 +5777,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Centaurea cyanus\
 **Family as recorded (unverified):** Asteraceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Cornflower or bachelor's button, Centaurea cyanus.
 
@@ -5808,7 +5808,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Cosmos bipinnatus\
 **Family as recorded (unverified):** Asteraceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Garden cosmos, Cosmos bipinnatus, a tender annual.
 
@@ -5848,7 +5848,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Crocus vernus\
 **Family as recorded (unverified):** Iridaceae\
 **Life cycle as recorded (unverified):** Perennial; grown from a bulb, corm, or storage organ\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Spring-flowering crocus; other crocus species may flower at different times.
 
@@ -5883,7 +5883,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Narcissus pseudonarcissus\
 **Family as recorded (unverified):** Amaryllidaceae\
 **Life cycle as recorded (unverified):** Perennial; grown from a bulb, corm, or storage organ\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Daffodils grown from spring-flowering bulbs.
 
@@ -5917,7 +5917,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Dahlia pinnata\
 **Family as recorded (unverified):** Asteraceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Garden dahlias grown from tubers.
 
@@ -5953,7 +5953,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Hemerocallis × hybrida\
 **Family as recorded (unverified):** Asphodelaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Daylilies, Hemerocallis cultivars.
 
@@ -5987,7 +5987,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Delphinium elatum\
 **Family as recorded (unverified):** Ranunculaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Tall garden delphinium, Delphinium elatum; related larkspurs also require caution.
 
@@ -6018,7 +6018,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Deutzia gracilis\
 **Family as recorded (unverified):** Hydrangeaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Slender deutzia, Deutzia gracilis.
 
@@ -6049,7 +6049,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Echinacea purpurea\
 **Family as recorded (unverified):** Asteraceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Purple coneflower, Echinacea purpurea; other species and cultivars can differ.
 
@@ -6083,7 +6083,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Fern species / multiple genera\
 **Family as recorded (unverified):** Multiple families\
 **Life cycle as recorded (unverified):** Perennial or variable; species-level resolution required\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Ornamental ferns are multiple species with different sizes, light, and moisture needs.
 
@@ -6114,7 +6114,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Forsythia × intermedia\
 **Family as recorded (unverified):** Oleaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Garden forsythia, including Forsythia × intermedia.
 
@@ -6147,7 +6147,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Gaillardia aristata\
 **Family as recorded (unverified):** Asteraceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Blanketflower, Gaillardia aristata; garden hybrids may differ.
 
@@ -6178,7 +6178,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Quercus garryana\
 **Family as recorded (unverified):** Fagaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Garry oak, Quercus garryana, a long-lived native tree; allow for its eventual size.
 
@@ -6209,7 +6209,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Gladiolus × hortulanus\
 **Family as recorded (unverified):** Iridaceae\
 **Life cycle as recorded (unverified):** Perennial; grown from a bulb, corm, or storage organ\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Garden gladiolus hybrids grown from corms.
 
@@ -6240,7 +6240,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Helleborus orientalis\
 **Family as recorded (unverified):** Ranunculaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Lenten rose, Helleborus orientalis and related garden hellebores.
 
@@ -6273,7 +6273,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Heuchera sanguinea\
 **Family as recorded (unverified):** Saxifragaceae\
 **Life cycle as recorded (unverified):** Perennial or variable; species-level resolution required\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Coral bells, Heuchera sanguinea; leaf-color cultivars may have different sun tolerance.
 
@@ -6304,7 +6304,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Lonicera spp.\
 **Family as recorded (unverified):** Caprifoliaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Honeysuckle, Lonicera species, includes both shrubs and vines; identify the species before planting.
 
@@ -6339,7 +6339,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Hosta spp.\
 **Family as recorded (unverified):** Asparagaceae\
 **Life cycle as recorded (unverified):** Perennial or variable; species-level resolution required\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Hostas are foliage perennials; mature size depends on the cultivar.
 
@@ -6373,7 +6373,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Hyacinthus orientalis\
 **Family as recorded (unverified):** Asparagaceae\
 **Life cycle as recorded (unverified):** Perennial; grown from a bulb, corm, or storage organ\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Garden hyacinth, Hyacinthus orientalis; the Hyacinths entry covers the same species.
 
@@ -6404,7 +6404,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Hyacinthus orientalis\
 **Family as recorded (unverified):** Asparagaceae\
 **Life cycle as recorded (unverified):** Perennial; grown from a bulb, corm, or storage organ\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Garden hyacinth, Hyacinthus orientalis; the Hyacinth entry covers the same species.
 
@@ -6435,7 +6435,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Hydrangea paniculata\
 **Family as recorded (unverified):** Hydrangeaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Panicle hydrangea, Hydrangea paniculata.
 
@@ -6467,7 +6467,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Iberis sempervirens\
 **Family as recorded (unverified):** Brassicaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Evergreen candytuft, Iberis sempervirens, a low perennial.
 
@@ -6498,7 +6498,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Impatiens walleriana\
 **Family as recorded (unverified):** Balsaminaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Common impatiens, Impatiens walleriana.
 
@@ -6530,7 +6530,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Iris × germanica\
 **Family as recorded (unverified):** Iridaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Bearded iris, Iris × germanica; water and bulb irises need different conditions.
 
@@ -6566,7 +6566,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Kerria japonica\
 **Family as recorded (unverified):** Rosaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Japanese kerria, Kerria japonica, a suckering deciduous shrub.
 
@@ -6598,7 +6598,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Consolida ajacis\
 **Family as recorded (unverified):** Ranunculaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Annual larkspur, Consolida ajacis, distinct from perennial delphiniums.
 
@@ -6632,7 +6632,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Lavandula angustifolia\
 **Family as recorded (unverified):** Lamiaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** English lavender, Lavandula angustifolia; other lavenders vary in hardiness.
 
@@ -6665,7 +6665,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Lobelia erinus\
 **Family as recorded (unverified):** Campanulaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Annual edging lobelia, Lobelia erinus; perennial lobelias have different habits.
 
@@ -6697,7 +6697,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Magnolia stellata\
 **Family as recorded (unverified):** Magnoliaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Star magnolia, Magnolia stellata, a deciduous shrub or small tree.
 
@@ -6728,7 +6728,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Tagetes patula\
 **Family as recorded (unverified):** Asteraceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Garden marigolds, including French and African types; check the cultivar's mature size.
 
@@ -6765,7 +6765,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Ipomoea purpurea\
 **Family as recorded (unverified):** Convolvulaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Common morning glory, Ipomoea purpurea, an ornamental climbing vine.
 
@@ -6801,7 +6801,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Muscari armeniacum\
 **Family as recorded (unverified):** Asparagaceae\
 **Life cycle as recorded (unverified):** Perennial; grown from a bulb, corm, or storage organ\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Grape hyacinth, Muscari armeniacum, distinct from garden hyacinth.
 
@@ -6833,7 +6833,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Tropaeolum majus\
 **Family as recorded (unverified):** Tropaeolaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Garden nasturtium, Tropaeolum majus; choose trailing or compact varieties to fit the space.
 
@@ -6867,7 +6867,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Nicotiana alata\
 **Family as recorded (unverified):** Solanaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Flowering tobacco, Nicotiana alata, grown as an ornamental.
 
@@ -6901,7 +6901,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Nigella damascena\
 **Family as recorded (unverified):** Ranunculaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Love-in-a-mist, Nigella damascena, a cool-season annual.
 
@@ -6933,7 +6933,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Orlaya grandiflora\
 **Family as recorded (unverified):** Apiaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** White laceflower, Orlaya grandiflora, an annual carrot-family ornamental.
 
@@ -6964,7 +6964,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Ornamental grass species / multiple genera\
 **Family as recorded (unverified):** Poaceae\
 **Life cycle as recorded (unverified):** Perennial or variable; species-level resolution required\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Ornamental grasses encompass many species; evergreen and deciduous types need different care.
 
@@ -6995,7 +6995,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Viola × wittrockiana\
 **Family as recorded (unverified):** Violaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Garden pansy, Viola × wittrockiana.
 
@@ -7028,7 +7028,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Paeonia lactiflora\
 **Family as recorded (unverified):** Paeoniaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Herbaceous garden peonies; tree peonies require different pruning.
 
@@ -7060,7 +7060,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Petunia × atkinsiana\
 **Family as recorded (unverified):** Solanaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Garden hybrid petunias; growth and deadheading needs vary by cultivar.
 
@@ -7093,7 +7093,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Philadelphus coronarius\
 **Family as recorded (unverified):** Hydrangeaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Mock orange, Philadelphus coronarius; cultivars may vary in size and fragrance.
 
@@ -7125,7 +7125,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Pieris japonica\
 **Family as recorded (unverified):** Ericaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Japanese pieris, Pieris japonica.
 
@@ -7157,7 +7157,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Papaver rhoeas\
 **Family as recorded (unverified):** Papaveraceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Corn poppy, Papaver rhoeas; other poppies have different habits and safety considerations.
 
@@ -7189,7 +7189,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Primula vulgaris\
 **Family as recorded (unverified):** Primulaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Common primrose, Primula vulgaris; other primulas may need different sites.
 
@@ -7220,7 +7220,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Rhododendron spp.\
 **Family as recorded (unverified):** Ericaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Rhododendrons as a broad group; cultivars vary considerably in size and exposure tolerance.
 
@@ -7252,7 +7252,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Rosa spp.\
 **Family as recorded (unverified):** Rosaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Garden roses, Rosa species and hybrids; climbing, shrub, and once-blooming types require different pruning.
 
@@ -7290,7 +7290,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Rudbeckia hirta\
 **Family as recorded (unverified):** Asteraceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Black-eyed Susan, Rudbeckia hirta; other Rudbeckia species may behave differently.
 
@@ -7326,7 +7326,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Salvia nemorosa\
 **Family as recorded (unverified):** Lamiaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Woodland sage, Salvia nemorosa, grown as an ornamental perennial.
 
@@ -7358,7 +7358,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Scabiosa atropurpurea\
 **Family as recorded (unverified):** Caprifoliaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Sweet scabiosa, Scabiosa atropurpurea; perennial pincushion flowers may differ.
 
@@ -7389,7 +7389,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Hylotelephium telephium\
 **Family as recorded (unverified):** Crassulaceae\
 **Life cycle as recorded (unverified):** Perennial or variable; species-level resolution required\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Upright stonecrop, Hylotelephium telephium; other sedums differ in habit.
 
@@ -7422,7 +7422,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Antirrhinum majus\
 **Family as recorded (unverified):** Plantaginaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Garden snapdragon, Antirrhinum majus; the Antirrhinum directory entry describes the same species.
 
@@ -7455,7 +7455,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Galanthus nivalis\
 **Family as recorded (unverified):** Amaryllidaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Common snowdrop, Galanthus nivalis.
 
@@ -7489,7 +7489,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Spiraea japonica\
 **Family as recorded (unverified):** Rosaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Japanese spiraea, Spiraea japonica; other spiraeas can flower on different wood.
 
@@ -7521,7 +7521,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Limonium sinuatum\
 **Family as recorded (unverified):** Plumbaginaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Annual statice, Limonium sinuatum.
 
@@ -7553,7 +7553,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Matthiola incana\
 **Family as recorded (unverified):** Brassicaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Stock, Matthiola incana, a fragrant cool-season flower.
 
@@ -7584,7 +7584,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Xerochrysum bracteatum\
 **Family as recorded (unverified):** Asteraceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Strawflower, Xerochrysum bracteatum, grown for papery flower heads.
 
@@ -7615,7 +7615,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Helianthus annuus\
 **Family as recorded (unverified):** Asteraceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Annual sunflower; height and seed use vary by cultivar.
 
@@ -7650,7 +7650,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Lathyrus odoratus\
 **Family as recorded (unverified):** Fabaceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Ornamental annual sweet pea, Lathyrus odoratus, not an edible garden pea.
 
@@ -7688,7 +7688,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Tulipa gesneriana\
 **Family as recorded (unverified):** Liliaceae\
 **Life cycle as recorded (unverified):** Perennial; grown from a bulb, corm, or storage organ\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Garden tulips grown from spring-flowering bulbs.
 
@@ -7722,7 +7722,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Erysimum cheiri\
 **Family as recorded (unverified):** Brassicaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Garden wallflower, Erysimum cheiri.
 
@@ -7755,7 +7755,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Wisteria sinensis\
 **Family as recorded (unverified):** Fabaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Chinese wisteria, Wisteria sinensis, a vigorous woody vine.
 
@@ -7786,7 +7786,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Hamamelis virginiana\
 **Family as recorded (unverified):** Hamamelidaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Common witch hazel, Hamamelis virginiana; ornamental hybrids can flower at other times.
 
@@ -7819,7 +7819,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Zinnia elegans\
 **Family as recorded (unverified):** Asteraceae\
 **Life cycle as recorded (unverified):** Annual\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Garden zinnias, warm-season annual flowers.
 
@@ -7860,7 +7860,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Dicentra formosa\
 **Family as recorded (unverified):** Papaveraceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Pacific bleeding heart, Dicentra formosa; other garden bleeding hearts have different habits.
 
@@ -7893,7 +7893,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Camassia quamash\
 **Family as recorded (unverified):** Asparagaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Camas is a group of Camassia species; this guidance concerns common camas, Camassia quamash, where identity is confirmed.
 
@@ -7927,7 +7927,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Oemleria cerasiformis\
 **Family as recorded (unverified):** Rosaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Osoberry or Indian plum, Oemleria cerasiformis.
 
@@ -7959,7 +7959,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Ribes sanguineum\
 **Family as recorded (unverified):** Grossulariaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Red-flowering currant, Ribes sanguineum, a landscape shrub distinct from cultivated fruiting red currants.
 
@@ -7991,7 +7991,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Polystichum munitum\
 **Family as recorded (unverified):** Dryopteridaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Western sword fern, Polystichum munitum.
 
@@ -8023,7 +8023,7 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 **Botanical name as recorded (unverified):** Trillium ovatum\
 **Family as recorded (unverified):** Melanthiaceae\
 **Life cycle as recorded (unverified):** Perennial\
-**Profile status:** AI-researched
+**Profile status:** AI-reviewed
 
 **Scope:** Western white trillium, Trillium ovatum, where the plant's identity is confirmed.
 
