@@ -29,6 +29,11 @@ def sha256_json(value: Any) -> str:
     return hashlib.sha256(data.encode("utf-8")).hexdigest()
 
 
+def approval_metadata_sha256(metadata: dict[str, Any]) -> str:
+    """Hash the complete approval sidecar, excluding only the hash itself."""
+    return sha256_json({key: value for key, value in metadata.items() if key != "approval_metadata_sha256"})
+
+
 def publication_problem(image: Path) -> str | None:
     """Return a reason an asset is not eligible, or None for a valid sign-off."""
     sidecar = image.with_suffix(".json")
@@ -53,8 +58,16 @@ def publication_problem(image: Path) -> str | None:
             return "image changed after review"
         if metadata.get("evidence_sha256") != sha256_json(evidence):
             return "evidence changed after review"
+        if metadata.get("approval_metadata_sha256") != approval_metadata_sha256(metadata):
+            return "approval metadata changed after review or lacks a review binding"
         if evidence.get("taxon_verified") is not True:
             return "taxon not verified"
+        rights = metadata.get("rights_review")
+        if not isinstance(rights, dict) or rights.get("publication_rights_cleared") is not True or not all(
+            isinstance(rights.get(k), str) and rights[k].strip()
+            for k in ("reviewer", "reviewed_at_utc", "basis")
+        ):
+            return "missing independent publication-rights review"
         if not all(isinstance(review.get(k), str) and review[k].strip() for k in ("reviewer", "reviewed_at_utc", "notes")):
             return "incomplete reviewer sign-off"
         if any(checks.get(k) != "pass" for k in ("style", "identity", "overall_suitability")):

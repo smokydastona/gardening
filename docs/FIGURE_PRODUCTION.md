@@ -26,14 +26,19 @@ The current source URLs were discovered through search results. Direct page fetc
 in the production environment, so all source records are explicitly marked
 `search_result_only_fetch_blocked`; they are not complete evidence. Reviewers must open the
 source, confirm that it supports the stated claim and diagram, resolve limitations, and
-record the reviewed source evidence before considering a candidate technically ready.
+record a verbatim excerpt, exact page or section, reviewer and ISO review date before
+considering a candidate technically ready. These source records are separate from an
+independent scientific and editorial approval of the image and its metadata.
 
 Review the separate `Errington_Educational_Figure_Review.pdf`, which contains all rendered
 candidates, captions, stable IDs and source states. It is intentionally excluded from the
 reader-facing five-volume PDF. Check spelling, labels, quantities, units, relationships,
 legibility at print size and the figure's fit to its intended chapter. Any approval must be
 made by a real reviewer and bound to the exact image hash; this renderer cannot provide that
-approval.
+approval. The reader-facing collection does not yet support publishing approved figures;
+setting a manifest status to `approved` cannot satisfy the edition gate. A future
+publication path must bind approval to the exact image and metadata, preserve the review
+across rebuilds, and verify it before embedding.
 
 Several concepts were qualified to avoid overstating general rules:
 

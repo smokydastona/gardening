@@ -431,16 +431,17 @@ def approved_sidecar(tmp_path, **checklist_changes):
     evidence = {"plant_key": "IRIS", "taxon_verified": True}
     checklist = {k: "pass" for k in ("growth_habit", "leaves", "stems", "flowers", "fruit_and_seed", "roots", "style", "identity", "overall_suitability")}
     checklist.update(checklist_changes)
-    from gardening.illustrations.publication_gate import sha256_json
+    from gardening.illustrations.publication_gate import approval_metadata_sha256, sha256_json
 
+    metadata = {
+        "schema_version": 1, "asset_id": "IRIS", "file": "IRIS.png", "status": "human-reviewed-approved",
+        "image_sha256": sha256_file(image), "evidence": evidence, "evidence_sha256": sha256_json(evidence),
+        "review": {"reviewer": "R", "reviewed_at_utc": "2026-01-01", "notes": "n", "checklist": checklist},
+        "rights_review": {"publication_rights_cleared": True, "reviewer": "R", "reviewed_at_utc": "2026-01-01", "basis": "Fixture rights"},
+    }
+    metadata["approval_metadata_sha256"] = approval_metadata_sha256(metadata)
     image.with_suffix(".json").write_text(
-        json.dumps(
-            {
-                "schema_version": 1, "asset_id": "IRIS", "file": "IRIS.png", "status": "human-reviewed-approved",
-                "image_sha256": sha256_file(image), "evidence": evidence, "evidence_sha256": sha256_json(evidence),
-                "review": {"reviewer": "R", "reviewed_at_utc": "2026-01-01", "notes": "n", "checklist": checklist},
-            }
-        )
+        json.dumps(metadata)
     )
     return image
 
@@ -458,6 +459,27 @@ def test_changed_image_invalidates_approval(tmp_path):
     image = approved_sidecar(tmp_path)
     image.write_bytes(png_bytes(color=(9, 9, 9)))
     assert "changed after review" in publication_problem(image)
+
+
+def test_changed_approval_metadata_invalidates_approval(tmp_path):
+    image = approved_sidecar(tmp_path)
+    sidecar = image.with_suffix(".json")
+    metadata = json.loads(sidecar.read_text())
+    metadata["review"]["notes"] = "Changed after review"
+    sidecar.write_text(json.dumps(metadata))
+    assert "approval metadata changed" in publication_problem(image)
+
+
+def test_missing_rights_review_is_not_publication_eligible(tmp_path):
+    from gardening.illustrations.publication_gate import approval_metadata_sha256
+
+    image = approved_sidecar(tmp_path)
+    sidecar = image.with_suffix(".json")
+    metadata = json.loads(sidecar.read_text())
+    del metadata["rights_review"]
+    metadata["approval_metadata_sha256"] = approval_metadata_sha256(metadata)
+    sidecar.write_text(json.dumps(metadata))
+    assert publication_problem(image) == "missing independent publication-rights review"
 
 
 # ------------------------------------------------------------------ audits

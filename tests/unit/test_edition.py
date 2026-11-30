@@ -86,8 +86,34 @@ def test_publish_gate_can_scope_to_selected_plants(tmp_path: Path) -> None:
     failures = "\n".join(validate_publish(repo, {"plant-a"}))
     assert "taxonomy" not in failures and "claims:" not in failures
     assert "profile coverage" in failures
+    assert "illustration assets:" in failures
     with pytest.raises(ValueError):
         validate_publish(repo, {"plant-zzz"})
+
+
+def test_figure_status_alone_cannot_pass_publish_gate(tmp_path: Path) -> None:
+    from gardening.edition.gate import validate_publish
+
+    repo = _repo(tmp_path)
+    (repo / "plant_verification_register.csv").write_text(
+        "plant_id,taxonomy_status,cultivar_status,illustration_status\n"
+        "plant-a,verified,verified,verified\n",
+        encoding="utf-8",
+    )
+    (repo / "claims").mkdir()
+    (repo / "claims" / "CLAIM_SOURCES.csv").write_text(
+        "claim_id,claim_scope,plant_id,url,access_date,page_or_section\n"
+        "c1,plant,plant-a,https://example.org,2026-01-01,p1\n",
+        encoding="utf-8",
+    )
+    figures = repo / "educational_figures"
+    figures.mkdir()
+    (figures / "x.png").write_bytes(b"not a reviewed image")
+    (figures / "figure_manifest.csv").write_text(
+        "figure_id,filename,approval_status\nFIG-001,x.png,approved\n",
+        encoding="utf-8",
+    )
+    assert "figures: 1 not approved" in "\n".join(validate_publish(repo))
 
 
 def _prompt_repo(tmp_path: Path) -> Path:

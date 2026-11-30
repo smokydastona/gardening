@@ -440,7 +440,8 @@ def test_candidate_approval_is_bound_to_bytes_and_requires_human_checklist(repo,
     checklist = tmp_path / "check.json"
     checklist.write_text(json.dumps({k: "pass" for k in legacy.REVIEW_FIELDS}))
     args = Namespace(candidate=name, pending_dir=manager.PENDING, evidence_dir="botanical_evidence", checklist=checklist,
-                     reviewer="Fixture Reviewer", notes="reviewed against refs", output_dir=manager.APPROVED)
+                     reviewer="Fixture Reviewer", notes="reviewed against refs", output_dir=manager.APPROVED,
+                     rights_reviewer="Rights reviewer", rights_basis="Fixture rights")
     legacy.approve(args, repo, ROW)
     approved = repo / manager.APPROVED / "TEST_PLANT.png"
     assert publication_problem(approved) is None

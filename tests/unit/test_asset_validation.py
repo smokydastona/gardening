@@ -121,3 +121,11 @@ def test_figure_audit_keeps_search_result_sources_explicitly_unreviewed(tmp_path
     assert result.errors == []
     assert result.approved_count == 0
     assert any("page-level source review" in warning for warning in result.warnings)
+
+    manifest = figure_dir / "figure_manifest.csv"
+    rows = list(csv.DictReader(manifest.open(encoding="utf-8", newline="")))
+    rows[0]["approval_status"] = "approved"
+    _write_csv(manifest, list(rows[0]), rows)
+    result = audit_assets(tmp_path, "figure")
+    assert result.approved_count == 0
+    assert any("approval is not supported" in error for error in result.errors)

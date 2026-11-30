@@ -20,6 +20,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from illustration_assets import ORGANS, REVIEW_FIELDS, keyify, sha256_file, sha256_json
+from gardening.illustrations.publication_gate import approval_metadata_sha256
 from gardening.illustrations.art_direction import (
     IllustrationSubject,
     SubjectKind,
@@ -497,6 +498,8 @@ def approve(args: argparse.Namespace, repo: Path, row: dict[str, str]) -> None:
         raise ValueError("Growth habit and leaves must pass")
     reviewer = text(args.reviewer, "reviewer")
     notes = text(args.notes, "review notes")
+    rights_reviewer = text(args.rights_reviewer, "rights reviewer")
+    rights_basis = text(args.rights_basis, "publication rights basis")
     approved_dir = repo / args.output_dir
     approved_dir.mkdir(parents=True, exist_ok=True)
     for existing in approved_dir.iterdir():
@@ -510,6 +513,13 @@ def approve(args: argparse.Namespace, repo: Path, row: dict[str, str]) -> None:
     metadata["status"] = "human-reviewed-approved"
     metadata["review"] = {"reviewer": reviewer, "reviewed_at_utc": datetime.now(timezone.utc).isoformat(),
                           "notes": notes, "checklist": checklist}
+    metadata["rights_review"] = {
+        "publication_rights_cleared": True,
+        "reviewer": rights_reviewer,
+        "reviewed_at_utc": datetime.now(timezone.utc).isoformat(),
+        "basis": rights_basis,
+    }
+    metadata["approval_metadata_sha256"] = approval_metadata_sha256(metadata)
     shutil.copyfile(image, target)
     write_json(target_meta, metadata)
     print(f"Approved: {target}; commit the PNG and JSON sidecar together.")
@@ -654,6 +664,8 @@ def main() -> int:
     approval.add_argument("--checklist", required=True)
     approval.add_argument("--reviewer", required=True)
     approval.add_argument("--notes", required=True)
+    approval.add_argument("--rights-reviewer", required=True)
+    approval.add_argument("--rights-basis", required=True, help="Evidence for publication rights for this image")
     args = parser.parse_args()
     repo = args.repo.resolve()
     try:

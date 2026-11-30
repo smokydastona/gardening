@@ -10,7 +10,6 @@ from gardening.edition.spec import JOURNAL_SHEETS, REFERENCE_TABLES
 
 MIN_PROFILE_COVERAGE = 0.80
 VERIFIED = {"verified", "approved", "human-reviewed-approved"}
-APPROVED_FIGURE = {"approved", "human-reviewed-approved"}
 
 
 def _rows(path: Path) -> list[dict[str, str]]:
@@ -54,6 +53,19 @@ def validate_publish(repository: Path, plants: set[str] | None = None) -> list[s
     failures += _status_failures(register, "taxonomy_status", "taxonomy")
     failures += _status_failures(register, "cultivar_status", "cultivar")
     failures += _status_failures(register, "illustration_status", "illustration")
+    from gardening.publishing.encyclopedia_pdf import load_plant_illustrations
+
+    try:
+        published_illustrations = load_plant_illustrations(repository)
+    except (OSError, ValueError) as error:
+        failures.append(f"illustration assets: {error}")
+    else:
+        missing_illustrations = plant_ids - published_illustrations.keys()
+        if missing_illustrations:
+            failures.append(
+                f"illustration assets: {len(missing_illustrations)} plant(s) lack a "
+                "publication-eligible image"
+            )
 
     claims = _rows(repository / "claims" / "CLAIM_SOURCES.csv")
     if plants:
@@ -88,8 +100,9 @@ def validate_publish(repository: Path, plants: set[str] | None = None) -> list[s
     for fig in _rows(figures / "figure_manifest.csv"):
         if not (figures / fig["filename"]).exists():
             failures.append(f"{fig['figure_id']}: file missing")
-        if fig["approval_status"].strip().lower() not in APPROVED_FIGURE:
-            unapproved.append(fig["figure_id"])
+        # The reader collection currently has no approved-figure publication path.
+        # A manifest status by itself cannot establish a hash-bound human review.
+        unapproved.append(fig["figure_id"])
     if unapproved:
         failures.append(f"figures: {len(unapproved)} not approved (e.g. {', '.join(unapproved[:3])})")
     return failures

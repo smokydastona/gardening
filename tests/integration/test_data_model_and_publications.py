@@ -163,7 +163,16 @@ def test_approved_illustration_is_embedded_in_directory(tmp_path: Path) -> None:
             "notes": "Compared the candidate with cited references.",
             "checklist": checklist,
         },
+        "rights_review": {
+            "publication_rights_cleared": True,
+            "reviewer": "Rights reviewer",
+            "reviewed_at_utc": "2026-01-01T00:00:00Z",
+            "basis": "Fixture rights",
+        },
     }
+    from gardening.illustrations.publication_gate import approval_metadata_sha256
+
+    metadata["approval_metadata_sha256"] = approval_metadata_sha256(metadata)
     image_path.with_suffix(".json").write_text(json.dumps(metadata), encoding="utf-8")
 
     directory = build_directory_pdf(tmp_path)

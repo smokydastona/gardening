@@ -227,7 +227,9 @@ what was compared and explain omissions or limitations.
 ```sh
 python generate_illustrations.py approve --plant Arugula --candidate o1-32 \
   --checklist /path/to/review.json --reviewer "Reviewer name" \
-  --notes "Compared visible organs and proportions against the cited sources."
+  --notes "Compared visible organs and proportions against the cited sources." \
+  --rights-reviewer "Rights reviewer name" \
+  --rights-basis "Per-image source, licence or permission, and supporting record"
 ```
 
 Approval refuses changed candidates, evidence or reference photographs and
@@ -238,6 +240,19 @@ archive or remove the old file first. Commit the resulting `ARUGULA.png` and
 `illustration_asset_manifest.csv` reports filename presence only. The standard
 GitHub Actions build uses checked-in files and does not restore assets from
 the separate `illustration-assets` branch.
+
+The approval sidecar includes a hash of all its metadata, including the review
+and image hash. Changes to the image or any sidecar field invalidate the recorded
+approval; obtain a new review rather than silently updating the hash. Legacy
+sidecars without this binding are withheld until re-reviewed. The hash detects
+changes but is not a digital signature or proof of reviewer identity.
+
+Ownership of some historical images does not establish ownership or publication
+rights for all 70. Resolve and document rights and botanical identity separately
+for each image before approval; repository presence or historical possession is
+not a blanket rights clearance. The approval command records a separate named
+rights review and its basis; neither that record nor its hash independently
+verifies that the claimed rights are valid.
 
 Files use normalized catalog headings (for example `SWEET_PEA.png`), and the
 builder also accepts approved JPEG, TIFF and WebP files with matching sidecars.

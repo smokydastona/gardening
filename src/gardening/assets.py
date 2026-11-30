@@ -10,6 +10,8 @@ from pathlib import Path
 
 from PIL import Image, UnidentifiedImageError
 
+from gardening.figures.diagrams import reviewed_source_problem
+
 
 @dataclass
 class AssetAudit:
@@ -171,13 +173,9 @@ def audit_assets(repository: Path, kind: str) -> AssetAudit:
                     continue
                 if not source["url"].startswith("https://"):
                     audit.errors.append(f"{figure_id}: source URL must use HTTPS")
-                if source["review_status"] == "reviewed" and not all(
-                    source.get(key)
-                    for key in ("verbatim_evidence", "reviewed_by", "reviewed_on")
-                ):
-                    audit.errors.append(
-                        f"{figure_id}: reviewed source lacks evidence, reviewer or date"
-                    )
+                problem = reviewed_source_problem(source)
+                if problem:
+                    audit.errors.append(f"{figure_id}: {problem}")
                 if source["review_status"] != "reviewed":
                     unreviewed_sources.append(figure_id)
             filename = row.get("filename", "").strip()
@@ -250,10 +248,17 @@ def audit_assets(repository: Path, kind: str) -> AssetAudit:
             audit.warnings.append(
                 f"{len(set(unreviewed_sources))} figure(s) have references awaiting page-level source review"
             )
-        audit.approved_count = sum(
-            row.get("approval_status", "").strip().casefold() == "approved"
+        claimed_approved = [
+            row.get(id_field, "")
             for row in rows
-        )
+            if row.get("approval_status", "").strip().casefold()
+            in {"approved", "human-reviewed-approved"}
+        ]
+        if claimed_approved:
+            audit.errors.append(
+                "Figure approval is not supported by the candidate pipeline: "
+                + ", ".join(claimed_approved)
+            )
         if audit.approved_count < len(rows):
             audit.warnings.append(
                 f"{len(rows) - audit.approved_count} figure(s) remain unapproved"

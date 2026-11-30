@@ -72,7 +72,8 @@ def test_import_approve_and_publication_gate(ready, capsys):
     checklist.write_text(json.dumps({**{k: "pass" for k in ORGANS}, "style": "pass", "identity": "pass", "overall_suitability": "pass"}))
     approval = prefix + ["approve", "--plant", "Iris", "--candidate", "legacy",
                          "--checklist", str(checklist), "--reviewer", "Reviewer",
-                         "--notes", "Compared every visible part against sources."]
+                         "--notes", "Compared every visible part against sources.",
+                         "--rights-reviewer", "Rights reviewer", "--rights-basis", "Fixture rights"]
     assert run_cli(approval) == 0
     approve_manifest(repo)
     assets = load_plant_illustrations(repo)
@@ -126,7 +127,8 @@ def test_approval_rejects_changed_evidence_and_unreviewed_style(ready):
     checklist = repo / "review.json"
     checklist.write_text(json.dumps({**{k: "pass" for k in ORGANS}, "style": "fail"}))
     args = prefix + ["approve", "--plant", "Iris", "--candidate", "test", "--checklist", str(checklist),
-                     "--reviewer", "Reviewer", "--notes", "Compared with references"]
+                     "--reviewer", "Reviewer", "--notes", "Compared with references",
+                     "--rights-reviewer", "Rights reviewer", "--rights-basis", "Fixture rights"]
     assert run_cli(args) == 1
     checklist.write_text(json.dumps({**{k: "pass" for k in ORGANS}, "style": "pass", "identity": "pass", "overall_suitability": "pass"}))
     evidence["accepted_name"] = "Iris pallida"
@@ -150,7 +152,8 @@ def test_generation_records_pending_and_blocks_changed_reference(ready, monkeypa
     image(repo / "ref0.png", "blue")
     assert run_cli(prefix + ["approve", "--plant", "Iris", "--candidate", "one",
                              "--checklist", str(checklist), "--reviewer", "Reviewer",
-                             "--notes", "Checked"]) == 1
+                             "--notes", "Checked", "--rights-reviewer", "Rights reviewer",
+                             "--rights-basis", "Fixture rights"]) == 1
 
 
 def test_openai_uses_photographs_and_portrait_size(ready, monkeypatch):
@@ -343,7 +346,8 @@ def test_annotation_creates_a_new_reviewable_candidate(ready):
     checklist.write_text(json.dumps({**{k: "pass" for k in ORGANS}, "style": "pass", "identity": "pass", "overall_suitability": "pass"}))
     assert run_cli(prefix + ["approve", "--plant", "Iris", "--candidate", "plate",
                              "--checklist", str(checklist), "--reviewer", "Reviewer",
-                             "--notes", "Compared labels and image against sources"]) == 0
+                             "--notes", "Compared labels and image against sources",
+                             "--rights-reviewer", "Rights reviewer", "--rights-basis", "Fixture rights"]) == 0
     approve_manifest(repo)
     assert "plant-iris" in load_plant_illustrations(repo)
 
@@ -364,7 +368,8 @@ def test_approved_asset_is_rendered_in_pdf(ready):
     checklist.write_text(json.dumps({**{k: "pass" for k in ORGANS}, "style": "pass", "identity": "pass", "overall_suitability": "pass"}))
     assert run_cli(prefix + ["approve", "--plant", "Iris", "--candidate", "old",
                              "--checklist", str(checklist), "--reviewer", "Reviewer",
-                             "--notes", "Compared with references"]) == 0
+                             "--notes", "Compared with references", "--rights-reviewer", "Rights reviewer",
+                             "--rights-basis", "Fixture rights"]) == 0
     approve_manifest(repo)
     pdf = build_pdf(repo)
     text = "\n".join(page.extract_text() for page in PdfReader(pdf).pages)

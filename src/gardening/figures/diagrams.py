@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+from datetime import date
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -37,6 +38,19 @@ class DiagramError(ValueError):
     pass
 
 
+def reviewed_source_problem(source: dict) -> str | None:
+    if source.get("review_status") != "reviewed":
+        return None
+    fields = ("verbatim_evidence", "page_or_section", "reviewed_by", "reviewed_on")
+    if any(not isinstance(source.get(key), str) or not source[key].strip() for key in fields):
+        return "reviewed sources need verbatim evidence, page or section, reviewer and review date"
+    try:
+        date.fromisoformat(source["reviewed_on"])
+    except ValueError:
+        return "source review date must be an ISO date"
+    return None
+
+
 def validate(spec: dict) -> None:
     for key in REQUIRED:
         if not spec.get(key):
@@ -60,13 +74,9 @@ def validate(spec: dict) -> None:
             raise DiagramError(
                 "each source needs a title, https URL, claim and review status"
             )
-        if source["review_status"] == "reviewed" and not all(
-            source.get(key)
-            for key in ("verbatim_evidence", "reviewed_by", "reviewed_on")
-        ):
-            raise DiagramError(
-                "reviewed sources need verbatim evidence, reviewer and review date"
-            )
+        problem = reviewed_source_problem(source)
+        if problem:
+            raise DiagramError(problem)
 
 
 def _wrap(draw, text, font, width):

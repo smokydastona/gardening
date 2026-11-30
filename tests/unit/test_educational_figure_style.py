@@ -57,8 +57,28 @@ def test_source_cannot_be_marked_reviewed_without_evidence_and_reviewer():
     spec["sources"][0]["review_status"] = "reviewed"
     from gardening.figures.diagrams import validate
 
-    with pytest.raises(DiagramError, match="verbatim evidence, reviewer and review date"):
+    with pytest.raises(DiagramError, match="verbatim evidence, page or section"):
         validate(spec)
+
+
+def test_reviewed_source_requires_location_and_iso_date():
+    from gardening.figures.diagrams import validate
+
+    spec = fixture_spec()
+    spec["sources"][0].update(
+        review_status="reviewed",
+        verbatim_evidence="Synthetic quotation",
+        reviewed_by="Test reviewer",
+        reviewed_on="2026-01-01",
+    )
+    with pytest.raises(DiagramError, match="page or section"):
+        validate(spec)
+    spec["sources"][0]["page_or_section"] = "Example section"
+    spec["sources"][0]["reviewed_on"] = "not-a-date"
+    with pytest.raises(DiagramError, match="ISO date"):
+        validate(spec)
+    spec["sources"][0]["reviewed_on"] = "2026-01-01"
+    validate(spec)
 
 
 def test_complete_figure_inventory_has_valid_candidate_specs():
