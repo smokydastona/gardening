@@ -1,7 +1,7 @@
 # Final validation report
 
 Validation was performed on the clean checkout of main commit
-`78e38f62fb56960776ab3885da6e505c45fb479f`. This report is a documentation
+`7fcd163f7092c055d412eb0b5b7437b3befd35f6`. This report is a documentation
 commit after that tested source revision. The current report commit is discoverable
 with `git rev-parse HEAD`.
 
@@ -11,7 +11,7 @@ with `git rev-parse HEAD`.
 | Pull requests | PASS | No open PRs; nine dependency PRs and PR #13 were closed after their unique changes were accounted for |
 | Historical illustration archive | PASS | Tag targets `c7bdbde9e5fc81c514a40decc7b9bfcdb1f00da5`; all 70 image hashes and Git blob IDs match |
 | Source integrity | PASS | Seven protected source hashes match `SOURCE_SHA256SUMS.txt`; 137 plant and 359 calendar records retained |
-| Clean-checkout test suite | PASS | 312 tests passed |
+| Clean-checkout test suite | PASS | 313 tests passed |
 | Locked dependencies | PASS | Combined updates installed; `pip check` reported no broken requirements |
 | Clean-checkout publication build | PASS | Five components and root handbook built; metadata, structure, bookmarks, and internal links validated |
 | PDF links | PASS | 459 handbook internal links; zero broken links across active publications |
@@ -21,9 +21,9 @@ with `git rev-parse HEAD`.
 | Compilation and CLI smoke check | PASS | `compileall` and package CLI help completed successfully |
 | Lint / formatting | PASS | Ruff lint and format checks pass for `src`, `scripts`, `tests`, and root build/entry scripts |
 | Fresh dependency bootstrap | PASS | A new Python 3.12 venv installed the lockfile, passed `pip check`, and passed all 312 tests |
-| Dependency graph | PASS | `reports/DEPENDENCY_GRAPH.json` records 3,415 nodes and Python, Markdown, and workflow references |
+| Dependency graph | PASS | `reports/DEPENDENCY_GRAPH.json` records 3,421 nodes and Python, Markdown, and workflow references |
 | Duplicate audit | PASS | `reports/REDUNDANCY_AUDIT.json` identifies exact duplicate payload/documentation groups without deleting source or historical evidence |
-| Hosted CI | BLOCKED | CPU CI run `46478190014`, Build Encyclopedia run `46478190078`, and Auto-rebuild run `46478190045` completed as `action_required` on commit `78e38f6`; no successful hosted run is attested |
+| Hosted CI | BLOCKED | CPU CI run `46484776520`, Build Encyclopedia run `46484776553`, and Auto-rebuild run `46484776670` completed as `action_required` on commit `7fcd163`; no successful hosted run is attested |
 | Full target-directory migration | PARTIAL | Publication PDFs were organized; root source, editorial, data, and compatibility files remain in their current paths |
 
 ## Publication results
@@ -43,7 +43,7 @@ or publication approval was inferred from a successful software build.
 ## Repository and history results
 
 The inventory generated for the tested commit contains 3 refs (local `main`,
-`origin/main`, and the archive tag) and records 3,412 tracked files. A separate pre-consolidation
+`origin/main`, and the archive tag) and records 3,421 tracked files. A separate pre-consolidation
 inventory preserves all 12 original remote branches and the archival ref. The
 migration manifest includes path, content hashes, comparison, destination,
 disposition, and human-review flag; it is not a complete consumer/dependency

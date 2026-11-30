@@ -1,5 +1,5 @@
 {
-  "node_count": 3415,
+  "node_count": 3421,
   "nodes": {
     ".gitattributes": {
       "kind": "file",
@@ -19861,6 +19861,20 @@
       "python_imports": [],
       "workflow_references": []
     },
+    "reports/DEPENDENCY_GRAPH.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "reports/DEPENDENCY_GRAPH.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "reports/DUPLICATE_FILES.csv": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "reports/DUPLICATE_FILES.csv",
+      "python_imports": [],
+      "workflow_references": []
+    },
     "reports/EDITORIAL_DESIGN_AUDIT.md": {
       "kind": "file",
       "markdown_links": [],
@@ -20137,6 +20151,13 @@
       "kind": "file",
       "markdown_links": [],
       "path": "reports/PUBLICATION_QA.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "reports/REDUNDANCY_AUDIT.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "reports/REDUNDANCY_AUDIT.json",
       "python_imports": [],
       "workflow_references": []
     },
@@ -23618,6 +23639,35 @@
       ],
       "workflow_references": []
     },
+    "scripts/validation/build_dependency_graph.py": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "scripts/validation/build_dependency_graph.py",
+      "python_imports": [
+        "__future__",
+        "ast",
+        "json",
+        "pathlib",
+        "re",
+        "subprocess"
+      ],
+      "workflow_references": []
+    },
+    "scripts/validation/redundancy_audit.py": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "scripts/validation/redundancy_audit.py",
+      "python_imports": [
+        "__future__",
+        "collections",
+        "csv",
+        "hashlib",
+        "json",
+        "pathlib",
+        "subprocess"
+      ],
+      "workflow_references": []
+    },
     "src/gardening/__init__.py": {
       "kind": "file",
       "markdown_links": [],
@@ -25197,6 +25247,19 @@
         "http.server",
         "json",
         "threading"
+      ],
+      "workflow_references": []
+    },
+    "tests/unit/test_repository_audits.py": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "tests/unit/test_repository_audits.py",
+      "python_imports": [
+        "__future__",
+        "json",
+        "pathlib",
+        "subprocess",
+        "sys"
       ],
       "workflow_references": []
     },
@@ -27528,6 +27591,6 @@
     }
   ],
   "schema_version": 1,
-  "source_commit": "47889bd0a04ceeeba76e45ca5dbbdc39fc5a5391\n",
-  "tracked_file_count": 3415
+  "source_commit": "7fcd163f7092c055d412eb0b5b7437b3befd35f6\n",
+  "tracked_file_count": 3421
 }

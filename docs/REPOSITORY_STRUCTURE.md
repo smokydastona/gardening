@@ -19,6 +19,7 @@ can find and download the primary edition immediately.
 | `docs/`, `reports/` | Current guidance, historical audits, generated release evidence, and review records |
 | `build/` | Tracked, generated publication-page previews used as hash-bound visual-QA evidence |
 | `data/` | Supporting structured evidence, including local climate records |
+| `reports/DEPENDENCY_GRAPH.json`, `reports/DUPLICATE_FILES.csv`, `reports/REDUNDANCY_AUDIT.json` | Machine-readable dependency and exact-payload audit evidence |
 
 Source artifacts and structured registers remain at the repository root where existing
 validators and provenance records use those repository-relative paths. Relocation must

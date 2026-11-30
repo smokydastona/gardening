@@ -5011,6 +5011,6 @@
   "duplicate_payload_groups": 712,
   "duplicate_payload_records": 1436,
   "schema_version": 1,
-  "source_commit": "47889bd0a04ceeeba76e45ca5dbbdc39fc5a5391\n",
-  "tracked_files_scanned": 3415
+  "source_commit": "7fcd163f7092c055d412eb0b5b7437b3befd35f6\n",
+  "tracked_files_scanned": 3421
 }
