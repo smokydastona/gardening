@@ -27,7 +27,7 @@ MIGRATION_COLUMNS = (
     "main_present",
     "historical_archive_present",
     "main_sha256",
-    "illustration_branch_sha256",
+    "historical_archive_sha256",
     "comparison",
     "proposed_destination",
     "disposition",
@@ -40,36 +40,6 @@ SOURCE_FILES = {
     "Planting Calander-Crops.png",
     "Planting Calander-Ornamentals.png",
 }
-REGISTRY_FILES = {
-    "plant_registry.csv",
-    "plant_registry_enriched.csv",
-    "plant_verification_register.csv",
-    "errington_calendar_entries.csv",
-    "errington_calendar_entries.json",
-    "calendar_actions.csv",
-    "calendar_review.csv",
-    "claims/CLAIM_SOURCES.csv",
-}
-MIGRATED_MODULES = {
-    "build_encyclopedia_outputs.py": "src/gardening/publishing/content.py",
-    "build_final_encyclopedia_pdf.py": "src/gardening/publishing/encyclopedia_pdf.py",
-    "build_project_reports.py": "src/gardening/reporting/project_reports.py",
-    "build_publications.py": "src/gardening/publishing/supporting_pdfs.py",
-    "data_model.py": "src/gardening/validation/data_model.py",
-    "enrich_plant_registry.py": "src/gardening/normalization/registry.py",
-    "extract_calendar_data.py": "src/gardening/ingestion/calendar_ocr.py",
-    "illustration_assets.py": "src/gardening/illustrations/publication_gate.py",
-    "parse_errington_calendar.py": "src/gardening/parsing/calendar.py",
-    "produce_publication_assets.py": "src/gardening/publishing/content_assets.py",
-    "validate_pipeline.py": "src/gardening/validation/pipeline.py",
-}
-UNIT_TESTS = {
-    "test_check_research_links.py",
-    "test_enrich_plant_registry.py",
-    "test_parse_errington_calendar.py",
-}
-
-
 def git(*args: str, text: bool = True) -> str | bytes:
     result = subprocess.run(
         ["git", *args],
@@ -87,6 +57,18 @@ def _file_classification(path: str) -> str:
     suffix = Path(path).suffix.casefold()
     if "__pycache__" in lower or suffix in {".pyc", ".pyo"}:
         return "temporary-generated"
+    if lower.startswith("build/"):
+        return "generated-publication-or-qa-output"
+    if lower.startswith("publications/components/"):
+        return "generated-component-publication"
+    if lower.startswith("publications/review/"):
+        return "internal-review-publication"
+    if lower.startswith("publications/historical/"):
+        return "historical-publication"
+    if lower.startswith("reports/"):
+        return "report-or-audit-record"
+    if path == "Errington_Complete_Gardening_Handbook.pdf":
+        return "generated-primary-publication"
     if path in SOURCE_FILES or path == "cover.png":
         return "original-source-artifact"
     if lower.startswith(("plant_illustrations/", "educational_figures/")) and suffix in {
@@ -98,7 +80,7 @@ def _file_classification(path: str) -> str:
         ".tiff",
     }:
         return "unapproved-or-review-artwork"
-    if path in REGISTRY_FILES or suffix in {".csv", ".json", ".tsv"}:
+    if suffix in {".csv", ".json", ".tsv"}:
         return "structured-data-or-transcription"
     if suffix == ".pdf":
         return "generated-or-historical-publication"
@@ -112,51 +94,8 @@ def _file_classification(path: str) -> str:
 
 
 def _proposed_destination(path: str, old_branch: bool = False) -> str:
-    lower = path.casefold()
-    name = Path(path).name
-    suffix = Path(path).suffix.casefold()
-    if "__pycache__" in lower or suffix in {".pyc", ".pyo"}:
-        return "exclude-from-repository"
-    if path.startswith(".github/"):
-        return path
-    if old_branch and lower.startswith("plant_illustrations/") and suffix in {
-        ".png",
-        ".jpg",
-        ".jpeg",
-        ".webp",
-        ".tif",
-        ".tiff",
-    }:
-        return f"plant_illustrations/branch_candidates/{name}"
-    if path in SOURCE_FILES:
-        return f"sources/original/{name}"
-    if path == "cover.png":
-        return "assets/covers/cover.png"
-    if path.startswith("plant_illustrations/"):
-        return path.replace("plant_illustrations/", "assets/botanical/", 1)
-    if path.startswith("educational_figures/"):
-        return path.replace("educational_figures/", "assets/educational-figures/", 1)
-    if path.startswith("reports/") or name.endswith("_REPORT.md"):
-        return f"docs/reports/{name}"
-    if path in REGISTRY_FILES or suffix in {".csv", ".json", ".tsv"}:
-        return f"data/{'registries' if 'registry' in lower or 'claim' in lower else 'raw'}/{name}"
-    if suffix == ".py":
-        if name.startswith("test_"):
-            suite = "unit" if name in UNIT_TESTS else "integration"
-            return f"tests/{suite}/{name}"
-        if name in MIGRATED_MODULES:
-            return MIGRATED_MODULES[name]
-        if name in {"build_all.py", "build_publications.py", "render_publication.py"}:
-            return f"src/gardening/publishing/{name}"
-        return f"src/gardening/{name}"
-    if path.startswith("fonts/"):
-        return path.replace("fonts/", "assets/fonts/", 1)
-    if suffix == ".pdf" and path not in SOURCE_FILES:
-        return f"outputs/{name}"
-    if suffix == ".md":
-        if "MANUSCRIPT" in name or "SUPPLEMENT" in name or "HANDBOOK" in name:
-            return f"content/encyclopedia/{name}"
-        return f"docs/{name}"
+    if old_branch:
+        return f"tags/archive/illustration-assets-c7bdbde:{path}"
     return path
 
 
@@ -334,19 +273,22 @@ def _write_migration_manifest(
                 "plant_illustrations/"
             ):
                 disposition = (
-                    "preserve-original-branch; candidate import deferred for "
-                    "size, identity, and rights review"
+                    "preserve-on-archive-tag; do not import without identity, "
+                    "provenance, rights, and human review"
                 )
             else:
-                disposition = "preserve-original-branch; assess historical value"
+                disposition = "preserve-on-archive-tag; retain historical provenance"
         proposed = _proposed_destination(path, old_branch=not in_main)
+        comparison = (
+            "archive-only" if comparison == "illustration-branch-only" else comparison
+        )
         rows.append(
             {
                 "path": path,
                 "main_present": str(in_main).lower(),
                 "historical_archive_present": str(in_old).lower(),
                 "main_sha256": main_hash.get(path, ""),
-                "illustration_branch_sha256": historical_hash.get(path, ""),
+                "historical_archive_sha256": historical_hash.get(path, ""),
                 "comparison": comparison,
                 "proposed_destination": proposed,
                 "disposition": disposition,
@@ -365,7 +307,11 @@ def _write_migration_manifest(
         writer.writerows(rows)
 
 
-def _write_audit(refs: list[str], trees: dict[str, dict[str, dict[str, str]]]) -> None:
+def _write_audit(
+    refs: list[str],
+    trees: dict[str, dict[str, dict[str, str]]],
+    output_dir: Path,
+) -> None:
     main_head = str(git("rev-parse", MAIN_REF))
     illustration_head = str(git("rev-parse", ILLUSTRATION_REF))
     merge_base = str(git("merge-base", MAIN_REF, ILLUSTRATION_REF))
@@ -445,9 +391,8 @@ def _write_audit(refs: list[str], trees: dict[str, dict[str, dict[str, str]]]) -
         "to the verified historical commit and preserves access if its source branch is retired.",
         "",
     ]
-    (ROOT / "reports" / "RESTRUCTURE_AUDIT.md").write_text(
-        "\n".join(report), encoding="utf-8"
-    )
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "RESTRUCTURE_AUDIT.md").write_text("\n".join(report), encoding="utf-8")
 
 
 def main() -> None:
@@ -462,7 +407,7 @@ def main() -> None:
     _write_migration_manifest(
         trees, args.output_dir / "REPOSITORY_MIGRATION_MANIFEST.csv"
     )
-    _write_audit(refs, trees)
+    _write_audit(refs, trees, args.output_dir)
     print(f"Inventoried {len(refs)} refs in {args.output_dir}.")
 
 

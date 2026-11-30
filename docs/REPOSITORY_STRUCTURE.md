@@ -17,14 +17,18 @@ can find and download the primary edition immediately.
 | `scripts/`, `tests/` | Migration/validation tools and unit/integration tests |
 | `.github/workflows/` | CI and repository automation |
 | `docs/`, `reports/` | Current guidance, historical audits, generated release evidence, and review records |
-| `assets/`, `build/`, `data/` | Supplemental tracked assets, ignored build output, and structured supporting data |
+| `build/` | Tracked, generated publication-page previews used as hash-bound visual-QA evidence |
+| `data/` | Supporting structured evidence, including local climate records |
 
 Source artifacts and structured registers remain at the repository root where existing
 validators and provenance records use those repository-relative paths. Relocation must
 update those consumers together and preserve original checksums, stable identifiers, hashes,
-review decisions, and provenance. The generated
+review decisions, and provenance. The current
 [`reports/REPOSITORY_MIGRATION_MANIFEST.csv`](../reports/REPOSITORY_MIGRATION_MANIFEST.csv)
-is a historical baseline, not proof that its proposed destinations have been migrated.
+compares the main tree with the tagged historical illustration archive. The pre-consolidation
+branch snapshot is retained in
+[`reports/historical/pre_consolidation/`](../reports/historical/pre_consolidation/).
+Neither inventory claims that root-level source, editorial, or data files have been migrated.
 The live file and publication inventories are
 [`reports/REPOSITORY_INVENTORY.json`](../reports/REPOSITORY_INVENTORY.json) and
 [`publications/manifests/PUBLICATION_REGISTER.json`](../publications/manifests/PUBLICATION_REGISTER.json).
