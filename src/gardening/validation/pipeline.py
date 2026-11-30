@@ -60,7 +60,9 @@ HASHED_SOURCE_FILES = (
 
 RELEASE_PDFS = tuple(filename for _, filename in COMPONENT_PDFS) + (PRIMARY_DELIVERABLE_PDF,)
 HANDWRITING_FONTS = frozenset(("IndieFlower-Regular", "ArchitectsDaughter-Regular", "ReenieBeanie"))
-NOTE_LABEL = re.compile(r"^(?:Note|Remember|Check|For later|In the margin):\s+\S")
+NOTE_LABEL = re.compile(
+    r"^(?:Field note|Garden rule|Record this|Seasonal reminder|Note|Remember|Check|For later|In the margin):\s+\S"
+)
 
 
 def read_csv(path: Path) -> list[dict[str, str]]:

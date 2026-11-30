@@ -3,12 +3,12 @@
 This dashboard is generated from `reports/REPOSITORY_INVENTORY.json`, the build and hosted-CI attestations,
 and the current source registers. Regenerate it with `python3.12 build_all.py`.
 
-- **Branch / source commit:** `main` / `a5a648fb16ee25b0941253f4a2deb7c1fdb040d6`
-- **Inventory generated:** `2026-11-30T19:14:37+00:00`
-- **Latest successful build:** NOT VERIFIED — no successful build attestation matches this source commit and inventory
+- **Branch / source commit:** `main` / `e099b776a672989b1174565f137f914016b924a3`
+- **Inventory generated:** `2026-11-30T19:54:22+00:00`
+- **Latest successful build:** PASS — 2026-11-30T19:53:09+00:00 on `e099b776a672989b1174565f137f914016b924a3`
 - **Latest hosted CI:** NOT VERIFIED — no hosted CI attestation matches this source commit
-- **Handbook:** `Errington_Complete_Gardening_Handbook.pdf` — 969 pages,
-  SHA-256 `c80c42019df26b20b34fa67f18ea8e7e77f2ea195b9ca9d17c1ccf1cb713dcee`; version `0.1.0`
+- **Handbook:** `Errington_Complete_Gardening_Handbook.pdf` — 971 pages,
+  SHA-256 `aa6754fd4dc0ec5a559ab2b47a36f7086b7755900088af6dc1c56fcbc5dcc918`; edition version `0.2.0`
 
 ## Evidence and publication state
 
@@ -22,8 +22,8 @@ and the current source registers. Regenerate it with `python3.12 build_all.py`.
 | Educational figures | 36 | PASS — records retained |
 | Approved educational figures | 0 / 36 | NOT APPROVED |
 | Historical image records | 70 | PASS — review records retained |
-| Human-inspected publication pages | 0 / 2516 | PENDING |
-| Current hash-verified renders | 2516 / 2516 | PASS |
+| Human-inspected publication pages | 0 / 2520 | PENDING |
+| Current hash-verified renders | 2520 / 2520 | PASS |
 
 ## Outstanding blockers
 

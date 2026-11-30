@@ -43,6 +43,7 @@ def test_repository_inventory_is_hash_bound_and_generates_current_baseline(tmp_p
     assert "| PDF | Role | Pages | SHA-256 |" in qa_report
     status = (tmp_path / repository_inventory.PROJECT_STATUS_PATH).read_text()
     assert "Latest successful build:** NOT VERIFIED" in status
+    assert "edition version `0.2.0`" in status
     assert "Human-inspected publication pages | 0 / 1 | PENDING" in status
     register = json.loads((tmp_path / repository_inventory.PUBLICATION_REGISTER_PATH).read_text())
     sample = register["publications"][0]

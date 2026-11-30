@@ -3,11 +3,11 @@
 **Release decision: NOT_READY.** Automated build and render evidence do not imply
 scientific verification, rights clearance, or human visual approval.
 
-- Generated UTC: `2026-11-30T19:14:37+00:00`
+- Generated UTC: `2026-11-30T19:54:22+00:00`
 - Branch: `main`
-- Source commit: `a5a648fb16ee25b0941253f4a2deb7c1fdb040d6`
+- Source commit: `e099b776a672989b1174565f137f914016b924a3`
 - Worktree dirty when generated: `True`
-- Inventory ID: `42be3cacfd9a98205c8ffb4c5f0f16cac47cea0715645ad79af81c1526ecb307`
+- Inventory ID: `3cec7d1454a444e9b3a7374e58465095f2ae88d8be6c2723b930cb556f0f2fcc`
 - Authoritative inventory: `reports/REPOSITORY_INVENTORY.json`
 
 ## Current scope and gates
@@ -19,7 +19,7 @@ scientific verification, rights clearance, or human visual approval.
 | Botanical artwork | 137 candidates; 0 approved | BLOCKED |
 | Educational figures | 36 figures; 0 approved | BLOCKED |
 | Historical-image rights | 70 records; 0 approved | BLOCKED |
-| PDF rendering and inspection | 2516 pages across 11 PDFs; 2516 hash-verified renders; 0 human-inspected; 0 approved; 106 AI-screened, 0 AI flags, 2410 not AI-screened | BLOCKED |
+| PDF rendering and inspection | 2520 pages across 11 PDFs; 2520 hash-verified renders; 0 human-inspected; 0 approved; 106 AI-screened, 0 AI flags, 2414 not AI-screened | BLOCKED |
 
 Calendar status counts are recorded as follows:
 
@@ -32,12 +32,12 @@ Calendar status counts are recorded as follows:
 
 | PDF | Role | Pages | SHA-256 |
 |---|---|---:|---|
-| `publications/components/Errington_Gardening_Encyclopedia.pdf` | component | 314 | `17685cf013be671a9591ad1ee7296f01a6c654e1bafa2993b67b2d527552c9ad` |
+| `publications/components/Errington_Gardening_Encyclopedia.pdf` | component | 316 | `15612a6c03670d4e6da358eee45dcf8dabf30e9d4f634be8005a48d793655ad9` |
 | `publications/components/Errington_Monthly_Gardening_Guide.pdf` | component | 44 | `e7b28eaa8cb5263db06da37908dcb3e1abdde5fc41c0fb0b62ca24b0e5c6a27c` |
 | `publications/components/Errington_Illustrated_Plant_Directory.pdf` | component | 293 | `c8bdb5181eee47391b85241829830fbe9f303529930996f74da8479bc47b3676` |
 | `publications/components/Errington_Botanical_Illustration_Collection.pdf` | component | 277 | `d526e11521d68404f844e3d5c3189adda892d6701b85d686c52a49ae1390dfed` |
 | `publications/components/Errington_Educational_Figure_Collection.pdf` | component | 39 | `4f0a2d382fcc88965f3d6291c9f7852a543488ad9fae40e94486f3e65618f21d` |
-| `Errington_Complete_Gardening_Handbook.pdf` | primary reader edition | 969 | `c80c42019df26b20b34fa67f18ea8e7e77f2ea195b9ca9d17c1ccf1cb713dcee` |
+| `Errington_Complete_Gardening_Handbook.pdf` | primary reader edition | 971 | `aa6754fd4dc0ec5a559ab2b47a36f7086b7755900088af6dc1c56fcbc5dcc918` |
 | `publications/review/Errington_Educational_Figure_Review.pdf` | internal review artifact | 39 | `ff41145f542c6c7762b128ee245c9e3408e9250de8e7632943065911ec558152` |
 | `Errington BC Zone 8a Planting Calendar.pdf` | historical source document; not a current recommendation | 89 | `12c570c5f225fa9dcfeba3af7f9b01a655acf86961341a58e8b89778d9860ca7` |
 | `publications/review/Errington_Image_Review_Checklist.pdf` | internal review artifact | 174 | `0c708b210931f0e20d0cf4742e7c9eb37f18783e92492fe4c8d0a010fbbe20e0` |
@@ -240,8 +240,8 @@ machine-readable inventory:
 - `reports/historical_review/REVIEW_MANIFEST.csv` — SHA-256 `662c0883ca60763dc8afbbdb1f9c6618fe181128f9dce91b4110f0048f4170cb`
 - `requirements.lock.txt` — SHA-256 `198737204909364c5cdbbfca1549adf1006a33af4b642517ea220bc2063662bd`
 - `src/gardening/reporting/project_reports.py` — SHA-256 `51a96bb0b1c9f9f9bcf2502901462ed023ab299ad411bf49047661c7f04290a2`
-- `src/gardening/reporting/repository_inventory.py` — SHA-256 `cd9b77823630b7d900205caad4022b8e5cf52f7a20ecd0bbe219b6201a050e5d`
-- `src/gardening/validation/pipeline.py` — SHA-256 `8707e952b7afefadfe7c7d705858eaed330f5650ce4c91db3d10c61ac1499954`
+- `src/gardening/reporting/repository_inventory.py` — SHA-256 `9f357b721086a3f4d238095001775aafbbd8f637d1313d2b27e518cc6b3b5644`
+- `src/gardening/validation/pipeline.py` — SHA-256 `f52b8c9ecc6b3204dc36b028bc40374a8f8a516e2e81e73aef13a40a1993c132`
 - `src/gardening/validation/visual_qa.py` — SHA-256 `4ebaec87e58a95ce4284b0c98915f6ba70ab51101ae6a76d7d048d04267394cd`
 - `src/gardening/verification/engine.py` — SHA-256 `d7b8b230ff8199d00796a94d7d1822bafdba711972cac09d71fbf430be185d16`
 

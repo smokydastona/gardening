@@ -81,12 +81,18 @@ SECTION_NOTES = {
     "Source and Verification Policy": "Evidence should be traceable: page, plant, claim.",
 }
 MONTH_NOTES = (
-    "Check the bed in the morning; evening shade tells a different story.",
-    "A source date belongs with the source page, not loose in the margin.",
-    "Every low corner, wall, and trellis has its own weather.",
-    "Put today's plan beside the actual frost or rain, then note the difference.",
-    "A good garden record names the plant and the place.",
-    "Grouped names may need to become separate entries.",
+    "Check stored roots before planning how much to sow.",
+    "Watch buds and soil, but let the forecast set the pace.",
+    "When a bed is ready to work, note where it dries first.",
+    "Read the forecast, then check the garden before acting.",
+    "Harden seedlings a little at a time; watch how each batch responds.",
+    "Morning visits catch weeds and loose ties while they are still easy to fix.",
+    "Check below the mulch before watering; the surface tells only half the story.",
+    "Harvest notes make next year's timing less of a guess.",
+    "Compare high and low beds as nights cool; frost can settle unevenly.",
+    "Keep harvest records with the bed and sowing date.",
+    "Clear only what needs clearing, and note what you leave.",
+    "Plan from the beds you tended, not the beds you meant to tend.",
 )
 INDEX_NOTES = (
     "For {plant}, find the original row before trusting the cross-reference.",
@@ -102,7 +108,7 @@ REGISTRY_NOTES = (
 )
 CORE_NOTES = {
     1: "The same evening may bring frost to one bed and not the next.",
-    2: "The chart is evidence. It is not an instruction by itself.",
+    2: "Treat the chart as a clue, not a command.",
     3: "Eight-a and eight-b: both printed, neither reconciled.",
     4: "Write down the temperature, the spot, and what was left exposed.",
     5: "A sketch should show more than beds—paths, shade, and taps matter too.",
@@ -118,7 +124,33 @@ CORE_NOTES = {
     15: "Do not turn regional coverage into a local promise.",
     16: "Follow the claim to a page, a plant, and a reliable source.",
 }
-NOTE_LABELS = ("Note: ", "Remember: ", "Check: ", "For later: ", "In the margin: ")
+PRACTICE_NOTES = {
+    "Core Handbook": {
+        "Observe before assigning a microclimate": (
+            "Watch water, wind, and shade before choosing where a plant belongs."
+        ),
+        "Succession planning and the garden ledger": (
+            "A labeled trial teaches more than a crowded bed."
+        ),
+        "Work soil at the right moisture": "If soil smears, set the spade aside.",
+        "Decide whether to water": "Check soil before checking schedules.",
+        "A repeatable diagnostic method": "Identify before you intervene.",
+    },
+    "Grower's Handbook": {
+        "Walk the site before laying out beds": "Plan paths before planting.",
+        "Soil texture, structure, and pH": "Feel first. Fix later.",
+        "Nutrition and water": "Water roots, not routines.",
+        "A field decision path": "Observe, record, respond.",
+        "Diseases, insects, weeds, and visitors": "Identify before you intervene.",
+    },
+}
+NOTE_LABELS = (
+    "Field note: ",
+    "Garden rule: ",
+    "Record this: ",
+    "Seasonal reminder: ",
+    "In the margin: ",
+)
 
 SOURCE_FILES = [
     (
@@ -869,6 +901,8 @@ def add_markdown_lines(
                 match = re.match(r"(\d+)\.", heading.getPlainText())
                 if match:
                     note_text = CORE_NOTES.get(int(match.group(1)))
+            if note_text is None and level == 3:
+                note_text = PRACTICE_NOTES.get(section_title, {}).get(heading_text)
             if note_text is not None:
                 story.append(GardenNote(note_text, note_index))
                 note_index += 1

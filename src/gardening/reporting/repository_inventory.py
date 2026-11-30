@@ -16,6 +16,7 @@ from pathlib import Path
 
 from pypdf import PdfReader
 
+from gardening.publishing.encyclopedia_pdf import VERSION as ENCYCLOPEDIA_VERSION
 from gardening.validation import calendar_audit, visual_qa
 
 INVENTORY_PATH = Path("reports/REPOSITORY_INVENTORY.json")
@@ -799,7 +800,7 @@ def render_project_status(root: Path, inventory: dict) -> str:
         f"- **Latest successful build:** {latest_build}",
         f"- **Latest hosted CI:** {latest_ci}",
         f"- **Handbook:** `{handbook.get('path', 'NOT FOUND')}` — {handbook.get('page_count', 'NOT VERIFIED')} pages,",
-        f"  SHA-256 `{handbook.get('sha256', 'NOT VERIFIED')}`; version `{_project_version(root)}`",
+        f"  SHA-256 `{handbook.get('sha256', 'NOT VERIFIED')}`; edition version `{ENCYCLOPEDIA_VERSION}`",
         "",
         "## Evidence and publication state",
         "",

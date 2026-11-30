@@ -15,6 +15,7 @@ to do next. Keep the source trail visible, keep uncertainty explicit, and never 
 as a substitute for evidence.
 State broad limitations once near the relevant section; repeat a qualification inline when it changes
 how a specific claim should be read. Keep record-level review states compact and easy to scan.
+Use a few short garden rules to make good habits memorable, then show the reader what to do next.
 
 ### Sources In Scope
 
@@ -39,8 +40,8 @@ the book says so and leaves room for another season's observation.
 ## 2. How To Use This Encyclopedia
 
 Read the climate and foundation chapters once before opening the seed packets. Then keep a pencil
-near the planting lists. A few notes about your own soil, shade, wind, and frost pockets will be
-more useful by midsummer than another decorative plan.
+near the planting lists. A few notes about your soil, shade, wind, and frost pockets will guide
+the next decision better than a decorative plan.
 
 Three kinds of information appear in these pages:
 
@@ -51,8 +52,8 @@ Three kinds of information appear in these pages:
 3. **General horticultural guidance** explains a method or risk. It earns a place because it
    helps with work; it does not override the local calendar or the plant-specific evidence.
 
-The crop and ornamental lists are starting points, not plant recommendations. Keep transcription,
-botanical identity, cultivar, and planting timing in separate columns until each has its own support.
+Use the crop and ornamental lists to decide what to investigate. Keep transcription, botanical
+identity, cultivar, and planting timing in separate columns until each has its own support.
 
 ## 3. Errington Climate Profile
 
@@ -66,7 +67,7 @@ The calendar extraction describes mild maritime winters, dry spells in July and 
 
 The USDA Plant Hardiness Zone Map describes average annual extreme minimum winter temperatures; Natural Resources Canada's Plant Hardiness Zones use a different model based on multiple climate variables. Neither is interchangeable with an average last spring frost, an average first autumn frost, or an observed frost in a particular year. Consult the current [USDA map](https://planthardiness.ars.usda.gov/) and [Natural Resources Canada hardiness information](https://planthardiness.gc.ca/index.php?lang=en&m=17) for their definitions. The repository has not established which zone system the supplied Errington documents intend.
 
-Use the frost anchors only as approximate source planning indicators, not assurances that frost cannot occur outside those dates. A garden's exposure, elevation, cold-air drainage, wind, soil drainage, raised beds, shelter, and season-extension methods can affect local conditions. The calendar legend also supports a mixed seasonal strategy:
+Use the frost anchors as planning cues, then compare the forecast with your own site. Exposure, elevation, cold-air drainage, wind, soil drainage, raised beds, shelter, and season-extension methods all shape local conditions. The calendar legend also supports a mixed seasonal strategy:
 
 1. Some plants are started indoors before outdoor conditions are stable.
 2. Some are direct sown once conditions allow.
@@ -78,12 +79,12 @@ Errington gardening therefore involves protected starts, outdoor transitions, ha
 
 A hardiness zone describes winter survival potential under a particular mapping system; it does not promise a frost-free growing season or predict the weather in a particular garden. USDA and Natural Resources Canada use different systems and inputs. A zone, a frost-date estimate, the length of a frost-free period, and a thermometer reading are four different kinds of information. Do not convert one into another.
 
-For each planting decision, keep four questions separate:
+For each planting decision, work through four questions:
 
-1. **Can this perennial survive typical winter cold here?** Check a stated hardiness rating and its system, plus local survival records. This does not establish whether a seedling is ready to go outdoors this week.
-2. **Is frost plausible soon?** Check the current local forecast and your own garden observations. These do not establish a guaranteed frost-free date.
-3. **Is the soil workable?** Check moisture and structure by hand. This does not establish the plant's exact temperature requirement.
-4. **Is this crop appropriate here?** Check guidance for the named crop or cultivar and compare it with your own season records. One garden's result does not guarantee success across Errington.
+1. **Can this perennial survive typical winter cold here?** Check the rating system and local survival records; assess a seedling's readiness separately.
+2. **Is frost plausible soon?** Compare the forecast with your own garden observations, and keep a suitable protection option ready when risk remains.
+3. **Is the soil workable?** Check moisture and structure by hand before digging.
+4. **Is this crop appropriate here?** Check guidance for the named crop or cultivar, then try a small, well-recorded planting before committing the whole bed.
 
 Use the plant profile's evidence and current conditions together. If either is unknown, record the uncertainty and choose a reversible, low-cost step—such as sowing a small trial or keeping a transplant protected—rather than committing the whole bed.
 
@@ -91,13 +92,12 @@ Use the plant profile's evidence and current conditions together. If either is u
 
 Map the growing area and mark buildings, fences, trees, slope, drains, paths, and water access. For at least a week in the season you plan to garden, note where direct sun falls in the morning, midday, and late afternoon. Repeat when tree leaves or sun angle change. Mark observations, not assumptions: “sun until 11 a.m.” is more useful than “part shade.”
 
-After rain or irrigation, record where water stands and where surfaces dry first. Note wind direction and shelter, especially at plant height. Low points may collect cold air; a wall may shelter wind but reflect heat. Treat these as hypotheses until repeated observations support them. One thermometer reading from one night is not a climate normal. If you use a min/max thermometer, record its location, height, date, and protection so readings from different places can be compared honestly.
+After rain or irrigation, record where water stands and where surfaces dry first. Note wind direction and shelter, especially at plant height. Low points may collect cold air; a wall may shelter wind but reflect heat. Treat these as hypotheses until repeated observations support them. Keep a thermometer's location, height, date, and protection with each reading so different spots can be compared fairly.
 
 ## 4. Frost Dates, Risk Windows, And Seasonal Rules
 
-The source-reported April 15 and October 15 anchors are not promises. They are labels on the
-calendar, worth noting but not worth treating as a farm gate that swings shut at midnight.
-Check the forecast and look outside the window before acting.
+Keep the calendar's April 15 and October 15 anchors as planning cues. Read the forecast, then
+check the garden before acting.
 
 ### Spring Rule Set
 

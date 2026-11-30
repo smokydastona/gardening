@@ -24609,6 +24609,7 @@
         "csv",
         "datetime",
         "gardening.config",
+        "gardening.publishing.encyclopedia_pdf",
         "gardening.validation",
         "hashlib",
         "importlib.metadata",
@@ -25329,7 +25330,7 @@
       "workflow_references": []
     }
   },
-  "reference_count": 453,
+  "reference_count": 454,
   "references": [
     {
       "kind": "workflow-action",
@@ -27314,6 +27315,11 @@
     {
       "kind": "python-import",
       "source": "src/gardening/reporting/repository_inventory.py",
+      "target": "src/gardening/publishing/encyclopedia_pdf"
+    },
+    {
+      "kind": "python-import",
+      "source": "src/gardening/reporting/repository_inventory.py",
       "target": "src/gardening/validation"
     },
     {
@@ -27598,6 +27604,6 @@
     }
   ],
   "schema_version": 1,
-  "source_commit": "a1a36d5712266642e96ab3341c567db537b66a1b\n",
+  "source_commit": "e099b776a672989b1174565f137f914016b924a3\n",
   "tracked_file_count": 3421
 }

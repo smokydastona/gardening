@@ -47,6 +47,9 @@ shade and weight are manageable. Keep paths usable with a full watering can. If 
 house or cold frame, plan ventilation, wind anchoring, access, and a way to monitor heat; a
 cover can overheat plants even during cold weather. Check underground services before digging.
 
+**Garden rule: Plan paths before planting.** A clear route makes watering, weeding, and harvest
+easier when the bed is full.
+
 ## Part 2: Soil, Plants, and Water
 
 ### What a plant is doing
@@ -74,6 +77,9 @@ biochar, fertilizer, or a standard potting recipe merely because a bed looks pal
 Compost, castings, pumice, and vermiculite differ in properties and quality; use a documented
 mix appropriate to the container and crop, and check ingredients and drainage before scaling up.
 Do not work soil when it smears into a sticky mass.
+
+**Garden rule: Feel first. Fix later.** A handful of soil can tell you when to wait; a suitable
+test can help identify what, if anything, to change.
 
 ### Compost and soil life
 
@@ -105,6 +111,8 @@ cover crops each compete for space or affect timing: identify the material or sp
 termination method, and the next crop before using it. Cover crops are not a substitute for
 a soil test [H2].
 
+**Garden rule: Water roots, not routines.** Check the soil before you reach for the hose.
+
 ## Part 3: Make More Plants and Plan Crops
 
 ### Seed starting and transplanting
@@ -120,6 +128,9 @@ outdoor light, wind, and temperature before planting; bring them back under prot
 conditions exceed their tolerance. Soil blocks, cell trays, and pots each need attentive
 watering. Choose container size and timing for the crop, not a single schedule for every seed
 [H3]. The local monthly reference is a source transcription, not a validated sowing schedule.
+
+**Garden rule: Shelter seedlings; save the season.** Increase outdoor exposure gradually and
+watch how each batch responds.
 
 ### Cuttings, division, and grafting
 
@@ -156,6 +167,9 @@ biology before choosing a rotation [H6].
 Intercropping and succession can make good use of space when light, water, access, and harvest
 times fit. A companion or trap-crop claim needs evidence for the named plants and target pest;
 do not treat a popular pairing as a guaranteed control. Observe and record results.
+
+**Garden rule: Identify before you intervene.** A clear name and a dated observation make the
+next pest or disease decision more useful.
 
 ## Part 4: A Consistent Plant Profile
 
@@ -213,6 +227,9 @@ alone does not verify a plant-specific date.
 5. **Choose and check a response.** Tolerate minor damage when practical, correct a confirmed
    site problem, or use a suitable physical control. Record the result; reconsider if the
    condition spreads.
+
+**Field rule: Observe, record, respond.** A dated note before action helps you judge whether it
+worked.
 
 ### Diseases, insects, weeds, and visitors
 

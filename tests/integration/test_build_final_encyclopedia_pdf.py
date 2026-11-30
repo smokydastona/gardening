@@ -45,13 +45,18 @@ def test_pdf_build_has_paginated_contents_metadata_and_markdown_formatting(
     for title, file_name, _deck in SOURCE_FILES:
         path = tmp_path / file_name
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(
+        content = (
             f"# {title}\n\nA **bold** claim and *emphasis*.\n\n"
             "- Parent\n  - Nested child\n\nA wrapped\nparagraph.\n\n"
             "First line.\\\nSecond line.\n\n"
-            "| First heading | Second heading |\n|---|---|\n| x | y |\n",
-            encoding="utf-8",
+            "| First heading | Second heading |\n|---|---|\n| x | y |\n"
         )
+        if title == "Core Handbook":
+            content += (
+                "\n## 1. Observe\n\n"
+                "### Observe before assigning a microclimate\n\nRecord the cold corner.\n"
+            )
+        path.write_text(content, encoding="utf-8")
     Image.new("RGB", (200, 300), "#f6f0e2").save(tmp_path / "cover.png")
     illustration_dir = tmp_path / "plant_illustrations"
     illustration_dir.mkdir()
@@ -63,6 +68,7 @@ def test_pdf_build_has_paginated_contents_metadata_and_markdown_formatting(
 
     reader = PdfReader(str(output))
     extracted = "\n".join(page.extract_text() or "" for page in reader.pages)
+    normalized_extracted = " ".join(extracted.split())
     assert len(reader.pages) >= 5
     toc_pages = [
         page.extract_text() or ""
@@ -74,6 +80,11 @@ def test_pdf_build_has_paginated_contents_metadata_and_markdown_formatting(
     assert "Nested child" in extracted
     assert "A bold claim and emphasis." in extracted
     assert "Grower's Handbook" in extracted
+    assert "Field note:" in extracted
+    assert (
+        "Watch water, wind, and shade before choosing where a plant belongs."
+        in normalized_extracted
+    )
     assert "A wrapped paragraph." in extracted
     assert "First line.\nSecond line." in extracted
     assert "First heading" in extracted
