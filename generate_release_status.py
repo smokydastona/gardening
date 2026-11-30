@@ -422,8 +422,12 @@ def generate_status(base_dir: Path = BASE_DIR) -> str:
             f"{inventory_counts['historical_images']} historical images, "
             f"{inventory_counts['pdf_files']} tracked publications and "
             f"{inventory_counts['pdf_pages']} PDF pages. Valid current 300-DPI renders: "
-            f"{inventory_counts['pages_rendered_with_valid_preview']}; visually inspected: "
-            f"{inventory_counts['pages_visually_inspected_with_valid_preview']}.",
+            f"{inventory_counts['pages_rendered_with_valid_preview']}; human-inspected: "
+            f"{inventory_counts['pages_visually_inspected_with_valid_preview']}; "
+            f"AI-screened: {inventory_counts['pages_ai_screened_with_valid_preview']} "
+            f"({inventory_counts['pages_ai_flagged_with_valid_preview']} flagged; "
+            f"{inventory_counts['pages_without_valid_ai_screen']} without valid AI screening). "
+            "AI screening is not human inspection or publication approval.",
             "",
             "## Source and scope",
             "",
