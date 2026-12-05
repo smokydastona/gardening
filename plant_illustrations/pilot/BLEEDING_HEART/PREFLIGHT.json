@@ -10,12 +10,12 @@
     {
       "name": "evidence gate (taxon, traits, sources, references, human verification)",
       "ok": false,
-      "detail": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; human_verification incomplete; diagnostic trait growth_habit missing; diagnostic trait leaf_arrangement missing"
+      "detail": "taxon not verified by a human; accepted_name missing; taxonomic_authority missing; taxonomic_rank missing; taxonomic_status missing; taxonomic_authorship missing"
     },
     {
       "name": "pilot morphology complete (habit, leaves, flower, fruit/seed, rhizome)",
       "ok": false,
-      "detail": "growth_habit, leaf_arrangement, leaf_morphology, diagnostic_features, flower_structure, fruit_or_seed_structure, root_or_storage_structure"
+      "detail": "growth_habit, mature_height, mature_spread, root_or_storage_structure, stem_characteristics, leaf_arrangement, leaf_morphology, leaf_margins, leaf_venation, leaf_texture, flower_structure, inflorescence, flower_colour, flowering_period, fruit_or_seed_structure, seed_characteristics, diagnostic_features, seasonal_changes"
     },
     {
       "name": "no registry placeholder text in traits",
@@ -41,7 +41,12 @@
       "name": "whole-plant and diagnostic close-up references present",
       "ok": false,
       "detail": ""
+    },
+    {
+      "name": "model, workflow and licence cleared by the manifest",
+      "ok": false,
+      "detail": "model sd_xl_base_1.0.safetensors: weights licence not verified by a person; model sd_xl_base_1.0.safetensors: licence does not record permission for this use"
     }
   ],
-  "generated_at_utc": "2026-11-29T03:38:55+00:00"
+  "generated_at_utc": "2026-12-05T23:10:06+00:00"
 }
