@@ -61,11 +61,16 @@ def build_prompt(
     style_id: str = "edwardian-watercolour",
 ) -> dict:
     traits = evidence["diagnostic_traits"]
+    assessment = evidence.get("_assessment", {})
+    supported = assessment.get("supported_claims") if isinstance(assessment, dict) else None
+    if not isinstance(supported, dict):
+        supported = None
     template = template_for(category, subcategory, evidence)
     morphology = [
         f"- {name.replace('_', ' ')}: {traits[name].strip()}"
         for name in (*REQUIRED_TRAITS, *OPTIONAL_TRAITS)
         if isinstance(traits.get(name), str) and traits[name].strip()
+        and (supported is None or supported.get(name) == traits[name])
     ]
     configuration = load_style_configuration()
     subject = IllustrationSubject(
@@ -78,6 +83,7 @@ def build_prompt(
             for name in (*REQUIRED_TRAITS, *OPTIONAL_TRAITS)
             if name != "known_variation_or_uncertainty"
             if isinstance(traits.get(name), str) and traits[name].strip()
+            and (supported is None or supported.get(name) == traits[name])
         },
         kind=SubjectKind.BOTANICAL_PLATE,
         uncertainty=traits.get("known_variation_or_uncertainty", ""),
@@ -94,7 +100,12 @@ def build_prompt(
         str(evidence.get("depicted_stage", "")).strip()
         or "the documented mature condition only; do not mix seasonal stages that are not documented together"
     )
-    uncertainty = str(traits.get("known_variation_or_uncertainty", "")).strip()
+    uncertainty_value = traits.get("known_variation_or_uncertainty", "")
+    uncertainty = (
+        str(uncertainty_value).strip()
+        if supported is None or supported.get("known_variation_or_uncertainty") == uncertainty_value
+        else ""
+    )
     sections = {
         "0_priority": PRIORITY,
         "A_subject_identity": (

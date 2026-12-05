@@ -49,6 +49,7 @@ def audit_rows(repo: Path) -> list[dict[str, Any]]:
     for registry_row in registry:
         dossier = _read_dossier(repo, registry_row)
         check = check_evidence(dossier, registry_row, repo)
+        assessment = check.assessment or {}
         traits = dossier.get("diagnostic_traits", {})
         traits = traits if isinstance(traits, dict) else {}
         production = dossier.get("sources", [])
@@ -59,8 +60,15 @@ def audit_rows(repo: Path) -> list[dict[str, Any]]:
             and item.get("review_status") == "human-reviewed-approved"
             and _approved_review(item.get("review"), required_scope="source_claims")
         ]
-        publishers = {item.get("independence_key") for item in accepted
-                      if item.get("independence_key")}
+        automated_sources = [
+            item for item in assessment.get("sources", [])
+            if isinstance(item, dict) and item.get("accepted")
+        ]
+        publishers = {
+            item.get("independence_key") or item.get("publisher_id")
+            for item in [*accepted, *automated_sources]
+            if item.get("independence_key") or item.get("publisher_id")
+        }
         refs = dossier.get("reference_images", [])
         refs = refs if isinstance(refs, list) else []
         queue_refs = [
@@ -78,8 +86,25 @@ def audit_rows(repo: Path) -> list[dict[str, Any]]:
             dossier.get("taxon_verified") is True
             and _approved_review(human, required_scope="taxonomy_and_morphology")
         )
+        automated_tier = assessment.get("classification", "")
+        taxonomy_is_automated = automated_tier in {"tier_1", "tier_2"}
         rank = dossier.get("taxonomic_rank", "")
-        status = "blocked" if check.problems else "eligible_for_candidate_generation"
+        status = (
+            f"illustration_eligible_{automated_tier}"
+            if not check.problems and taxonomy_is_automated else
+            "eligible_for_candidate_generation" if not check.problems else "blocked"
+        )
+        trait_status = assessment.get("trait_status", {})
+        if isinstance(trait_status, dict) and trait_status:
+            documented_traits = sum(
+                value in {"documented", "not_applicable"} for value in trait_status.values()
+            )
+            trait_coverage = f"{documented_traits}/{len(MORPHOLOGY_FIELDS)}"
+        else:
+            trait_coverage = (
+                f"{sum(bool(str(traits.get(key, '')).strip()) for key in MORPHOLOGY_FIELDS)}"
+                f"/{len(MORPHOLOGY_FIELDS)}"
+            )
         candidate_record = repo / "research" / "candidate_records" / f"{registry_row['plant_id']}.json"
         try:
             research_record = json.loads(candidate_record.read_text(encoding="utf-8"))
@@ -105,19 +130,35 @@ def audit_rows(repo: Path) -> list[dict[str, Any]]:
             "accepted_name": dossier.get("accepted_name", ""),
             "taxonomic_authority": dossier.get("taxonomic_authority", ""),
             "taxonomic_rank": rank,
-            "taxonomy_status": "human_verified" if human_ok else "unverified",
+            "taxonomy_status": (
+                f"automatically_assessed_{automated_tier}" if taxonomy_is_automated
+                else "human_verified" if human_ok else "unverified"
+            ),
             "candidate_source_count": len(candidate_keys - {None, ""}),
-            "accepted_source_count": len(accepted),
+            "accepted_source_count": len(accepted) + len(automated_sources),
             "independent_publisher_count": len(publishers),
-            "morphological_trait_coverage": f"{sum(bool(str(traits.get(key, '')).strip()) for key in MORPHOLOGY_FIELDS)}/{len(MORPHOLOGY_FIELDS)}",
+            "morphological_trait_coverage": trait_coverage,
+            "evidence_classification": automated_tier or "legacy_human_review",
+            "evidence_confidence": assessment.get("confidence", ""),
+            "evidence_completeness": assessment.get("completeness", ""),
+            "publication_eligible": assessment.get("publication_eligible", False),
+            "illustration_eligible": assessment.get("illustration_eligible", False),
             "reference_photo_count": len(photo_paths),
-            "rights_review_status": "cleared" if all_refs and all(
+            "rights_review_status": (
+                "automatically_cleared" if taxonomy_is_automated and not assessment.get("image_issues")
+                else "requires_targeted_review" if taxonomy_is_automated
+                else "cleared" if all_refs and all(
                 isinstance(ref, dict) and _approved_review(ref.get("rights_review"),
                                                            required_scope="image_rights")
-                for ref in all_refs) else "unreviewed",
-            "human_verification_status": "recorded" if human_ok else "not_verified",
+                for ref in all_refs) else "unreviewed"
+            ),
+            "human_verification_status": (
+                "not_required_automated_assessment" if taxonomy_is_automated
+                else "recorded" if human_ok else "not_verified"
+            ),
             "evidence_gate_status": status,
             "blocking_reasons": list(check.problems),
+            "targeted_review_queue": assessment.get("review_queue", []),
             "last_researched_at": researched_at,
         })
     return rows
@@ -137,24 +178,37 @@ def taxonomy_conflicts(repo: Path) -> list[dict[str, Any]]:
         match = gbif.get("canonicalName") or ""
         rank = str(gbif.get("rank") or "")
         status = str(gbif.get("status") or "")
+        check = check_evidence(dossier, registry_row, repo)
+        auto_assessed = (
+            check.assessment
+            and check.assessment.get("classification") in {"tier_1", "tier_2"}
+        )
         conflict = bool(match and current.casefold() != match.casefold())
         reasons = []
-        if not gbif:
+        if not gbif and not auto_assessed:
             reasons.append("GBIF cross-check not yet available in current candidate record")
-        if conflict:
+        if conflict and not auto_assessed:
             reasons.append("GBIF canonical name differs from registry candidate; adjudication required")
-        if status and status != "ACCEPTED":
+        if status and status != "ACCEPTED" and not auto_assessed:
             reasons.append(f"GBIF status is {status}")
-        if rank in {"FAMILY", "GENUS", "ORDER", "CLASS", "PHYLUM", "KINGDOM"}:
+        if rank in {"FAMILY", "GENUS", "ORDER", "CLASS", "PHYLUM", "KINGDOM"} and not auto_assessed:
             reasons.append(f"GBIF match rank {rank} is not species-level")
-        if current and not dossier.get("taxon_verified"):
+        if (
+            current and not dossier.get("taxon_verified")
+            and not auto_assessed
+        ):
             reasons.append("no human taxonomic adjudication recorded")
-        if reasons:
+        if conflict and auto_assessed:
+            reasons.append(
+                "Registry name is retained as the original candidate; accepted name was reconciled from corroborated authority records."
+            )
+        if reasons or conflict:
             rows.append({"plant_id": registry_row["plant_id"],
                          "common_name": registry_row["display_name"],
                          "registry_name_candidate": current, "gbif_name_candidate": match,
                          "gbif_rank": rank, "gbif_status": status,
-                         "conflict_detected": conflict, "status": "REQUIRES_HUMAN_REVIEW",
+                         "conflict_detected": conflict,
+                         "status": "AUTOMATICALLY_RECONCILED" if auto_assessed else "REQUIRES_HUMAN_REVIEW",
                          "reasons": reasons})
     pairs = (("plant-camas", "plant-camassia"),)
     for first, second in pairs:
@@ -164,6 +218,7 @@ def taxonomy_conflicts(repo: Path) -> list[dict[str, Any]]:
             note = "Separate registry records retained. Decide whether common name/production scope is duplicate or intentional; no merge performed."
             a["reasons"].append(note)
             b["reasons"].append(note)
+            a["status"] = b["status"] = "REQUIRES_HUMAN_REVIEW"
     return rows
 
 
@@ -171,6 +226,7 @@ def source_integrity(repo: Path) -> list[dict[str, Any]]:
     result = []
     for row in read_registry(repo):
         dossier = _read_dossier(repo, row)
+        dossier_check = check_evidence(dossier, row, repo)
         candidate_path = repo / "research" / "candidate_records" / f"{row['plant_id']}.json"
         try:
             research_candidates = json.loads(candidate_path.read_text(encoding="utf-8")).get(
@@ -233,6 +289,29 @@ def source_integrity(repo: Path) -> list[dict[str, Any]]:
                                "status": ("candidate" if field != "sources" and not problems else
                                           "blocked" if problems else "approved"),
                                "problems": problems})
+        assessment_results = {
+            item.get("source_id"): item
+            for item in (dossier_check.assessment or {}).get("sources", [])
+            if isinstance(item, dict)
+        }
+        sources = dossier.get("assessment_sources", [])
+        if isinstance(sources, list):
+            for index, source in enumerate(sources, 1):
+                source_id = source.get("source_id", "") if isinstance(source, dict) else ""
+                checked = assessment_results.get(source_id, {})
+                result.append({
+                    "plant_id": row["plant_id"],
+                    "record_type": "assessed_source",
+                    "record_number": index,
+                    "url": source.get("url", "") if isinstance(source, dict) else "",
+                    "exact_url": source.get("url", "") if isinstance(source, dict) else "",
+                    "title": source.get("title", "") if isinstance(source, dict) else "",
+                    "status": "accepted" if checked.get("accepted") else "blocked",
+                    "problems": list(checked.get("problems", ["source could not be assessed"])),
+                    "publisher": checked.get("publisher", ""),
+                    "sha256": checked.get("sha256", ""),
+                    "source_id": source_id,
+                })
     return result
 
 
@@ -284,6 +363,8 @@ def reference_image_audit(repo: Path) -> list[dict[str, Any]]:
             })
     for row in read_registry(repo):
         dossier = _read_dossier(repo, row)
+        dossier_check = check_evidence(dossier, row, repo)
+        automated_image_assessment = dossier_check.assessment
         refs = dossier.get("reference_images", [])
         if not isinstance(refs, list):
             result.append({"plant_id": row["plant_id"], "reference_number": 0,
@@ -297,19 +378,25 @@ def reference_image_audit(repo: Path) -> list[dict[str, Any]]:
             rights = ref.get("rights_review")
             identity = ref.get("identity_review")
             problems = []
-            if ref.get("verified_reference") is not True:
-                problems.append("identity is not human-verified")
-            if not isinstance(identity, dict) or identity.get("status") != "approved":
-                problems.append("explicit identity approval missing")
-            if not isinstance(rights, dict) or rights.get("status") != "approved":
-                problems.append("explicit rights approval missing")
+            if automated_image_assessment is None:
+                if ref.get("verified_reference") is not True:
+                    problems.append("identity is not human-verified")
+                if not isinstance(identity, dict) or identity.get("status") != "approved":
+                    problems.append("explicit identity approval missing")
+                if not isinstance(rights, dict) or rights.get("status") != "approved":
+                    problems.append("explicit rights approval missing")
             if not ref.get("license_url"):
                 problems.append("licence URL missing")
-            if ref.get("ai_input_permitted") is not True:
+            if (
+                ref.get("ai_input_permitted") is not True
+                and not (automated_image_assessment and not automated_image_assessment.get("image_issues"))
+            ):
                 problems.append("AI-input permission not approved")
             if not ref.get("source_url"):
                 problems.append("original source page URL missing")
             problems.extend(_image_problems(repo, ref))
+            if automated_image_assessment and automated_image_assessment.get("image_issues"):
+                problems.extend(automated_image_assessment["image_issues"])
             result.append({
                 "plant_id": row["plant_id"], "reference_number": index,
                 "record_origin": "evidence_dossier",
@@ -335,7 +422,10 @@ def reference_image_audit(repo: Path) -> list[dict[str, Any]]:
                 if isinstance(rights, dict) else "",
                 "ai_input_permitted": ref.get("ai_input_permitted"),
                 "verified_reference": ref.get("verified_reference"),
-                "status": "approved" if not problems else "unverified",
+                "status": (
+                    "automatically_verified" if not problems and automated_image_assessment
+                    else "approved" if not problems else "unverified"
+                ),
                 "problems": problems,
             })
     return result
@@ -398,10 +488,20 @@ def export_reports(repo: Path) -> dict[str, Any]:
         "processed_research_records": sum(bool(plant["last_researched_at"]) for plant in plants),
         "candidate_sources": sum(plant["candidate_source_count"] for plant in plants),
         "accepted_sources": sum(plant["accepted_source_count"] for plant in plants),
-        "evidence_eligible": sum(plant["evidence_gate_status"] == "eligible_for_candidate_generation"
+        "evidence_eligible": sum(plant["evidence_gate_status"] in {
+            "eligible_for_candidate_generation", "illustration_eligible_tier_1",
+            "illustration_eligible_tier_2",
+        }
                                  for plant in plants),
+        "tier_1": sum(plant["evidence_classification"] == "tier_1" for plant in plants),
+        "tier_2": sum(plant["evidence_classification"] == "tier_2" for plant in plants),
+        "tier_3": sum(plant["evidence_classification"] == "tier_3" for plant in plants),
+        "legacy_review_required": sum(
+            plant["evidence_classification"] == "legacy_human_review" for plant in plants
+        ),
         "candidate_only": True,
-        "automated_research_approves_nothing": True,
+        "candidate_discovery_is_candidate_only": True,
+        "automated_evidence_assessment_enabled": True,
         "blocker_counts": dict(blockers.most_common()),
         "plants": plants,
     }
@@ -414,7 +514,9 @@ def export_reports(repo: Path) -> dict[str, Any]:
              f"- Research records present: **{report['processed_research_records']}**.",
              f"- Candidate sources: **{report['candidate_sources']}**; accepted production sources: **{report['accepted_sources']}**.",
              f"- Evidence-eligible for candidate generation: **{report['evidence_eligible']}**.",
-             "", "Automated discovery is candidate-only. No taxonomy, source, image, human review, or illustration was approved.",
+             f"- Evidence classifications: Tier 1 **{report['tier_1']}**, Tier 2 **{report['tier_2']}**, Tier 3 **{report['tier_3']}**.",
+             f"- Legacy dossiers requiring the legacy review workflow: **{report['legacy_review_required']}**.",
+             "", "Research discovery remains candidate-only. Tier 1/2 status reflects deterministic source, claim, conflict, and rights checks. No generated artwork is approved by evidence assessment.",
              "See `BOTANICAL_EVIDENCE_BLOCKERS.md`, `BOTANICAL_TAXONOMY_CONFLICTS.md`, and the machine-readable report."]
     (repo / "reports" / "BOTANICAL_RESEARCH_CAMPAIGN.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     _write_markdown(repo / "reports" / "BOTANICAL_EVIDENCE_BLOCKERS.md", "Botanical evidence blockers",
@@ -455,8 +557,11 @@ def export_reports(repo: Path) -> dict[str, Any]:
             f"- Accepted name: {plant['accepted_name'] or 'not adjudicated'}",
             f"- Taxonomic authority: {plant['taxonomic_authority'] or 'not adjudicated'}",
             f"- Research status: {research_record.get('research_status', 'not yet researched')}",
+            f"- Evidence classification: {plant['evidence_classification']} "
+            f"(confidence {plant['evidence_confidence'] or 'not assessed'}, completeness {plant['evidence_completeness'] or 'not assessed'})",
+            f"- Eligible for publication: {plant['publication_eligible']}; illustration: {plant['illustration_eligible']}",
             f"- Last research run: {plant['last_researched_at'] or 'not recorded'}",
-            "- Candidate-only: automated research has not inspected or approved evidence.",
+            "- Automated assessment validates recorded provenance and claim citations; it does not independently prove botanical interpretation.",
             "", "## Taxonomy and adjudication", "",
             f"- Taxonomy status: {plant['taxonomy_status']}",
             f"- Authority candidate results: {json.dumps(research_record.get('providers', {}), ensure_ascii=False, sort_keys=True)}",
@@ -482,11 +587,12 @@ def export_reports(repo: Path) -> dict[str, Any]:
         lines.extend(["", "## Blocking reasons", ""])
         lines.extend(f"- {reason}" for reason in plant["blocking_reasons"])
         if not plant["blocking_reasons"]:
-            lines.append("- None reported by the current gate; human review is still required.")
+            lines.append("- None reported by the current evidence gate.")
         lines.extend(["", "## Human action", "",
-                      "Inspect authoritative sources, resolve taxonomic scope, record claim-specific evidence and locators, "
-                      "review photo identity and rights, and enter explicit human approval. Do not copy candidate records "
-                      "into production `sources` without that review."])
+                      "Resolve only entries in the targeted review queue. Unsupported details are excluded from illustration prompts. "
+                      "Candidate-discovery records are not production evidence; do not copy them into assessed sources without "
+                      "an exact-source snapshot, claim locator, and supporting excerpt. Human visual, art-direction, and "
+                      "publication-rights review remains mandatory for artwork."])
         report_path = repo / "research" / "plant_reports" / f"{plant['plant_id']}.md"
         report_path.parent.mkdir(parents=True, exist_ok=True)
         report_path.write_text("\n".join(lines) + "\n", encoding="utf-8")

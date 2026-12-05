@@ -72,6 +72,16 @@ def evidence_report(repo: Path, write: bool = True) -> list[dict]:
                 "display_name": row["display_name"],
                 "category": row["category"],
                 "eligible_for_generation": "yes" if not problems else "no",
+                "evidence_classification": (
+                    (check.assessment or {}).get("classification", "legacy_human_review")
+                ),
+                "evidence_confidence": (check.assessment or {}).get("confidence", ""),
+                "evidence_completeness": (check.assessment or {}).get("completeness", ""),
+                "publication_eligible": (check.assessment or {}).get("publication_eligible", False),
+                "illustration_eligible": (check.assessment or {}).get("illustration_eligible", False),
+                "targeted_review_queue": json.dumps(
+                    (check.assessment or {}).get("review_queue", []), ensure_ascii=False
+                ),
                 "reference_photos": len(refs),
                 "views": ";".join(sorted({r.get("view", "") for r in refs if isinstance(r, dict)})),
                 "blockers": "; ".join(problems),
@@ -86,7 +96,8 @@ def evidence_report(repo: Path, write: bool = True) -> list[dict]:
             "",
             f"Plants: {len(rows)}; eligible for candidate generation: {len(eligible)}.",
             "Eligibility authorises generating a *candidate* only; it is not artwork approval.",
-            "Taxonomic acceptance and cultivar identity are verified by a person; an automated name match never counts.",
+            "Tier 1/2 records pass deterministic claim, provenance and rights checks. Name matches and discovery results alone never count.",
+            "Artwork remains a candidate until separate botanical, art-direction and publication-rights reviews pass.",
             "",
             "## Eligible plants",
             "",
@@ -105,8 +116,11 @@ def evidence_report(repo: Path, write: bool = True) -> list[dict]:
             "plants": len(rows),
             "unique_plant_ids": len(set(keys)),
             "eligible_for_generation": len(eligible),
+            "tier_1": sum(r["evidence_classification"] == "tier_1" for r in rows),
+            "tier_2": sum(r["evidence_classification"] == "tier_2" for r in rows),
+            "tier_3": sum(r["evidence_classification"] == "tier_3" for r in rows),
             "blocker_counts": dict(reasons.most_common()),
-            "note": "Eligibility authorises candidate generation only. Nothing is marked verified automatically.",
+            "note": "Evidence tiers are automated, deterministic assessments; artwork approval remains a separate human decision.",
         }
         (repo / EVIDENCE_JSON).write_text(
             json.dumps({"summary": summary, "plants": rows}, indent=2, ensure_ascii=False) + "\n",

@@ -7,11 +7,11 @@ image bytes and evidence snapshot; nothing in this pipeline sets it.
 
 | Stage | Command / module | Output |
 |---|---|---|
-| 1 Evidence validation | `evidence.py` (human-verified taxon, traits, ≥2 source hosts, ≥2 distinct licensed photos with `ai_input_permitted: true`) | `EVIDENCE_INCOMPLETE` blocks generation |
+| 1 Evidence validation | `evidence.py` (risk-based Tier 1/2 assessment with claim citations and rights checks, or the legacy human-reviewed schema) | Tier 3 / unresolved rights block generation |
 | 2 Composition and art direction | `prompts.py` category templates + `art_direction/styles.json` | reproducible prompt, style ID/version/configuration hash in sidecar |
 | 3 Generation | `gardening illustrations batch` | `plant_illustrations/pending_review/<KEY>/*.png` + `.json` |
 | 4 Screening | `quality.inspect_image` (also `gardening illustrations inspect`) | dimensions, sharpness, margins, paper tone, near-duplicates |
-| 5 Botanical comparison | `quality.comparison_sheet` + human reviewer | side-by-side sheet; **no automated botanical judge exists yet** |
+| 5 Botanical comparison | `quality.comparison_sheet` + human reviewer | side-by-side sheet; the assessor validates cited provenance and claims, not botanical meaning |
 | 6 Refinement / upscaling | `gardening illustrations refine` / `upscale` | separate pending candidates with source/output hashes and processing history |
 | 7 Annotation | `gardening illustrations annotate MASTER SPEC OUT` | separate annotated PNG; master untouched |
 | 8–9 Review / approval | `gardening illustrations reject`, `generate_illustrations.py approve` | approved PNG + hash-bound sidecar |
@@ -47,7 +47,8 @@ style, style version and configuration SHA-256. See
 [ILLUSTRATION_ART_DIRECTION.md](ILLUSTRATION_ART_DIRECTION.md) for exact commands and
 limits.
 
-The prompt generator only passes morphology present in the eligible evidence record.
+The prompt generator only passes supported morphology from an eligible evidence record;
+unsupported or inapplicable details are omitted.
 Style exemplars affect presentation, never botanical evidence. Rendered prompts and
 successful image generation do not verify anatomy. Any labels or annotations are handled
 separately and remain pending review.
@@ -99,10 +100,13 @@ gardening illustrations verify-artifact DIR                      # publish-job g
 * Acquired reference photographs are never auto-verified: they enter
   `plant_illustrations/manifests/reference_review_queue.json` as `verified_reference: false`;
   only public-domain/CC0 is marked AI-input permitted, CC-BY/SA stays `unverified`, NC/ND is refused.
-* Current status: all 137 plants fail the evidence gate (human verification missing), so no
-  candidate can be generated; the historical style-reference library is empty pending
+* Current status: all 137 checked-in dossiers remain on the legacy schema and fail the
+  evidence gate. New Tier 1/2 dossiers may pass deterministic assessment without blanket
+  research approval; unresolved issues enter the targeted review queue, and final artwork
+  still requires independent human botanical comparison, art-direction and rights approval.
+  The historical style-reference library is empty pending
   rights-verified acquisition. No live generation, GPU run or network acquisition has been tested.
 * Reference commands: `references catalogue | search | export`, `references acquire-historical | promote-historical | verify-historical`; `validate-evidence --check-links` also writes `reports/BOTANICAL_EVIDENCE_VALIDATION.json` and the source-link report (0 URLs checked today because no dossier has sources).
 
 ## Single-plant pilot (Pacific bleeding heart, `plant-bleeding-heart`)
-`gardening illustrations pilot preflight | draft | prompt | run | review-package`. The pilot stops, generates nothing and exits non-zero unless: a named person (not a bot) verified the taxon with an ISO date; the registry name matches the evidence or the difference is reconciled in writing (`name_reconciliation`) and any GBIF synonym/doubtful status is reconciled; habit, leaf, flower, fruit/seed and rhizome traits are filled with no registry placeholder text; whole-plant and close-up reference photographs exist and none is historical artwork; and the model manifest licence flags are set. `draft` records an UNVERIFIED GBIF lookup and queues Commons photographs; it never fills the dossier. `run` builds morphology-locked prompts for the Edwardian watercolour and the Victorian engraving, generates candidates and writes `plant_illustrations/pilot/BLEEDING_HEART/REVIEW_PACKAGE.md`, a per-feature checklist with blank verdicts. Nothing is approved automatically; the acceptance test is whether a knowledgeable reviewer can match every depicted feature to the evidence. Current state: STOPPED at preflight (see `plant_illustrations/pilot/BLEEDING_HEART/PREFLIGHT.md`).
+`gardening illustrations pilot preflight | draft | prompt | run | review-package`. Preflight accepts either the legacy named-human evidence workflow or a passing automated Tier 1/2 dossier. Both require supported core morphology, exact source snapshots, verified photo identity and rights, and cleared model terms. `draft` records an UNVERIFIED GBIF lookup and queues Commons photographs; it never fills the dossier. `run` builds prompts only from supported morphology, generates candidates and writes `plant_illustrations/pilot/BLEEDING_HEART/REVIEW_PACKAGE.md`, a per-feature checklist with blank verdicts. Nothing is approved automatically; the acceptance test is whether a knowledgeable reviewer can match every depicted feature to the evidence. Current state: STOPPED at preflight (see `plant_illustrations/pilot/BLEEDING_HEART/PREFLIGHT.md`).

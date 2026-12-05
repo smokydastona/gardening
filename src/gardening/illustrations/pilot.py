@@ -175,6 +175,7 @@ def preflight(
         return {"plant_id": plant_id, "ok": False, "checks": checks}
     evidence_check = load_evidence(repo, row)
     evidence = evidence_check.evidence or {}
+    automated = evidence_check.assessment is not None
     checks.append(
         _check(
             "evidence gate (taxon, traits, sources, references, human verification)",
@@ -188,7 +189,7 @@ def preflight(
         if isinstance(evidence.get("diagnostic_traits"), dict)
         else {}
     )
-    missing = [
+    missing = [] if automated else [
         t for t in PILOT_TRAITS if not isinstance(traits.get(t), str) or not traits[t].strip()
     ]
     checks.append(
@@ -219,7 +220,10 @@ def preflight(
             )
         except ValueError:
             checks.append(_check("taxonomy draft readable", False, str(draft_path)))
-    identity_ok = bool(accepted) and (not needs_reconciling or bool(reconciliation))
+    identity_ok = bool(accepted) and (
+        not needs_reconciling or bool(reconciliation)
+        or (automated and evidence_check.eligible)
+    )
     checks.append(
         _check(
             "identity consistent with registry (or reconciled in writing)",
@@ -244,13 +248,14 @@ def preflight(
         dated = True
     except ValueError:
         dated = False
-    checks.append(
-        _check(
-            "verified by a named person with an ISO date",
-            bool(reviewer) and not AUTOMATED_REVIEWER.search(reviewer) and dated,
-            reviewer,
+    if not automated:
+        checks.append(
+            _check(
+                "verified by a named person with an ISO date",
+                bool(reviewer) and not AUTOMATED_REVIEWER.search(reviewer) and dated,
+                reviewer,
+            )
         )
-    )
 
     refs = [
         r
@@ -321,7 +326,7 @@ def locked_prompts(repo: Path, plant_id: str = PILOT_PLANT_ID, *, write: bool = 
         raise ValueError(f"pilot stopped, prompts not built: {failed}")
     row = _row(repo, plant_id)
     check = load_evidence(repo, row)
-    traits = check.evidence["diagnostic_traits"]
+    traits = check.prompt_evidence["diagnostic_traits"]
     record: dict = {
         "plant_id": plant_id,
         "evidence_sha256": sha256_json(check.evidence),
@@ -329,7 +334,7 @@ def locked_prompts(repo: Path, plant_id: str = PILOT_PLANT_ID, *, write: bool = 
     }
     for style in PILOT_STYLES:
         spec = build_prompt(
-            check.evidence, row["category"], row.get("subcategory", ""), style_id=style
+            check.prompt_evidence, row["category"], row.get("subcategory", ""), style_id=style
         )
         absent = [
             t

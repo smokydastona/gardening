@@ -160,12 +160,14 @@ botanical correctness.
 
 ## Accuracy boundary
 
-The generation path is gated by the existing human-reviewed taxon, diagnostic traits,
-two-source, licensed-reference evidence record. Only recorded diagnostic traits are passed
-as morphology. Explicit uncertainty remains separate and is not repeated as a morphology
-claim. Subject-kind requirements prohibit unsupported details, stages, diagnoses and
-measurements. The prompt says style references guide appearance only; reference plates
-cannot establish anatomy.
+The generation path accepts either a passing automated Tier 1/2 assessment or the legacy
+human-reviewed evidence record. Automated assessments require claim-specific cited
+evidence, source independence where required, no unresolved material conflict, and verified
+reference-image rights. Only supported diagnostic traits are passed as morphology;
+unsupported or inapplicable details are omitted. Explicit, supported uncertainty remains
+separate and is not repeated as a morphology claim. Subject-kind requirements prohibit
+unsupported details, stages, diagnoses and measurements. Style references guide appearance
+only; reference plates cannot establish anatomy.
 
 The current evidence schema is not a full feature-by-feature anatomy dossier. Missing
 morphology must remain omitted and requires independent review. Image-provider output,

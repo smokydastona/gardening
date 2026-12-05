@@ -102,6 +102,8 @@ def evidence_template(row: dict[str, str]) -> dict:
                 "ai_input_permitted": False, "rights_basis": "", "sha256": "", "image_url": "",
                 "downloaded_at": "", "collection_or_observation_date": "",
                 "geographic_location": "", "image_dimensions": [], "file_format": "",
+                "provider_photo_id": None, "identity_snapshot_path": "",
+                "identity_snapshot_sha256": "",
                 "identity_review": {"status": "", "reviewer": "", "date": "", "scope": "image_identity", "notes": ""},
                 "rights_review": {"status": "", "reviewer": "", "date": "", "scope": "image_rights", "notes": ""},
             }
@@ -120,6 +122,11 @@ def evidence_template(row: dict[str, str]) -> dict:
         } for _ in range(2)],
         "candidate_sources": [],
         "claim_support": {},
+        "assessment_sources": [],
+        "assessment_claims": {},
+        "trait_applicability": {
+            name: "unknown" for name in TRAITS
+        },
         "human_verification": {
             "status": "", "scope": "taxonomy_and_morphology", "reviewer": "", "date": "", "notes": ""
         },
@@ -134,58 +141,12 @@ def read_evidence(path: Path, row: dict[str, str], repo: Path) -> tuple[dict, li
     key = keyify(row["display_name"])
     if evidence.get("plant_key") != key or evidence.get("display_name") != row["display_name"]:
         raise ValueError("Evidence plant_key and display_name must match the registry")
-    if evidence.get("taxon_verified") is not True:
-        raise ValueError("Evidence taxon_verified must be true after human verification")
-    for field in ("accepted_name", "taxonomic_authority"):
-        text(evidence.get(field), field)
-    verification = evidence.get("human_verification")
-    if not isinstance(verification, dict):
-        raise ValueError("Missing human_verification")
-    for field in ("reviewer", "date", "notes"):
-        text(verification.get(field), f"human_verification.{field}")
-    traits = evidence.get("diagnostic_traits")
-    if not isinstance(traits, dict):
-        raise ValueError("diagnostic_traits must be an object")
-    for field in TRAITS:
-        text(traits.get(field), f"diagnostic_traits.{field}")
-    for field, value in traits.items():
-        if not isinstance(value, str):
-            raise ValueError(f"diagnostic_traits.{field} must be a string")
-    sources = evidence.get("sources")
-    if not isinstance(sources, list) or len(sources) < 2:
-        raise ValueError("At least two traceable sources are required")
-    source_urls = set()
-    for source in sources:
-        if not isinstance(source, dict):
-            raise ValueError("Each source must be an object")
-        text(source.get("title"), "source title")
-        text(source.get("supports"), "source supports")
-        source_urls.add(web_url(source.get("url"), "source url"))
-    if len(source_urls) < 2:
-        raise ValueError("Sources must have at least two distinct URLs")
-    refs = evidence.get("reference_images")
-    if not isinstance(refs, list) or len(refs) < 2:
-        raise ValueError("At least two licensed reference photographs are required")
-    paths = []
-    for ref in refs:
-        if not isinstance(ref, dict):
-            raise ValueError("Each reference must be an object")
-        for field in ("path", "creator", "license", "view"):
-            text(ref.get(field), f"reference {field}")
-        web_url(ref.get("source_url"), "reference source_url")
-        path = (repo / ref["path"]).resolve()
-        if not path.is_file():
-            raise FileNotFoundError(f"Reference image not found: {path}")
-        verify_image(path)
-        paths.append(path)
-    if len({sha256_file(p) for p in paths}) < 2:
-        raise ValueError("Reference photographs must contain at least two distinct images")
     from gardening.illustrations.evidence import check_evidence
 
     hardened = check_evidence(evidence, row, repo)
     if hardened.problems:
         raise ValueError("Evidence dossier is not eligible: " + "; ".join(hardened.problems))
-    return evidence, paths
+    return hardened.evidence, hardened.reference_paths
 
 
 def verify_image(path: Path, portrait: bool = False) -> None:
@@ -206,12 +167,24 @@ def prompt_for(
     style_id: str = "edwardian-watercolour",
     configuration: StyleConfiguration | None = None,
 ) -> str:
+    assessment = evidence.get("_assessment", {})
+    supported = assessment.get("supported_claims") if isinstance(assessment, dict) else None
+    if not isinstance(supported, dict):
+        supported = None
     morphology = {
         key.replace("_", " "): value
         for key, value in evidence["diagnostic_traits"].items()
         if key != "known_variation_or_uncertainty"
         if isinstance(value, str) and value.strip()
+        and (supported is None or supported.get(key) == value)
     }
+    uncertainty_value = evidence["diagnostic_traits"].get("known_variation_or_uncertainty", "")
+    uncertainty = (
+        uncertainty_value
+        if (supported is None or supported.get("known_variation_or_uncertainty") == uncertainty_value)
+        and uncertainty_value != "not applicable"
+        else ""
+    )
     subject = IllustrationSubject(
         name=evidence["display_name"],
         accepted_name=evidence["accepted_name"],
@@ -219,7 +192,7 @@ def prompt_for(
         kind=SubjectKind.BOTANICAL_PLATE,
         authority=evidence.get("taxonomic_authority", ""),
         cultivar_or_group=evidence.get("cultivar_or_group", ""),
-        uncertainty=evidence["diagnostic_traits"].get("known_variation_or_uncertainty", ""),
+        uncertainty=uncertainty,
     )
     prompt = build_prompt(subject, style_id, configuration=configuration)
     conditioning = [

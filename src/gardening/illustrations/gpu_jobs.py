@@ -98,7 +98,7 @@ def prepare(
     if reasons:
         raise JobError("; ".join(reasons[:8]))
     spec = build_prompt(
-        check.evidence,
+        check.prompt_evidence,
         row["category"],
         row.get("subcategory", ""),
         has_style_reference=False,
@@ -272,7 +272,7 @@ def ingest(repo: Path, results: Path, *, manifest: Path | None = None) -> list[P
     row = next(r for r in read_registry(repo) if r["plant_id"] == request["plant_id"])
     check = load_evidence(repo, row)
     spec = build_prompt(
-        check.evidence,
+        check.prompt_evidence,
         row["category"],
         row.get("subcategory", ""),
         has_style_reference=False,

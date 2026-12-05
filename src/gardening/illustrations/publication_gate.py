@@ -66,7 +66,21 @@ def publication_problem(image: Path) -> str | None:
             return "evidence changed after review"
         if metadata.get("approval_metadata_sha256") != approval_metadata_sha256(metadata):
             return "approval metadata changed after review or lacks a review binding"
-        if evidence.get("taxon_verified") is not True:
+        if evidence.get("assessment_schema_version") == 1:
+            repository = next(
+                (parent for parent in image.parents if (parent / "plant_registry.csv").is_file()),
+                None,
+            )
+            if repository is None:
+                return "cannot locate repository to revalidate automated evidence"
+            from gardening.research.assessment import assess_dossier
+
+            assessment = assess_dossier(evidence, repository)
+            if not assessment.illustration_eligible:
+                return "automated evidence no longer authorizes illustration"
+            if evidence.get("_assessment") != assessment.as_dict():
+                return "automated evidence assessment is missing or stale"
+        elif evidence.get("taxon_verified") is not True:
             return "taxon not verified"
         rights = metadata.get("rights_review")
         if (

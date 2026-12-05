@@ -67,8 +67,13 @@ when using the record; a cached response retains its original retrieval timestam
 A passing record supports only what GBIF says about that exact taxon. It does not establish
 independence from other authorities, resolve synonyms or cultivar scope, support morphology,
 establish image identity or rights, classify a dossier, or authorize publication or
-illustration. The revised risk-based dossier assessment and automatic authorization are
-not yet implemented; the existing human-reviewed production gate remains in force.
+illustration by itself. `gardening research assess` evaluates schema-v1 dossier snapshots,
+claim-specific quotations, authority scopes, source independence, conflicts, applicable
+morphology, and photograph metadata. It emits Tier 1/2/3, completeness, confidence, and
+targeted review results; the shared illustration gate and prompt builder consume the
+assessment. Tier 2 cannot draw unsupported traits, and final artwork still requires
+hash-bound botanical, art-direction, and publication-rights reviews. The assessor's
+deterministic source/citation checks do not replace expert interpretation of ambiguous prose.
 
 The [all-plant hosted discovery run](https://github.com/smokydastona/gardening/actions/runs/47567632984)
 failed with 37 provider errors: one OpenAlex rate limit, 33 subsequent OpenAlex open-circuit
@@ -299,12 +304,14 @@ environment to test optional image-provider secrets without displaying their val
 
 Machine-readable campaign and blocker reports are generated in `reports/`; plant-specific
 reports are written to `research/plant_reports/`, and candidate records/checkpoints are kept
-under `research/candidate_records/` and `research/research_runs/`. The 12-item image review
-queue remains unverified until a human separately verifies each image's taxon, licence,
-intended AI-input permission, and distinct whole-plant/close-up role. Every dossier still
-requires an individually documented taxonomic adjudication, source inspection and claim
-mapping, named human approvals, and independent image-rights review before it can pass the
-illustration evidence gate.
+under `research/candidate_records/` and `research/research_runs/`. The image review queue
+reports only unresolved identity, licence, AI-input permission, and reference-view decisions;
+hash-bound source metadata can clear these automatically when all identity and permission
+checks pass. Legacy dossiers retain their named-human source and taxonomy review gate.
+Schema-v1 dossiers can pass deterministic claim-level assessment without blanket human
+approvals; only material uncertainties and conflicts enter targeted review. All generated
+artwork still needs independent human botanical comparison, art-direction review and
+publication-rights approval.
 | pre-commit | https://pre-commit.com/ | Optional developer checks |
 | GitHub code security | https://docs.github.com/en/code-security | Security tooling guidance |
 

@@ -1,9 +1,8 @@
 """Botanical evidence records that gate illustration generation.
 
-A record is eligible only when a human has verified the taxon, the diagnostic traits are
-filled, independent human-reviewed publishers support the claims, and at least two distinct,
-licensed reference photographs exist whose licence permits use as AI input. Eligibility
-authorises generating a *candidate*; it never approves an image.
+Schema-v1 dossiers use deterministic, claim-level evidence and rights assessment; legacy
+records retain the named-human review gate. Either route authorizes candidates only and never
+approves generated artwork.
 """
 
 from __future__ import annotations
@@ -124,10 +123,28 @@ class EvidenceCheck:
     problems: list[str] = field(default_factory=list)
     evidence: dict | None = None
     reference_paths: list[Path] = field(default_factory=list)
+    assessment: dict | None = None
 
     @property
     def eligible(self) -> bool:
         return not self.problems
+
+    @property
+    def prompt_evidence(self) -> dict | None:
+        if not isinstance(self.evidence, dict) or not isinstance(self.assessment, dict):
+            return self.evidence
+        supported = self.assessment.get("supported_claims", {})
+        traits = self.evidence.get("diagnostic_traits", {})
+        if not isinstance(supported, dict) or not isinstance(traits, dict):
+            return self.evidence
+        output = dict(self.evidence)
+        output["diagnostic_traits"] = {
+            name: value
+            if name in supported and supported[name] == value and value != "not applicable"
+            else ""
+            for name, value in traits.items()
+        }
+        return output
 
 
 def _text(value: object) -> bool:
@@ -177,6 +194,27 @@ def check_evidence(evidence: object, row: dict[str, str], repo: Path) -> Evidenc
     result.evidence = evidence
     if evidence.get("plant_key") != key or evidence.get("display_name") != row["display_name"]:
         problems.append("plant_key/display_name do not match the registry")
+    if "assessment_schema_version" in evidence:
+        if type(evidence.get("assessment_schema_version")) is not int or evidence.get(
+            "assessment_schema_version"
+        ) != 1:
+            problems.append("unsupported automated assessment schema version")
+            return result
+        from gardening.research.assessment import assess_dossier
+
+        assessment = assess_dossier(evidence, repo)
+        result.assessment = assessment.as_dict()
+        evidence = {**evidence, "_assessment": result.assessment}
+        result.evidence = evidence
+        result.reference_paths = _validated_assessment_reference_paths(evidence, repo)
+        if not assessment.illustration_eligible:
+            problems.extend(assessment.blockers)
+            problems.extend(assessment.image_issues)
+            if not problems:
+                problems.append(
+                    f"{assessment.classification} evidence does not authorize illustration"
+                )
+        return result
     if evidence.get("taxon_verified") is not True:
         problems.append("taxon not verified by a human")
     for name in (
@@ -370,12 +408,26 @@ def check_evidence(evidence: object, row: dict[str, str], repo: Path) -> Evidenc
         views.add(ref["view"])
         result.reference_paths.append(path)
     if len(hashes) < 2:
-        problems.append("fewer than two distinct reference photographs")
+        problems.append("fewer than two distinct images (reference photographs)")
     if "whole plant" not in views:
         problems.append("verified whole-plant reference photograph missing")
     if not views.intersection(CLOSE_UP_VIEWS):
         problems.append("verified diagnostic close-up reference photograph missing")
     return result
+
+
+def _validated_assessment_reference_paths(evidence: dict, repo: Path) -> list[Path]:
+    refs = evidence.get("reference_images", [])
+    if not isinstance(refs, list):
+        return []
+    paths = []
+    for ref in refs:
+        if not isinstance(ref, dict) or not isinstance(ref.get("path"), str):
+            continue
+        path = (repo / ref["path"]).resolve()
+        if repo.resolve() in path.parents and path.is_file():
+            paths.append(path)
+    return paths
 
 
 def load_evidence(

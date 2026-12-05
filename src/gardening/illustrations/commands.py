@@ -97,7 +97,7 @@ def _prompt(args: argparse.Namespace) -> int:
             return 1
         print(
             build_prompt(
-                check.evidence,
+                check.prompt_evidence,
                 row["category"],
                 row.get("subcategory", ""),
                 style_id=args.style,

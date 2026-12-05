@@ -212,7 +212,7 @@ def generate_candidates(
                 )
                 continue
             spec = build_prompt(
-                check.evidence,
+                check.prompt_evidence,
                 row["category"],
                 row.get("subcategory", ""),
                 has_style_reference=bool(style_reference),
@@ -444,7 +444,7 @@ def transform_candidate(
     if not all(isinstance(value, list) for value in (history, editing_history, upscaling_history)):
         raise ValueError("source processing histories must be lists")
     spec = build_prompt(
-        check.evidence,
+        check.prompt_evidence,
         row["category"],
         row.get("subcategory", ""),
         style_id=style_id,

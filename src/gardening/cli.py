@@ -15,6 +15,9 @@ from gardening.edition.gate import validate_publish
 from gardening.edition.prompts import generate_prompts
 from gardening.illustrations import commands as illustration_commands_module
 from gardening.research import relay
+from gardening.research.campaign_report import export_reports
+from gardening.research.capture import capture_source, write_source_record
+from gardening.research.client import ResearchClient
 from gardening.research.gbif import collect_gbif_candidates, write_candidate_report
 from gardening.verification.engine import (
     VerificationInputError,
@@ -23,6 +26,37 @@ from gardening.verification.engine import (
 )
 
 LOGGER = logging.getLogger("gardening")
+
+
+def _research_assess(repository: Path) -> int:
+    report = export_reports(repository)
+    print(
+        "Assessed "
+        f"{report['plant_count']} plants: Tier 1={report['tier_1']}, "
+        f"Tier 2={report['tier_2']}, Tier 3={report['tier_3']}; "
+        f"legacy review required={report['legacy_review_required']}; "
+        f"illustration-eligible={report['evidence_eligible']}."
+    )
+    return 0
+
+
+def _research_capture(args: argparse.Namespace) -> int:
+    record = capture_source(
+        args.repo,
+        ResearchClient(args.repo / "build" / "research" / "http-cache"),
+        source_id=args.source_id,
+        title=args.title,
+        url=args.url,
+        record_locator=args.locator,
+    )
+    output = args.output or (
+        args.repo / "build" / "research" / "source-captures" / f"{args.source_id}.json"
+    )
+    if not output.is_absolute():
+        output = args.repo / output
+    write_source_record(output, record)
+    print(output.relative_to(args.repo) if args.repo in output.parents else output)
+    return 0
 
 
 def _run(repository: Path, *command: str) -> int:
@@ -234,6 +268,19 @@ def build_parser() -> argparse.ArgumentParser:
 
     research = commands.add_parser("research", help="Research evidence tools")
     research_commands = research.add_subparsers(dest="research_command", required=True)
+    assessment = research_commands.add_parser(
+        "assess", help="Assess dossier evidence into risk-based tiers and review queues"
+    )
+    assessment.set_defaults(handler=lambda args: _research_assess(args.repo))
+    capture = research_commands.add_parser(
+        "capture-source", help="Capture an exact approved institutional record with provenance"
+    )
+    capture.add_argument("--source-id", required=True)
+    capture.add_argument("--title", required=True)
+    capture.add_argument("--url", required=True)
+    capture.add_argument("--locator", required=True)
+    capture.add_argument("--output", type=Path)
+    capture.set_defaults(handler=_research_capture)
     _external_command(
         research_commands.add_parser("validate", help="Check candidate research links"),
         ("check_research_links.py",),
