@@ -3,9 +3,9 @@
 This dashboard is generated from `reports/REPOSITORY_INVENTORY.json`, the build and hosted-CI attestations,
 and the current source registers. Regenerate it with `python3.12 build_all.py`.
 
-- **Branch / source commit:** `main` / `322154e27f32b4616b0d99099e60ce43dc37d4cc`
-- **Inventory generated:** `2026-11-30T20:33:03+00:00`
-- **Latest successful build:** NOT VERIFIED — no successful build attestation matches this source commit and inventory
+- **Branch / source commit:** `main` / `7563aa234c5581276e30ee3da87f337774d5e5d9`
+- **Inventory generated:** `2026-12-05T19:02:28+00:00`
+- **Latest successful build:** PASS — 2026-12-05T19:02:38+00:00 on `7563aa234c5581276e30ee3da87f337774d5e5d9`
 - **Latest hosted CI:** NOT VERIFIED — no hosted CI attestation matches this source commit
 - **Handbook:** `Errington_Complete_Gardening_Handbook.pdf` — 1010 pages,
   SHA-256 `d51bd8aff915b91d7529f04491fe97af0a6652dd62da6e96342c2be59e8ba8c2`; edition version `0.2.0`
@@ -23,7 +23,7 @@ and the current source registers. Regenerate it with `python3.12 build_all.py`.
 | Approved educational figures | 0 / 57 | NOT APPROVED |
 | Historical image records | 70 | PASS — review records retained |
 | Human-inspected publication pages | 0 / 2619 | PENDING |
-| Current hash-verified renders | 2619 / 2619 | PASS |
+| Current hash-verified renders | 1978 / 2619 | PENDING |
 
 ## Outstanding blockers
 

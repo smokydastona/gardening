@@ -37,8 +37,8 @@
   "review_notes": null,
   "art_direction": {
     "style_id": "edwardian-watercolour",
-    "style_version": "1.0.0",
-    "configuration_sha256": "85dcca9bff5f3e417848afadca6b7e174cfbde3f4a49470a1065316c9b9fb628"
+    "style_version": "2.0.0",
+    "configuration_sha256": "39b26d3f33d613efbb985ce5fdb0089cd21793825ba69ee74fe1a14ca26cac00"
   },
   "pixel_dimensions": [
     2400,

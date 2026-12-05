@@ -3,11 +3,11 @@
 **Release decision: NOT_READY.** Automated build and render evidence do not imply
 scientific verification, rights clearance, or human visual approval.
 
-- Generated UTC: `2026-11-30T20:33:03+00:00`
+- Generated UTC: `2026-12-05T19:02:28+00:00`
 - Branch: `main`
-- Source commit: `322154e27f32b4616b0d99099e60ce43dc37d4cc`
+- Source commit: `7563aa234c5581276e30ee3da87f337774d5e5d9`
 - Worktree dirty when generated: `True`
-- Inventory ID: `1096d20b918dfc346a849ffe95b51d97654460c6640bd804c8e444b8d27ef8bb`
+- Inventory ID: `1b5eb46f677bcad5e073c0e627b05647411c8939fc74eb4dbfcc489a4209ce8e`
 - Authoritative inventory: `reports/REPOSITORY_INVENTORY.json`
 
 ## Current scope and gates
@@ -19,7 +19,7 @@ scientific verification, rights clearance, or human visual approval.
 | Botanical artwork | 137 candidates; 0 approved | BLOCKED |
 | Educational figures | 57 figures; 0 approved | BLOCKED |
 | Historical-image rights | 70 records; 0 approved | BLOCKED |
-| PDF rendering and inspection | 2619 pages across 11 PDFs; 2619 hash-verified renders; 0 human-inspected; 0 approved; 106 AI-screened, 0 AI flags, 2513 not AI-screened | BLOCKED |
+| PDF rendering and inspection | 2619 pages across 11 PDFs; 1978 hash-verified renders; 0 human-inspected; 0 approved; 106 AI-screened, 0 AI flags, 2513 not AI-screened | BLOCKED |
 
 Calendar status counts are recorded as follows:
 

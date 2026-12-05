@@ -1,6 +1,6 @@
 # Errington Illustration Briefs And Prompts
 
-This file is generated from the enriched plant registry and provides one botanical illustration brief and one matching plate prompt for every plant in scope.
+This file is generated from the enriched plant registry and provides one botanical illustration brief and one matching plate prompt for every plant in scope. All artwork must meet the mandatory [illustration art-direction standard](docs/ILLUSTRATION_ART_DIRECTION.md) and pass independent review.
 
 ## Flower
 
@@ -13,10 +13,11 @@ This file is generated from the enriched plant registry and provides one botanic
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Allium' (stable ID plant-allium) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Allium' (stable ID plant-allium) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Ammi majus
 
@@ -27,10 +28,11 @@ Prepare an illustration only after the plant identified as 'Allium' (stable ID p
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Ammi majus' (stable ID plant-ammi-majus) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Ammi majus' (stable ID plant-ammi-majus) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Anemone
 
@@ -41,10 +43,11 @@ Prepare an illustration only after the plant identified as 'Ammi majus' (stable 
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Anemone' (stable ID plant-anemone) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Anemone' (stable ID plant-anemone) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Antirrhinum
 
@@ -55,10 +58,11 @@ Prepare an illustration only after the plant identified as 'Anemone' (stable ID 
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Antirrhinum' (stable ID plant-antirrhinum) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Antirrhinum' (stable ID plant-antirrhinum) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Asters
 
@@ -69,10 +73,11 @@ Prepare an illustration only after the plant identified as 'Antirrhinum' (stable
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Asters' (stable ID plant-asters) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Asters' (stable ID plant-asters) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Aubretia
 
@@ -83,10 +88,11 @@ Prepare an illustration only after the plant identified as 'Asters' (stable ID p
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Aubretia' (stable ID plant-aubretia) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Aubretia' (stable ID plant-aubretia) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Borage
 
@@ -97,10 +103,11 @@ Prepare an illustration only after the plant identified as 'Aubretia' (stable ID
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Borage' (stable ID plant-borage) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Borage' (stable ID plant-borage) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Calendula
 
@@ -111,10 +118,11 @@ Prepare an illustration only after the plant identified as 'Borage' (stable ID p
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Calendula' (stable ID plant-calendula) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Calendula' (stable ID plant-calendula) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Camassia
 
@@ -125,10 +133,11 @@ Prepare an illustration only after the plant identified as 'Calendula' (stable I
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Camassia' (stable ID plant-camassia) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Camassia' (stable ID plant-camassia) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Celosia
 
@@ -139,10 +148,11 @@ Prepare an illustration only after the plant identified as 'Camassia' (stable ID
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Celosia' (stable ID plant-celosia) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Celosia' (stable ID plant-celosia) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Cleome
 
@@ -153,10 +163,11 @@ Prepare an illustration only after the plant identified as 'Celosia' (stable ID 
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Cleome' (stable ID plant-cleome) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Cleome' (stable ID plant-cleome) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Cornflower
 
@@ -167,10 +178,11 @@ Prepare an illustration only after the plant identified as 'Cleome' (stable ID p
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Cornflower' (stable ID plant-cornflower) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Cornflower' (stable ID plant-cornflower) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Cosmos
 
@@ -181,10 +193,11 @@ Prepare an illustration only after the plant identified as 'Cornflower' (stable 
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Cosmos' (stable ID plant-cosmos) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Cosmos' (stable ID plant-cosmos) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Crocus
 
@@ -195,10 +208,11 @@ Prepare an illustration only after the plant identified as 'Cosmos' (stable ID p
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Crocus' (stable ID plant-crocus) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Crocus' (stable ID plant-crocus) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Daffodil
 
@@ -209,10 +223,11 @@ Prepare an illustration only after the plant identified as 'Crocus' (stable ID p
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Daffodil' (stable ID plant-daffodil) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Daffodil' (stable ID plant-daffodil) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Dahlia
 
@@ -223,10 +238,11 @@ Prepare an illustration only after the plant identified as 'Daffodil' (stable ID
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Dahlia' (stable ID plant-dahlia) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Dahlia' (stable ID plant-dahlia) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Daylily
 
@@ -237,10 +253,11 @@ Prepare an illustration only after the plant identified as 'Dahlia' (stable ID p
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Daylily' (stable ID plant-daylily) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Daylily' (stable ID plant-daylily) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Delphinium
 
@@ -251,10 +268,11 @@ Prepare an illustration only after the plant identified as 'Daylily' (stable ID 
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Delphinium' (stable ID plant-delphinium) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Delphinium' (stable ID plant-delphinium) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Echinacea
 
@@ -265,10 +283,11 @@ Prepare an illustration only after the plant identified as 'Delphinium' (stable 
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Echinacea' (stable ID plant-echinacea) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Echinacea' (stable ID plant-echinacea) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Gaillardia
 
@@ -279,10 +298,11 @@ Prepare an illustration only after the plant identified as 'Echinacea' (stable I
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Gaillardia' (stable ID plant-gaillardia) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Gaillardia' (stable ID plant-gaillardia) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Gladiolus
 
@@ -293,10 +313,11 @@ Prepare an illustration only after the plant identified as 'Gaillardia' (stable 
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Gladiolus' (stable ID plant-gladiolus) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Gladiolus' (stable ID plant-gladiolus) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Hellebores
 
@@ -307,10 +328,11 @@ Prepare an illustration only after the plant identified as 'Gladiolus' (stable I
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Hellebores' (stable ID plant-hellebores) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Hellebores' (stable ID plant-hellebores) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Hyacinth
 
@@ -321,10 +343,11 @@ Prepare an illustration only after the plant identified as 'Hellebores' (stable 
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Hyacinth' (stable ID plant-hyacinth) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Hyacinth' (stable ID plant-hyacinth) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Hyacinths
 
@@ -335,10 +358,11 @@ Prepare an illustration only after the plant identified as 'Hyacinth' (stable ID
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Hyacinths' (stable ID plant-hyacinths) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Hyacinths' (stable ID plant-hyacinths) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Iberis
 
@@ -349,10 +373,11 @@ Prepare an illustration only after the plant identified as 'Hyacinths' (stable I
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Iberis' (stable ID plant-iberis) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Iberis' (stable ID plant-iberis) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Impatiens
 
@@ -363,10 +388,11 @@ Prepare an illustration only after the plant identified as 'Iberis' (stable ID p
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Impatiens' (stable ID plant-impatiens) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Impatiens' (stable ID plant-impatiens) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Iris
 
@@ -377,10 +403,11 @@ Prepare an illustration only after the plant identified as 'Impatiens' (stable I
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Iris' (stable ID plant-iris) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Iris' (stable ID plant-iris) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Larkspur
 
@@ -391,10 +418,11 @@ Prepare an illustration only after the plant identified as 'Iris' (stable ID pla
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Larkspur' (stable ID plant-larkspur) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Larkspur' (stable ID plant-larkspur) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Lavender
 
@@ -405,10 +433,11 @@ Prepare an illustration only after the plant identified as 'Larkspur' (stable ID
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Lavender' (stable ID plant-lavender) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Lavender' (stable ID plant-lavender) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Lobelia
 
@@ -419,10 +448,11 @@ Prepare an illustration only after the plant identified as 'Lavender' (stable ID
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Lobelia' (stable ID plant-lobelia) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Lobelia' (stable ID plant-lobelia) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Marigold
 
@@ -433,10 +463,11 @@ Prepare an illustration only after the plant identified as 'Lobelia' (stable ID 
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Marigold' (stable ID plant-marigold) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Marigold' (stable ID plant-marigold) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Muscari
 
@@ -447,10 +478,11 @@ Prepare an illustration only after the plant identified as 'Marigold' (stable ID
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Muscari' (stable ID plant-muscari) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Muscari' (stable ID plant-muscari) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Nasturtium
 
@@ -461,10 +493,11 @@ Prepare an illustration only after the plant identified as 'Muscari' (stable ID 
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Nasturtium' (stable ID plant-nasturtium) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Nasturtium' (stable ID plant-nasturtium) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Nicotiana
 
@@ -475,10 +508,11 @@ Prepare an illustration only after the plant identified as 'Nasturtium' (stable 
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Nicotiana' (stable ID plant-nicotiana) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Nicotiana' (stable ID plant-nicotiana) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Nigella
 
@@ -489,10 +523,11 @@ Prepare an illustration only after the plant identified as 'Nicotiana' (stable I
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Nigella' (stable ID plant-nigella) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Nigella' (stable ID plant-nigella) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Orlaya
 
@@ -503,10 +538,11 @@ Prepare an illustration only after the plant identified as 'Nigella' (stable ID 
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Orlaya' (stable ID plant-orlaya) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Orlaya' (stable ID plant-orlaya) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Pansy
 
@@ -517,10 +553,11 @@ Prepare an illustration only after the plant identified as 'Orlaya' (stable ID p
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Pansy' (stable ID plant-pansy) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Pansy' (stable ID plant-pansy) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Peony
 
@@ -531,10 +568,11 @@ Prepare an illustration only after the plant identified as 'Pansy' (stable ID pl
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Peony' (stable ID plant-peony) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Peony' (stable ID plant-peony) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Petunias
 
@@ -545,10 +583,11 @@ Prepare an illustration only after the plant identified as 'Peony' (stable ID pl
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Petunias' (stable ID plant-petunias) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Petunias' (stable ID plant-petunias) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Poppy
 
@@ -559,10 +598,11 @@ Prepare an illustration only after the plant identified as 'Petunias' (stable ID
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Poppy' (stable ID plant-poppy) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Poppy' (stable ID plant-poppy) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Primula
 
@@ -573,10 +613,11 @@ Prepare an illustration only after the plant identified as 'Poppy' (stable ID pl
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Primula' (stable ID plant-primula) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Primula' (stable ID plant-primula) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Rudbeckia
 
@@ -587,10 +628,11 @@ Prepare an illustration only after the plant identified as 'Primula' (stable ID 
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Rudbeckia' (stable ID plant-rudbeckia) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Rudbeckia' (stable ID plant-rudbeckia) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Salvia nemorosa
 
@@ -601,10 +643,11 @@ Prepare an illustration only after the plant identified as 'Rudbeckia' (stable I
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Salvia nemorosa' (stable ID plant-salvia-nemorosa) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Salvia nemorosa' (stable ID plant-salvia-nemorosa) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Scabiosa
 
@@ -615,10 +658,11 @@ Prepare an illustration only after the plant identified as 'Salvia nemorosa' (st
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Scabiosa' (stable ID plant-scabiosa) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Scabiosa' (stable ID plant-scabiosa) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Snapdragons
 
@@ -629,10 +673,11 @@ Prepare an illustration only after the plant identified as 'Scabiosa' (stable ID
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Snapdragons' (stable ID plant-snapdragons) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Snapdragons' (stable ID plant-snapdragons) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Snowdrops
 
@@ -643,10 +688,11 @@ Prepare an illustration only after the plant identified as 'Snapdragons' (stable
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Snowdrops' (stable ID plant-snowdrops) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Snowdrops' (stable ID plant-snowdrops) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Statice
 
@@ -657,10 +703,11 @@ Prepare an illustration only after the plant identified as 'Snowdrops' (stable I
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Statice' (stable ID plant-statice) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Statice' (stable ID plant-statice) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Stocks
 
@@ -671,10 +718,11 @@ Prepare an illustration only after the plant identified as 'Statice' (stable ID 
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Stocks' (stable ID plant-stocks) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Stocks' (stable ID plant-stocks) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Strawflower
 
@@ -685,10 +733,11 @@ Prepare an illustration only after the plant identified as 'Stocks' (stable ID p
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Strawflower' (stable ID plant-strawflower) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Strawflower' (stable ID plant-strawflower) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Sunflower
 
@@ -699,10 +748,11 @@ Prepare an illustration only after the plant identified as 'Strawflower' (stable
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Sunflower' (stable ID plant-sunflower) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Sunflower' (stable ID plant-sunflower) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Sweet Pea
 
@@ -713,10 +763,11 @@ Prepare an illustration only after the plant identified as 'Sunflower' (stable I
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Sweet Pea' (stable ID plant-sweet-pea) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Sweet Pea' (stable ID plant-sweet-pea) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Tulip
 
@@ -727,10 +778,11 @@ Prepare an illustration only after the plant identified as 'Sweet Pea' (stable I
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Tulip' (stable ID plant-tulip) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Tulip' (stable ID plant-tulip) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Wallflower
 
@@ -741,10 +793,11 @@ Prepare an illustration only after the plant identified as 'Tulip' (stable ID pl
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Wallflower' (stable ID plant-wallflower) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Wallflower' (stable ID plant-wallflower) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Zinnia
 
@@ -755,10 +808,11 @@ Prepare an illustration only after the plant identified as 'Wallflower' (stable 
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Zinnia' (stable ID plant-zinnia) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Zinnia' (stable ID plant-zinnia) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ## Fruit
 
@@ -771,10 +825,11 @@ Prepare an illustration only after the plant identified as 'Zinnia' (stable ID p
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Apple' (stable ID plant-apple) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Apple' (stable ID plant-apple) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Blueberries
 
@@ -785,10 +840,11 @@ Prepare an illustration only after the plant identified as 'Apple' (stable ID pl
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Blueberries' (stable ID plant-blueberries) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Blueberries' (stable ID plant-blueberries) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Cherry
 
@@ -799,10 +855,11 @@ Prepare an illustration only after the plant identified as 'Blueberries' (stable
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Cherry' (stable ID plant-cherry) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Cherry' (stable ID plant-cherry) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Currants
 
@@ -813,10 +870,11 @@ Prepare an illustration only after the plant identified as 'Cherry' (stable ID p
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Currants' (stable ID plant-currants) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Currants' (stable ID plant-currants) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Gooseberries
 
@@ -827,10 +885,11 @@ Prepare an illustration only after the plant identified as 'Currants' (stable ID
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Gooseberries' (stable ID plant-gooseberries) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Gooseberries' (stable ID plant-gooseberries) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Grapes
 
@@ -841,10 +900,11 @@ Prepare an illustration only after the plant identified as 'Gooseberries' (stabl
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Grapes' (stable ID plant-grapes) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Grapes' (stable ID plant-grapes) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Pear
 
@@ -855,10 +915,11 @@ Prepare an illustration only after the plant identified as 'Grapes' (stable ID p
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Pear' (stable ID plant-pear) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Pear' (stable ID plant-pear) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Plum
 
@@ -869,10 +930,11 @@ Prepare an illustration only after the plant identified as 'Pear' (stable ID pla
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Plum' (stable ID plant-plum) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Plum' (stable ID plant-plum) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Raspberries
 
@@ -883,10 +945,11 @@ Prepare an illustration only after the plant identified as 'Plum' (stable ID pla
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Raspberries' (stable ID plant-raspberries) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Raspberries' (stable ID plant-raspberries) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Strawberries
 
@@ -897,10 +960,11 @@ Prepare an illustration only after the plant identified as 'Raspberries' (stable
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Strawberries' (stable ID plant-strawberries) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Strawberries' (stable ID plant-strawberries) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ## Herb
 
@@ -913,10 +977,11 @@ Prepare an illustration only after the plant identified as 'Strawberries' (stabl
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Basil' (stable ID plant-basil) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Basil' (stable ID plant-basil) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Chervil
 
@@ -927,10 +992,11 @@ Prepare an illustration only after the plant identified as 'Basil' (stable ID pl
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Chervil' (stable ID plant-chervil) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Chervil' (stable ID plant-chervil) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Chives
 
@@ -941,10 +1007,11 @@ Prepare an illustration only after the plant identified as 'Chervil' (stable ID 
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Chives' (stable ID plant-chives) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Chives' (stable ID plant-chives) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Cilantro
 
@@ -955,10 +1022,11 @@ Prepare an illustration only after the plant identified as 'Chives' (stable ID p
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Cilantro' (stable ID plant-cilantro) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Cilantro' (stable ID plant-cilantro) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Dill
 
@@ -969,10 +1037,11 @@ Prepare an illustration only after the plant identified as 'Cilantro' (stable ID
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Dill' (stable ID plant-dill) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Dill' (stable ID plant-dill) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Fennel
 
@@ -983,10 +1052,11 @@ Prepare an illustration only after the plant identified as 'Dill' (stable ID pla
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Fennel' (stable ID plant-fennel) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Fennel' (stable ID plant-fennel) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Oregano
 
@@ -997,10 +1067,11 @@ Prepare an illustration only after the plant identified as 'Fennel' (stable ID p
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Oregano' (stable ID plant-oregano) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Oregano' (stable ID plant-oregano) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Parsley
 
@@ -1011,10 +1082,11 @@ Prepare an illustration only after the plant identified as 'Oregano' (stable ID 
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Parsley' (stable ID plant-parsley) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Parsley' (stable ID plant-parsley) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Rosemary
 
@@ -1025,10 +1097,11 @@ Prepare an illustration only after the plant identified as 'Parsley' (stable ID 
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Rosemary' (stable ID plant-rosemary) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Rosemary' (stable ID plant-rosemary) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Thyme
 
@@ -1039,10 +1112,11 @@ Prepare an illustration only after the plant identified as 'Rosemary' (stable ID
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Thyme' (stable ID plant-thyme) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Thyme' (stable ID plant-thyme) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ## Native
 
@@ -1055,10 +1129,11 @@ Prepare an illustration only after the plant identified as 'Thyme' (stable ID pl
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Bleeding Heart' (stable ID plant-bleeding-heart) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Bleeding Heart' (stable ID plant-bleeding-heart) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Camas
 
@@ -1069,10 +1144,11 @@ Prepare an illustration only after the plant identified as 'Bleeding Heart' (sta
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Camas' (stable ID plant-camas) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Camas' (stable ID plant-camas) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Osoberry
 
@@ -1083,10 +1159,11 @@ Prepare an illustration only after the plant identified as 'Camas' (stable ID pl
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Osoberry' (stable ID plant-osoberry) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Osoberry' (stable ID plant-osoberry) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Red-flowering Currant
 
@@ -1097,10 +1174,11 @@ Prepare an illustration only after the plant identified as 'Osoberry' (stable ID
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Red-flowering Currant' (stable ID plant-red-flowering-currant) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Red-flowering Currant' (stable ID plant-red-flowering-currant) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Sword Fern
 
@@ -1111,10 +1189,11 @@ Prepare an illustration only after the plant identified as 'Red-flowering Curran
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Sword Fern' (stable ID plant-sword-fern) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Sword Fern' (stable ID plant-sword-fern) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Trillium
 
@@ -1125,10 +1204,11 @@ Prepare an illustration only after the plant identified as 'Sword Fern' (stable 
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Trillium' (stable ID plant-trillium) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Trillium' (stable ID plant-trillium) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ## Ornamental
 
@@ -1141,10 +1221,11 @@ Prepare an illustration only after the plant identified as 'Trillium' (stable ID
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Astilbe' (stable ID plant-astilbe) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Astilbe' (stable ID plant-astilbe) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Ferns
 
@@ -1155,10 +1236,11 @@ Prepare an illustration only after the plant identified as 'Astilbe' (stable ID 
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Ferns' (stable ID plant-ferns) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Ferns' (stable ID plant-ferns) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Heuchera
 
@@ -1169,10 +1251,11 @@ Prepare an illustration only after the plant identified as 'Ferns' (stable ID pl
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Heuchera' (stable ID plant-heuchera) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Heuchera' (stable ID plant-heuchera) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Hostas
 
@@ -1183,10 +1266,11 @@ Prepare an illustration only after the plant identified as 'Heuchera' (stable ID
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Hostas' (stable ID plant-hostas) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Hostas' (stable ID plant-hostas) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Ornamental Grasses
 
@@ -1197,10 +1281,11 @@ Prepare an illustration only after the plant identified as 'Hostas' (stable ID p
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Ornamental Grasses' (stable ID plant-ornamental-grasses) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Ornamental Grasses' (stable ID plant-ornamental-grasses) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Sedum
 
@@ -1211,10 +1296,11 @@ Prepare an illustration only after the plant identified as 'Ornamental Grasses' 
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Sedum' (stable ID plant-sedum) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Sedum' (stable ID plant-sedum) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ## Perennial-Edible
 
@@ -1227,10 +1313,11 @@ Prepare an illustration only after the plant identified as 'Sedum' (stable ID pl
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Globe Artichoke' (stable ID plant-globe-artichoke) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Globe Artichoke' (stable ID plant-globe-artichoke) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Rhubarb
 
@@ -1241,10 +1328,11 @@ Prepare an illustration only after the plant identified as 'Globe Artichoke' (st
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Rhubarb' (stable ID plant-rhubarb) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Rhubarb' (stable ID plant-rhubarb) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ## Shrub-Tree
 
@@ -1257,10 +1345,11 @@ Prepare an illustration only after the plant identified as 'Rhubarb' (stable ID 
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Azalea' (stable ID plant-azalea) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Azalea' (stable ID plant-azalea) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Buddleja
 
@@ -1271,10 +1360,11 @@ Prepare an illustration only after the plant identified as 'Azalea' (stable ID p
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Buddleja' (stable ID plant-buddleja) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Buddleja' (stable ID plant-buddleja) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Camellia
 
@@ -1285,10 +1375,11 @@ Prepare an illustration only after the plant identified as 'Buddleja' (stable ID
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Camellia' (stable ID plant-camellia) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Camellia' (stable ID plant-camellia) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Deutzia
 
@@ -1299,10 +1390,11 @@ Prepare an illustration only after the plant identified as 'Camellia' (stable ID
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Deutzia' (stable ID plant-deutzia) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Deutzia' (stable ID plant-deutzia) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Forsythia
 
@@ -1313,10 +1405,11 @@ Prepare an illustration only after the plant identified as 'Deutzia' (stable ID 
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Forsythia' (stable ID plant-forsythia) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Forsythia' (stable ID plant-forsythia) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Garry Oak
 
@@ -1327,10 +1420,11 @@ Prepare an illustration only after the plant identified as 'Forsythia' (stable I
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Garry Oak' (stable ID plant-garry-oak) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Garry Oak' (stable ID plant-garry-oak) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Hydrangea paniculata
 
@@ -1341,10 +1435,11 @@ Prepare an illustration only after the plant identified as 'Garry Oak' (stable I
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Hydrangea paniculata' (stable ID plant-hydrangea-paniculata) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Hydrangea paniculata' (stable ID plant-hydrangea-paniculata) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Kerria
 
@@ -1355,10 +1450,11 @@ Prepare an illustration only after the plant identified as 'Hydrangea paniculata
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Kerria' (stable ID plant-kerria) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Kerria' (stable ID plant-kerria) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Magnolia
 
@@ -1369,10 +1465,11 @@ Prepare an illustration only after the plant identified as 'Kerria' (stable ID p
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Magnolia' (stable ID plant-magnolia) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Magnolia' (stable ID plant-magnolia) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Philadelphus
 
@@ -1383,10 +1480,11 @@ Prepare an illustration only after the plant identified as 'Magnolia' (stable ID
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Philadelphus' (stable ID plant-philadelphus) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Philadelphus' (stable ID plant-philadelphus) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Pieris
 
@@ -1397,10 +1495,11 @@ Prepare an illustration only after the plant identified as 'Philadelphus' (stabl
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Pieris' (stable ID plant-pieris) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Pieris' (stable ID plant-pieris) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Rhododendron
 
@@ -1411,10 +1510,11 @@ Prepare an illustration only after the plant identified as 'Pieris' (stable ID p
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Rhododendron' (stable ID plant-rhododendron) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Rhododendron' (stable ID plant-rhododendron) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Roses
 
@@ -1425,10 +1525,11 @@ Prepare an illustration only after the plant identified as 'Rhododendron' (stabl
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Roses' (stable ID plant-roses) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Roses' (stable ID plant-roses) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Spiraea
 
@@ -1439,10 +1540,11 @@ Prepare an illustration only after the plant identified as 'Roses' (stable ID pl
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Spiraea' (stable ID plant-spiraea) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Spiraea' (stable ID plant-spiraea) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Witch Hazel
 
@@ -1453,10 +1555,11 @@ Prepare an illustration only after the plant identified as 'Spiraea' (stable ID 
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Witch Hazel' (stable ID plant-witch-hazel) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Witch Hazel' (stable ID plant-witch-hazel) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ## Vegetable
 
@@ -1469,10 +1572,11 @@ Prepare an illustration only after the plant identified as 'Witch Hazel' (stable
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Arugula' (stable ID plant-arugula) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Arugula' (stable ID plant-arugula) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Asparagus
 
@@ -1483,10 +1587,11 @@ Prepare an illustration only after the plant identified as 'Arugula' (stable ID 
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Asparagus' (stable ID plant-asparagus) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Asparagus' (stable ID plant-asparagus) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Beans
 
@@ -1497,10 +1602,11 @@ Prepare an illustration only after the plant identified as 'Asparagus' (stable I
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Beans' (stable ID plant-beans) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Beans' (stable ID plant-beans) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Beets
 
@@ -1511,10 +1617,11 @@ Prepare an illustration only after the plant identified as 'Beans' (stable ID pl
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Beets' (stable ID plant-beets) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Beets' (stable ID plant-beets) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Bell Pepper
 
@@ -1525,10 +1632,11 @@ Prepare an illustration only after the plant identified as 'Beets' (stable ID pl
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Bell Pepper' (stable ID plant-bell-pepper) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Bell Pepper' (stable ID plant-bell-pepper) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Broccoli
 
@@ -1539,10 +1647,11 @@ Prepare an illustration only after the plant identified as 'Bell Pepper' (stable
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Broccoli' (stable ID plant-broccoli) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Broccoli' (stable ID plant-broccoli) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Brussels Sprouts
 
@@ -1553,10 +1662,11 @@ Prepare an illustration only after the plant identified as 'Broccoli' (stable ID
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Brussels Sprouts' (stable ID plant-brussels-sprouts) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Brussels Sprouts' (stable ID plant-brussels-sprouts) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Cabbage
 
@@ -1567,10 +1677,11 @@ Prepare an illustration only after the plant identified as 'Brussels Sprouts' (s
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Cabbage' (stable ID plant-cabbage) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Cabbage' (stable ID plant-cabbage) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Cantaloupe
 
@@ -1581,10 +1692,11 @@ Prepare an illustration only after the plant identified as 'Cabbage' (stable ID 
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Cantaloupe' (stable ID plant-cantaloupe) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Cantaloupe' (stable ID plant-cantaloupe) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Carrots
 
@@ -1595,10 +1707,11 @@ Prepare an illustration only after the plant identified as 'Cantaloupe' (stable 
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Carrots' (stable ID plant-carrots) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Carrots' (stable ID plant-carrots) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Cauliflower
 
@@ -1609,10 +1722,11 @@ Prepare an illustration only after the plant identified as 'Carrots' (stable ID 
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Cauliflower' (stable ID plant-cauliflower) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Cauliflower' (stable ID plant-cauliflower) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Celery
 
@@ -1623,10 +1737,11 @@ Prepare an illustration only after the plant identified as 'Cauliflower' (stable
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Celery' (stable ID plant-celery) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Celery' (stable ID plant-celery) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Corn
 
@@ -1637,10 +1752,11 @@ Prepare an illustration only after the plant identified as 'Celery' (stable ID p
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Corn' (stable ID plant-corn) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Corn' (stable ID plant-corn) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Cucumber
 
@@ -1651,10 +1767,11 @@ Prepare an illustration only after the plant identified as 'Corn' (stable ID pla
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Cucumber' (stable ID plant-cucumber) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Cucumber' (stable ID plant-cucumber) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Eggplant
 
@@ -1665,10 +1782,11 @@ Prepare an illustration only after the plant identified as 'Cucumber' (stable ID
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Eggplant' (stable ID plant-eggplant) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Eggplant' (stable ID plant-eggplant) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Garlic
 
@@ -1679,10 +1797,11 @@ Prepare an illustration only after the plant identified as 'Eggplant' (stable ID
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Garlic' (stable ID plant-garlic) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Garlic' (stable ID plant-garlic) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Kohlrabi
 
@@ -1693,10 +1812,11 @@ Prepare an illustration only after the plant identified as 'Garlic' (stable ID p
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Kohlrabi' (stable ID plant-kohlrabi) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Kohlrabi' (stable ID plant-kohlrabi) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Leeks
 
@@ -1707,10 +1827,11 @@ Prepare an illustration only after the plant identified as 'Kohlrabi' (stable ID
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Leeks' (stable ID plant-leeks) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Leeks' (stable ID plant-leeks) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Lettuce
 
@@ -1721,10 +1842,11 @@ Prepare an illustration only after the plant identified as 'Leeks' (stable ID pl
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Lettuce' (stable ID plant-lettuce) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Lettuce' (stable ID plant-lettuce) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Melons
 
@@ -1735,10 +1857,11 @@ Prepare an illustration only after the plant identified as 'Lettuce' (stable ID 
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Melons' (stable ID plant-melons) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Melons' (stable ID plant-melons) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Okra
 
@@ -1749,10 +1872,11 @@ Prepare an illustration only after the plant identified as 'Melons' (stable ID p
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Okra' (stable ID plant-okra) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Okra' (stable ID plant-okra) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Parsnips
 
@@ -1763,10 +1887,11 @@ Prepare an illustration only after the plant identified as 'Okra' (stable ID pla
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Parsnips' (stable ID plant-parsnips) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Parsnips' (stable ID plant-parsnips) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Peas
 
@@ -1777,10 +1902,11 @@ Prepare an illustration only after the plant identified as 'Parsnips' (stable ID
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Peas' (stable ID plant-peas) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Peas' (stable ID plant-peas) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Potatoes
 
@@ -1791,10 +1917,11 @@ Prepare an illustration only after the plant identified as 'Peas' (stable ID pla
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Potatoes' (stable ID plant-potatoes) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Potatoes' (stable ID plant-potatoes) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Spinach
 
@@ -1805,10 +1932,11 @@ Prepare an illustration only after the plant identified as 'Potatoes' (stable ID
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Spinach' (stable ID plant-spinach) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Spinach' (stable ID plant-spinach) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Summer Squash
 
@@ -1819,10 +1947,11 @@ Prepare an illustration only after the plant identified as 'Spinach' (stable ID 
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Summer Squash' (stable ID plant-summer-squash) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Summer Squash' (stable ID plant-summer-squash) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Sweet Potato
 
@@ -1833,10 +1962,11 @@ Prepare an illustration only after the plant identified as 'Summer Squash' (stab
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Sweet Potato' (stable ID plant-sweet-potato) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Sweet Potato' (stable ID plant-sweet-potato) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Swiss Chard
 
@@ -1847,10 +1977,11 @@ Prepare an illustration only after the plant identified as 'Sweet Potato' (stabl
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Swiss Chard' (stable ID plant-swiss-chard) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Swiss Chard' (stable ID plant-swiss-chard) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Tomatoes
 
@@ -1861,10 +1992,11 @@ Prepare an illustration only after the plant identified as 'Swiss Chard' (stable
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Tomatoes' (stable ID plant-tomatoes) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Tomatoes' (stable ID plant-tomatoes) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ## Vine
 
@@ -1877,10 +2009,11 @@ Prepare an illustration only after the plant identified as 'Tomatoes' (stable ID
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Clematis Group 3' (stable ID plant-clematis-group-3) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Clematis Group 3' (stable ID plant-clematis-group-3) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Clematis montana
 
@@ -1891,10 +2024,11 @@ Prepare an illustration only after the plant identified as 'Clematis Group 3' (s
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Clematis montana' (stable ID plant-clematis-montana) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Clematis montana' (stable ID plant-clematis-montana) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Honeysuckle
 
@@ -1905,10 +2039,11 @@ Prepare an illustration only after the plant identified as 'Clematis montana' (s
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Honeysuckle' (stable ID plant-honeysuckle) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Honeysuckle' (stable ID plant-honeysuckle) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Morning Glory
 
@@ -1919,10 +2054,11 @@ Prepare an illustration only after the plant identified as 'Honeysuckle' (stable
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Morning Glory' (stable ID plant-morning-glory) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Morning Glory' (stable ID plant-morning-glory) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
 
 ### Wisteria
 
@@ -1933,7 +2069,8 @@ Prepare an illustration only after the plant identified as 'Morning Glory' (stab
 - Review state: pending taxonomic, cultivar, and botanical-accuracy review.
 - Before drawing: document accepted name, source, diagnostic features, and life stage.
 - Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.
+- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.
 
 #### Botanical Plate Prompt
 
-Prepare an illustration only after the plant identified as 'Wisteria' (stable ID plant-wisteria) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; this generated prompt is a review checklist, not an image or an approved art brief.
+Prepare an illustration only after the plant identified as 'Wisteria' (stable ID plant-wisteria) has been taxonomically resolved and its diagnostic traits have been cited. Do not invent or assume morphology, cultivar, season, or local growing conditions. Leave unresolved callouts blank; follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. This generated prompt is a review checklist, not an image or an approved art brief.
