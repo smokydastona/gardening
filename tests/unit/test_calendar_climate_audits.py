@@ -117,6 +117,39 @@ def test_calendar_source_text_audit_hash_binds_rows_and_flags_transcription_diff
     assert {row["text_layer_status"] for row in rows} == {"MATCHED", "REQUIRES_PAGE_REVIEW"}
 
 
+def test_calendar_source_text_audit_extracts_each_reused_page_only_once(tmp_path, monkeypatch):
+    source_path = tmp_path / calendar_audit.SOURCE_PDF
+    source_path.write_bytes(b"synthetic pdf payload")
+    with (tmp_path / "errington_calendar_entries.csv").open("w", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=("page_number", "row_text"))
+        writer.writeheader()
+        writer.writerows(
+            {"page_number": "1", "row_text": f"entry {index}"}
+            for index in range(3)
+        )
+
+    class Page:
+        extraction_count = 0
+
+        def extract_text(self):
+            self.extraction_count += 1
+            return "entry 0 entry 1 entry 2"
+
+    page = Page()
+
+    class Reader:
+        pages = [page]
+
+        def __init__(self, _path):
+            pass
+
+    monkeypatch.setattr(calendar_audit, "PdfReader", Reader)
+    result = calendar_audit.source_text_audit(tmp_path)
+
+    assert result["summary"]["matched"] == 3
+    assert page.extraction_count == 1
+
+
 def test_calendar_review_register_detects_duplicates_invalid_dates_and_unsupported_approval(
     tmp_path,
 ):

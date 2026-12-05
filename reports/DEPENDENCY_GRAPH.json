@@ -26223,6 +26223,7 @@
         "gardening.research.gbif",
         "gardening.validation",
         "gardening.verification",
+        "gardening.verification.dashboard",
         "gardening.verification.engine",
         "json",
         "logging",
@@ -28302,7 +28303,7 @@
       "workflow_references": []
     }
   },
-  "reference_count": 589,
+  "reference_count": 590,
   "references": [
     {
       "kind": "workflow-action",
@@ -30247,6 +30248,11 @@
     {
       "kind": "python-import",
       "source": "src/gardening/cli.py",
+      "target": "src/gardening/verification/dashboard"
+    },
+    {
+      "kind": "python-import",
+      "source": "src/gardening/cli.py",
       "target": "src/gardening/verification/engine"
     },
     {
@@ -31251,6 +31257,6 @@
     }
   ],
   "schema_version": 1,
-  "source_commit": "655c41e378ce6965ddebeb44e54ad01432b20370\n",
+  "source_commit": "bede24e068f48fd4600728fd0d2ce0557f235cde\n",
   "tracked_file_count": 3796
 }

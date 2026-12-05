@@ -1,10 +1,10 @@
 # Current implementation baseline
 
-- **Generated:** 2026-12-05T23:04:58+00:00
-- **Commit:** `655c41e378ce6965ddebeb44e54ad01432b20370` (main)
+- **Generated:** 2026-12-05T23:30:17+00:00
+- **Commit:** `bede24e068f48fd4600728fd0d2ce0557f235cde` (main)
 - **Worktree dirty at inventory:** True
 - **Python:** `3.12.3`
-- **Inventory ID:** `8096c205117e465d8191d85d60ef4053c5d9a4825da76ddcfe78f2354fab23d0`
+- **Inventory ID:** `663ed25c345a088826d66a4be3af01999b34ffe805cf4695f0ee19ef5c93bf25`
 - **Source SHA-256 manifest:** `reports/REPOSITORY_INVENTORY.json` (`source_files_sha256`)
 
 ## Scope and verification

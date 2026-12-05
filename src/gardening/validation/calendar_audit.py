@@ -124,11 +124,14 @@ def source_text_audit(root: Path) -> dict:
     source_hash = hashlib.sha256(source_path.read_bytes()).hexdigest()
     reader = PdfReader(source_path)
     rows = []
+    page_texts: dict[int, str] = {}
     for number, entry in enumerate(entries, 1):
         page_number = int(entry["page_number"])
         if page_number < 1 or page_number > len(reader.pages):
             raise ValueError(f"Calendar entry {number} references missing PDF page {page_number}.")
-        page_text = reader.pages[page_number - 1].extract_text() or ""
+        if page_number not in page_texts:
+            page_texts[page_number] = reader.pages[page_number - 1].extract_text() or ""
+        page_text = page_texts[page_number]
         row_text = _normalise_source_text(entry["row_text"])
         matches = bool(row_text and row_text in _normalise_source_text(page_text))
         rows.append(

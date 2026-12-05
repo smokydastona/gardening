@@ -20,6 +20,7 @@ from gardening.research.campaign_report import export_reports
 from gardening.research.capture import capture_source, write_source_record
 from gardening.research.client import ResearchClient
 from gardening.research.gbif import collect_gbif_candidates, write_candidate_report
+from gardening.verification.dashboard import write_dashboard
 from gardening.verification.engine import (
     VerificationInputError,
     build_verification_report,
@@ -170,6 +171,22 @@ def _run_verification_audit(repository: Path, output: Path | None, require_ready
     return 0
 
 
+def _run_automation_dashboard(repository: Path) -> int:
+    try:
+        report = write_dashboard(repository)
+    except (OSError, KeyError, ValueError) as error:
+        LOGGER.error("Automation dashboard failed: %s", error)
+        return 2
+    counts = report["human_review_backlog"]["record_counts"]
+    print(
+        "Wrote reports/AUTOMATION_DASHBOARD.json and .md; "
+        f"plant Tier 1/2={report['metrics']['plants']['automatically_evidence_eligible']}, "
+        f"unresolved calendar={counts['calendar_entries']}, "
+        f"PDF pages without human inspection={counts['pdf_pages_without_human_inspection']}."
+    )
+    return 0
+
+
 def _run_claim_matrix(repository: Path) -> int:
     from gardening.verification import claim_matrix
 
@@ -305,6 +322,11 @@ def build_parser() -> argparse.ArgumentParser:
     audit_verification.set_defaults(
         handler=lambda args: _run_verification_audit(args.repo, args.output, args.require_ready)
     )
+
+    dashboard = verify_commands.add_parser(
+        "dashboard", help="Generate measured automation coverage and targeted review backlog"
+    )
+    dashboard.set_defaults(handler=lambda args: _run_automation_dashboard(args.repo))
 
     claims = verify_commands.add_parser(
         "claims", help="Write the per-plant, per-category claim verification matrix"
@@ -539,6 +561,7 @@ def build_parser() -> argparse.ArgumentParser:
             "--output",
             "reports/VERIFICATION_AUDIT.json",
         ),
+        ("-m", "gardening.cli", "verify", "dashboard"),
         ("-m", "gardening.cli", "verify", "claims"),
         ("generate_release_status.py",),
     )

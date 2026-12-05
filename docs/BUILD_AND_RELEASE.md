@@ -35,6 +35,11 @@ The build also writes `reports/BUILD_STATUS.json`,
 `publications/manifests/PUBLICATION_REGISTER.json`; the latter two are generated from the
 inventory and review evidence without inferring approval. Regenerate the inventory directly
 with `.venv/bin/python -m gardening.reporting.repository_inventory`.
+`gardening verify dashboard` writes `reports/AUTOMATION_DASHBOARD.json` and
+`reports/AUTOMATION_DASHBOARD.md`, and is included in `gardening reports generate`. It reports
+hash-bound subsystem coverage and record-level review queues without changing evidence or
+approval states. PDF review records identify individual document pages; valid renders, AI
+screens, and human inspections remain separate measures.
 The generated `reports/IMPLEMENTATION_BASELINE_CURRENT.md` is a human-readable snapshot from
 that inventory; the older implementation baseline retains its historical commit context.
 The inventory's `repository.commit_sha` identifies the source snapshot used to create its
