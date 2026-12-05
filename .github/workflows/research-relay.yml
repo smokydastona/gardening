@@ -24,6 +24,10 @@ on:
         description: Identifier used for the output folder
         type: string
         required: true
+      publish_results:
+        description: Commit retrieval responses to main (disable for private inspection artifacts)
+        type: boolean
+        default: true
   schedule:
     - cron: '17 5 1 * *'
 
@@ -90,7 +94,7 @@ jobs:
 
   publish:
     needs: retrieve
-    if: always() && needs.retrieve.result != 'skipped'
+    if: always() && needs.retrieve.result != 'skipped' && (github.event_name != 'workflow_dispatch' || inputs.publish_results)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
