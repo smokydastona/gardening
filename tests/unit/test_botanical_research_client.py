@@ -1,13 +1,14 @@
 from __future__ import annotations
 
 import io
+import json
 from pathlib import Path
 from urllib.error import HTTPError
 
 import pytest
 
 from gardening.research.client import ResearchClient, classify_error, safe_url
-from gardening.research.exceptions import CircuitOpenError
+from gardening.research.exceptions import CircuitOpenError, ResearchRequestError
 
 
 class FakeResponse:
@@ -91,6 +92,7 @@ def test_long_provider_cooldown_defers_requests_without_shortening_it(tmp_path, 
     client = ResearchClient(
         tmp_path, retries=3, minimum_interval=0, circuit_threshold=1,
         opener=opener, sleep=sleeps.append, clock=lambda: now[0],
+        wall_clock=lambda: now[0],
     )
     result = client.get(url, provider="test")
     assert result["status"] == status
@@ -103,3 +105,74 @@ def test_long_provider_cooldown_defers_requests_without_shortening_it(tmp_path, 
     assert len(calls) == 1
     now[0] = 10306.0
     assert client.get(url, provider="test")["status"] == 200
+
+
+def test_cooldown_survives_client_and_process_state_reset(tmp_path):
+    from gardening.research.client import _HOST_STATE
+
+    url = "https://persistent-cooldown.example.test/resource"
+
+    def limited(request, timeout):
+        raise HTTPError(request.full_url, 429, "retry later",
+                        {"Retry-After": "10206"}, io.BytesIO())
+
+    first = ResearchClient(
+        tmp_path, opener=limited, minimum_interval=0, wall_clock=lambda: 1000,
+    )
+    assert first.get(url, provider="test")["error_class"] == "rate_limited"
+    _HOST_STATE.pop("persistent-cooldown.example.test", None)
+    calls = []
+    second = ResearchClient(
+        tmp_path, opener=lambda *a, **k: calls.append(a), wall_clock=lambda: 1301,
+    )
+    with pytest.raises(CircuitOpenError) as exc:
+        second.get(url, provider="test")
+    assert exc.value.remaining_seconds == 9905
+    assert calls == []
+
+
+def test_offline_replay_preserves_original_timestamp_without_network(tmp_path):
+    url = "https://offline-cache.example.test/resource"
+    online = ResearchClient(tmp_path, opener=lambda *a, **k: FakeResponse(), minimum_interval=0)
+    original = online.get(url, provider="test")
+    calls = []
+    offline = ResearchClient(
+        tmp_path, cache_ttl_seconds=0, opener=lambda *a, **k: calls.append(a),
+    )
+    replayed = offline.get(url, provider="test", offline=True)
+    assert replayed["cache"] == "offline"
+    assert replayed["stale"] is True
+    assert replayed["body"] == original["body"]
+    assert replayed["retrieved_at_utc"] == original["retrieved_at_utc"]
+    with pytest.raises(ResearchRequestError, match="offline_cache_miss"):
+        offline.get(url + "/missing", provider="test", offline=True)
+    assert calls == []
+
+
+def test_offline_replay_rejects_corrupt_snapshot(tmp_path):
+    url = "https://corrupt-cache.example.test/resource"
+    client = ResearchClient(tmp_path, opener=lambda *a, **k: FakeResponse(), minimum_interval=0)
+    client.get(url, provider="test")
+    path = client._cache_path(url)
+    entry = json.loads(path.read_text())
+    entry["body_b64"] = "ZmFicmljYXRlZA=="
+    path.write_text(json.dumps(entry))
+    with pytest.raises(ResearchRequestError, match="cache_integrity_error"):
+        client.get(url, provider="test", offline=True)
+
+
+def test_terminal_server_error_persists_short_retry_after(tmp_path):
+    url = "https://short-server-cooldown.example.test/resource"
+
+    def limited(request, timeout):
+        raise HTTPError(request.full_url, 503, "retry later",
+                        {"Retry-After": "2"}, io.BytesIO())
+
+    client = ResearchClient(
+        tmp_path, retries=0, opener=limited, minimum_interval=0, wall_clock=lambda: 1000,
+    )
+    assert client.get(url, provider="test")["status"] == 503
+    restarted = ResearchClient(tmp_path, wall_clock=lambda: 1001)
+    with pytest.raises(CircuitOpenError) as error:
+        restarted.get(url, provider="test")
+    assert error.value.remaining_seconds == 1

@@ -21,6 +21,7 @@ dependencies = [
 [project.optional-dependencies]
 test = ["pytest==9.2.0"]
 dev = ["pytest==9.2.0", "ruff==0.17.6"]
+browser = ["playwright==1.65.3"]
 
 [project.scripts]
 gardening = "gardening.cli:main"

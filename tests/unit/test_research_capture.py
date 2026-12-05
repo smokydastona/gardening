@@ -37,6 +37,17 @@ def test_capture_records_exact_source_and_hash(tmp_path):
     assert source["publisher"] == "Kew POWO"
     assert source["adapter"] == "quoted_evidence_v1"
     assert source["review_status"] == "automated_source_capture_unassessed_claims"
+    assert source["accessed_at"] == "2026-12-05"
+
+
+def test_capture_cache_does_not_advance_original_access_date(tmp_path):
+    client = Client()
+    client.response["retrieved_at_utc"] = "2026-11-01T00:00:00+00:00"
+    source = capture_source(
+        tmp_path, client, source_id="cached", title="Species record",
+        url="https://powo.science.kew.org/taxon/1", record_locator="Example planta",
+    )
+    assert source["accessed_at"] == "2026-11-01"
 
 
 @pytest.mark.parametrize(

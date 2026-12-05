@@ -25,6 +25,7 @@ def capture_source(
     title: str,
     url: str,
     record_locator: str,
+    offline: bool = False,
 ) -> dict:
     """Fetch and hash a supported institutional page; return unapproved source metadata."""
     if not SOURCE_ID.fullmatch(source_id):
@@ -46,7 +47,10 @@ def capture_source(
     ):
         raise ValueError("URL must be an exact HTTPS record on a supported institutional host")
 
-    response = client.get(url, provider=authority[0], accept="text/html,application/json")
+    options = {"offline": True} if offline else {}
+    response = client.get(
+        url, provider=authority[0], accept="text/html,application/json", **options
+    )
     if response.get("status") != 200:
         raise RuntimeError(
             f"source retrieval failed ({response.get('error_class') or response.get('status')})"
@@ -62,6 +66,13 @@ def capture_source(
         raise ValueError("source response is not UTF-8 text") from error
     if record_locator not in text:
         raise ValueError("record locator does not occur in the captured source")
+    retrieved_at = response.get("retrieved_at_utc")
+    if not isinstance(retrieved_at, str):
+        raise ValueError("source retrieval timestamp is missing")
+    retrieved = datetime.fromisoformat(retrieved_at)
+    if retrieved.tzinfo is None or retrieved > datetime.now(timezone.utc):
+        raise ValueError("source retrieval timestamp is invalid")
+    accessed = retrieved.astimezone(timezone.utc).date().isoformat()
     digest = hashlib.sha256(body).hexdigest()
     relative = Path("research") / "source_snapshots" / f"{source_id}-{digest[:16]}.txt"
     snapshot = Path(repo) / relative
@@ -77,7 +88,6 @@ def capture_source(
     finally:
         if temporary is not None:
             temporary.unlink(missing_ok=True)
-    accessed = datetime.now(timezone.utc).date().isoformat()
     return {
         "source_id": source_id,
         "title": title.strip(),
@@ -95,6 +105,11 @@ def capture_source(
         "record_locator": record_locator,
         "retrieved_at_utc": response.get("retrieved_at_utc", ""),
         "response_sha256": response.get("response_sha256", ""),
+        "capture_method": response.get("capture_method", "http"),
+        "browser_version": response.get("browser_version", ""),
+        "cache_status": response.get("cache", "miss"),
+        "offline_replay": offline,
+        "stale_snapshot": response.get("stale", False),
         "review_status": "automated_source_capture_unassessed_claims",
     }
 

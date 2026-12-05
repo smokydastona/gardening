@@ -5,8 +5,10 @@ from __future__ import annotations
 import base64
 import hashlib
 import json
+import math
 import random
 import socket
+import sqlite3
 import ssl
 import tempfile
 import time
@@ -76,7 +78,9 @@ def classify_error(status: int | None, error: BaseException | str) -> str:
 def _retry_after(value: str | None, attempt: int, rng: Callable[[], float]) -> float:
     if value:
         try:
-            return max(0.0, float(value))
+            seconds = float(value)
+            if math.isfinite(seconds):
+                return max(0.0, seconds)
         except ValueError:
             try:
                 date = parsedate_to_datetime(value)
@@ -103,7 +107,9 @@ class ResearchClient:
         opener: Callable[..., Any] = urlopen,
         sleep: Callable[[float], None] = time.sleep,
         clock: Callable[[], float] = time.monotonic,
+        wall_clock: Callable[[], float] = time.time,
         rng: Callable[[], float] = random.random,
+        cooldown_dir: Path | None = None,
     ) -> None:
         connect_timeout = timeout if connect_timeout is None else connect_timeout
         read_timeout = timeout if read_timeout is None else read_timeout
@@ -111,6 +117,7 @@ class ResearchClient:
                 or minimum_interval < 0 or cache_ttl_seconds < 0):
             raise ValueError("timeout/interval/TTL must be non-negative and retries valid")
         self.cache_dir = Path(cache_dir)
+        self.cooldown_dir = Path(cooldown_dir) if cooldown_dir is not None else self.cache_dir
         self.timeout = timeout
         self.connect_timeout = connect_timeout
         self.read_timeout = read_timeout
@@ -119,18 +126,69 @@ class ResearchClient:
         self.cache_ttl_seconds = cache_ttl_seconds
         self.circuit_threshold = circuit_threshold
         self.opener, self.sleep, self.clock, self.rng = opener, sleep, clock, rng
+        self.wall_clock = wall_clock
 
     def _cache_path(self, url: str) -> Path:
         return self.cache_dir / f"{hashlib.sha256(url.encode()).hexdigest()}.json"
 
     def _read_cache(self, url: str) -> dict[str, Any] | None:
+        path = self._cache_path(url)
         try:
-            entry = json.loads(self._cache_path(url).read_text(encoding="utf-8"))
-            if entry.get("url") != url or not isinstance(entry.get("body_b64"), str):
-                return None
-            return entry
-        except (OSError, ValueError, TypeError):
+            raw = path.read_text(encoding="utf-8")
+        except FileNotFoundError:
             return None
+        try:
+            entry = json.loads(raw)
+            if not isinstance(entry, dict) or entry.get("url") != url:
+                raise ValueError("cache URL mismatch")
+            body = base64.b64decode(entry["body_b64"], validate=True)
+            record = entry["record"]
+            retrieved = datetime.fromisoformat(entry["retrieved_at_utc"])
+            if (
+                retrieved.tzinfo is None
+                or retrieved > datetime.now(timezone.utc)
+                or record["status"] != 200
+                or record["retrieved_at_utc"] != entry["retrieved_at_utc"]
+                or record["response_sha256"] != hashlib.sha256(body).hexdigest()
+                or record["response_bytes"] != len(body)
+            ):
+                raise ValueError("cache integrity mismatch")
+            return entry
+        except (KeyError, ValueError, TypeError) as error:
+            raise ResearchRequestError("cache", safe_url(url), "cache_integrity_error") from error
+
+    def _cooldown_store(self) -> sqlite3.Connection:
+        self.cooldown_dir.mkdir(parents=True, exist_ok=True)
+        connection = sqlite3.connect(self.cooldown_dir / "host-cooldowns.sqlite3", timeout=10)
+        connection.execute(
+            "CREATE TABLE IF NOT EXISTS cooldowns (host TEXT PRIMARY KEY, retry_at REAL NOT NULL)"
+        )
+        return connection
+
+    def _remaining_cooldown(self, host: str) -> float:
+        connection = self._cooldown_store()
+        try:
+            row = connection.execute(
+                "SELECT retry_at FROM cooldowns WHERE host = ?", (host,)
+            ).fetchone()
+            return max(0.0, row[0] - self.wall_clock()) if row else 0.0
+        finally:
+            connection.close()
+
+    def _defer_host(self, host: str, seconds: float) -> None:
+        connection = self._cooldown_store()
+        try:
+            with connection:
+                connection.execute(
+                    "INSERT INTO cooldowns (host, retry_at) VALUES (?, ?) "
+                    "ON CONFLICT(host) DO UPDATE SET retry_at = MAX(retry_at, excluded.retry_at)",
+                    (host, self.wall_clock() + seconds),
+                )
+        finally:
+            connection.close()
+        with _HOST_LOCK:
+            state = _HOST_STATE[host]
+            state["open_until"] = max(state["open_until"], self.clock() + seconds)
 
     def _write_cache(self, path: Path, entry: dict[str, Any]) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -148,19 +206,33 @@ class ResearchClient:
             if temporary is not None:
                 temporary.unlink(missing_ok=True)
 
-    def get(self, url: str, *, provider: str, accept: str = "application/json") -> dict[str, Any]:
+    def get(
+        self, url: str, *, provider: str, accept: str = "application/json",
+        offline: bool = False, refresh: bool = False,
+    ) -> dict[str, Any]:
         parsed = urlsplit(url)
         if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
             raise ValueError("research requests require an absolute HTTPS URL")
-        cached = self._read_cache(url)
+        if offline and refresh:
+            raise ValueError("offline replay cannot refresh a source")
+        cached = None if refresh else self._read_cache(url)
         if cached:
             retrieved = datetime.fromisoformat(cached["retrieved_at_utc"])
             age = (datetime.now(timezone.utc) - retrieved).total_seconds()
-            if 0 <= age < self.cache_ttl_seconds:
+            if offline or 0 <= age < self.cache_ttl_seconds:
                 body = base64.b64decode(cached["body_b64"])
-                return {**cached["record"], "body": body, "cache": "fresh"}
+                return {
+                    **cached["record"], "body": body,
+                    "cache": "offline" if offline else "fresh",
+                    "stale": not (0 <= age < self.cache_ttl_seconds),
+                }
+        if offline:
+            raise ResearchRequestError(provider, safe_url(url), "offline_cache_miss")
 
         host = parsed.hostname.lower()
+        remaining = self._remaining_cooldown(host)
+        if remaining > 0:
+            raise CircuitOpenError(provider, safe_url(url), remaining)
         with _HOST_LOCK:
             state = _HOST_STATE.setdefault(host, {"failures": 0, "open_until": 0.0, "last": 0.0})
             if state["open_until"] > self.clock():
@@ -206,6 +278,8 @@ class ResearchClient:
                     "rate_limit_headers": {k: v for k, v in response_headers.items()
                                            if k.lower().startswith(("ratelimit", "x-ratelimit", "retry-after"))},
                     "error_class": "", "error": "",
+                    "capture_method": getattr(response, "capture_method", "http"),
+                    "browser_version": getattr(response, "browser_version", ""),
                 }
                 entry = {
                     "url": url, "retrieved_at_utc": record["retrieved_at_utc"],
@@ -227,14 +301,15 @@ class ResearchClient:
                     record.update(status=200, retrieved_at_utc=utc_now(), attempts=attempt + 1)
                     refreshed = {**cached, "retrieved_at_utc": record["retrieved_at_utc"], "record": record}
                     self._write_cache(self._cache_path(url), refreshed)
+                    with _HOST_LOCK:
+                        _HOST_STATE[host]["failures"] = 0
+                        _HOST_STATE[host]["open_until"] = 0
                     return {**record, "body": body, "cache": "revalidated"}
                 last_error = error
                 if error.code in TRANSIENT_STATUSES:
                     cooldown = _retry_after(retry_after, attempt, self.rng)
-                    if error.code == 429 or cooldown > MAX_RETRY_WAIT_SECONDS:
-                        with _HOST_LOCK:
-                            state = _HOST_STATE[host]
-                            state["open_until"] = max(state["open_until"], self.clock() + cooldown)
+                    if retry_after or error.code == 429 or cooldown > MAX_RETRY_WAIT_SECONDS:
+                        self._defer_host(host, cooldown)
                     if cooldown > MAX_RETRY_WAIT_SECONDS:
                         break
                     if attempt < self.retries:
@@ -243,6 +318,8 @@ class ResearchClient:
                     break
                 break
             except (URLError, OSError, TimeoutError) as error:
+                last_status = None
+                retry_after = ""
                 last_error = error
                 if attempt == self.retries:
                     break
@@ -251,8 +328,9 @@ class ResearchClient:
         with _HOST_LOCK:
             state = _HOST_STATE[host]
             state["failures"] += 1
-            if state["failures"] >= self.circuit_threshold:
-                state["open_until"] = max(state["open_until"], self.clock() + 300)
+            circuit_tripped = state["failures"] >= self.circuit_threshold
+        if circuit_tripped:
+            self._defer_host(host, 300)
         result = {
             "provider": provider, "request_url": safe_url(url), "final_url": "",
             "status": last_status, "content_type": "", "response_bytes": 0,

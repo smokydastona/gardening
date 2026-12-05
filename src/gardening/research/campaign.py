@@ -5,6 +5,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import logging
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
@@ -18,6 +19,7 @@ PROVIDER_ORDER = ("GBIF", "ITIS", "iNaturalist", "Crossref", "OpenAlex")
 MANUAL_AUTHORITIES = ("POWO", "WFO", "E-Flora BC", "Burke Herbarium", "BC CDC")
 BLOCKING_CLASSES = {"access_denied", "not_found", "rate_limited", "server_error",
                     "tls_error", "dns_error", "timeout", "network_error", "circuit_open"}
+LOGGER = logging.getLogger(__name__)
 
 
 def _read_registry(repo: Path) -> list[dict[str, str]]:
@@ -145,7 +147,7 @@ def _records(provider: str, payload: Any, plant_id: str, result: dict[str, Any])
 
 def _plant_result(
     repo: Path, row: dict[str, str], client: ResearchClient, *, research_at: str,
-    offline: bool = False,
+    offline: bool = False, previous_result: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     plant_id = row["plant_id"].strip()
     dossier, dossier_path = _load_dossier(repo, row)
@@ -202,8 +204,24 @@ def _plant_result(
         }
     for provider in PROVIDER_ORDER:
         url = build_search_url(provider, name)
+        previous = (previous_result or {}).get("providers", {}).get(provider, {})
+        if (
+            previous.get("status") == 200 and not previous.get("error_class")
+            and previous.get("schema_status") == "parsed"
+        ):
+            providers[provider] = previous
+            sources.extend(
+                source for source in (previous_result or {}).get("candidate_sources", [])
+                if source.get("candidate_source_id", "").startswith(
+                    f"{plant_id}-{provider.casefold()}-"
+                )
+            )
+            continue
         try:
-            retrieved = client.get(url, provider=provider)
+            if previous.get("error_class") in {"schema_error", "cache_integrity_error"}:
+                retrieved = client.get(url, provider=provider, refresh=True)
+            else:
+                retrieved = client.get(url, provider=provider)
         except Exception as error:
             retrieved = {
                 "provider": provider, "request_url": url, "status": None, "content_type": "",
@@ -211,6 +229,7 @@ def _plant_result(
                 "attempts": 0, "retry_after": "", "rate_limit_headers": {},
                 "error_class": getattr(error, "category", type(error).__name__),
                 "error": f"{type(error).__name__}: {error}", "cache": "miss",
+                "retry_in_seconds": getattr(error, "remaining_seconds", None),
             }
         body = retrieved.pop("body", b"")
         payload: Any = None
@@ -342,7 +361,10 @@ def _needs_research(repo: Path, row: dict[str, str], **flags: bool) -> bool:
         if not record.is_file():
             return True
         try:
-            providers = json.loads(record.read_text()).get("providers", {})
+            result = json.loads(record.read_text())
+            if result.get("error_class"):
+                return True
+            providers = result.get("providers", {})
             return any(p.get("error_class") not in ("", "manual_review_required")
                        for p in providers.values())
         except (OSError, ValueError):
@@ -368,8 +390,12 @@ def run_campaign(
     resume_run_id: str = "",
     cache_dir: Path | None = None,
     offline: bool = False,
+    retry_failed: bool = False,
 ) -> dict[str, Any]:
     repo = Path(repo)
+    retry_failed = retry_failed or mode == "failed_only"
+    if batch_size <= 0 or batch_index < 0:
+        raise ValueError("batch size must be positive and batch index non-negative")
     run_id = resume_run_id or datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid.uuid4().hex[:8]
     run_dir = repo / "research" / "research_runs" / run_id
     checkpoint_path = run_dir / "checkpoint.json"
@@ -377,16 +403,53 @@ def run_campaign(
     if resume_run_id and checkpoint_path.is_file():
         checkpoint = json.loads(checkpoint_path.read_text(encoding="utf-8"))
     completed = checkpoint.get("completed_plant_ids", [])
-    rows = select_plants(repo, mode=mode, plant_id=plant_id, batch_index=batch_index, batch_size=batch_size)
+    selected_ids = checkpoint.get("selected_plant_ids")
+    if selected_ids is None:
+        selected_ids = [
+            row["plant_id"] for row in select_plants(
+                repo, mode=mode, plant_id=plant_id, batch_index=0,
+                batch_size=len(_read_registry(repo)),
+            )
+        ]
+    selected_rows = {row["plant_id"]: row for row in _read_registry(repo)}
+    rows = [
+        selected_rows[plant_id]
+        for plant_id in selected_ids[batch_index * batch_size:(batch_index + 1) * batch_size]
+    ]
     research_at = checkpoint.get("started_at_utc", utc_now())
     client = ResearchClient(cache_dir or repo / "build" / "research" / "http-cache",
                             minimum_interval=0.25, cache_ttl_seconds=7 * 86400)
     failures: list[dict[str, str]] = checkpoint.get("failed_requests", [])
+    failure_history = checkpoint.get("failure_history", list(failures))
+    retry_ids = {failure["plant_id"] for failure in failures}
     for row in rows:
-        if row["plant_id"] in completed:
+        if row["plant_id"] in completed and not (
+            retry_failed and row["plant_id"] in retry_ids
+        ):
             continue
+        output = repo / "research" / "candidate_records" / f"{row['plant_id']}.json"
+        previous_result = None
+        if retry_failed and output.is_file():
+            try:
+                previous_result = json.loads(output.read_text(encoding="utf-8"))
+                if not isinstance(previous_result, dict):
+                    raise ValueError("previous candidate record is not an object")
+            except (OSError, ValueError) as error:
+                LOGGER.error(
+                    "%s: cannot reuse previous candidate record; re-fetching providers: %s",
+                    row["plant_id"], error,
+                )
+                failure_history.append({
+                    "plant_id": row["plant_id"], "provider": "campaign",
+                    "error_class": "invalid_previous_record", "error": str(error),
+                    "recorded_at_utc": utc_now(),
+                })
+                previous_result = None
         try:
-            result = _plant_result(repo, row, client, research_at=utc_now(), offline=offline)
+            result = _plant_result(
+                repo, row, client, research_at=utc_now(), offline=offline,
+                previous_result=previous_result,
+            )
         except Exception as error:
             result = {
                 "schema_version": 1, "plant_id": row["plant_id"], "common_name": row["display_name"],
@@ -397,18 +460,34 @@ def run_campaign(
                 "error_class": type(error).__name__, "error": str(error),
                 "human_verification": "not_performed", "illustration_authorization": "not_authorized",
             }
-        output = repo / "research" / "candidate_records" / f"{row['plant_id']}.json"
         _atomic_json(output, result)
-        completed.append(row["plant_id"])
+        if row["plant_id"] not in completed:
+            completed.append(row["plant_id"])
+        failures = [failure for failure in failures if failure["plant_id"] != row["plant_id"]]
+        if result.get("error_class"):
+            failure = {
+                "plant_id": row["plant_id"], "provider": "campaign",
+                "error_class": result["error_class"], "url": "",
+            }
+            failures.append(failure)
+            failure_history.append({**failure, "recorded_at_utc": utc_now()})
         for name, response in result.get("providers", {}).items():
             if response.get("error_class") and response.get("error_class") != "manual_review_required":
-                failures.append({"plant_id": row["plant_id"], "provider": name,
-                                 "error_class": response["error_class"],
-                                 "url": response.get("request_url", "")})
+                failure = {"plant_id": row["plant_id"], "provider": name,
+                           "error_class": response["error_class"],
+                           "url": response.get("request_url", "")}
+                failures.append(failure)
+                failure_history.append({
+                    **failure, "recorded_at_utc": utc_now(),
+                    "retry_after": response.get("retry_after", ""),
+                    "retry_in_seconds": response.get("retry_in_seconds"),
+                })
         checkpoint = {
             "schema_version": 1, "run_id": run_id, "mode": mode,
             "started_at_utc": research_at, "updated_at_utc": utc_now(),
             "completed_plant_ids": completed, "failed_requests": failures,
+            "failure_history": failure_history,
+            "selected_plant_ids": selected_ids,
             "candidate_only": True,
         }
         _atomic_json(checkpoint_path, checkpoint)

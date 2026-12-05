@@ -85,9 +85,10 @@ The retained OpenAlex response specified `Retry-After: 10206` (2 hours 50 minute
 6 seconds). The research client preserves the full provider cooldown rather than capping
 it at five minutes. When a transient response requests more than five minutes, the current
 request returns its explicit failure without sleeping; further requests to that host are
-deferred by the in-process circuit until the cooldown expires. Shorter transient failures
-use bounded retries and backoff with jitter. Provider cooldowns are not persisted across
-process restarts, so recovery should be scheduled after the recorded wait has elapsed.
+deferred until the cooldown expires. Shorter transient failures use bounded retries and
+backoff with jitter. Cooldown deadlines are persisted in
+`build/research/http-cache/host-cooldowns.sqlite3` using UTC epoch time, so restarting the
+process does not reset a provider's wait. HTTP and browser capture share these deadlines.
 The ITIS errors were HTTP 200 responses that could not be parsed as JSON; they are not
 accepted as evidence or replaced with invented results. Local DNS still failed for
 `api.gbif.org` on 2026-12-05; this does not establish ISP filtering or a provider outage.
@@ -314,6 +315,52 @@ workflow run ID and resumes the checkpoint from that artifact. `Botanical Networ
 Diagnostics` tests configured public endpoints independently; connectivity does not verify
 content. Run `.venv/bin/python tools/research/credential_preflight.py` only in the protected `copilot`
 environment to test optional image-provider secrets without displaying their values.
+
+### Recovery and offline capture
+
+Campaign artifacts retain HTTP snapshots and provider cooldowns, including after failed
+runs. Recovery restores them and retries unresolved providers only. Previously successful
+provider records and their original retrieval times remain unchanged; malformed JSON is
+re-fetched rather than repeatedly replayed from cache. Checkpoints keep separate pending
+`failed_requests` and append-only `failure_history`, including recovered failures. The
+selected plant list is fixed for a run, so recovering earlier batches cannot skip later
+plants.
+
+```sh
+.venv/bin/python tools/research/resume_research.py RUN_ID --all-batches --retry-failed
+gardening research capture-source --source-id kew-record --title "Species record" \
+  --url EXACT_INSTITUTIONAL_URL --locator "Exact record text" --offline
+```
+
+Offline source capture never opens a network connection. It requires an existing cached
+HTTP 200 response with matching URL, body SHA-256, length and timestamp metadata; missing or
+corrupt snapshots fail explicitly. An expired snapshot is marked stale, and its original
+retrieval/access dates are retained. Offline replay is not new verification. The existing
+all-plant `--offline` command remains a local candidate inventory, not a live research run.
+
+### Optional JavaScript rendering
+
+Use Chromium only when an exact institutional page requires JavaScript:
+
+```sh
+.venv/bin/python -m pip install -e '.[browser]'
+.venv/bin/python -m playwright install chromium
+gardening research capture-source --source-id rendered-record --title "Species record" \
+  --url EXACT_INSTITUTIONAL_URL --locator "Visible record text" --render
+```
+
+`--render` is explicit, never an automatic fallback after HTTP denial. It uses an isolated
+Chromium context, ordinary TLS validation, and read-only HTTPS requests on the same origin;
+cross-origin assets, non-GET requests, redirects and service workers are blocked. A page
+requiring those resources fails rather than weakening the restrictions. No rotating
+proxies, CAPTCHA solving, login reuse or access-control workarounds are provided. Browser
+errors and provider denials remain failures.
+
+Rendered DOM snapshots record the browser version and `capture_method: browser_dom`, and
+use a separate `http-cache/rendered/` cache rather than impersonating raw HTTP responses.
+Combine `--render --offline` to replay an existing rendered snapshot without launching
+Chromium. Both capture routes produce unassessed source records; claim assessment and
+independent final artwork approval remain separate.
 
 Machine-readable campaign and blocker reports are generated in `reports/`; plant-specific
 reports are written to `research/plant_reports/`, and candidate records/checkpoints are kept

@@ -20,6 +20,7 @@ def main() -> int:
     parser.add_argument("--batch-index", type=int, default=0)
     parser.add_argument("--batch-size", type=int, default=10)
     parser.add_argument("--resume-run-id", default="")
+    parser.add_argument("--retry-failed", action="store_true")
     parser.add_argument("--offline", action="store_true")
     parser.add_argument("--all-batches", action="store_true")
     parser.add_argument("--repo", type=Path, default=ROOT)
@@ -34,6 +35,7 @@ def main() -> int:
         result = run_campaign(
             args.repo, mode=args.mode, plant_id=args.plant_id, batch_index=index,
             batch_size=args.batch_size, resume_run_id=run_id, offline=args.offline,
+            retry_failed=args.retry_failed,
         )
         run_id = result["run_id"]
     print(f"run_id={result['run_id']} processed={result['processed']} "

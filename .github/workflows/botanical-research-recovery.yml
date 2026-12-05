@@ -45,20 +45,26 @@ jobs:
         run: |
           mkdir -p research
           cp -a recovery-input/research/. research/
+          if [[ -d recovery-input/build/research/http-cache ]]; then
+            mkdir -p build/research/http-cache
+            cp -a recovery-input/build/research/http-cache/. build/research/http-cache/
+          fi
           run_id="$(find research/research_runs -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort | tail -n 1)"
           test -n "$run_id"
-          python tools/research/resume_research.py "$run_id" --all-batches --batch-size 10
+          python tools/research/resume_research.py "$run_id" --all-batches --batch-size 10 --retry-failed
       - name: Export campaign report
         if: ${{ always() }}
         run: python tools/research/export_research_report.py
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ always() }}
         with:
-          name: botanical-research-recovered-${{ github.run_id }}
+          name: botanical-research-${{ github.run_id }}
           path: |
             research/candidate_records/
             research/research_runs/
             research/plant_reports/
+            research/source_snapshots/
+            build/research/http-cache/
             reports/botanical_research_campaign.json
           if-no-files-found: warn
           retention-days: 90

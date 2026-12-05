@@ -41,20 +41,32 @@ def _research_assess(repository: Path) -> int:
 
 
 def _research_capture(args: argparse.Namespace) -> int:
-    record = capture_source(
-        args.repo,
-        ResearchClient(args.repo / "build" / "research" / "http-cache"),
-        source_id=args.source_id,
-        title=args.title,
-        url=args.url,
-        record_locator=args.locator,
-    )
+    cache_dir = args.repo / "build" / "research" / "http-cache"
+    if args.render:
+        from gardening.research.browser import BrowserResearchClient
+
+        client = BrowserResearchClient(cache_dir, record_locator=args.locator)
+    else:
+        client = ResearchClient(cache_dir)
     output = args.output or (
         args.repo / "build" / "research" / "source-captures" / f"{args.source_id}.json"
     )
     if not output.is_absolute():
         output = args.repo / output
-    write_source_record(output, record)
+    try:
+        record = capture_source(
+            args.repo,
+            client,
+            source_id=args.source_id,
+            title=args.title,
+            url=args.url,
+            record_locator=args.locator,
+            offline=args.offline,
+        )
+        write_source_record(output, record)
+    except (RuntimeError, ValueError, OSError) as error:
+        LOGGER.error("Source capture failed: %s", error)
+        return 2
     print(output.relative_to(args.repo) if args.repo in output.parents else output)
     return 0
 
@@ -280,6 +292,10 @@ def build_parser() -> argparse.ArgumentParser:
     capture.add_argument("--url", required=True)
     capture.add_argument("--locator", required=True)
     capture.add_argument("--output", type=Path)
+    capture.add_argument("--offline", action="store_true",
+                         help="Replay a hash-checked snapshot without network access.")
+    capture.add_argument("--render", action="store_true",
+                         help="Explicitly render a JavaScript page using optional Chromium.")
     capture.set_defaults(handler=_research_capture)
     _external_command(
         research_commands.add_parser("validate", help="Check candidate research links"),
