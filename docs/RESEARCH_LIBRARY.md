@@ -81,6 +81,19 @@ results, and three ITIS response-schema errors. Its downloadable artifact contai
 records, not inspected or accepted evidence. The run's 137 completed checkpoint entries do
 not mean every provider succeeded.
 
+The retained OpenAlex response specified `Retry-After: 10206` (2 hours 50 minutes
+6 seconds). The research client preserves the full provider cooldown rather than capping
+it at five minutes. When a transient response requests more than five minutes, the current
+request returns its explicit failure without sleeping; further requests to that host are
+deferred by the in-process circuit until the cooldown expires. Shorter transient failures
+use bounded retries and backoff with jitter. Provider cooldowns are not persisted across
+process restarts, so recovery should be scheduled after the recorded wait has elapsed.
+The ITIS errors were HTTP 200 responses that could not be parsed as JSON; they are not
+accepted as evidence or replaced with invented results. Local DNS still failed for
+`api.gbif.org` on 2026-12-05; this does not establish ISP filtering or a provider outage.
+Use the configured, administrator-approved network and resolver for diagnostics; do not
+change shared DNS settings or evade provider restrictions with rotating proxies.
+
 ## Botanical identity and scientific verification
 
 Prioritize accepted names, synonyms, taxonomic concepts, and descriptions. Kew and World

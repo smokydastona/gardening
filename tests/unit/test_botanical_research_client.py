@@ -7,6 +7,7 @@ from urllib.error import HTTPError
 import pytest
 
 from gardening.research.client import ResearchClient, classify_error, safe_url
+from gardening.research.exceptions import CircuitOpenError
 
 
 class FakeResponse:
@@ -71,3 +72,34 @@ def test_client_honours_retry_after_and_retries_rate_limited_request(tmp_path: P
     assert result["attempts"] == 2
     assert calls == [3, 3]
     assert sleeps == [2.0]
+
+
+@pytest.mark.parametrize("status", [429, 503])
+def test_long_provider_cooldown_defers_requests_without_shortening_it(tmp_path, status):
+    now = [100.0]
+    calls = []
+    sleeps = []
+    url = f"https://long-cooldown-{status}.example.test/resource"
+
+    def opener(request, timeout):
+        calls.append(request.full_url)
+        if len(calls) == 1:
+            raise HTTPError(request.full_url, status, "retry later",
+                            {"Retry-After": "10206"}, io.BytesIO())
+        return FakeResponse()
+
+    client = ResearchClient(
+        tmp_path, retries=3, minimum_interval=0, circuit_threshold=1,
+        opener=opener, sleep=sleeps.append, clock=lambda: now[0],
+    )
+    result = client.get(url, provider="test")
+    assert result["status"] == status
+    assert result["attempts"] == 1
+    assert result["retry_after"] == "10206"
+    assert sleeps == []
+    now[0] += 301
+    with pytest.raises(CircuitOpenError):
+        client.get(url, provider="test")
+    assert len(calls) == 1
+    now[0] = 10306.0
+    assert client.get(url, provider="test")["status"] == 200

@@ -23,6 +23,7 @@ from gardening.research.exceptions import CircuitOpenError, ResearchRequestError
 
 SENSITIVE_QUERY_KEYS = {"key", "api_key", "apikey", "token", "access_token", "authorization"}
 TRANSIENT_STATUSES = {408, 425, 429, 500, 502, 503, 504}
+MAX_RETRY_WAIT_SECONDS = 300.0
 _HOST_STATE: dict[str, dict[str, Any]] = {}
 _HOST_LOCK = Lock()
 
@@ -75,11 +76,11 @@ def classify_error(status: int | None, error: BaseException | str) -> str:
 def _retry_after(value: str | None, attempt: int, rng: Callable[[], float]) -> float:
     if value:
         try:
-            return min(300.0, max(0.0, float(value)))
+            return max(0.0, float(value))
         except ValueError:
             try:
                 date = parsedate_to_datetime(value)
-                return min(300.0, max(0.0, (date - datetime.now(timezone.utc)).total_seconds()))
+                return max(0.0, (date - datetime.now(timezone.utc)).total_seconds())
             except (TypeError, ValueError, OverflowError):
                 pass
     return min(60.0, 2.0**attempt + rng())
@@ -228,18 +229,19 @@ class ResearchClient:
                     self._write_cache(self._cache_path(url), refreshed)
                     return {**record, "body": body, "cache": "revalidated"}
                 last_error = error
-                if error.code == 429:
+                if error.code in TRANSIENT_STATUSES:
                     cooldown = _retry_after(retry_after, attempt, self.rng)
-                    with _HOST_LOCK:
-                        state = _HOST_STATE[host]
-                        state["open_until"] = max(state["open_until"], self.clock() + cooldown)
+                    if error.code == 429 or cooldown > MAX_RETRY_WAIT_SECONDS:
+                        with _HOST_LOCK:
+                            state = _HOST_STATE[host]
+                            state["open_until"] = max(state["open_until"], self.clock() + cooldown)
+                    if cooldown > MAX_RETRY_WAIT_SECONDS:
+                        break
                     if attempt < self.retries:
                         self.sleep(cooldown)
                         continue
                     break
-                if error.code not in TRANSIENT_STATUSES or attempt == self.retries:
-                    break
-                self.sleep(_retry_after(retry_after, attempt, self.rng))
+                break
             except (URLError, OSError, TimeoutError) as error:
                 last_error = error
                 if attempt == self.retries:
@@ -250,7 +252,7 @@ class ResearchClient:
             state = _HOST_STATE[host]
             state["failures"] += 1
             if state["failures"] >= self.circuit_threshold:
-                state["open_until"] = self.clock() + 300
+                state["open_until"] = max(state["open_until"], self.clock() + 300)
         result = {
             "provider": provider, "request_url": safe_url(url), "final_url": "",
             "status": last_status, "content_type": "", "response_bytes": 0,
