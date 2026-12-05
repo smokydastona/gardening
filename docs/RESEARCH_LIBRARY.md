@@ -55,6 +55,27 @@ session, direct DNS lookup for `api.gbif.org` failed in this environment, so no 
 attribution requirements, match output, and alternatives before using any candidate as
 taxonomic evidence.
 
+### Exact GBIF record assessment
+
+`python tools/research/assess_gbif_taxon.py TAXON_KEY "Expected scientific name"`
+fetches the exact GBIF backbone record and checks its response integrity, dataset, name,
+rank, status, authorship, and family. Redirected, incomplete, synonymous, or non-backbone
+records do not pass. Its JSON output contains the original response text, its SHA-256,
+retrieval time, exact URL, interpreted fields, and reasons for rejection. Retain the output
+when using the record; a cached response retains its original retrieval timestamp.
+
+A passing record supports only what GBIF says about that exact taxon. It does not establish
+independence from other authorities, resolve synonyms or cultivar scope, support morphology,
+establish image identity or rights, classify a dossier, or authorize publication or
+illustration. The revised risk-based dossier assessment and automatic authorization are
+not yet implemented; the existing human-reviewed production gate remains in force.
+
+The [all-plant hosted discovery run](https://github.com/smokydastona/gardening/actions/runs/47567632984)
+failed with 37 provider errors: one OpenAlex rate limit, 33 subsequent OpenAlex open-circuit
+results, and three ITIS response-schema errors. Its downloadable artifact contains candidate
+records, not inspected or accepted evidence. The run's 137 completed checkpoint entries do
+not mean every provider succeeded.
+
 ## Botanical identity and scientific verification
 
 Prioritize accepted names, synonyms, taxonomic concepts, and descriptions. Kew and World
