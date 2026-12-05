@@ -1,5 +1,5 @@
 {
-  "node_count": 3421,
+  "node_count": 3796,
   "nodes": {
     ".gitattributes": {
       "kind": "file",
@@ -77,6 +77,18 @@
         "tests/integration/test_combined_pdf.py"
       ]
     },
+    ".github/workflows/botanical-credential-preflight.yml": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": ".github/workflows/botanical-credential-preflight.yml",
+      "python_imports": [],
+      "workflow_references": [
+        "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+        "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+        "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+        "tools/research/credential_preflight.py"
+      ]
+    },
     ".github/workflows/botanical-evidence-audit.yml": {
       "kind": "file",
       "markdown_links": [],
@@ -90,6 +102,117 @@
         "reports/BOTANICAL_EVIDENCE_VALIDATION.json",
         "reports/BOTANICAL_EVIDENCE_VALIDATION.md",
         "requirements.lock.txt"
+      ]
+    },
+    ".github/workflows/botanical-network-diagnostics.yml": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": ".github/workflows/botanical-network-diagnostics.yml",
+      "python_imports": [],
+      "workflow_references": [
+        "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+        "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+        "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+        "requirements.lock.txt",
+        "tools/research/network_preflight.py"
+      ]
+    },
+    ".github/workflows/botanical-reference-image-audit.yml": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": ".github/workflows/botanical-reference-image-audit.yml",
+      "python_imports": [],
+      "workflow_references": [
+        "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+        "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+        "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+        "plant_illustrations/manifests/reference_review_queue.json",
+        "reports/BOTANICAL_REFERENCE_IMAGE_AUDIT.json",
+        "reports/BOTANICAL_REFERENCE_IMAGE_AUDIT.md",
+        "requirements.lock.txt",
+        "tools/research/reference_image_audit.py"
+      ]
+    },
+    ".github/workflows/botanical-research-campaign.yml": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": ".github/workflows/botanical-research-campaign.yml",
+      "python_imports": [],
+      "workflow_references": [
+        "actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830",
+        "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+        "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+        "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+        "reports/BOTANICAL_EVIDENCE_BLOCKERS.md",
+        "reports/BOTANICAL_RESEARCH_CAMPAIGN.md",
+        "reports/BOTANICAL_TAXONOMY_CONFLICTS.json",
+        "reports/BOTANICAL_TAXONOMY_CONFLICTS.md",
+        "reports/botanical_research_campaign.json",
+        "requirements.lock.txt",
+        "tools/research/export_research_report.py",
+        "tools/research/research_all_plants.py",
+        "tools/research/research_single_plant.py"
+      ]
+    },
+    ".github/workflows/botanical-research-recovery.yml": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": ".github/workflows/botanical-research-recovery.yml",
+      "python_imports": [],
+      "workflow_references": [
+        "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+        "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+        "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+        "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+        "reports/botanical_research_campaign.json",
+        "requirements.lock.txt",
+        "tools/research/export_research_report.py",
+        "tools/research/resume_research.py"
+      ]
+    },
+    ".github/workflows/botanical-research-single.yml": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": ".github/workflows/botanical-research-single.yml",
+      "python_imports": [],
+      "workflow_references": [
+        "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+        "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+        "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+        "plant_registry.csv",
+        "reports/botanical_research_campaign.json",
+        "requirements.lock.txt",
+        "tools/research/export_research_report.py",
+        "tools/research/research_single_plant.py"
+      ]
+    },
+    ".github/workflows/botanical-source-integrity.yml": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": ".github/workflows/botanical-source-integrity.yml",
+      "python_imports": [],
+      "workflow_references": [
+        "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+        "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+        "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+        "requirements.lock.txt",
+        "tools/research/reference_image_audit.py",
+        "tools/research/source_integrity_check.py",
+        "tools/research/verify_candidate_separation.py"
+      ]
+    },
+    ".github/workflows/botanical-taxonomy-reconciliation.yml": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": ".github/workflows/botanical-taxonomy-reconciliation.yml",
+      "python_imports": [],
+      "workflow_references": [
+        "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+        "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+        "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+        "requirements.lock.txt",
+        "tools/research/research_all_plants.py",
+        "tools/research/taxonomy_crosscheck.py"
       ]
     },
     ".github/workflows/build-encyclopedia.yml": {
@@ -308,9 +431,16 @@
         "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
         "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
         "plant_registry.csv",
+        "reports/BOTANICAL_EVIDENCE_BLOCKERS.md",
         "reports/BOTANICAL_EVIDENCE_VALIDATION.csv",
         "reports/BOTANICAL_EVIDENCE_VALIDATION.md",
-        "requirements.lock.txt"
+        "reports/BOTANICAL_REFERENCE_IMAGE_AUDIT.json",
+        "reports/BOTANICAL_TAXONOMY_CONFLICTS.json",
+        "reports/botanical_research_campaign.json",
+        "requirements.lock.txt",
+        "tools/research/export_research_report.py",
+        "tools/research/reference_image_audit.py",
+        "tools/research/verify_candidate_separation.py"
       ]
     },
     ".gitignore": {
@@ -348,6 +478,8 @@
     "CONTRIBUTING.md": {
       "kind": "file",
       "markdown_links": [
+        "docs/ILLUSTRATION_ART_DIRECTION.md",
+        "docs/BUILD_AND_RELEASE.md",
         "docs/architecture/REPOSITORY_ARCHITECTURE.md",
         "docs/REPOSITORY_STRUCTURE.md",
         "docs/PUBLICATION_GUIDE.md",
@@ -424,7 +556,9 @@
     },
     "ERRINGTON_ILLUSTRATION_BRIEFS_AND_PROMPTS.md": {
       "kind": "file",
-      "markdown_links": [],
+      "markdown_links": [
+        "docs/ILLUSTRATION_ART_DIRECTION.md"
+      ],
       "path": "ERRINGTON_ILLUSTRATION_BRIEFS_AND_PROMPTS.md",
       "python_imports": [],
       "workflow_references": []
@@ -15562,7 +15696,9 @@
     },
     "docs/BOTANICAL_VERIFICATION.md": {
       "kind": "file",
-      "markdown_links": [],
+      "markdown_links": [
+        "docs/RESEARCH_LIBRARY.md"
+      ],
       "path": "docs/BOTANICAL_VERIFICATION.md",
       "python_imports": [],
       "workflow_references": []
@@ -15576,7 +15712,10 @@
     },
     "docs/BUILD_AND_RELEASE.md": {
       "kind": "file",
-      "markdown_links": [],
+      "markdown_links": [
+        "docs/RESEARCH_LIBRARY.md",
+        "docs/ILLUSTRATION_ART_DIRECTION.md"
+      ],
       "path": "docs/BUILD_AND_RELEASE.md",
       "python_imports": [],
       "workflow_references": []
@@ -15645,6 +15784,15 @@
       "python_imports": [],
       "workflow_references": []
     },
+    "docs/GARDENING_REFERENCE_CATALOG.md": {
+      "kind": "file",
+      "markdown_links": [
+        "docs/RESEARCH_LIBRARY.md"
+      ],
+      "path": "docs/GARDENING_REFERENCE_CATALOG.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
     "docs/HISTORICAL_IMAGE_REVIEW.md": {
       "kind": "file",
       "markdown_links": [
@@ -15707,6 +15855,7 @@
       "kind": "file",
       "markdown_links": [
         "docs/ILLUSTRATION_STYLE_SCRIPT.md",
+        "docs/ILLUSTRATION_ART_DIRECTION.md",
         "docs/ILLUSTRATION_ART_DIRECTION.md"
       ],
       "path": "docs/ILLUSTRATION_POLICY.md",
@@ -15723,6 +15872,7 @@
     "docs/ILLUSTRATION_STYLE_SCRIPT.md": {
       "kind": "file",
       "markdown_links": [
+        "docs/ILLUSTRATION_ART_DIRECTION.md",
         "src/gardening/illustrations/art_direction/styles.json",
         "docs/ILLUSTRATION_ART_DIRECTION.md"
       ],
@@ -15757,7 +15907,8 @@
         "Errington_Complete_Gardening_Handbook.pdf",
         "docs/project/PROJECT_STATUS.md",
         "publications/manifests/PUBLICATION_REGISTER.json",
-        "reports/REPOSITORY_INVENTORY.json"
+        "reports/REPOSITORY_INVENTORY.json",
+        "docs/ILLUSTRATION_ART_DIRECTION.md"
       ],
       "path": "docs/PUBLICATION_GUIDE.md",
       "python_imports": [],
@@ -15815,6 +15966,7 @@
         "docs/BOTANICAL_VERIFICATION.md",
         "docs/LOCAL_CLIMATE_METHODOLOGY.md",
         "docs/ILLUSTRATION_POLICY.md",
+        "docs/GARDENING_REFERENCE_CATALOG.md",
         "claims/CLAIM_SOURCES.csv",
         "ERRINGTON_MASTER_PLAN.md",
         "ERRINGTON_CALENDAR_FULL_TEXT.md"
@@ -16353,6 +16505,300 @@
       "python_imports": [],
       "workflow_references": []
     },
+    "educational_figures/FIG-037-frost-pocket.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "educational_figures/FIG-037-frost-pocket.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "educational_figures/FIG-037-frost-pocket.png": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "educational_figures/FIG-037-frost-pocket.png",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "educational_figures/FIG-038-microclimate-map.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "educational_figures/FIG-038-microclimate-map.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "educational_figures/FIG-038-microclimate-map.png": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "educational_figures/FIG-038-microclimate-map.png",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "educational_figures/FIG-039-garden-access-layout.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "educational_figures/FIG-039-garden-access-layout.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "educational_figures/FIG-039-garden-access-layout.png": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "educational_figures/FIG-039-garden-access-layout.png",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "educational_figures/FIG-040-soil-workability-check.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "educational_figures/FIG-040-soil-workability-check.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "educational_figures/FIG-040-soil-workability-check.png": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "educational_figures/FIG-040-soil-workability-check.png",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "educational_figures/FIG-041-compaction-roots.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "educational_figures/FIG-041-compaction-roots.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "educational_figures/FIG-041-compaction-roots.png": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "educational_figures/FIG-041-compaction-roots.png",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "educational_figures/FIG-042-root-zone-moisture-check.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "educational_figures/FIG-042-root-zone-moisture-check.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "educational_figures/FIG-042-root-zone-moisture-check.png": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "educational_figures/FIG-042-root-zone-moisture-check.png",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "educational_figures/FIG-043-seedling-light-comparison.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "educational_figures/FIG-043-seedling-light-comparison.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "educational_figures/FIG-043-seedling-light-comparison.png": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "educational_figures/FIG-043-seedling-light-comparison.png",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "educational_figures/FIG-044-seed-tray-record.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "educational_figures/FIG-044-seed-tray-record.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "educational_figures/FIG-044-seed-tray-record.png": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "educational_figures/FIG-044-seed-tray-record.png",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "educational_figures/FIG-045-transplant-sequence.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "educational_figures/FIG-045-transplant-sequence.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "educational_figures/FIG-045-transplant-sequence.png": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "educational_figures/FIG-045-transplant-sequence.png",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "educational_figures/FIG-046-root-watering-check.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "educational_figures/FIG-046-root-watering-check.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "educational_figures/FIG-046-root-watering-check.png": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "educational_figures/FIG-046-root-watering-check.png",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "educational_figures/FIG-047-container-drainage.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "educational_figures/FIG-047-container-drainage.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "educational_figures/FIG-047-container-drainage.png": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "educational_figures/FIG-047-container-drainage.png",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "educational_figures/FIG-048-succession-bed-map.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "educational_figures/FIG-048-succession-bed-map.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "educational_figures/FIG-048-succession-bed-map.png": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "educational_figures/FIG-048-succession-bed-map.png",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "educational_figures/FIG-049-crop-rotation-record.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "educational_figures/FIG-049-crop-rotation-record.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "educational_figures/FIG-049-crop-rotation-record.png": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "educational_figures/FIG-049-crop-rotation-record.png",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "educational_figures/FIG-050-compost-troubleshooting.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "educational_figures/FIG-050-compost-troubleshooting.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "educational_figures/FIG-050-compost-troubleshooting.png": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "educational_figures/FIG-050-compost-troubleshooting.png",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "educational_figures/FIG-051-pest-observation-record.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "educational_figures/FIG-051-pest-observation-record.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "educational_figures/FIG-051-pest-observation-record.png": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "educational_figures/FIG-051-pest-observation-record.png",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "educational_figures/FIG-052-ipm-response.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "educational_figures/FIG-052-ipm-response.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "educational_figures/FIG-052-ipm-response.png": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "educational_figures/FIG-052-ipm-response.png",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "educational_figures/FIG-053-irrigation-check.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "educational_figures/FIG-053-irrigation-check.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "educational_figures/FIG-053-irrigation-check.png": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "educational_figures/FIG-053-irrigation-check.png",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "educational_figures/FIG-054-pollinator-nesting.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "educational_figures/FIG-054-pollinator-nesting.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "educational_figures/FIG-054-pollinator-nesting.png": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "educational_figures/FIG-054-pollinator-nesting.png",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "educational_figures/FIG-055-harvest-cue-checklist.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "educational_figures/FIG-055-harvest-cue-checklist.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "educational_figures/FIG-055-harvest-cue-checklist.png": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "educational_figures/FIG-055-harvest-cue-checklist.png",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "educational_figures/FIG-056-seasonal-garden-ledger.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "educational_figures/FIG-056-seasonal-garden-ledger.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "educational_figures/FIG-056-seasonal-garden-ledger.png": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "educational_figures/FIG-056-seasonal-garden-ledger.png",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "educational_figures/FIG-057-tool-cleaning-propagation.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "educational_figures/FIG-057-tool-cleaning-propagation.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "educational_figures/FIG-057-tool-cleaning-propagation.png": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "educational_figures/FIG-057-tool-cleaning-propagation.png",
+      "python_imports": [],
+      "workflow_references": []
+    },
     "educational_figures/README.md": {
       "kind": "file",
       "markdown_links": [],
@@ -16371,6 +16817,13 @@
       "kind": "file",
       "markdown_links": [],
       "path": "educational_figures/diagrams/FIG-026.png",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "educational_figures/diagrams/specs/extended_specs.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "educational_figures/diagrams/specs/extended_specs.json",
       "python_imports": [],
       "workflow_references": []
     },
@@ -16572,6 +17025,7 @@
         "gardening.illustrations.art_direction",
         "gardening.illustrations.art_direction.style_references",
         "gardening.illustrations.art_direction.style_validation",
+        "gardening.illustrations.evidence",
         "gardening.illustrations.publication_gate",
         "google",
         "google.genai",
@@ -16988,7 +17442,8 @@
         "docs/ILLUSTRATION_ART_DIRECTION.md",
         "docs/ILLUSTRATION_PIPELINE.md",
         "docs/ILLUSTRATION_ART_DIRECTION.md",
-        "fonts/OFL-ReenieBeanie.txt"
+        "fonts/OFL-ReenieBeanie.txt",
+        "docs/ILLUSTRATION_ART_DIRECTION.md"
       ],
       "path": "plant_illustrations/README.md",
       "python_imports": [],
@@ -19388,6 +19843,20 @@
       "python_imports": [],
       "workflow_references": []
     },
+    "plant_illustrations/references/TRILLIUM/2321492aa0a4-Purple_Trillium_ovatum_Sonoma.jpg": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "plant_illustrations/references/TRILLIUM/2321492aa0a4-Purple_Trillium_ovatum_Sonoma.jpg",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "plant_illustrations/references/TRILLIUM/ef953c367ba8-White_Trillium_ovatum_Sonoma.jpg": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "plant_illustrations/references/TRILLIUM/ef953c367ba8-White_Trillium_ovatum_Sonoma.jpg",
+      "python_imports": [],
+      "workflow_references": []
+    },
     "plant_illustrations/reports/candidate_audit.csv": {
       "kind": "file",
       "markdown_links": [],
@@ -19784,6 +20253,27 @@
       "python_imports": [],
       "workflow_references": []
     },
+    "reports/BOTANICAL_CREDENTIAL_READINESS.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "reports/BOTANICAL_CREDENTIAL_READINESS.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "reports/BOTANICAL_CREDENTIAL_READINESS.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "reports/BOTANICAL_CREDENTIAL_READINESS.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "reports/BOTANICAL_EVIDENCE_BLOCKERS.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "reports/BOTANICAL_EVIDENCE_BLOCKERS.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
     "reports/BOTANICAL_EVIDENCE_VALIDATION.csv": {
       "kind": "file",
       "markdown_links": [],
@@ -19802,6 +20292,69 @@
       "kind": "file",
       "markdown_links": [],
       "path": "reports/BOTANICAL_EVIDENCE_VALIDATION.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "reports/BOTANICAL_NETWORK_DIAGNOSTICS.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "reports/BOTANICAL_NETWORK_DIAGNOSTICS.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "reports/BOTANICAL_NETWORK_DIAGNOSTICS.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "reports/BOTANICAL_NETWORK_DIAGNOSTICS.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "reports/BOTANICAL_REFERENCE_IMAGE_AUDIT.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "reports/BOTANICAL_REFERENCE_IMAGE_AUDIT.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "reports/BOTANICAL_REFERENCE_IMAGE_AUDIT.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "reports/BOTANICAL_REFERENCE_IMAGE_AUDIT.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "reports/BOTANICAL_RESEARCH_CAMPAIGN.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "reports/BOTANICAL_RESEARCH_CAMPAIGN.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "reports/BOTANICAL_SOURCE_INTEGRITY.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "reports/BOTANICAL_SOURCE_INTEGRITY.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "reports/BOTANICAL_SOURCE_INTEGRITY.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "reports/BOTANICAL_SOURCE_INTEGRITY.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "reports/BOTANICAL_TAXONOMY_CONFLICTS.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "reports/BOTANICAL_TAXONOMY_CONFLICTS.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "reports/BOTANICAL_TAXONOMY_CONFLICTS.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "reports/BOTANICAL_TAXONOMY_CONFLICTS.md",
       "python_imports": [],
       "workflow_references": []
     },
@@ -20207,6 +20760,13 @@
       "kind": "file",
       "markdown_links": [],
       "path": "reports/VERIFICATION_AUDIT.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "reports/botanical_research_campaign.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "reports/botanical_research_campaign.json",
       "python_imports": [],
       "workflow_references": []
     },
@@ -21796,6 +22356,1938 @@
       "kind": "file",
       "markdown_links": [],
       "path": "requirements.txt",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/archive/index.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/archive/index.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-allium.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-allium.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-ammi-majus.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-ammi-majus.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-anemone.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-anemone.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-antirrhinum.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-antirrhinum.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-apple.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-apple.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-arugula.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-arugula.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-asparagus.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-asparagus.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-asters.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-asters.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-astilbe.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-astilbe.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-aubretia.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-aubretia.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-azalea.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-azalea.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-basil.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-basil.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-beans.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-beans.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-beets.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-beets.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-bell-pepper.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-bell-pepper.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-bleeding-heart.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-bleeding-heart.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-blueberries.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-blueberries.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-borage.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-borage.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-broccoli.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-broccoli.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-brussels-sprouts.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-brussels-sprouts.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-buddleja.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-buddleja.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-cabbage.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-cabbage.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-calendula.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-calendula.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-camas.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-camas.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-camassia.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-camassia.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-camellia.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-camellia.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-cantaloupe.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-cantaloupe.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-carrots.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-carrots.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-cauliflower.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-cauliflower.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-celery.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-celery.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-celosia.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-celosia.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-cherry.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-cherry.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-chervil.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-chervil.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-chives.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-chives.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-cilantro.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-cilantro.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-clematis-group-3.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-clematis-group-3.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-clematis-montana.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-clematis-montana.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-cleome.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-cleome.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-corn.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-corn.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-cornflower.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-cornflower.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-cosmos.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-cosmos.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-crocus.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-crocus.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-cucumber.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-cucumber.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-currants.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-currants.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-daffodil.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-daffodil.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-dahlia.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-dahlia.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-daylily.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-daylily.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-delphinium.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-delphinium.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-deutzia.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-deutzia.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-dill.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-dill.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-echinacea.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-echinacea.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-eggplant.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-eggplant.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-fennel.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-fennel.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-ferns.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-ferns.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-forsythia.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-forsythia.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-gaillardia.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-gaillardia.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-garlic.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-garlic.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-garry-oak.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-garry-oak.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-gladiolus.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-gladiolus.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-globe-artichoke.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-globe-artichoke.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-gooseberries.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-gooseberries.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-grapes.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-grapes.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-hellebores.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-hellebores.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-heuchera.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-heuchera.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-honeysuckle.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-honeysuckle.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-hostas.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-hostas.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-hyacinth.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-hyacinth.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-hyacinths.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-hyacinths.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-hydrangea-paniculata.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-hydrangea-paniculata.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-iberis.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-iberis.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-impatiens.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-impatiens.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-iris.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-iris.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-kerria.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-kerria.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-kohlrabi.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-kohlrabi.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-larkspur.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-larkspur.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-lavender.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-lavender.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-leeks.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-leeks.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-lettuce.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-lettuce.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-lobelia.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-lobelia.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-magnolia.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-magnolia.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-marigold.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-marigold.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-melons.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-melons.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-morning-glory.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-morning-glory.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-muscari.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-muscari.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-nasturtium.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-nasturtium.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-nicotiana.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-nicotiana.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-nigella.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-nigella.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-okra.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-okra.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-oregano.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-oregano.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-orlaya.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-orlaya.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-ornamental-grasses.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-ornamental-grasses.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-osoberry.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-osoberry.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-pansy.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-pansy.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-parsley.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-parsley.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-parsnips.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-parsnips.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-pear.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-pear.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-peas.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-peas.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-peony.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-peony.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-petunias.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-petunias.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-philadelphus.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-philadelphus.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-pieris.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-pieris.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-plum.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-plum.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-poppy.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-poppy.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-potatoes.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-potatoes.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-primula.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-primula.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-raspberries.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-raspberries.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-red-flowering-currant.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-red-flowering-currant.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-rhododendron.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-rhododendron.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-rhubarb.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-rhubarb.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-rosemary.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-rosemary.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-roses.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-roses.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-rudbeckia.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-rudbeckia.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-salvia-nemorosa.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-salvia-nemorosa.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-scabiosa.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-scabiosa.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-sedum.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-sedum.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-snapdragons.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-snapdragons.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-snowdrops.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-snowdrops.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-spinach.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-spinach.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-spiraea.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-spiraea.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-statice.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-statice.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-stocks.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-stocks.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-strawberries.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-strawberries.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-strawflower.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-strawflower.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-summer-squash.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-summer-squash.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-sunflower.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-sunflower.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-sweet-pea.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-sweet-pea.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-sweet-potato.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-sweet-potato.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-swiss-chard.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-swiss-chard.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-sword-fern.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-sword-fern.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-thyme.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-thyme.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-tomatoes.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-tomatoes.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-trillium.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-trillium.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-tulip.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-tulip.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-wallflower.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-wallflower.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-wisteria.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-wisteria.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-witch-hazel.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-witch-hazel.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/candidate_records/plant-zinnia.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/candidate_records/plant-zinnia.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-allium.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-allium.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-ammi-majus.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-ammi-majus.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-anemone.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-anemone.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-antirrhinum.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-antirrhinum.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-apple.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-apple.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-arugula.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-arugula.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-asparagus.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-asparagus.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-asters.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-asters.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-astilbe.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-astilbe.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-aubretia.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-aubretia.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-azalea.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-azalea.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-basil.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-basil.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-beans.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-beans.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-beets.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-beets.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-bell-pepper.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-bell-pepper.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-bleeding-heart.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-bleeding-heart.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-blueberries.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-blueberries.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-borage.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-borage.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-broccoli.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-broccoli.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-brussels-sprouts.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-brussels-sprouts.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-buddleja.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-buddleja.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-cabbage.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-cabbage.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-calendula.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-calendula.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-camas.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-camas.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-camassia.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-camassia.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-camellia.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-camellia.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-cantaloupe.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-cantaloupe.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-carrots.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-carrots.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-cauliflower.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-cauliflower.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-celery.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-celery.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-celosia.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-celosia.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-cherry.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-cherry.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-chervil.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-chervil.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-chives.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-chives.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-cilantro.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-cilantro.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-clematis-group-3.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-clematis-group-3.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-clematis-montana.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-clematis-montana.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-cleome.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-cleome.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-corn.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-corn.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-cornflower.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-cornflower.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-cosmos.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-cosmos.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-crocus.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-crocus.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-cucumber.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-cucumber.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-currants.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-currants.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-daffodil.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-daffodil.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-dahlia.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-dahlia.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-daylily.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-daylily.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-delphinium.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-delphinium.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-deutzia.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-deutzia.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-dill.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-dill.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-echinacea.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-echinacea.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-eggplant.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-eggplant.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-fennel.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-fennel.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-ferns.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-ferns.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-forsythia.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-forsythia.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-gaillardia.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-gaillardia.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-garlic.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-garlic.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-garry-oak.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-garry-oak.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-gladiolus.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-gladiolus.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-globe-artichoke.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-globe-artichoke.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-gooseberries.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-gooseberries.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-grapes.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-grapes.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-hellebores.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-hellebores.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-heuchera.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-heuchera.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-honeysuckle.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-honeysuckle.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-hostas.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-hostas.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-hyacinth.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-hyacinth.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-hyacinths.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-hyacinths.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-hydrangea-paniculata.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-hydrangea-paniculata.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-iberis.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-iberis.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-impatiens.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-impatiens.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-iris.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-iris.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-kerria.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-kerria.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-kohlrabi.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-kohlrabi.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-larkspur.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-larkspur.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-lavender.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-lavender.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-leeks.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-leeks.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-lettuce.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-lettuce.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-lobelia.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-lobelia.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-magnolia.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-magnolia.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-marigold.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-marigold.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-melons.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-melons.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-morning-glory.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-morning-glory.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-muscari.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-muscari.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-nasturtium.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-nasturtium.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-nicotiana.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-nicotiana.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-nigella.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-nigella.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-okra.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-okra.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-oregano.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-oregano.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-orlaya.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-orlaya.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-ornamental-grasses.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-ornamental-grasses.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-osoberry.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-osoberry.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-pansy.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-pansy.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-parsley.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-parsley.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-parsnips.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-parsnips.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-pear.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-pear.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-peas.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-peas.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-peony.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-peony.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-petunias.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-petunias.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-philadelphus.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-philadelphus.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-pieris.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-pieris.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-plum.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-plum.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-poppy.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-poppy.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-potatoes.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-potatoes.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-primula.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-primula.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-raspberries.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-raspberries.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-red-flowering-currant.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-red-flowering-currant.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-rhododendron.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-rhododendron.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-rhubarb.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-rhubarb.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-rosemary.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-rosemary.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-roses.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-roses.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-rudbeckia.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-rudbeckia.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-salvia-nemorosa.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-salvia-nemorosa.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-scabiosa.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-scabiosa.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-sedum.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-sedum.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-snapdragons.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-snapdragons.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-snowdrops.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-snowdrops.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-spinach.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-spinach.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-spiraea.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-spiraea.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-statice.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-statice.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-stocks.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-stocks.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-strawberries.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-strawberries.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-strawflower.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-strawflower.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-summer-squash.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-summer-squash.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-sunflower.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-sunflower.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-sweet-pea.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-sweet-pea.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-sweet-potato.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-sweet-potato.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-swiss-chard.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-swiss-chard.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-sword-fern.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-sword-fern.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-thyme.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-thyme.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-tomatoes.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-tomatoes.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-trillium.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-trillium.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-tulip.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-tulip.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-wallflower.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-wallflower.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-wisteria.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-wisteria.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-witch-hazel.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-witch-hazel.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/plant_reports/plant-zinnia.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/plant_reports/plant-zinnia.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research/research_runs/20261205T200054Z-81d0dc07/checkpoint.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research/research_runs/20261205T200054Z-81d0dc07/checkpoint.json",
       "python_imports": [],
       "workflow_references": []
     },
@@ -23570,6 +26062,20 @@
       "python_imports": [],
       "workflow_references": []
     },
+    "research_evidence/relay/scheduled-46583033032/gbif_taxonomy_candidates.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research_evidence/relay/scheduled-46583033032/gbif_taxonomy_candidates.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "research_evidence/relay/scheduled-46583033032/index.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "research_evidence/relay/scheduled-46583033032/index.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
     "review_chart_sources.py": {
       "kind": "file",
       "markdown_links": [],
@@ -23709,6 +26215,11 @@
         "gardening.illustrations",
         "gardening.illustrations.art_direction",
         "gardening.research",
+        "gardening.research.archive",
+        "gardening.research.browser",
+        "gardening.research.campaign_report",
+        "gardening.research.capture",
+        "gardening.research.client",
         "gardening.research.gbif",
         "gardening.validation",
         "gardening.verification",
@@ -24074,9 +26585,12 @@
         "__future__",
         "csv",
         "dataclasses",
+        "datetime",
         "gardening.illustrations.publication_gate",
+        "gardening.research.assessment",
         "json",
         "pathlib",
+        "re",
         "urllib.parse"
       ],
       "workflow_references": []
@@ -24289,6 +26803,7 @@
       "path": "src/gardening/illustrations/publication_gate.py",
       "python_imports": [
         "__future__",
+        "gardening.research.assessment",
         "hashlib",
         "json",
         "pathlib",
@@ -24632,6 +27147,186 @@
       "python_imports": [],
       "workflow_references": []
     },
+    "src/gardening/research/archive.py": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "src/gardening/research/archive.py",
+      "python_imports": [
+        "__future__",
+        "datetime",
+        "gardening.research.assessment",
+        "hashlib",
+        "json",
+        "pathlib",
+        "re",
+        "tempfile",
+        "urllib.parse"
+      ],
+      "workflow_references": []
+    },
+    "src/gardening/research/assessment.py": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "src/gardening/research/assessment.py",
+      "python_imports": [
+        "PIL",
+        "__future__",
+        "collections",
+        "dataclasses",
+        "datetime",
+        "gardening.illustrations.evidence",
+        "gardening.research.client",
+        "hashlib",
+        "json",
+        "pathlib",
+        "re",
+        "typing",
+        "urllib.parse"
+      ],
+      "workflow_references": []
+    },
+    "src/gardening/research/browser.py": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "src/gardening/research/browser.py",
+      "python_imports": [
+        "__future__",
+        "email.message",
+        "gardening.research.assessment",
+        "gardening.research.client",
+        "gardening.research.exceptions",
+        "io",
+        "pathlib",
+        "playwright.sync_api",
+        "typing",
+        "urllib.error",
+        "urllib.parse"
+      ],
+      "workflow_references": []
+    },
+    "src/gardening/research/campaign.py": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "src/gardening/research/campaign.py",
+      "python_imports": [
+        "__future__",
+        "csv",
+        "datetime",
+        "gardening.illustrations.evidence",
+        "gardening.research.client",
+        "gardening.research.providers",
+        "hashlib",
+        "json",
+        "logging",
+        "pathlib",
+        "typing",
+        "uuid"
+      ],
+      "workflow_references": []
+    },
+    "src/gardening/research/campaign_report.py": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "src/gardening/research/campaign_report.py",
+      "python_imports": [
+        "PIL",
+        "__future__",
+        "collections",
+        "datetime",
+        "gardening.illustrations.evidence",
+        "json",
+        "pathlib",
+        "re",
+        "typing",
+        "urllib.parse"
+      ],
+      "workflow_references": []
+    },
+    "src/gardening/research/capture.py": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "src/gardening/research/capture.py",
+      "python_imports": [
+        "__future__",
+        "datetime",
+        "gardening.research.assessment",
+        "gardening.research.client",
+        "hashlib",
+        "json",
+        "pathlib",
+        "re",
+        "tempfile",
+        "urllib.parse"
+      ],
+      "workflow_references": []
+    },
+    "src/gardening/research/client.py": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "src/gardening/research/client.py",
+      "python_imports": [
+        "__future__",
+        "base64",
+        "datetime",
+        "email.utils",
+        "gardening.research.exceptions",
+        "hashlib",
+        "json",
+        "math",
+        "pathlib",
+        "random",
+        "socket",
+        "sqlite3",
+        "ssl",
+        "tempfile",
+        "threading",
+        "time",
+        "typing",
+        "urllib.error",
+        "urllib.parse",
+        "urllib.request"
+      ],
+      "workflow_references": []
+    },
+    "src/gardening/research/credentials.py": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "src/gardening/research/credentials.py",
+      "python_imports": [
+        "__future__",
+        "datetime",
+        "json",
+        "os",
+        "pathlib",
+        "urllib.error",
+        "urllib.request"
+      ],
+      "workflow_references": []
+    },
+    "src/gardening/research/diagnostics.py": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "src/gardening/research/diagnostics.py",
+      "python_imports": [
+        "__future__",
+        "gardening.research.client",
+        "gardening.research.providers",
+        "json",
+        "pathlib",
+        "socket",
+        "ssl",
+        "time",
+        "urllib.parse"
+      ],
+      "workflow_references": []
+    },
+    "src/gardening/research/exceptions.py": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "src/gardening/research/exceptions.py",
+      "python_imports": [],
+      "workflow_references": []
+    },
     "src/gardening/research/gbif.py": {
       "kind": "file",
       "markdown_links": [],
@@ -24668,6 +27363,16 @@
       ],
       "workflow_references": []
     },
+    "src/gardening/research/providers.py": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "src/gardening/research/providers.py",
+      "python_imports": [
+        "__future__",
+        "urllib.parse"
+      ],
+      "workflow_references": []
+    },
     "src/gardening/research/relay.py": {
       "kind": "file",
       "markdown_links": [],
@@ -24687,6 +27392,16 @@
         "urllib.parse",
         "urllib.request",
         "uuid"
+      ],
+      "workflow_references": []
+    },
+    "src/gardening/research/source_registry.py": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "src/gardening/research/source_registry.py",
+      "python_imports": [
+        "__future__",
+        "urllib.parse"
       ],
       "workflow_references": []
     },
@@ -24771,6 +27486,7 @@
         "gardening.config",
         "gardening.publishing.combined_pdf",
         "gardening.reporting.repository_inventory",
+        "gardening.research.archive",
         "hashlib",
         "json",
         "math",
@@ -24942,6 +27658,7 @@
         "build_final_encyclopedia_pdf",
         "csv",
         "generate_illustrations",
+        "hashlib",
         "illustration_assets",
         "io",
         "json",
@@ -24992,6 +27709,22 @@
         "hashlib",
         "json",
         "pathlib"
+      ],
+      "workflow_references": []
+    },
+    "tests/unit/test_botanical_research_client.py": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "tests/unit/test_botanical_research_client.py",
+      "python_imports": [
+        "__future__",
+        "gardening.research.client",
+        "gardening.research.exceptions",
+        "io",
+        "json",
+        "pathlib",
+        "pytest",
+        "urllib.error"
       ],
       "workflow_references": []
     },
@@ -25224,7 +27957,9 @@
         "gardening.illustrations.evidence",
         "gardening.illustrations.prompts",
         "gardening.illustrations.publication_gate",
+        "gardening.research",
         "generate_illustrations",
+        "hashlib",
         "io",
         "json",
         "pathlib",
@@ -25281,6 +28016,78 @@
       ],
       "workflow_references": []
     },
+    "tests/unit/test_research_archive.py": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "tests/unit/test_research_archive.py",
+      "python_imports": [
+        "__future__",
+        "datetime",
+        "gardening.cli",
+        "gardening.research.archive",
+        "gardening.research.assessment",
+        "gardening.research.capture",
+        "gardening.research.client",
+        "gardening.research.exceptions",
+        "json",
+        "pathlib",
+        "pytest"
+      ],
+      "workflow_references": []
+    },
+    "tests/unit/test_research_assessment.py": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "tests/unit/test_research_assessment.py",
+      "python_imports": [
+        "__future__",
+        "gardening.research.assessment",
+        "hashlib",
+        "json",
+        "pytest"
+      ],
+      "workflow_references": []
+    },
+    "tests/unit/test_research_browser.py": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "tests/unit/test_research_browser.py",
+      "python_imports": [
+        "__future__",
+        "gardening.research.browser",
+        "gardening.research.capture",
+        "gardening.research.client",
+        "gardening.research.exceptions",
+        "io",
+        "pytest",
+        "urllib.error"
+      ],
+      "workflow_references": []
+    },
+    "tests/unit/test_research_capture.py": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "tests/unit/test_research_capture.py",
+      "python_imports": [
+        "__future__",
+        "gardening.research.capture",
+        "hashlib",
+        "pytest"
+      ],
+      "workflow_references": []
+    },
+    "tests/unit/test_research_resilience.py": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "tests/unit/test_research_resilience.py",
+      "python_imports": [
+        "__future__",
+        "gardening.research",
+        "hashlib",
+        "json"
+      ],
+      "workflow_references": []
+    },
     "tests/unit/test_review_chart_sources.py": {
       "kind": "file",
       "markdown_links": [],
@@ -25291,6 +28098,25 @@
         "json",
         "pytest",
         "review_chart_sources"
+      ],
+      "workflow_references": []
+    },
+    "tests/unit/test_risk_based_assessment.py": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "tests/unit/test_risk_based_assessment.py",
+      "python_imports": [
+        "PIL",
+        "__future__",
+        "datetime",
+        "gardening.illustrations.evidence",
+        "gardening.illustrations.prompts",
+        "gardening.illustrations.publication_gate",
+        "gardening.research.assessment",
+        "gardening.research.campaign_report",
+        "hashlib",
+        "json",
+        "pathlib"
       ],
       "workflow_references": []
     },
@@ -25323,6 +28149,147 @@
       ],
       "workflow_references": []
     },
+    "tools/research/assess_gbif_taxon.py": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "tools/research/assess_gbif_taxon.py",
+      "python_imports": [
+        "__future__",
+        "argparse",
+        "gardening.research.assessment",
+        "gardening.research.client",
+        "json",
+        "pathlib",
+        "sys"
+      ],
+      "workflow_references": []
+    },
+    "tools/research/credential_preflight.py": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "tools/research/credential_preflight.py",
+      "python_imports": [
+        "__future__",
+        "gardening.research.credentials",
+        "pathlib",
+        "sys"
+      ],
+      "workflow_references": []
+    },
+    "tools/research/export_research_report.py": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "tools/research/export_research_report.py",
+      "python_imports": [
+        "__future__",
+        "gardening.research.campaign_report",
+        "pathlib",
+        "sys"
+      ],
+      "workflow_references": []
+    },
+    "tools/research/network_preflight.py": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "tools/research/network_preflight.py",
+      "python_imports": [
+        "__future__",
+        "gardening.research.diagnostics",
+        "pathlib",
+        "sys"
+      ],
+      "workflow_references": []
+    },
+    "tools/research/reference_image_audit.py": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "tools/research/reference_image_audit.py",
+      "python_imports": [
+        "__future__",
+        "gardening.research.campaign_report",
+        "pathlib",
+        "sys"
+      ],
+      "workflow_references": []
+    },
+    "tools/research/research_all_plants.py": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "tools/research/research_all_plants.py",
+      "python_imports": [
+        "__future__",
+        "argparse",
+        "csv",
+        "gardening.research.campaign",
+        "pathlib",
+        "sys"
+      ],
+      "workflow_references": []
+    },
+    "tools/research/research_single_plant.py": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "tools/research/research_single_plant.py",
+      "python_imports": [
+        "__future__",
+        "argparse",
+        "gardening.research.campaign",
+        "pathlib",
+        "sys"
+      ],
+      "workflow_references": []
+    },
+    "tools/research/resume_research.py": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "tools/research/resume_research.py",
+      "python_imports": [
+        "__future__",
+        "argparse",
+        "csv",
+        "gardening.research.campaign",
+        "pathlib",
+        "sys"
+      ],
+      "workflow_references": []
+    },
+    "tools/research/source_integrity_check.py": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "tools/research/source_integrity_check.py",
+      "python_imports": [
+        "__future__",
+        "gardening.research.campaign_report",
+        "pathlib",
+        "sys"
+      ],
+      "workflow_references": []
+    },
+    "tools/research/taxonomy_crosscheck.py": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "tools/research/taxonomy_crosscheck.py",
+      "python_imports": [
+        "__future__",
+        "gardening.research.campaign_report",
+        "pathlib",
+        "sys"
+      ],
+      "workflow_references": []
+    },
+    "tools/research/verify_candidate_separation.py": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "tools/research/verify_candidate_separation.py",
+      "python_imports": [
+        "__future__",
+        "gardening.illustrations.evidence",
+        "json",
+        "pathlib",
+        "sys"
+      ],
+      "workflow_references": []
+    },
     "validate_pipeline.py": {
       "kind": "file",
       "markdown_links": [],
@@ -25335,7 +28302,7 @@
       "workflow_references": []
     }
   },
-  "reference_count": 454,
+  "reference_count": 589,
   "references": [
     {
       "kind": "workflow-action",
@@ -25489,6 +28456,26 @@
     },
     {
       "kind": "workflow-action",
+      "source": ".github/workflows/botanical-credential-preflight.yml",
+      "target": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-credential-preflight.yml",
+      "target": "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-credential-preflight.yml",
+      "target": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-credential-preflight.yml",
+      "target": "tools/research/credential_preflight.py"
+    },
+    {
+      "kind": "workflow-action",
       "source": ".github/workflows/botanical-evidence-audit.yml",
       "target": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
     },
@@ -25521,6 +28508,281 @@
       "kind": "workflow-action",
       "source": ".github/workflows/botanical-evidence-audit.yml",
       "target": "requirements.lock.txt"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-network-diagnostics.yml",
+      "target": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-network-diagnostics.yml",
+      "target": "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-network-diagnostics.yml",
+      "target": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-network-diagnostics.yml",
+      "target": "requirements.lock.txt"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-network-diagnostics.yml",
+      "target": "tools/research/network_preflight.py"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-reference-image-audit.yml",
+      "target": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-reference-image-audit.yml",
+      "target": "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-reference-image-audit.yml",
+      "target": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-reference-image-audit.yml",
+      "target": "plant_illustrations/manifests/reference_review_queue.json"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-reference-image-audit.yml",
+      "target": "reports/BOTANICAL_REFERENCE_IMAGE_AUDIT.json"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-reference-image-audit.yml",
+      "target": "reports/BOTANICAL_REFERENCE_IMAGE_AUDIT.md"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-reference-image-audit.yml",
+      "target": "requirements.lock.txt"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-reference-image-audit.yml",
+      "target": "tools/research/reference_image_audit.py"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-research-campaign.yml",
+      "target": "actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-research-campaign.yml",
+      "target": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-research-campaign.yml",
+      "target": "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-research-campaign.yml",
+      "target": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-research-campaign.yml",
+      "target": "reports/BOTANICAL_EVIDENCE_BLOCKERS.md"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-research-campaign.yml",
+      "target": "reports/BOTANICAL_RESEARCH_CAMPAIGN.md"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-research-campaign.yml",
+      "target": "reports/BOTANICAL_TAXONOMY_CONFLICTS.json"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-research-campaign.yml",
+      "target": "reports/BOTANICAL_TAXONOMY_CONFLICTS.md"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-research-campaign.yml",
+      "target": "reports/botanical_research_campaign.json"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-research-campaign.yml",
+      "target": "requirements.lock.txt"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-research-campaign.yml",
+      "target": "tools/research/export_research_report.py"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-research-campaign.yml",
+      "target": "tools/research/research_all_plants.py"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-research-campaign.yml",
+      "target": "tools/research/research_single_plant.py"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-research-recovery.yml",
+      "target": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-research-recovery.yml",
+      "target": "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-research-recovery.yml",
+      "target": "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-research-recovery.yml",
+      "target": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-research-recovery.yml",
+      "target": "reports/botanical_research_campaign.json"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-research-recovery.yml",
+      "target": "requirements.lock.txt"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-research-recovery.yml",
+      "target": "tools/research/export_research_report.py"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-research-recovery.yml",
+      "target": "tools/research/resume_research.py"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-research-single.yml",
+      "target": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-research-single.yml",
+      "target": "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-research-single.yml",
+      "target": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-research-single.yml",
+      "target": "plant_registry.csv"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-research-single.yml",
+      "target": "reports/botanical_research_campaign.json"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-research-single.yml",
+      "target": "requirements.lock.txt"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-research-single.yml",
+      "target": "tools/research/export_research_report.py"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-research-single.yml",
+      "target": "tools/research/research_single_plant.py"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-source-integrity.yml",
+      "target": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-source-integrity.yml",
+      "target": "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-source-integrity.yml",
+      "target": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-source-integrity.yml",
+      "target": "requirements.lock.txt"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-source-integrity.yml",
+      "target": "tools/research/reference_image_audit.py"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-source-integrity.yml",
+      "target": "tools/research/source_integrity_check.py"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-source-integrity.yml",
+      "target": "tools/research/verify_candidate_separation.py"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-taxonomy-reconciliation.yml",
+      "target": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-taxonomy-reconciliation.yml",
+      "target": "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-taxonomy-reconciliation.yml",
+      "target": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-taxonomy-reconciliation.yml",
+      "target": "requirements.lock.txt"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-taxonomy-reconciliation.yml",
+      "target": "tools/research/research_all_plants.py"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/botanical-taxonomy-reconciliation.yml",
+      "target": "tools/research/taxonomy_crosscheck.py"
     },
     {
       "kind": "workflow-action",
@@ -26060,6 +29322,11 @@
     {
       "kind": "workflow-action",
       "source": ".github/workflows/validate-botanical-evidence.yml",
+      "target": "reports/BOTANICAL_EVIDENCE_BLOCKERS.md"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/validate-botanical-evidence.yml",
       "target": "reports/BOTANICAL_EVIDENCE_VALIDATION.csv"
     },
     {
@@ -26070,7 +29337,37 @@
     {
       "kind": "workflow-action",
       "source": ".github/workflows/validate-botanical-evidence.yml",
+      "target": "reports/BOTANICAL_REFERENCE_IMAGE_AUDIT.json"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/validate-botanical-evidence.yml",
+      "target": "reports/BOTANICAL_TAXONOMY_CONFLICTS.json"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/validate-botanical-evidence.yml",
+      "target": "reports/botanical_research_campaign.json"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/validate-botanical-evidence.yml",
       "target": "requirements.lock.txt"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/validate-botanical-evidence.yml",
+      "target": "tools/research/export_research_report.py"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/validate-botanical-evidence.yml",
+      "target": "tools/research/reference_image_audit.py"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/validate-botanical-evidence.yml",
+      "target": "tools/research/verify_candidate_separation.py"
     },
     {
       "kind": "markdown-link",
@@ -26091,6 +29388,16 @@
       "kind": "markdown-link",
       "source": "CONTRIBUTING.md",
       "target": "docs/BUILD_AND_RELEASE.md"
+    },
+    {
+      "kind": "markdown-link",
+      "source": "CONTRIBUTING.md",
+      "target": "docs/BUILD_AND_RELEASE.md"
+    },
+    {
+      "kind": "markdown-link",
+      "source": "CONTRIBUTING.md",
+      "target": "docs/ILLUSTRATION_ART_DIRECTION.md"
     },
     {
       "kind": "markdown-link",
@@ -26201,6 +29508,11 @@
       "kind": "markdown-link",
       "source": "ERRINGTON_GROWER_HANDBOOK.md",
       "target": "docs/RESEARCH_LIBRARY.md"
+    },
+    {
+      "kind": "markdown-link",
+      "source": "ERRINGTON_ILLUSTRATION_BRIEFS_AND_PROMPTS.md",
+      "target": "docs/ILLUSTRATION_ART_DIRECTION.md"
     },
     {
       "kind": "markdown-link",
@@ -26404,6 +29716,21 @@
     },
     {
       "kind": "markdown-link",
+      "source": "docs/BOTANICAL_VERIFICATION.md",
+      "target": "docs/RESEARCH_LIBRARY.md"
+    },
+    {
+      "kind": "markdown-link",
+      "source": "docs/BUILD_AND_RELEASE.md",
+      "target": "docs/ILLUSTRATION_ART_DIRECTION.md"
+    },
+    {
+      "kind": "markdown-link",
+      "source": "docs/BUILD_AND_RELEASE.md",
+      "target": "docs/RESEARCH_LIBRARY.md"
+    },
+    {
+      "kind": "markdown-link",
       "source": "docs/DATA_DICTIONARY.md",
       "target": "docs/RESEARCH_LIBRARY.md"
     },
@@ -26426,6 +29753,11 @@
       "kind": "markdown-link",
       "source": "docs/FIGURE_PRODUCTION.md",
       "target": "reports/FIGURE_SOURCE_REDISTRIBUTION.md"
+    },
+    {
+      "kind": "markdown-link",
+      "source": "docs/GARDENING_REFERENCE_CATALOG.md",
+      "target": "docs/RESEARCH_LIBRARY.md"
     },
     {
       "kind": "markdown-link",
@@ -26460,7 +29792,17 @@
     {
       "kind": "markdown-link",
       "source": "docs/ILLUSTRATION_POLICY.md",
+      "target": "docs/ILLUSTRATION_ART_DIRECTION.md"
+    },
+    {
+      "kind": "markdown-link",
+      "source": "docs/ILLUSTRATION_POLICY.md",
       "target": "docs/ILLUSTRATION_STYLE_SCRIPT.md"
+    },
+    {
+      "kind": "markdown-link",
+      "source": "docs/ILLUSTRATION_STYLE_SCRIPT.md",
+      "target": "docs/ILLUSTRATION_ART_DIRECTION.md"
     },
     {
       "kind": "markdown-link",
@@ -26476,6 +29818,11 @@
       "kind": "markdown-link",
       "source": "docs/PUBLICATION_GUIDE.md",
       "target": "Errington_Complete_Gardening_Handbook.pdf"
+    },
+    {
+      "kind": "markdown-link",
+      "source": "docs/PUBLICATION_GUIDE.md",
+      "target": "docs/ILLUSTRATION_ART_DIRECTION.md"
     },
     {
       "kind": "markdown-link",
@@ -26660,6 +30007,11 @@
     {
       "kind": "markdown-link",
       "source": "docs/RESEARCH_LIBRARY.md",
+      "target": "docs/GARDENING_REFERENCE_CATALOG.md"
+    },
+    {
+      "kind": "markdown-link",
+      "source": "docs/RESEARCH_LIBRARY.md",
       "target": "docs/ILLUSTRATION_POLICY.md"
     },
     {
@@ -26715,6 +30067,11 @@
     {
       "kind": "python-import",
       "source": "generate_illustrations.py",
+      "target": "src/gardening/illustrations/evidence"
+    },
+    {
+      "kind": "python-import",
+      "source": "generate_illustrations.py",
       "target": "src/gardening/illustrations/publication_gate"
     },
     {
@@ -26741,6 +30098,11 @@
       "kind": "python-import",
       "source": "parse_errington_calendar.py",
       "target": "src/gardening/parsing/calendar"
+    },
+    {
+      "kind": "markdown-link",
+      "source": "plant_illustrations/README.md",
+      "target": "docs/ILLUSTRATION_ART_DIRECTION.md"
     },
     {
       "kind": "markdown-link",
@@ -26841,6 +30203,31 @@
       "kind": "python-import",
       "source": "src/gardening/cli.py",
       "target": "src/gardening/research"
+    },
+    {
+      "kind": "python-import",
+      "source": "src/gardening/cli.py",
+      "target": "src/gardening/research/archive"
+    },
+    {
+      "kind": "python-import",
+      "source": "src/gardening/cli.py",
+      "target": "src/gardening/research/browser"
+    },
+    {
+      "kind": "python-import",
+      "source": "src/gardening/cli.py",
+      "target": "src/gardening/research/campaign_report"
+    },
+    {
+      "kind": "python-import",
+      "source": "src/gardening/cli.py",
+      "target": "src/gardening/research/capture"
+    },
+    {
+      "kind": "python-import",
+      "source": "src/gardening/cli.py",
+      "target": "src/gardening/research/client"
     },
     {
       "kind": "python-import",
@@ -27069,6 +30456,11 @@
     },
     {
       "kind": "python-import",
+      "source": "src/gardening/illustrations/evidence.py",
+      "target": "src/gardening/research/assessment"
+    },
+    {
+      "kind": "python-import",
       "source": "src/gardening/illustrations/gpu_jobs.py",
       "target": "src/gardening/illustrations"
     },
@@ -27176,6 +30568,11 @@
       "kind": "python-import",
       "source": "src/gardening/illustrations/providers.py",
       "target": "src/gardening/illustrations"
+    },
+    {
+      "kind": "python-import",
+      "source": "src/gardening/illustrations/publication_gate.py",
+      "target": "src/gardening/research/assessment"
     },
     {
       "kind": "python-import",
@@ -27329,6 +30726,81 @@
     },
     {
       "kind": "python-import",
+      "source": "src/gardening/research/archive.py",
+      "target": "src/gardening/research/assessment"
+    },
+    {
+      "kind": "python-import",
+      "source": "src/gardening/research/assessment.py",
+      "target": "src/gardening/illustrations/evidence"
+    },
+    {
+      "kind": "python-import",
+      "source": "src/gardening/research/assessment.py",
+      "target": "src/gardening/research/client"
+    },
+    {
+      "kind": "python-import",
+      "source": "src/gardening/research/browser.py",
+      "target": "src/gardening/research/assessment"
+    },
+    {
+      "kind": "python-import",
+      "source": "src/gardening/research/browser.py",
+      "target": "src/gardening/research/client"
+    },
+    {
+      "kind": "python-import",
+      "source": "src/gardening/research/browser.py",
+      "target": "src/gardening/research/exceptions"
+    },
+    {
+      "kind": "python-import",
+      "source": "src/gardening/research/campaign.py",
+      "target": "src/gardening/illustrations/evidence"
+    },
+    {
+      "kind": "python-import",
+      "source": "src/gardening/research/campaign.py",
+      "target": "src/gardening/research/client"
+    },
+    {
+      "kind": "python-import",
+      "source": "src/gardening/research/campaign.py",
+      "target": "src/gardening/research/providers"
+    },
+    {
+      "kind": "python-import",
+      "source": "src/gardening/research/campaign_report.py",
+      "target": "src/gardening/illustrations/evidence"
+    },
+    {
+      "kind": "python-import",
+      "source": "src/gardening/research/capture.py",
+      "target": "src/gardening/research/assessment"
+    },
+    {
+      "kind": "python-import",
+      "source": "src/gardening/research/capture.py",
+      "target": "src/gardening/research/client"
+    },
+    {
+      "kind": "python-import",
+      "source": "src/gardening/research/client.py",
+      "target": "src/gardening/research/exceptions"
+    },
+    {
+      "kind": "python-import",
+      "source": "src/gardening/research/diagnostics.py",
+      "target": "src/gardening/research/client"
+    },
+    {
+      "kind": "python-import",
+      "source": "src/gardening/research/diagnostics.py",
+      "target": "src/gardening/research/providers"
+    },
+    {
+      "kind": "python-import",
       "source": "src/gardening/validation/calendar_audit.py",
       "target": "src/gardening/validation/plan_reconciliation"
     },
@@ -27351,6 +30823,11 @@
       "kind": "python-import",
       "source": "src/gardening/validation/pipeline.py",
       "target": "src/gardening/reporting/repository_inventory"
+    },
+    {
+      "kind": "python-import",
+      "source": "src/gardening/validation/pipeline.py",
+      "target": "src/gardening/research/archive"
     },
     {
       "kind": "python-import",
@@ -27436,6 +30913,16 @@
       "kind": "python-import",
       "source": "tests/unit/test_asset_validation.py",
       "target": "src/gardening/figures/diagrams"
+    },
+    {
+      "kind": "python-import",
+      "source": "tests/unit/test_botanical_research_client.py",
+      "target": "src/gardening/research/client"
+    },
+    {
+      "kind": "python-import",
+      "source": "tests/unit/test_botanical_research_client.py",
+      "target": "src/gardening/research/exceptions"
     },
     {
       "kind": "python-import",
@@ -27584,8 +31071,103 @@
     },
     {
       "kind": "python-import",
+      "source": "tests/unit/test_image_generation_system.py",
+      "target": "src/gardening/research"
+    },
+    {
+      "kind": "python-import",
       "source": "tests/unit/test_relay.py",
       "target": "src/gardening/research"
+    },
+    {
+      "kind": "python-import",
+      "source": "tests/unit/test_research_archive.py",
+      "target": "src/gardening/cli"
+    },
+    {
+      "kind": "python-import",
+      "source": "tests/unit/test_research_archive.py",
+      "target": "src/gardening/research/archive"
+    },
+    {
+      "kind": "python-import",
+      "source": "tests/unit/test_research_archive.py",
+      "target": "src/gardening/research/assessment"
+    },
+    {
+      "kind": "python-import",
+      "source": "tests/unit/test_research_archive.py",
+      "target": "src/gardening/research/capture"
+    },
+    {
+      "kind": "python-import",
+      "source": "tests/unit/test_research_archive.py",
+      "target": "src/gardening/research/client"
+    },
+    {
+      "kind": "python-import",
+      "source": "tests/unit/test_research_archive.py",
+      "target": "src/gardening/research/exceptions"
+    },
+    {
+      "kind": "python-import",
+      "source": "tests/unit/test_research_assessment.py",
+      "target": "src/gardening/research/assessment"
+    },
+    {
+      "kind": "python-import",
+      "source": "tests/unit/test_research_browser.py",
+      "target": "src/gardening/research/browser"
+    },
+    {
+      "kind": "python-import",
+      "source": "tests/unit/test_research_browser.py",
+      "target": "src/gardening/research/capture"
+    },
+    {
+      "kind": "python-import",
+      "source": "tests/unit/test_research_browser.py",
+      "target": "src/gardening/research/client"
+    },
+    {
+      "kind": "python-import",
+      "source": "tests/unit/test_research_browser.py",
+      "target": "src/gardening/research/exceptions"
+    },
+    {
+      "kind": "python-import",
+      "source": "tests/unit/test_research_capture.py",
+      "target": "src/gardening/research/capture"
+    },
+    {
+      "kind": "python-import",
+      "source": "tests/unit/test_research_resilience.py",
+      "target": "src/gardening/research"
+    },
+    {
+      "kind": "python-import",
+      "source": "tests/unit/test_risk_based_assessment.py",
+      "target": "src/gardening/illustrations/evidence"
+    },
+    {
+      "kind": "python-import",
+      "source": "tests/unit/test_risk_based_assessment.py",
+      "target": "src/gardening/illustrations/prompts"
+    },
+    {
+      "kind": "python-import",
+      "source": "tests/unit/test_risk_based_assessment.py",
+      "target": "src/gardening/illustrations/publication_gate"
+    },
+    {
+      "kind": "python-import",
+      "source": "tests/unit/test_risk_based_assessment.py",
+      "target": "src/gardening/research/assessment"
+    },
+    {
+      "kind": "python-import",
+      "source": "tests/unit/test_risk_based_assessment.py",
+      "target": "src/gardening/research/campaign_report"
     },
     {
       "kind": "python-import",
@@ -27604,11 +31186,71 @@
     },
     {
       "kind": "python-import",
+      "source": "tools/research/assess_gbif_taxon.py",
+      "target": "src/gardening/research/assessment"
+    },
+    {
+      "kind": "python-import",
+      "source": "tools/research/assess_gbif_taxon.py",
+      "target": "src/gardening/research/client"
+    },
+    {
+      "kind": "python-import",
+      "source": "tools/research/credential_preflight.py",
+      "target": "src/gardening/research/credentials"
+    },
+    {
+      "kind": "python-import",
+      "source": "tools/research/export_research_report.py",
+      "target": "src/gardening/research/campaign_report"
+    },
+    {
+      "kind": "python-import",
+      "source": "tools/research/network_preflight.py",
+      "target": "src/gardening/research/diagnostics"
+    },
+    {
+      "kind": "python-import",
+      "source": "tools/research/reference_image_audit.py",
+      "target": "src/gardening/research/campaign_report"
+    },
+    {
+      "kind": "python-import",
+      "source": "tools/research/research_all_plants.py",
+      "target": "src/gardening/research/campaign"
+    },
+    {
+      "kind": "python-import",
+      "source": "tools/research/research_single_plant.py",
+      "target": "src/gardening/research/campaign"
+    },
+    {
+      "kind": "python-import",
+      "source": "tools/research/resume_research.py",
+      "target": "src/gardening/research/campaign"
+    },
+    {
+      "kind": "python-import",
+      "source": "tools/research/source_integrity_check.py",
+      "target": "src/gardening/research/campaign_report"
+    },
+    {
+      "kind": "python-import",
+      "source": "tools/research/taxonomy_crosscheck.py",
+      "target": "src/gardening/research/campaign_report"
+    },
+    {
+      "kind": "python-import",
+      "source": "tools/research/verify_candidate_separation.py",
+      "target": "src/gardening/illustrations/evidence"
+    },
+    {
+      "kind": "python-import",
       "source": "validate_pipeline.py",
       "target": "src/gardening/validation/pipeline"
     }
   ],
   "schema_version": 1,
-  "source_commit": "409e009d3bd8a09218a78d530773a632a098f1b7\n",
-  "tracked_file_count": 3421
+  "source_commit": "655c41e378ce6965ddebeb44e54ad01432b20370\n",
+  "tracked_file_count": 3796
 }

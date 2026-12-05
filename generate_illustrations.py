@@ -19,6 +19,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 
+sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
+
 from gardening.illustrations.art_direction import (
     IllustrationSubject,
     SubjectKind,

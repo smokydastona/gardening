@@ -27,7 +27,9 @@ current blockers. Current records include:
   provisional planning dates, not independently verified local growing guidance.
 - **Botanical illustrations:** no images are approved. Candidate and historical artwork
   remain subject to identity, provenance, rights, and human review.
-- **Educational figures:** 36 records; none are approved.
+- **Educational figures:** 57 registry records; none are approved. The 36-figure count in
+  the dated implementation register is a historical snapshot, superseded by the current
+  figure manifest.
 - **Publication pages:** renders and AI-only anomaly screening are tracked separately from
   human inspection. The dashboard reports the current page-level counts; no inspection or
   approval is inferred from rendering or AI screening.
