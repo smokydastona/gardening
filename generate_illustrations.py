@@ -492,6 +492,8 @@ def approve(args: argparse.Namespace, repo: Path, row: dict[str, str]) -> None:
         raise ValueError(f"Checklist must contain exactly: {', '.join(REVIEW_FIELDS)}")
     if any(checklist.get(k) != "pass" for k in ("style", "identity", "overall_suitability")):
         raise ValueError("Style, identity and overall suitability must each pass; any failed item is a rejection")
+    if checklist.get("art_direction_standard") != "pass":
+        raise ValueError("Mandatory art-direction standard review must pass")
     if any(checklist.get(k) not in ("pass", "not-depicted") for k in ORGANS):
         raise ValueError("Every organ must be pass or not-depicted")
     if checklist["growth_habit"] != "pass" or checklist["leaves"] != "pass":

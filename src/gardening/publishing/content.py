@@ -515,6 +515,7 @@ def build_illustration_brief(row: dict[str, str]) -> tuple[str, str]:
             "- Review state: pending taxonomic, cultivar, and botanical-accuracy review.",
             "- Before drawing: document accepted name, source, diagnostic features, and life stage.",
             "- Do not infer roots, storage organs, flowers, fruits, or leaf structure from this name alone.",
+            "- Follow docs/ILLUSTRATION_ART_DIRECTION.md; exact artwork requires evidence-based human review.",
         ]
     )
     prompt = (
@@ -522,7 +523,8 @@ def build_illustration_brief(row: dict[str, str]) -> tuple[str, str]:
         f"(stable ID plant-{key.lower().replace('_', '-')}) has been taxonomically resolved "
         "and its diagnostic traits have been cited. Do not invent or assume morphology, "
         "cultivar, season, or local growing conditions. Leave unresolved callouts blank; "
-        "this generated prompt is a review checklist, not an image or an approved art brief."
+        "follow the mandatory art-direction standard in docs/ILLUSTRATION_ART_DIRECTION.md. "
+        "This generated prompt is a review checklist, not an image or an approved art brief."
     )
     return brief, prompt
 
@@ -699,7 +701,7 @@ def build_illustration_outputs(base_dir: Path) -> None:
     parts = [
         "# Errington Illustration Briefs And Prompts",
         "",
-        "This file is generated from the enriched plant registry and provides one botanical illustration brief and one matching plate prompt for every plant in scope.",
+        "This file is generated from the enriched plant registry and provides one botanical illustration brief and one matching plate prompt for every plant in scope. All artwork must meet the mandatory [illustration art-direction standard](docs/ILLUSTRATION_ART_DIRECTION.md) and pass independent review.",
         "",
     ]
 

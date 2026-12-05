@@ -113,6 +113,15 @@ The project is release-gated by independent statuses:
 Passing tests or generating PDFs does not change unresolved botanical or climate statuses to
 verified.
 
+## Mandatory illustration art-direction gate
+
+Every illustration must meet the [mandatory art-direction standard](ILLUSTRATION_ART_DIRECTION.md)
+and pass the repository's hash-bound human review and rights-approval workflow before appearing
+in a reader-facing publication. Review the exact candidate against cited evidence, including
+identity, anatomy, labels, composition, print-scale quality, provenance, and rights. Automated
+checks, prompts, and style configuration do not establish artistic quality or scientific
+accuracy. Failed, incomplete, or stale review blocks illustration approval and publication.
+
 ## Mandatory encyclopedia design gate
 
 Every edition of the encyclopedia must retain the pre-owned-book theme: aged-paper styling

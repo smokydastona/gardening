@@ -529,6 +529,7 @@ def approved_sidecar(tmp_path, **checklist_changes):
             "style",
             "identity",
             "overall_suitability",
+            "art_direction_standard",
         )
     }
     checklist.update(checklist_changes)
@@ -569,6 +570,21 @@ def test_publication_requires_identity_and_overall_suitability(tmp_path):
     assert publication_problem(
         approved_sidecar(tmp_path, flowers="fail")
     )  # one critical error rejects
+
+
+def test_publication_requires_explicit_master_standard_review(tmp_path):
+    from gardening.illustrations.publication_gate import approval_metadata_sha256
+
+    image = approved_sidecar(tmp_path)
+    sidecar = image.with_suffix(".json")
+    metadata = json.loads(sidecar.read_text())
+    del metadata["review"]["checklist"]["art_direction_standard"]
+    metadata["approval_metadata_sha256"] = approval_metadata_sha256(metadata)
+    sidecar.write_text(json.dumps(metadata))
+    assert publication_problem(image) == "mandatory art-direction standard review required"
+    assert publication_problem(approved_sidecar(tmp_path, art_direction_standard="fail")) == (
+        "mandatory art-direction standard review required"
+    )
 
 
 def test_changed_image_invalidates_approval(tmp_path):

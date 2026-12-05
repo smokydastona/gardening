@@ -222,7 +222,11 @@ Inspect the *exact candidate* against the cited references. Set `style` to
 `not-depicted`. Growth habit and leaves must pass. Reject incorrect structures;
 `not-depicted` is only for genuinely absent structures. Review scale,
 proportions, relationships, and each visible inset as well. Notes must identify
-what was compared and explain omissions or limitations.
+what was compared and explain omissions or limitations. Set `art_direction_standard`
+to `pass` only after independently reviewing the exact candidate against the complete
+[mandatory standard](../docs/ILLUSTRATION_ART_DIRECTION.md), including final-size print
+quality and rights. Previously approved sidecars without this explicit check require
+fresh human review; do not add it without conducting that review.
 
 ```sh
 python generate_illustrations.py approve --plant Arugula --candidate o1-32 \

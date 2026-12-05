@@ -3,6 +3,61 @@
 The evidence-gated generator uses a versioned, configuration-driven art direction system.
 Its purpose is to control appearance, not to supply botanical knowledge or approve output.
 
+## Master standard
+
+This standard is mandatory for every illustration in every edition, whether commissioned,
+imported, or generated. The encyclopedia's target identity is a professionally accomplished,
+historically sympathetic Edwardian botanical and horticultural publication, with the artistic
+sophistication of Pierre-Joseph Redouté's refined botanical watercolor and Walter Hood Fitch's
+scientific draftsmanship. These historical artists are quality and sensibility references;
+their work does not replace subject observation or evidence. Configured style variations may
+change technique, but must preserve this standard's factual integrity, craft, educational
+clarity, and print quality.
+
+Use controlled, layered watercolor and refined, fine pen-and-ink detail where appropriate.
+Render believable three-dimensional form, accurate proportions, natural tonal modelling,
+delicate pigment transitions, and subject-appropriate surface texture. Detail venation,
+petals, branching, fruit surfaces, bark, roots, and other features only where relevant and
+supported. Use restrained, naturalistic colour that follows the subject: nuanced greens,
+natural flower pigments, warm earth colours, restrained blues, and controlled highlights.
+Avoid heavy cartoon outlines, flat fills, artificial gradients or airbrush, plastic surfaces,
+generic AI textures, exaggerated saturation, muddy or uniformly sepia colour, stains, dark
+grunge, torn edges, excessive speckling, and decorative clutter.
+
+For botanical subjects, use authoritative botanical references and documented photographic
+evidence. Never invent or infer anatomy, proportions, leaf arrangement, flower structures,
+fruit, seeds, roots, seasonal traits, or growth habit from a related taxon. Omit unverified
+features. Identify taxa accurately, including distinctions among species, subspecies,
+varieties, hybrids, and cultivars. Compare each exact candidate independently with its
+evidence; visual plausibility, a prompt, or an automated score is not proof. Supplementary
+studies and annotations must be verified, accurate, legible, and educationally useful.
+
+Use warm ivory or cream paper with subtle texture. Compose plates with a dominant subject,
+clear hierarchy, generous negative space, believable proportions, and only useful,
+evidence-supported details. Do not add unrelated plants or decorative objects to fill empty
+space. Handwritten annotations must be selective and legible, never invented or pseudo-Latin;
+set scientific names with correct botanical typography. Apply the same professional clarity
+and factual standards to tools, structures, soil, compost, propagation, irrigation, wildlife,
+insects, pests, diseases, layouts, and seasonal scenes. Represent Errington and Central
+Vancouver Island where appropriate, without inventing local climate, hardiness, frost, soil,
+distribution, or recommendation claims. Distinguish native, introduced, naturalized,
+cultivated, and invasive species correctly.
+
+Prepare artwork for its final printed dimensions: at least 300 DPI, with 400–600 DPI
+equivalent detail preferred for fine plates. Fine structures and labels must remain clear at
+actual print size. Preserve high-quality originals and traceable metadata. Resolve reference
+rights, creator, provenance, method, and publication permissions before approval.
+
+Reject or revise unsupported or incorrect anatomy, misleading labels, duplicated or distorted
+structures, implausible proportions, generation defects, poor draftsmanship, artificial or
+overdecorated or generic composition, unreadable annotations, inadequate resolution, or
+unresolved reference-image or publication rights. Artistic quality, scientific credibility,
+educational usefulness, print quality, and visual consistency are mandatory. Review the
+candidate's anatomy, proportions, details, labels, evidence, regional claims, composition,
+colour, paper treatment, resolution at final size, provenance, and rights. A failure or
+unresolved question in any applicable criterion blocks approval. This configuration system
+alone does not assess or approve them.
+
 ## Available styles
 
 | ID | Character |

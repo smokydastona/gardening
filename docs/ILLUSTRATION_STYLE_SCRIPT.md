@@ -1,10 +1,11 @@
 # Illustration style script
 
-The canonical art direction is the validated, versioned configuration in
+The [mandatory illustration standard](ILLUSTRATION_ART_DIRECTION.md) governs all artwork.
+The machine-readable prompt configuration is
 [`src/gardening/illustrations/art_direction/styles.json`](../src/gardening/illustrations/art_direction/styles.json).
-Do not maintain a second prose prompt as the source of truth. Prompt composition is
-modular; the config controls shared paper, palette, composition, print dimensions,
-exclusions and the available historical treatments.
+Prompt composition is modular; the config controls shared paper, palette, composition,
+print dimensions, exclusions and the available historical treatments. It does not replace
+the standard or its human review requirements.
 The deterministic educational-figure renderer shares its paper, ink, accent and
 configuration version while retaining its technical diagram layout.
 

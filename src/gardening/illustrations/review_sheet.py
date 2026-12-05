@@ -22,6 +22,7 @@ DECISIONS = [
     "style",
     *ORGANS,
     "overall_suitability",
+    "art_direction_standard",
     "rights_cleared",
     "notes",
 ]

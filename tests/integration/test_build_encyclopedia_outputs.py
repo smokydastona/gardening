@@ -27,6 +27,8 @@ def test_illustration_brief_does_not_infer_plant_morphology() -> None:
     assert "Do not infer roots" in brief
     assert "Do not invent or assume morphology" in prompt
     assert "approved art brief" in prompt
+    assert "docs/ILLUSTRATION_ART_DIRECTION.md" in brief
+    assert "docs/ILLUSTRATION_ART_DIRECTION.md" in prompt
 
 
 def test_preferred_illustration_filename_normalizes_display_name() -> None:

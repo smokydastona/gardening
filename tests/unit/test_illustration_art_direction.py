@@ -43,7 +43,7 @@ def specimen(kind=SubjectKind.BOTANICAL_PLATE):
 def test_styles_are_configured_and_share_print_constraints():
     config = load_style_configuration()
 
-    assert config.style_version == "1.0.0"
+    assert config.style_version == "2.0.0"
     assert available_styles(config) == (
         "edwardian-field-journal",
         "edwardian-watercolour",
@@ -61,6 +61,8 @@ def test_styles_are_configured_and_share_print_constraints():
         assert "Fruit structure has not been documented." in prompt
         assert "Do not invent or infer undocumented botanical structures" in prompt
         assert "No generated lettering" in prompt
+        assert "No unrelated plants, decorative objects" in prompt
+        assert "Do not invent regional climate" in prompt
     assert "transparent watercolour" in prompts["edwardian-watercolour"]
     assert "cross-hatching" in prompts["victorian-engraving"]
     assert "field-sketch" in prompts["edwardian-field-journal"]

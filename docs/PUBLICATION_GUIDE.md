@@ -37,3 +37,5 @@ sheet remains with its review evidence in `reports/historical_review/`.
 The publication register distinguishes structural PDF checks, rendered pages, human
 inspection, and publication approval. Rendering or AI screening is not human review;
 unapproved illustration candidates must remain out of reader-facing publications.
+All illustrations must also meet the [mandatory art-direction standard](ILLUSTRATION_ART_DIRECTION.md)
+and pass hash-bound human review before publication.

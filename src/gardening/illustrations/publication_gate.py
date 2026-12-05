@@ -10,8 +10,10 @@ from pathlib import Path
 from typing import Any
 
 ORGANS = ("growth_habit", "leaves", "stems", "flowers", "fruit_and_seed", "roots")
-ALWAYS_REQUIRED = ("identity", "growth_habit", "leaves", "style", "overall_suitability")
-REVIEW_FIELDS = (*ORGANS, "style", "identity", "overall_suitability")
+ALWAYS_REQUIRED = (
+    "identity", "growth_habit", "leaves", "style", "overall_suitability", "art_direction_standard"
+)
+REVIEW_FIELDS = (*ORGANS, "style", "identity", "overall_suitability", "art_direction_standard")
 EXTENSIONS = {".png", ".jpg", ".jpeg", ".tif", ".tiff", ".webp"}
 
 
@@ -83,6 +85,8 @@ def publication_problem(image: Path) -> str | None:
             return "incomplete reviewer sign-off"
         if any(checks.get(k) != "pass" for k in ("style", "identity", "overall_suitability")):
             return "style, identity and overall suitability must each pass"
+        if checks.get("art_direction_standard") != "pass":
+            return "mandatory art-direction standard review required"
         if any(checks.get(k) not in ("pass", "not-depicted") for k in ORGANS):
             return "incomplete botanical checklist"
         if checks.get("growth_habit") != "pass" or checks.get("leaves") != "pass":

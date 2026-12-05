@@ -33,6 +33,8 @@ tested, and adopted by CI.
 
 ## Illustration changes
 
+- Follow the [mandatory illustration art-direction standard](docs/ILLUSTRATION_ART_DIRECTION.md)
+  and the release gate in [build and release](docs/BUILD_AND_RELEASE.md).
 - Treat generated and imported art as a candidate.
 - Preserve source URL, creator, license, method, evidence links, and SHA-256.
 - Never infer identity from a filename or appearance alone.

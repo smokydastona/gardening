@@ -22,7 +22,9 @@ workflow execution.
 
 ## Review checklist (v2)
 
-Approval requires `identity`, `style` and `overall_suitability` = pass, `growth_habit` and `leaves`
+Approval requires `identity`, `style`, `overall_suitability` and `art_direction_standard` = pass, `growth_habit` and `leaves`
 = pass, and every other organ pass or not-depicted. Any critical error rejects regardless of score.
 Approval is bound to image SHA-256 and evidence snapshot; changing either invalidates it.
 Reference photographs acquired by tooling are unverified until a human confirms identity and rights.
+The standard check requires human review against the full [mandatory art direction](ILLUSTRATION_ART_DIRECTION.md),
+including print-size quality and rights; old sidecars lacking it must be re-reviewed.

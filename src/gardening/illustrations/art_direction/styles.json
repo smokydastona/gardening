@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "style_version": "1.0.0",
+  "style_version": "2.0.0",
   "shared": {
-    "paper": "warm natural ivory with restrained archival grain and gentle tonal variation; no stains, foxing, heavy grunge, or bright white",
+    "paper": "warm antique ivory or cream with subtle natural texture, like a carefully preserved historical publication; no stains, torn edges, excessive speckling, grunge, or distracting patterns",
     "palette": {
       "sap_green": "#56734B",
       "olive_green": "#6B7045",
@@ -18,7 +18,7 @@
       "paynes_grey": "#51545A",
       "sepia": "#554638"
     },
-    "composition": "portrait 2:3 plate, generous clear ivory margins, balanced specimen placement, disciplined negative space, a clear main subject and restrained secondary details",
+    "composition": "portrait 2:3 field-guide plate, a dominant accurately proportioned subject, generous negative space and elegant balance; include only evidence-supported, educationally useful supplementary studies",
     "print": {
       "width": 1536,
       "height": 2304,
@@ -34,7 +34,9 @@
       "Do not invent or infer undocumented botanical structures, flower counts, leaf arrangements, roots, fruit, seeds, cultivars, or life stages.",
       "Omit any structure not supplied in the reviewed morphology evidence.",
       "No generated lettering, labels, title, caption, border, signature, logo, or watermark.",
-      "No extra species, decorative specimens, imaginary habitat, photorealistic camera look, 3-D rendering, cartoon, or oversaturated digital colour.",
+      "No unrelated plants, decorative objects, imaginary habitat, cartoon borders, flat vector fills, artificial gradients, digital airbrush, plastic surfaces, generic AI-watercolor textures, or exaggerated saturation.",
+      "Do not invent regional climate, hardiness, frost dates, soils, distributions, invasive status, or horticultural recommendations.",
+      "Use only subject-appropriate natural colours and evidence-supported anatomical details; preserve transparent pigment transitions, natural highlights and shadows.",
       "A style reference controls visual treatment only; it is never botanical evidence."
     ]
   },
@@ -42,7 +44,7 @@
     "edwardian-watercolour": {
       "label": "Edwardian botanical watercolour",
       "period": "1880–1915",
-      "technique": "naturalistic transparent watercolour washes over delicate graphite construction and fine pen-and-ink outlines; subtle cross-hatching, layered muted pigments, carefully observed venation and anatomy only where evidenced",
+      "technique": "professional botanical illustration combining refined transparent watercolour in layers with precise scientific draftsmanship, fine varied pen-and-ink lines, convincing three-dimensional modelling and carefully observed subject-specific texture and anatomy only where evidenced; historically sympathetic to Redouté and Fitch",
       "palette": ["sap_green", "olive_green", "terre_verte", "yellow_ochre", "raw_sienna", "madder_lake", "cobalt_blue", "paynes_grey"],
       "subject_treatment": "an elegant botanical plate with one dominant specimen and only evidence-supported diagnostic details"
     },
@@ -56,7 +58,7 @@
     "edwardian-field-journal": {
       "label": "Edwardian field-journal illustration",
       "period": "1880–1915",
-      "technique": "observational graphite and ink drawing with light transparent watercolour, natural paper, economical field-sketch marks, and historically appropriate gardening objects",
+      "technique": "observational graphite and fine ink drawing with transparent watercolour, natural paper and controlled field-sketch marks; include gardening objects only when required by the evidence",
       "palette": ["sap_green", "olive_green", "raw_sienna", "burnt_sienna", "cobalt_blue", "sepia"],
       "subject_treatment": "a practical instructional scene whose plant features and actions are limited to supplied evidence; add no lettering because notes are typeset separately"
     }

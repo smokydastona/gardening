@@ -99,6 +99,7 @@ def test_import_approve_and_publication_gate(ready, capsys):
                 "style": "pass",
                 "identity": "pass",
                 "overall_suitability": "pass",
+                "art_direction_standard": "pass",
             }
         )
     )
@@ -214,6 +215,7 @@ def test_approval_rejects_changed_evidence_and_unreviewed_style(ready):
                 "style": "pass",
                 "identity": "pass",
                 "overall_suitability": "pass",
+                "art_direction_standard": "pass",
             }
         )
     )
@@ -243,6 +245,7 @@ def test_generation_records_pending_and_blocks_changed_reference(ready, monkeypa
                 "style": "pass",
                 "identity": "pass",
                 "overall_suitability": "pass",
+                "art_direction_standard": "pass",
             }
         )
     )
@@ -549,6 +552,7 @@ def test_annotation_creates_a_new_reviewable_candidate(ready):
                 "style": "pass",
                 "identity": "pass",
                 "overall_suitability": "pass",
+                "art_direction_standard": "pass",
             }
         )
     )
@@ -616,6 +620,7 @@ def test_approved_asset_is_rendered_in_pdf(ready):
                 "style": "pass",
                 "identity": "pass",
                 "overall_suitability": "pass",
+                "art_direction_standard": "pass",
             }
         )
     )
