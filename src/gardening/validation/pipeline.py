@@ -17,6 +17,8 @@ from gardening.publishing.combined_pdf import (
     PRIMARY_DELIVERABLE_PDF,
     READER_EDITION_TITLE,
 )
+from gardening.research.archive import INDEX as RESEARCH_ARCHIVE_INDEX
+from gardening.research.archive import validate_archive
 
 EXPECTED_COUNTS = {
     "plant_registry.csv": 137,
@@ -40,6 +42,7 @@ REQUIRED_INPUTS = (
     "plant_registry.csv",
     "errington_calendar_entries.csv",
     "SOURCE_SHA256SUMS.txt",
+    RESEARCH_ARCHIVE_INDEX.as_posix(),
     "Errington BC Zone 8a Planting Calendar.pdf",
     "Planting Calander-Crops.png",
     "Planting Calander-Ornamentals.png",
@@ -105,6 +108,7 @@ def validate_inputs(base_dir: Path, check_snapshot: bool = True) -> dict[str, in
     if missing:
         raise ValueError(f"Missing required source inputs: {', '.join(missing)}")
     validate_source_hashes(base_dir)
+    validate_archive(base_dir)
 
     registry = read_csv(base_dir / "plant_registry.csv")
     calendar = read_csv(base_dir / "errington_calendar_entries.csv")

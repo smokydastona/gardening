@@ -338,6 +338,47 @@ corrupt snapshots fail explicitly. An expired snapshot is marked stale, and its 
 retrieval/access dates are retained. Offline replay is not new verification. The existing
 all-plant `--offline` command remains a local candidate inventory, not a live research run.
 
+### Permanent research archive
+
+Temporary capture and Actions artifacts are not the project archive. When an exact source
+is worth retaining, establish that the specific material may be redistributed in this
+public repository; public accessibility, institutional status, and a screenshot or generated
+DOM are not permission. Record the licence or permission, exact terms URL, required attribution,
+and why those terms cover this material. If rights are uncertain or prohibit public
+redistribution, do not archive or commit the content; retain only permissible metadata and
+seek permission or a suitable alternative.
+
+```sh
+gardening research capture-source --source-id source-1 --title "Record title" \
+  --url EXACT_INSTITUTIONAL_URL --locator "Exact record text"
+gardening research archive add \
+  --record build/research/source-captures/source-1.json \
+  --license "VERIFIED LICENCE OR PERMISSION" --license-url HTTPS_TERMS_URL \
+  --attribution "REQUIRED ATTRIBUTION" --rights-basis "WHY REDISTRIBUTION IS PERMITTED"
+gardening research archive list --source-id source-1
+```
+
+The add command prints a dossier-ready source object with its permanent snapshot path;
+copy it into `assessment_sources` and add claim-specific citations separately. It writes the
+full captured UTF-8 bytes under `research/archive/objects/<sha256>.txt` and records their
+exact URL, publisher, original retrieval date, hash, locator, capture method, and documented
+redistribution basis in `research/archive/index.json`. Check and commit both the index and
+object; a local write or Actions artifact is not a permanent published asset until committed.
+Each source ID may have multiple hash-distinct versions. Prior versions are never overwritten.
+`archive list` checks the archive offline and exposes every indexed version and its rights
+metadata. A source must still be individually assessed for applicable claim support; the
+archive does not verify its botanical interpretation, authenticity, licence, or legal basis.
+Promotions are serialized with `build/research/archive.lock`; if an interrupted process leaves
+the lock behind, confirm no promotion is running before removing that specific empty directory.
+
+`gardening validate` and the normal build check every indexed object and its metadata offline,
+rejecting changed, missing, duplicate or unindexed objects. They do not download missing
+objects or silently refresh them. Intentional updates must be captured and added as new
+versions, then reviewed and committed; do not rewrite old hashes to disguise changes.
+The existing archive starts empty: discovery results, inaccessible responses, and source
+files without documented redistribution rights have not been promoted. Previously checked-in
+`research_evidence/relay/` records remain separate historical candidate data.
+
 ### Optional JavaScript rendering
 
 Use Chromium only when an exact institutional page requires JavaScript:

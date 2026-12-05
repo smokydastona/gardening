@@ -40,12 +40,16 @@ checks it against the dossier value and other cited publishers. The `gbif_taxon_
 reads the exact GBIF Backbone record fields directly.
 
 Use `gardening research capture-source --source-id ID --title TITLE --url URL --locator TEXT`
-to retrieve an exact allow-listed institutional page. It writes the response snapshot under
-`research/source_snapshots/` and an unassessed metadata record under
-`build/research/source-captures/`; failed retrievals and redirects are explicit errors.
-Add the resulting source record and claim-specific quotations to the dossier, then run
+to retrieve an exact allow-listed institutional page. It writes a temporary response snapshot
+and unassessed metadata under `build/research/source-captures/`; failed retrievals and redirects
+are explicit errors. After documenting permission to redistribute the actual content, use
+`gardening research archive add` to promote it to the tracked, hash-verified
+`research/archive/` and copy the printed archived source record into the dossier. See
+[permanent research archive](RESEARCH_LIBRARY.md#permanent-research-archive) for commands
+and rights limitations. Commit both the archive index and object. Add claim-specific
+quotations to the dossier, then run
 `gardening research assess` to refresh the campaign, blocker, taxonomy, source-integrity,
-image, and per-plant reports. Capturing a source does not accept its claims.
+image, and per-plant reports. Capturing or archiving a source does not accept its claims.
 
 `assessment_claims` records taxonomy, morphology, safety, and ecology claims with the exact
 value and source citations. `trait_applicability` distinguishes documented, unsupported,

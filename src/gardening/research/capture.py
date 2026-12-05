@@ -74,7 +74,7 @@ def capture_source(
         raise ValueError("source retrieval timestamp is invalid")
     accessed = retrieved.astimezone(timezone.utc).date().isoformat()
     digest = hashlib.sha256(body).hexdigest()
-    relative = Path("research") / "source_snapshots" / f"{source_id}-{digest[:16]}.txt"
+    relative = Path("build") / "research" / "source-captures" / "snapshots" / f"{source_id}-{digest}.txt"
     snapshot = Path(repo) / relative
     snapshot.parent.mkdir(parents=True, exist_ok=True)
     temporary = None

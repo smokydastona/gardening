@@ -21,6 +21,9 @@ from validate_pipeline import (
 
 
 def write_source_hashes(base_dir):
+    archive_index = base_dir / "research" / "archive" / "index.json"
+    archive_index.parent.mkdir(parents=True, exist_ok=True)
+    archive_index.write_text('{"schema_version": 1, "records": []}\n', encoding="utf-8")
     lines = []
     for filename in HASHED_SOURCE_FILES:
         (base_dir / filename).parent.mkdir(parents=True, exist_ok=True)
@@ -170,6 +173,11 @@ def test_source_count_guard_detects_record_loss(tmp_path) -> None:
     }
     with pytest.raises(ValueError, match="record count changed"):
         validate_inputs(tmp_path)
+    objects = tmp_path / "research" / "archive" / "objects"
+    objects.mkdir()
+    (objects / "unindexed.txt").write_text("unindexed", encoding="utf-8")
+    with pytest.raises(ValueError, match="Unindexed research archive object"):
+        validate_inputs(tmp_path, check_snapshot=False)
 
 
 def test_source_validation_rejects_bad_calendar_month(tmp_path) -> None:

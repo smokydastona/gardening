@@ -15,6 +15,7 @@ from gardening.edition.gate import validate_publish
 from gardening.edition.prompts import generate_prompts
 from gardening.illustrations import commands as illustration_commands_module
 from gardening.research import relay
+from gardening.research.archive import archive_source, validate_archive
 from gardening.research.campaign_report import export_reports
 from gardening.research.capture import capture_source, write_source_record
 from gardening.research.client import ResearchClient
@@ -68,6 +69,38 @@ def _research_capture(args: argparse.Namespace) -> int:
         LOGGER.error("Source capture failed: %s", error)
         return 2
     print(output.relative_to(args.repo) if args.repo in output.parents else output)
+    return 0
+
+
+def _research_archive_add(args: argparse.Namespace) -> int:
+    record_path = args.record if args.record.is_absolute() else args.repo / args.record
+    try:
+        source = json.loads(record_path.read_text(encoding="utf-8"))
+        entry = archive_source(args.repo, source, {
+            "redistribution_permitted": True,
+            "license": args.license,
+            "license_url": args.license_url,
+            "attribution": args.attribution,
+            "basis": args.rights_basis,
+        })
+    except (OSError, ValueError) as error:
+        LOGGER.error("Research archive promotion failed: %s", error)
+        return 2
+    print(json.dumps(entry["source"], indent=2, ensure_ascii=False))
+    return 0
+
+
+def _research_archive_list(args: argparse.Namespace) -> int:
+    try:
+        records = validate_archive(args.repo)
+        if args.source_id:
+            records = [record for record in records if record["source"]["source_id"] == args.source_id]
+            if not records:
+                raise ValueError(f"No archived source matches {args.source_id}")
+    except (OSError, ValueError) as error:
+        LOGGER.error("Research archive validation failed: %s", error)
+        return 2
+    print(json.dumps(records, indent=2, ensure_ascii=False))
     return 0
 
 
@@ -297,6 +330,18 @@ def build_parser() -> argparse.ArgumentParser:
     capture.add_argument("--render", action="store_true",
                          help="Explicitly render a JavaScript page using optional Chromium.")
     capture.set_defaults(handler=_research_capture)
+    archive = research_commands.add_parser("archive", help="Promote and verify permanent source assets")
+    archive_commands = archive.add_subparsers(dest="archive_command", required=True)
+    archive_add = archive_commands.add_parser("add", help="Archive a captured source with redistribution terms")
+    archive_add.add_argument("--record", type=Path, required=True)
+    archive_add.add_argument("--license", required=True)
+    archive_add.add_argument("--license-url", required=True)
+    archive_add.add_argument("--attribution", required=True)
+    archive_add.add_argument("--rights-basis", required=True)
+    archive_add.set_defaults(handler=_research_archive_add)
+    archive_list = archive_commands.add_parser("list", help="Validate and list archived source versions")
+    archive_list.add_argument("--source-id")
+    archive_list.set_defaults(handler=_research_archive_list)
     _external_command(
         research_commands.add_parser("validate", help="Check candidate research links"),
         ("check_research_links.py",),

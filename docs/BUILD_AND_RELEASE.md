@@ -19,6 +19,9 @@ edition is the sole all-in-one publication deliverable; component PDFs remain bu
 inputs. It also generates `publications/review/Errington_Educational_Figure_Review.pdf` as a separate review
 artifact; that candidate packet is not included in the reader edition or the five-volume
 publication set. The build fails on source, build, or publication validation errors.
+It also verifies the committed research archive index and each archived object's SHA-256
+without network access; missing, changed, or unindexed archive objects fail validation.
+See [permanent research archive](RESEARCH_LIBRARY.md#permanent-research-archive).
 
 `generate_release_status.py` validates source checksums and the authoritative registry,
 reconciles all historical master-plan entries against the retained registry, checks asset
