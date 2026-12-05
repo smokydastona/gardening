@@ -268,6 +268,31 @@ def test_visual_qa_renders_print_scale_but_does_not_mark_pages_inspected(tmp_pat
     assert audit["summary"]["pages_rendered"] == 1
     assert audit["summary"]["pages_inspected"] == 0
     assert audit["summary"]["ready"] is False
+    before = preview.read_bytes()
+    rerun = visual_qa.render_pages(tmp_path, dpi=300)
+    assert rerun["pages_rendered"] == 0
+    assert preview.read_bytes() == before
+
+
+def test_visual_qa_does_not_replace_invalid_reviewed_preview(tmp_path, monkeypatch):
+    monkeypatch.setattr(
+        visual_qa, "PUBLICATIONS", (("Synthetic PDF", "synthetic.pdf", "test fixture"),)
+    )
+    _write_pdf(tmp_path / "synthetic.pdf")
+    visual_qa.render_pages(tmp_path)
+    report_path = tmp_path / visual_qa.OUT_PATH
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    page = report["publications"]["synthetic.pdf"]["pages"][0]
+    page.update(inspection="PASS", reviewer="Reviewer", review_date="2026-01-15")
+    report_path.write_text(json.dumps(report), encoding="utf-8")
+    preview = tmp_path / page["preview"]
+    preview.write_bytes(b"damaged")
+
+    with pytest.raises(ValueError, match="cannot replace a reviewed preview"):
+        visual_qa.render_pages(tmp_path)
+    assert preview.read_bytes() == b"damaged"
+    refreshed = json.loads(report_path.read_text(encoding="utf-8"))
+    assert refreshed["publications"]["synthetic.pdf"]["pages"][0]["reviewer"] == "Reviewer"
 
 
 def test_visual_qa_rejects_stale_render_flags_and_clears_them_on_refresh(tmp_path):

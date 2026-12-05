@@ -70,6 +70,11 @@ render claim; `--require-ready` enforces the review gate.
 `gardening render-visual-qa` produces 300-DPI JPEG previews for every inventoried page under
 ignored `build/pdf_qa/`. Rendering does not mark a page inspected or approved; a reviewer must
 visually inspect the exact rendered page and record hash-bound findings.
+Existing valid previews at the requested resolution or higher are reused. If a reviewed preview
+is missing, invalid, or below the requested resolution, rendering stops rather than replacing it;
+reconcile its recorded review evidence before generating a replacement.
+Previews are local, ignored build artifacts, not tracked release assets: a fresh checkout must
+regenerate them before its inventory can validate the recorded render hashes.
 The supplemental `reports/AI_PAGE_VISUAL_INSPECTION.csv` records the AI-only anomaly screen.
 The repository inventory counts an AI screen only when its PDF and preview hashes match the
 current page, its reviewer/date/status are valid, and its publication approval remains

@@ -1,10 +1,10 @@
 # Current implementation baseline
 
-- **Generated:** 2026-12-05T23:30:17+00:00
-- **Commit:** `bede24e068f48fd4600728fd0d2ce0557f235cde` (main)
+- **Generated:** 2026-12-05T23:47:13+00:00
+- **Commit:** `1da2ea6cdc9a3f1c295455432b7474ddedfff950` (main)
 - **Worktree dirty at inventory:** True
 - **Python:** `3.12.3`
-- **Inventory ID:** `663ed25c345a088826d66a4be3af01999b34ffe805cf4695f0ee19ef5c93bf25`
+- **Inventory ID:** `1caeee996b15b733f1b14039edd6633e7f52915f497a458e0bd0a2dd9bc5628d`
 - **Source SHA-256 manifest:** `reports/REPOSITORY_INVENTORY.json` (`source_files_sha256`)
 
 ## Scope and verification
@@ -24,7 +24,7 @@
 
 ## PDF and visual-QA inventory
 
-**11 PDFs; 2619 pages total; 1978 pages have a current, hash-verified 300-DPI preview; 0 visually inspected; 0 approved.**
+**11 PDFs; 2619 pages total; 2619 pages have a current, hash-verified 300-DPI preview; 0 visually inspected; 0 approved.**
 
 AI-only anomaly screen: 106 pages hash-bound to the current PDF and preview; 0 flagged for follow-up; 2513 pages lack a valid AI screen. This does not count as human inspection or approval.
 

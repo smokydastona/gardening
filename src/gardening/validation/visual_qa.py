@@ -402,6 +402,24 @@ def render_pages(root: Path, dpi: int = 300) -> dict:
     write_report(root)
     report_path = root / OUT_PATH
     report = json.loads(report_path.read_text(encoding="utf-8"))
+    for _, filename, _ in PUBLICATIONS:
+        for record in report["publications"][filename]["pages"]:
+            valid, _ = _preview_validation(root, record)
+            needs_render = (
+                record.get("rendered") is not True
+                or not valid
+                or (record.get("render_scale_dpi") or 0) < dpi
+            )
+            reviewed = (
+                record.get("inspection") in {"PASS", "FAIL"}
+                or record.get("final_qa") == "APPROVED"
+                or bool(record.get("reviewer") or record.get("review_date"))
+            )
+            if needs_render and reviewed:
+                raise ValueError(
+                    f"{filename} page {record['page']}: cannot replace a reviewed preview; "
+                    "preserve and reconcile its review evidence first."
+                )
     rendered = 0
     for _, filename, _ in PUBLICATIONS:
         publication = report["publications"][filename]
@@ -411,6 +429,9 @@ def render_pages(root: Path, dpi: int = 300) -> dict:
             if len(document) != publication["page_count"]:
                 raise ValueError(f"{filename}: page count changed during rendering.")
             for page_number, record in enumerate(publication["pages"], 1):
+                valid, _ = _preview_validation(root, record)
+                if record.get("rendered") is True and valid and record["render_scale_dpi"] >= dpi:
+                    continue
                 page = document[page_number - 1]
                 bitmap = None
                 try:

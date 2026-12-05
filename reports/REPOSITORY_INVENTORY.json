@@ -25,9 +25,9 @@
     "pages_ai_flagged_with_valid_preview": 0,
     "pages_ai_screened_with_valid_preview": 106,
     "pages_approved_with_valid_preview": 0,
-    "pages_render_records": 1978,
+    "pages_render_records": 2619,
     "pages_render_records_invalidated": 3578,
-    "pages_rendered_with_valid_preview": 1978,
+    "pages_rendered_with_valid_preview": 2619,
     "pages_visually_inspected_with_valid_preview": 0,
     "pages_without_valid_ai_screen": 2513,
     "pdf_files": 11,
@@ -36,8 +36,8 @@
     "plants_profile_verified": 0,
     "plants_taxonomy_verified": 0
   },
-  "generated_at_utc": "2026-12-05T23:30:17+00:00",
-  "inventory_id": "663ed25c345a088826d66a4be3af01999b34ffe805cf4695f0ee19ef5c93bf25",
+  "generated_at_utc": "2026-12-05T23:47:13+00:00",
+  "inventory_id": "1caeee996b15b733f1b14039edd6633e7f52915f497a458e0bd0a2dd9bc5628d",
   "pdfs": [
     {
       "page_count": 334,
@@ -163,7 +163,7 @@
   ],
   "repository": {
     "branch": "main",
-    "commit_sha": "bede24e068f48fd4600728fd0d2ce0557f235cde",
+    "commit_sha": "1da2ea6cdc9a3f1c295455432b7474ddedfff950",
     "dependencies": {
       "Pillow": "13.0.0",
       "pypdf": "7.1.1",
@@ -391,7 +391,7 @@
     "src/gardening/reporting/project_reports.py": "51a96bb0b1c9f9f9bcf2502901462ed023ab299ad411bf49047661c7f04290a2",
     "src/gardening/reporting/repository_inventory.py": "9f357b721086a3f4d238095001775aafbbd8f637d1313d2b27e518cc6b3b5644",
     "src/gardening/validation/pipeline.py": "7bc928bbe2047aa26d5fa7f6ff6ee4019fe7fdc1798b6654df0e0fcf928cbe45",
-    "src/gardening/validation/visual_qa.py": "4ebaec87e58a95ce4284b0c98915f6ba70ab51101ae6a76d7d048d04267394cd",
+    "src/gardening/validation/visual_qa.py": "60d8ac096e623282c28b7616331eefe482efab5190600ad007b1816d02f0616b",
     "src/gardening/verification/engine.py": "d7b8b230ff8199d00796a94d7d1822bafdba711972cac09d71fbf430be185d16"
   },
   "status_counts": {

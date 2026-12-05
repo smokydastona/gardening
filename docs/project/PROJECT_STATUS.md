@@ -3,8 +3,8 @@
 This dashboard is generated from `reports/REPOSITORY_INVENTORY.json`, the build and hosted-CI attestations,
 and the current source registers. Regenerate it with `python3.12 build_all.py`.
 
-- **Branch / source commit:** `main` / `bede24e068f48fd4600728fd0d2ce0557f235cde`
-- **Inventory generated:** `2026-12-05T23:30:17+00:00`
+- **Branch / source commit:** `main` / `1da2ea6cdc9a3f1c295455432b7474ddedfff950`
+- **Inventory generated:** `2026-12-05T23:47:13+00:00`
 - **Latest successful build:** NOT VERIFIED — no successful build attestation matches this source commit and inventory
 - **Latest hosted CI:** NOT VERIFIED — no hosted CI attestation matches this source commit
 - **Handbook:** `Errington_Complete_Gardening_Handbook.pdf` — 1010 pages,
@@ -23,7 +23,7 @@ and the current source registers. Regenerate it with `python3.12 build_all.py`.
 | Approved educational figures | 0 / 57 | NOT APPROVED |
 | Historical image records | 70 | PASS — review records retained |
 | Human-inspected publication pages | 0 / 2619 | PENDING |
-| Current hash-verified renders | 1978 / 2619 | PENDING |
+| Current hash-verified renders | 2619 / 2619 | PASS |
 
 ## Outstanding blockers
 

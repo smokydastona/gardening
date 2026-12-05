@@ -1,25 +1,25 @@
 {
-  "generated_at_utc": "2026-12-05T23:30:17+00:00",
-  "inventory_id": "663ed25c345a088826d66a4be3af01999b34ffe805cf4695f0ee19ef5c93bf25",
+  "generated_at_utc": "2026-12-05T23:47:13+00:00",
+  "inventory_id": "1caeee996b15b733f1b14039edd6633e7f52915f497a458e0bd0a2dd9bc5628d",
   "publications": [
     {
-      "build_date_utc": "2026-12-05T23:30:17+00:00",
+      "build_date_utc": "2026-12-05T23:47:13+00:00",
       "filename": "publications/components/Errington_Gardening_Encyclopedia.pdf",
       "human_inspected_pages": 0,
       "human_inspection_status": "NOT_VERIFIED",
       "page_count": 334,
       "pdf_metadata_validation": "PASS",
       "publication_approval_status": "NOT_APPROVED",
-      "rendered_pages": 318,
+      "rendered_pages": 334,
       "role": "component",
       "sha256": "9d668c1f02aaeec4309fac1a21d6d454725ca7f79dc68b3dd2720ad0f99901d2",
-      "source_commit": "bede24e068f48fd4600728fd0d2ce0557f235cde",
+      "source_commit": "1da2ea6cdc9a3f1c295455432b7474ddedfff950",
       "structural_validation": "PASS",
       "version": "0.1.0",
-      "visual_qa_status": "PENDING"
+      "visual_qa_status": "PASS"
     },
     {
-      "build_date_utc": "2026-12-05T23:30:17+00:00",
+      "build_date_utc": "2026-12-05T23:47:13+00:00",
       "filename": "publications/components/Errington_Monthly_Gardening_Guide.pdf",
       "human_inspected_pages": 0,
       "human_inspection_status": "NOT_VERIFIED",
@@ -29,90 +29,90 @@
       "rendered_pages": 44,
       "role": "component",
       "sha256": "e7b28eaa8cb5263db06da37908dcb3e1abdde5fc41c0fb0b62ca24b0e5c6a27c",
-      "source_commit": "bede24e068f48fd4600728fd0d2ce0557f235cde",
+      "source_commit": "1da2ea6cdc9a3f1c295455432b7474ddedfff950",
       "structural_validation": "PASS",
       "version": "0.1.0",
       "visual_qa_status": "PASS"
     },
     {
-      "build_date_utc": "2026-12-05T23:30:17+00:00",
+      "build_date_utc": "2026-12-05T23:47:13+00:00",
       "filename": "publications/components/Errington_Illustrated_Plant_Directory.pdf",
       "human_inspected_pages": 0,
       "human_inspection_status": "NOT_VERIFIED",
       "page_count": 293,
       "pdf_metadata_validation": "PASS",
       "publication_approval_status": "NOT_APPROVED",
-      "rendered_pages": 157,
+      "rendered_pages": 293,
       "role": "component",
       "sha256": "c8bdb5181eee47391b85241829830fbe9f303529930996f74da8479bc47b3676",
-      "source_commit": "bede24e068f48fd4600728fd0d2ce0557f235cde",
+      "source_commit": "1da2ea6cdc9a3f1c295455432b7474ddedfff950",
       "structural_validation": "PASS",
       "version": "0.1.0",
-      "visual_qa_status": "PENDING"
+      "visual_qa_status": "PASS"
     },
     {
-      "build_date_utc": "2026-12-05T23:30:17+00:00",
+      "build_date_utc": "2026-12-05T23:47:13+00:00",
       "filename": "publications/components/Errington_Botanical_Illustration_Collection.pdf",
       "human_inspected_pages": 0,
       "human_inspection_status": "NOT_VERIFIED",
       "page_count": 277,
       "pdf_metadata_validation": "PASS",
       "publication_approval_status": "NOT_APPROVED",
-      "rendered_pages": 140,
+      "rendered_pages": 277,
       "role": "component",
       "sha256": "d526e11521d68404f844e3d5c3189adda892d6701b85d686c52a49ae1390dfed",
-      "source_commit": "bede24e068f48fd4600728fd0d2ce0557f235cde",
+      "source_commit": "1da2ea6cdc9a3f1c295455432b7474ddedfff950",
       "structural_validation": "PASS",
       "version": "0.1.0",
-      "visual_qa_status": "PENDING"
+      "visual_qa_status": "PASS"
     },
     {
-      "build_date_utc": "2026-12-05T23:30:17+00:00",
+      "build_date_utc": "2026-12-05T23:47:13+00:00",
       "filename": "publications/components/Errington_Educational_Figure_Collection.pdf",
       "human_inspected_pages": 0,
       "human_inspection_status": "NOT_VERIFIED",
       "page_count": 60,
       "pdf_metadata_validation": "PASS",
       "publication_approval_status": "NOT_APPROVED",
-      "rendered_pages": 39,
+      "rendered_pages": 60,
       "role": "component",
       "sha256": "c901e7ec18126252fe685756f51af5fbb0911e2494def6cb79ba293129678891",
-      "source_commit": "bede24e068f48fd4600728fd0d2ce0557f235cde",
+      "source_commit": "1da2ea6cdc9a3f1c295455432b7474ddedfff950",
       "structural_validation": "PASS",
       "version": "0.1.0",
-      "visual_qa_status": "PENDING"
+      "visual_qa_status": "PASS"
     },
     {
-      "build_date_utc": "2026-12-05T23:30:17+00:00",
+      "build_date_utc": "2026-12-05T23:47:13+00:00",
       "filename": "Errington_Complete_Gardening_Handbook.pdf",
       "human_inspected_pages": 0,
       "human_inspection_status": "NOT_VERIFIED",
       "page_count": 1010,
       "pdf_metadata_validation": "PASS",
       "publication_approval_status": "NOT_APPROVED",
-      "rendered_pages": 700,
+      "rendered_pages": 1010,
       "role": "primary reader edition",
       "sha256": "d51bd8aff915b91d7529f04491fe97af0a6652dd62da6e96342c2be59e8ba8c2",
-      "source_commit": "bede24e068f48fd4600728fd0d2ce0557f235cde",
+      "source_commit": "1da2ea6cdc9a3f1c295455432b7474ddedfff950",
       "structural_validation": "PASS",
       "version": "0.1.0",
-      "visual_qa_status": "PENDING"
+      "visual_qa_status": "PASS"
     },
     {
-      "build_date_utc": "2026-12-05T23:30:17+00:00",
+      "build_date_utc": "2026-12-05T23:47:13+00:00",
       "filename": "publications/review/Errington_Educational_Figure_Review.pdf",
       "human_inspected_pages": 0,
       "human_inspection_status": "NOT_VERIFIED",
       "page_count": 60,
       "pdf_metadata_validation": "PASS",
       "publication_approval_status": "NOT_APPROVED",
-      "rendered_pages": 39,
+      "rendered_pages": 60,
       "role": "internal review artifact",
       "sha256": "6d0a539a4272394b3240f21f61f02b82e7636e4d5635911d8cb8ec7097e263b1",
-      "source_commit": "bede24e068f48fd4600728fd0d2ce0557f235cde",
+      "source_commit": "1da2ea6cdc9a3f1c295455432b7474ddedfff950",
       "structural_validation": "PASS",
       "version": "0.1.0",
-      "visual_qa_status": "PENDING"
+      "visual_qa_status": "PASS"
     },
     {
       "build_date_utc": null,
@@ -131,7 +131,7 @@
       "visual_qa_status": "PASS"
     },
     {
-      "build_date_utc": "2026-12-05T23:30:17+00:00",
+      "build_date_utc": "2026-12-05T23:47:13+00:00",
       "filename": "publications/review/Errington_Image_Review_Checklist.pdf",
       "human_inspected_pages": 0,
       "human_inspection_status": "NOT_VERIFIED",
@@ -141,7 +141,7 @@
       "rendered_pages": 174,
       "role": "internal review artifact",
       "sha256": "0c708b210931f0e20d0cf4742e7c9eb37f18783e92492fe4c8d0a010fbbe20e0",
-      "source_commit": "bede24e068f48fd4600728fd0d2ce0557f235cde",
+      "source_commit": "1da2ea6cdc9a3f1c295455432b7474ddedfff950",
       "structural_validation": "PASS",
       "version": "0.1.0",
       "visual_qa_status": "PASS"
@@ -180,5 +180,5 @@
     }
   ],
   "schema_version": 1,
-  "source_commit": "bede24e068f48fd4600728fd0d2ce0557f235cde"
+  "source_commit": "1da2ea6cdc9a3f1c295455432b7474ddedfff950"
 }

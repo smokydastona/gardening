@@ -106,6 +106,11 @@ gardening illustrations verify-artifact DIR                      # publish-job g
   still requires independent human botanical comparison, art-direction and rights approval.
   The historical style-reference library is empty pending
   rights-verified acquisition. No live generation, GPU run or network acquisition has been tested.
+* `python -m gardening.illustrations.historical_label_audit` OCR-screens the 70 hash-checked
+  historical plates and writes `reports/historical_review/HISTORICAL_LABEL_OCR.json` and a
+  contact sheet of possible cross-plant labels. Matching uses filenames as unverified leads,
+  not taxonomic evidence; OCR may miss labels or produce false positives. It does not change
+  any identity, rights, or approval decision. It requires the optional RapidOCR package.
 * Reference commands: `references catalogue | search | export`, `references acquire-historical | promote-historical | verify-historical`; `validate-evidence --check-links` also writes `reports/BOTANICAL_EVIDENCE_VALIDATION.json` and the source-link report (0 URLs checked today because no dossier has sources).
 
 ## Single-plant pilot (Pacific bleeding heart, `plant-bleeding-heart`)

@@ -95,22 +95,24 @@ def noise_level(gray: Image.Image) -> float:
     return sum(flat) / len(flat)
 
 
-def detect_text(path: Path) -> dict:
+def detect_text(path: Path, engine=None) -> dict:
     """OCR scan for accidental lettering or watermarks.
 
     Heuristic only: OCR misses stylised, rotated or very small marks, and can read leaf veins as
     glyphs. Hits must be reviewed by a person; an empty result is not proof of absence.
     """
-    try:
-        from rapidocr_onnxruntime import RapidOCR
-    except ImportError:
-        return {
-            "ran": False,
-            "reason": "rapidocr-onnxruntime not installed",
-            "hits": [],
-            "watermark_hits": [],
-        }
-    result, _ = RapidOCR()(str(path))
+    if engine is None:
+        try:
+            from rapidocr_onnxruntime import RapidOCR
+        except ImportError:
+            return {
+                "ran": False,
+                "reason": "rapidocr-onnxruntime not installed",
+                "hits": [],
+                "watermark_hits": [],
+            }
+        engine = RapidOCR()
+    result, _ = engine(str(path))
     hits = []
     for box, text, confidence in result or []:
         text = str(text).strip()
