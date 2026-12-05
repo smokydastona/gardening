@@ -1,0 +1,90 @@
+{
+  "candidate_only": true,
+  "candidate_sources": [
+    {
+      "availability_status": "retrieved_metadata_only",
+      "candidate_only_reason": "API discovery metadata is not inspected claim evidence.",
+      "candidate_source_id": "plant-cleome-gbif-001-d71f26f726",
+      "exact_url": "https://www.gbif.org/species/3054217",
+      "excerpt": "",
+      "http_status": 200,
+      "locator": "",
+      "plant_id": "plant-cleome",
+      "potential_claims": "taxonomy name match only; no morphology",
+      "publisher": "GBIF",
+      "retrieval_method": "official_public_api_candidate_discovery",
+      "retrieved_at_utc": "2026-12-01T05:30:29+00:00",
+      "review_status": "candidate_uninspected",
+      "source_category": "taxonomy_api",
+      "source_sha256": "6237022db390f298d9bc5a93ccbe82fdca4c5f8db560c25d55aec0058c7bc117",
+      "title": "Cleome hassleriana Chodat"
+    }
+  ],
+  "common_name": "Cleome",
+  "current_scientific_name": "Cleome hassleriana",
+  "dossier_path": "botanical_evidence/CLEOME.json",
+  "human_verification": "not_performed",
+  "illustration_authorization": "not_authorized",
+  "plant_id": "plant-cleome",
+  "production_sources_modified": false,
+  "providers": {
+    "BC CDC": {
+      "availability_status": "not_queried",
+      "candidate_only": true,
+      "error": "No documented public API configured; inspect the official authority manually.",
+      "error_class": "manual_review_required",
+      "status": null
+    },
+    "Burke Herbarium": {
+      "availability_status": "not_queried",
+      "candidate_only": true,
+      "error": "No documented public API configured; inspect the official authority manually.",
+      "error_class": "manual_review_required",
+      "status": null
+    },
+    "E-Flora BC": {
+      "availability_status": "not_queried",
+      "candidate_only": true,
+      "error": "No documented public API configured; inspect the official authority manually.",
+      "error_class": "manual_review_required",
+      "status": null
+    },
+    "GBIF": {
+      "candidate_only": true,
+      "payload_summary": {
+        "acceptedUsageKey": null,
+        "canonicalName": "Cleome hassleriana",
+        "confidence": 98,
+        "family": "Cleomaceae",
+        "matchType": "EXACT",
+        "rank": "SPECIES",
+        "scientificName": "Cleome hassleriana Chodat",
+        "status": "SYNONYM",
+        "usageKey": 3054217
+      },
+      "provenance": "existing checked-in research relay result",
+      "provider": "GBIF",
+      "response_sha256": "6237022db390f298d9bc5a93ccbe82fdca4c5f8db560c25d55aec0058c7bc117",
+      "retrieved_at_utc": "2026-12-01T05:30:29+00:00",
+      "status": 200
+    },
+    "POWO": {
+      "availability_status": "not_queried",
+      "candidate_only": true,
+      "error": "No documented public API configured; inspect the official authority manually.",
+      "error_class": "manual_review_required",
+      "status": null
+    },
+    "WFO": {
+      "availability_status": "not_queried",
+      "candidate_only": true,
+      "error": "No documented public API configured; inspect the official authority manually.",
+      "error_class": "manual_review_required",
+      "status": null
+    }
+  },
+  "research_run_at_utc": "2026-12-05T20:00:55+00:00",
+  "research_status": "local_candidate_inventory_complete",
+  "schema_version": 1,
+  "taxonomy_adjudication": "requires_human_review"
+}

@@ -1,0 +1,90 @@
+{
+  "candidate_only": true,
+  "candidate_sources": [
+    {
+      "availability_status": "retrieved_metadata_only",
+      "candidate_only_reason": "API discovery metadata is not inspected claim evidence.",
+      "candidate_source_id": "plant-delphinium-gbif-001-0b5246db04",
+      "exact_url": "https://www.gbif.org/species/3033757",
+      "excerpt": "",
+      "http_status": 200,
+      "locator": "",
+      "plant_id": "plant-delphinium",
+      "potential_claims": "taxonomy name match only; no morphology",
+      "publisher": "GBIF",
+      "retrieval_method": "official_public_api_candidate_discovery",
+      "retrieved_at_utc": "2026-12-01T05:30:48+00:00",
+      "review_status": "candidate_uninspected",
+      "source_category": "taxonomy_api",
+      "source_sha256": "d8bc2544ce823f077ae8a2a444e491beb0534427028e37a8ba6f8c9d4596ae5e",
+      "title": "Delphinium elatum L."
+    }
+  ],
+  "common_name": "Delphinium",
+  "current_scientific_name": "Delphinium elatum",
+  "dossier_path": "botanical_evidence/DELPHINIUM.json",
+  "human_verification": "not_performed",
+  "illustration_authorization": "not_authorized",
+  "plant_id": "plant-delphinium",
+  "production_sources_modified": false,
+  "providers": {
+    "BC CDC": {
+      "availability_status": "not_queried",
+      "candidate_only": true,
+      "error": "No documented public API configured; inspect the official authority manually.",
+      "error_class": "manual_review_required",
+      "status": null
+    },
+    "Burke Herbarium": {
+      "availability_status": "not_queried",
+      "candidate_only": true,
+      "error": "No documented public API configured; inspect the official authority manually.",
+      "error_class": "manual_review_required",
+      "status": null
+    },
+    "E-Flora BC": {
+      "availability_status": "not_queried",
+      "candidate_only": true,
+      "error": "No documented public API configured; inspect the official authority manually.",
+      "error_class": "manual_review_required",
+      "status": null
+    },
+    "GBIF": {
+      "candidate_only": true,
+      "payload_summary": {
+        "acceptedUsageKey": null,
+        "canonicalName": "Delphinium elatum",
+        "confidence": 97,
+        "family": "Ranunculaceae",
+        "matchType": "EXACT",
+        "rank": "SPECIES",
+        "scientificName": "Delphinium elatum L.",
+        "status": "ACCEPTED",
+        "usageKey": 3033757
+      },
+      "provenance": "existing checked-in research relay result",
+      "provider": "GBIF",
+      "response_sha256": "d8bc2544ce823f077ae8a2a444e491beb0534427028e37a8ba6f8c9d4596ae5e",
+      "retrieved_at_utc": "2026-12-01T05:30:48+00:00",
+      "status": 200
+    },
+    "POWO": {
+      "availability_status": "not_queried",
+      "candidate_only": true,
+      "error": "No documented public API configured; inspect the official authority manually.",
+      "error_class": "manual_review_required",
+      "status": null
+    },
+    "WFO": {
+      "availability_status": "not_queried",
+      "candidate_only": true,
+      "error": "No documented public API configured; inspect the official authority manually.",
+      "error_class": "manual_review_required",
+      "status": null
+    }
+  },
+  "research_run_at_utc": "2026-12-05T20:00:55+00:00",
+  "research_status": "local_candidate_inventory_complete",
+  "schema_version": 1,
+  "taxonomy_adjudication": "requires_human_review"
+}

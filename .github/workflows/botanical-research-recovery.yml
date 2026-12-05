@@ -1,0 +1,64 @@
+name: Botanical Research Recovery
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: Incomplete research workflow run ID containing its checkpoint artifact
+        type: string
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Validate source run ID
+        env:
+          SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+        run: |
+          [[ "$SOURCE_RUN_ID" =~ ^[0-9]+$ ]]
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: botanical-research-${{ inputs.source_run_id }}
+          run-id: ${{ inputs.source_run_id }}
+          github-token: ${{ github.token }}
+          path: recovery-input/
+      - name: Install project
+        run: |
+          python -m pip install -r requirements.lock.txt
+          python -m pip install --no-deps -e .
+      - name: Restore checkpoints and candidate records
+        run: |
+          mkdir -p research
+          cp -a recovery-input/research/. research/
+          run_id="$(find research/research_runs -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort | tail -n 1)"
+          test -n "$run_id"
+          python tools/research/resume_research.py "$run_id" --all-batches --batch-size 10
+      - name: Export campaign report
+        if: ${{ always() }}
+        run: python tools/research/export_research_report.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ always() }}
+        with:
+          name: botanical-research-recovered-${{ github.run_id }}
+          path: |
+            research/candidate_records/
+            research/research_runs/
+            research/plant_reports/
+            reports/botanical_research_campaign.json
+          if-no-files-found: warn
+          retention-days: 90

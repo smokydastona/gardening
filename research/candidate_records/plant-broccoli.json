@@ -1,0 +1,90 @@
+{
+  "candidate_only": true,
+  "candidate_sources": [
+    {
+      "availability_status": "retrieved_metadata_only",
+      "candidate_only_reason": "API discovery metadata is not inspected claim evidence.",
+      "candidate_source_id": "plant-broccoli-gbif-001-a33478de8c",
+      "exact_url": "https://www.gbif.org/species/3042863",
+      "excerpt": "",
+      "http_status": 200,
+      "locator": "",
+      "plant_id": "plant-broccoli",
+      "potential_claims": "taxonomy name match only; no morphology",
+      "publisher": "GBIF",
+      "retrieval_method": "official_public_api_candidate_discovery",
+      "retrieved_at_utc": "2026-12-01T05:28:33+00:00",
+      "review_status": "candidate_uninspected",
+      "source_category": "taxonomy_api",
+      "source_sha256": "1e7e3f39f8174d35400d8956a57cbb876325144bf646cbfd92aa087ff13505ee",
+      "title": "Brassica oleracea var. italica Plenck"
+    }
+  ],
+  "common_name": "Broccoli",
+  "current_scientific_name": "Brassica oleracea var. italica",
+  "dossier_path": "botanical_evidence/BROCCOLI.json",
+  "human_verification": "not_performed",
+  "illustration_authorization": "not_authorized",
+  "plant_id": "plant-broccoli",
+  "production_sources_modified": false,
+  "providers": {
+    "BC CDC": {
+      "availability_status": "not_queried",
+      "candidate_only": true,
+      "error": "No documented public API configured; inspect the official authority manually.",
+      "error_class": "manual_review_required",
+      "status": null
+    },
+    "Burke Herbarium": {
+      "availability_status": "not_queried",
+      "candidate_only": true,
+      "error": "No documented public API configured; inspect the official authority manually.",
+      "error_class": "manual_review_required",
+      "status": null
+    },
+    "E-Flora BC": {
+      "availability_status": "not_queried",
+      "candidate_only": true,
+      "error": "No documented public API configured; inspect the official authority manually.",
+      "error_class": "manual_review_required",
+      "status": null
+    },
+    "GBIF": {
+      "candidate_only": true,
+      "payload_summary": {
+        "acceptedUsageKey": null,
+        "canonicalName": "Brassica oleracea italica",
+        "confidence": 98,
+        "family": "Brassicaceae",
+        "matchType": "EXACT",
+        "rank": "VARIETY",
+        "scientificName": "Brassica oleracea var. italica Plenck",
+        "status": "SYNONYM",
+        "usageKey": 3042863
+      },
+      "provenance": "existing checked-in research relay result",
+      "provider": "GBIF",
+      "response_sha256": "1e7e3f39f8174d35400d8956a57cbb876325144bf646cbfd92aa087ff13505ee",
+      "retrieved_at_utc": "2026-12-01T05:28:33+00:00",
+      "status": 200
+    },
+    "POWO": {
+      "availability_status": "not_queried",
+      "candidate_only": true,
+      "error": "No documented public API configured; inspect the official authority manually.",
+      "error_class": "manual_review_required",
+      "status": null
+    },
+    "WFO": {
+      "availability_status": "not_queried",
+      "candidate_only": true,
+      "error": "No documented public API configured; inspect the official authority manually.",
+      "error_class": "manual_review_required",
+      "status": null
+    }
+  },
+  "research_run_at_utc": "2026-12-05T20:00:54+00:00",
+  "research_status": "local_candidate_inventory_complete",
+  "schema_version": 1,
+  "taxonomy_adjudication": "requires_human_review"
+}

@@ -1,0 +1,90 @@
+{
+  "candidate_only": true,
+  "candidate_sources": [
+    {
+      "availability_status": "retrieved_metadata_only",
+      "candidate_only_reason": "API discovery metadata is not inspected claim evidence.",
+      "candidate_source_id": "plant-summer-squash-gbif-001-61044c5995",
+      "exact_url": "https://www.gbif.org/species/2874508",
+      "excerpt": "",
+      "http_status": 200,
+      "locator": "",
+      "plant_id": "plant-summer-squash",
+      "potential_claims": "taxonomy name match only; no morphology",
+      "publisher": "GBIF",
+      "retrieval_method": "official_public_api_candidate_discovery",
+      "retrieved_at_utc": "2026-12-01T05:29:03+00:00",
+      "review_status": "candidate_uninspected",
+      "source_category": "taxonomy_api",
+      "source_sha256": "88e1740a4c1675a23344d2ef33354f20b03d25328aa9b438718e0302776aa29c",
+      "title": "Cucurbita pepo L."
+    }
+  ],
+  "common_name": "Summer Squash",
+  "current_scientific_name": "Cucurbita pepo",
+  "dossier_path": "botanical_evidence/SUMMER_SQUASH.json",
+  "human_verification": "not_performed",
+  "illustration_authorization": "not_authorized",
+  "plant_id": "plant-summer-squash",
+  "production_sources_modified": false,
+  "providers": {
+    "BC CDC": {
+      "availability_status": "not_queried",
+      "candidate_only": true,
+      "error": "No documented public API configured; inspect the official authority manually.",
+      "error_class": "manual_review_required",
+      "status": null
+    },
+    "Burke Herbarium": {
+      "availability_status": "not_queried",
+      "candidate_only": true,
+      "error": "No documented public API configured; inspect the official authority manually.",
+      "error_class": "manual_review_required",
+      "status": null
+    },
+    "E-Flora BC": {
+      "availability_status": "not_queried",
+      "candidate_only": true,
+      "error": "No documented public API configured; inspect the official authority manually.",
+      "error_class": "manual_review_required",
+      "status": null
+    },
+    "GBIF": {
+      "candidate_only": true,
+      "payload_summary": {
+        "acceptedUsageKey": null,
+        "canonicalName": "Cucurbita pepo",
+        "confidence": 97,
+        "family": "Cucurbitaceae",
+        "matchType": "EXACT",
+        "rank": "SPECIES",
+        "scientificName": "Cucurbita pepo L.",
+        "status": "ACCEPTED",
+        "usageKey": 2874508
+      },
+      "provenance": "existing checked-in research relay result",
+      "provider": "GBIF",
+      "response_sha256": "88e1740a4c1675a23344d2ef33354f20b03d25328aa9b438718e0302776aa29c",
+      "retrieved_at_utc": "2026-12-01T05:29:03+00:00",
+      "status": 200
+    },
+    "POWO": {
+      "availability_status": "not_queried",
+      "candidate_only": true,
+      "error": "No documented public API configured; inspect the official authority manually.",
+      "error_class": "manual_review_required",
+      "status": null
+    },
+    "WFO": {
+      "availability_status": "not_queried",
+      "candidate_only": true,
+      "error": "No documented public API configured; inspect the official authority manually.",
+      "error_class": "manual_review_required",
+      "status": null
+    }
+  },
+  "research_run_at_utc": "2026-12-05T20:00:55+00:00",
+  "research_status": "local_candidate_inventory_complete",
+  "schema_version": 1,
+  "taxonomy_adjudication": "requires_human_review"
+}

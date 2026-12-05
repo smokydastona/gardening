@@ -1,0 +1,90 @@
+{
+  "candidate_only": true,
+  "candidate_sources": [
+    {
+      "availability_status": "retrieved_metadata_only",
+      "candidate_only_reason": "API discovery metadata is not inspected claim evidence.",
+      "candidate_source_id": "plant-zinnia-gbif-001-c2968f3613",
+      "exact_url": "https://www.gbif.org/species/3111754",
+      "excerpt": "",
+      "http_status": 200,
+      "locator": "",
+      "plant_id": "plant-zinnia",
+      "potential_claims": "taxonomy name match only; no morphology",
+      "publisher": "GBIF",
+      "retrieval_method": "official_public_api_candidate_discovery",
+      "retrieved_at_utc": "2026-12-01T05:29:09+00:00",
+      "review_status": "candidate_uninspected",
+      "source_category": "taxonomy_api",
+      "source_sha256": "3a07ed5e31687cfab482e3dc7204382a354ffdcb168c0531f2f87fbd4b59ca25",
+      "title": "Zinnia elegans Jacq."
+    }
+  ],
+  "common_name": "Zinnia",
+  "current_scientific_name": "Zinnia elegans",
+  "dossier_path": "botanical_evidence/ZINNIA.json",
+  "human_verification": "not_performed",
+  "illustration_authorization": "not_authorized",
+  "plant_id": "plant-zinnia",
+  "production_sources_modified": false,
+  "providers": {
+    "BC CDC": {
+      "availability_status": "not_queried",
+      "candidate_only": true,
+      "error": "No documented public API configured; inspect the official authority manually.",
+      "error_class": "manual_review_required",
+      "status": null
+    },
+    "Burke Herbarium": {
+      "availability_status": "not_queried",
+      "candidate_only": true,
+      "error": "No documented public API configured; inspect the official authority manually.",
+      "error_class": "manual_review_required",
+      "status": null
+    },
+    "E-Flora BC": {
+      "availability_status": "not_queried",
+      "candidate_only": true,
+      "error": "No documented public API configured; inspect the official authority manually.",
+      "error_class": "manual_review_required",
+      "status": null
+    },
+    "GBIF": {
+      "candidate_only": true,
+      "payload_summary": {
+        "acceptedUsageKey": null,
+        "canonicalName": "Zinnia elegans",
+        "confidence": 98,
+        "family": "Asteraceae",
+        "matchType": "EXACT",
+        "rank": "SPECIES",
+        "scientificName": "Zinnia elegans Jacq.",
+        "status": "ACCEPTED",
+        "usageKey": 3111754
+      },
+      "provenance": "existing checked-in research relay result",
+      "provider": "GBIF",
+      "response_sha256": "3a07ed5e31687cfab482e3dc7204382a354ffdcb168c0531f2f87fbd4b59ca25",
+      "retrieved_at_utc": "2026-12-01T05:29:09+00:00",
+      "status": 200
+    },
+    "POWO": {
+      "availability_status": "not_queried",
+      "candidate_only": true,
+      "error": "No documented public API configured; inspect the official authority manually.",
+      "error_class": "manual_review_required",
+      "status": null
+    },
+    "WFO": {
+      "availability_status": "not_queried",
+      "candidate_only": true,
+      "error": "No documented public API configured; inspect the official authority manually.",
+      "error_class": "manual_review_required",
+      "status": null
+    }
+  },
+  "research_run_at_utc": "2026-12-05T20:00:55+00:00",
+  "research_status": "local_candidate_inventory_complete",
+  "schema_version": 1,
+  "taxonomy_adjudication": "requires_human_review"
+}

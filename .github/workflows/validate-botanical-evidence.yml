@@ -5,6 +5,8 @@ on:
   pull_request:
     paths:
       - botanical_evidence/**
+      - research/candidate_records/**
+      - tools/research/**
       - plant_illustrations/references/**
       - plant_illustrations/manifests/**
       - plant_illustrations/historical_style_references/**
@@ -14,6 +16,8 @@ on:
     branches: [main]
     paths:
       - botanical_evidence/**
+      - research/candidate_records/**
+      - tools/research/**
       - plant_illustrations/references/**
       - plant_illustrations/manifests/**
       - plant_registry.csv
@@ -42,21 +46,35 @@ jobs:
         run: |
           python -m pip install -r requirements.lock.txt
           python -m pip install --no-deps -e .
+      - name: Export machine-readable all-plant blocker reports
+        run: |
+          python tools/research/export_research_report.py
       - name: Validate evidence dossiers, licences and reference files (no generation)
         run: gardening illustrations validate-evidence
+      - name: Verify automated research remains separate from production evidence
+        if: ${{ always() }}
+        run: python tools/research/verify_candidate_separation.py
+      - name: Audit reference images without approving them
+        if: ${{ always() }}
+        run: python tools/research/reference_image_audit.py
       - name: Validate historical reference rights records
         run: gardening illustrations references validate
       - name: Summarise
-        if: ${{ !cancelled() }}
+        if: ${{ always() }}
         run: |
           {
             cat reports/BOTANICAL_EVIDENCE_VALIDATION.md
           } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: ${{ !cancelled() }}
+        if: ${{ always() }}
         with:
           name: botanical-evidence-validation
           path: |
             reports/BOTANICAL_EVIDENCE_VALIDATION.csv
             reports/BOTANICAL_EVIDENCE_VALIDATION.md
+            reports/botanical_research_campaign.json
+            reports/BOTANICAL_EVIDENCE_BLOCKERS.md
+            reports/BOTANICAL_TAXONOMY_CONFLICTS.json
+            reports/BOTANICAL_REFERENCE_IMAGE_AUDIT.json
+            research/plant_reports/
           retention-days: 14

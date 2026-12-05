@@ -1,0 +1,107 @@
+name: Botanical Research Campaign
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Research scope
+        type: choice
+        options:
+          - all
+          - single
+          - named_batch
+          - failed_only
+          - taxonomy_conflicts
+          - missing_morphology
+          - missing_regional
+        default: all
+      plant_id:
+        description: Stable plant ID (required for single)
+        type: string
+        default: ''
+      batch_index:
+        description: Zero-based batch index (10 plants per batch)
+        type: string
+        default: '0'
+  workflow_call:
+  schedule:
+    - cron: '17 5 * * 1'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: botanical-research-${{ github.ref }}-${{ github.event.inputs.mode || 'scheduled' }}
+  cancel-in-progress: false
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    env:
+      RESEARCH_MODE: ${{ github.event.inputs.mode || 'all' }}
+      PLANT_ID: ${{ github.event.inputs.plant_id || '' }}
+      BATCH_INDEX: ${{ github.event.inputs.batch_index || '0' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements.lock.txt
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: build/research/http-cache
+          key: botanical-public-cache-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: botanical-public-cache-${{ runner.os }}-
+      - name: Install project
+        run: |
+          python -m pip install -r requirements.lock.txt
+          python -m pip install --no-deps -e .
+      - name: Validate workflow inputs
+        run: |
+          [[ "$RESEARCH_MODE" =~ ^(all|single|named_batch|failed_only|taxonomy_conflicts|missing_morphology|missing_regional)$ ]]
+          [[ "$BATCH_INDEX" =~ ^[0-9]+$ ]]
+          [[ "$PLANT_ID" =~ ^[a-z0-9-]*$ ]]
+          if [[ "$RESEARCH_MODE" == single && -z "$PLANT_ID" ]]; then
+            echo "plant_id is required for single-plant research"
+            exit 2
+          fi
+      - name: Run campaign in bounded batches
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [[ "$RESEARCH_MODE" == single ]]; then
+            python tools/research/research_single_plant.py "$PLANT_ID"
+          elif [[ "$EVENT_NAME" == schedule ]]; then
+            python tools/research/research_all_plants.py --mode all \
+              --batch-index "$((GITHUB_RUN_NUMBER % 14))" --batch-size 10
+          elif [[ "$RESEARCH_MODE" == all ]]; then
+            python tools/research/research_all_plants.py --mode all \
+              --batch-size 10 --all-batches
+          else
+            python tools/research/research_all_plants.py --mode "$RESEARCH_MODE" \
+              --batch-index "$BATCH_INDEX" --batch-size 10
+          fi
+      - name: Export reports
+        if: ${{ always() }}
+        run: python tools/research/export_research_report.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ always() }}
+        with:
+          name: botanical-research-${{ github.run_id }}
+          path: |
+            research/candidate_records/
+            research/research_runs/
+            research/plant_reports/
+            reports/botanical_research_campaign.json
+            reports/BOTANICAL_RESEARCH_CAMPAIGN.md
+            reports/BOTANICAL_EVIDENCE_BLOCKERS.md
+            reports/BOTANICAL_TAXONOMY_CONFLICTS.json
+            reports/BOTANICAL_TAXONOMY_CONFLICTS.md
+          if-no-files-found: warn
+          retention-days: 90

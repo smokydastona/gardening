@@ -1,5 +1,6 @@
 import base64
 import csv
+import hashlib
 import io
 import json
 import sys
@@ -12,7 +13,7 @@ from PIL import Image
 import generate_illustrations as generator
 from build_encyclopedia_outputs import build_illustration_asset_manifest
 from build_final_encyclopedia_pdf import SOURCE_FILES, build_pdf, load_plant_illustrations
-from illustration_assets import ORGANS, sha256_json
+from illustration_assets import ORGANS, sha256_file, sha256_json
 
 
 def image(path: Path, color: str = "red") -> None:
@@ -23,7 +24,8 @@ def image(path: Path, color: str = "red") -> None:
 def ready(tmp_path: Path):
     registry = tmp_path / "plant_registry_enriched.csv"
     registry.write_text(
-        "category,display_name,latin_name\nflower,Iris,Iris germanica\n", encoding="utf-8"
+        "plant_id,category,display_name,latin_name\nplant-iris,flower,Iris,Iris germanica\n",
+        encoding="utf-8",
     )
     illustration_dir = tmp_path / "plant_illustrations"
     illustration_dir.mkdir()
@@ -34,11 +36,18 @@ def ready(tmp_path: Path):
     row = generator.read_registry(registry)[0]
     evidence = generator.evidence_template(row)
     evidence.update(
-        accepted_name="Iris germanica", taxon_verified=True, taxonomic_authority="Flora"
+        accepted_name="Iris germanica", taxon_verified=True, taxonomic_authority="Flora",
+        taxonomic_rank="SPECIES", taxonomic_status="ACCEPTED", taxonomic_authorship="L.",
+        taxonomic_family="Iridaceae", taxonomic_genus="Iris", taxonomic_species="germanica",
+        taxonomic_synonyms=[], taxonomic_record_url="https://example.org/taxon/iris-germanica",
+        taxonomic_accessed_at="2024-01-01",
+        taxonomy_conflict_resolution="No conflict in this synthetic fixture.",
     )
     evidence["human_verification"] = {
-        "reviewer": "Botanist",
-        "date": "2026-01-01",
+        "status": "approved",
+        "scope": "taxonomy_and_morphology",
+        "reviewer": "Botanist Reviewer",
+        "date": "2024-01-01",
         "notes": "Checked",
     }
     for field in generator.TRAITS:
@@ -50,11 +59,52 @@ def ready(tmp_path: Path):
             creator="Photographer",
             license="CC0",
             source_url=f"https://example.org/ref{i}",
+            source_category="botanical photograph",
+            image_url=f"https://example.org/image{i}.png",
+            license_url="https://creativecommons.org/publicdomain/zero/1.0/",
+            identified_taxon="Iris germanica",
+            identification_authority="Botanist",
+            verified_reference=True,
+            commercial_use="permitted",
+            modifications_allowed="permitted",
+            ai_input_permitted=True,
+            rights_basis="Synthetic test fixture.",
+            file_format="PNG",
+            image_dimensions=[20, 30],
+            downloaded_at="2024-01-01",
+            collection_or_observation_date="unavailable",
+            geographic_location="unavailable",
+            sha256=sha256_file(tmp_path / f"ref{i}.png"),
+            identity_review={
+                "status": "approved", "reviewer": "Botanist Reviewer", "date": "2024-01-01",
+                "scope": "image_identity", "notes": "Checked",
+            },
+            rights_review={
+                "status": "approved", "reviewer": "Rights Reviewer", "date": "2024-01-01",
+                "scope": "image_rights", "notes": "Checked",
+            },
         )
     for i, source in enumerate(evidence["sources"]):
+        source_id = f"source-{i}"
+        publisher_id = f"publisher-{i}"
         source.update(
-            title=f"Source {i}", url=f"https://example.org/source{i}", supports="Morphology"
+            source_id=source_id, title=f"Source {i}", url=f"https://example.org/source{i}",
+            supports="Morphology", publisher=f"Publisher {i}", publisher_id=publisher_id,
+            source_category="institutional", source_type="species profile",
+            excerpt="Synthetic supporting excerpt.", locator="Morphology section",
+            retrieval_method="synthetic test fixture", availability_status="available",
+            independence_key=publisher_id, independence_assessment="independent fixture source",
+            review_status="human-reviewed-approved",
+            review={
+                "status": "approved", "reviewer": "Botanist Reviewer", "date": "2024-01-01",
+                "scope": "source_claims", "notes": "Checked",
+            },
+            claims=list(generator.TRAITS), accessed_at="2024-01-01", published_at="unavailable",
+            source_sha256=hashlib.sha256(source_id.encode()).hexdigest(), http_status=200,
         )
+    evidence["claim_support"] = {
+        trait: ["source-0", "source-1"] for trait in generator.TRAITS
+    }
     path = tmp_path / "botanical_evidence" / "IRIS.json"
     generator.write_json(path, evidence)
     return tmp_path, row, evidence

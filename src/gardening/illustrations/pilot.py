@@ -27,12 +27,7 @@ from gardening.illustrations.publication_gate import keyify, sha256_file, sha256
 
 PILOT_PLANT_ID = "plant-bleeding-heart"
 PILOT_STYLES = ("edwardian-watercolour", "victorian-engraving")
-PILOT_TRAITS = (
-    *REQUIRED_TRAITS,
-    "flower_structure",
-    "fruit_or_seed_structure",
-    "root_or_storage_structure",
-)
+PILOT_TRAITS = REQUIRED_TRAITS
 PILOT_DIR = "plant_illustrations/pilot"
 PENDING = "plant_illustrations/pending_review"
 DEFAULT_MANIFEST = "comfyui/model_manifest.json"

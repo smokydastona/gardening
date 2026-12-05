@@ -1,0 +1,132 @@
+# Plant research report: Rosemary
+
+- Stable ID: `plant-rosemary`
+- Registry scientific-name candidate: Salvia rosmarinus
+- Accepted name: not adjudicated
+- Taxonomic authority: not adjudicated
+- Research status: local_candidate_inventory_complete
+- Last research run: 2026-12-05T20:00:55+00:00
+- Candidate-only: automated research has not inspected or approved evidence.
+
+## Taxonomy and adjudication
+
+- Taxonomy status: unverified
+- Authority candidate results: {"BC CDC": {"availability_status": "not_queried", "candidate_only": true, "error": "No documented public API configured; inspect the official authority manually.", "error_class": "manual_review_required", "status": null}, "Burke Herbarium": {"availability_status": "not_queried", "candidate_only": true, "error": "No documented public API configured; inspect the official authority manually.", "error_class": "manual_review_required", "status": null}, "E-Flora BC": {"availability_status": "not_queried", "candidate_only": true, "error": "No documented public API configured; inspect the official authority manually.", "error_class": "manual_review_required", "status": null}, "GBIF": {"candidate_only": true, "payload_summary": {"acceptedUsageKey": null, "canonicalName": "Salvia rosmarinus", "confidence": 98, "family": "Lamiaceae", "matchType": "EXACT", "rank": "SPECIES", "scientificName": "Salvia rosmarinus Spenn.", "status": "ACCEPTED", "usageKey": 10902460}, "provenance": "existing checked-in research relay result", "provider": "GBIF", "response_sha256": "96a9e1992e986c21cd2352ef0f17b32d598f0c4ae5fc8711b4d67a491c7668e7", "retrieved_at_utc": "2026-12-01T05:29:45+00:00", "status": 200}, "POWO": {"availability_status": "not_queried", "candidate_only": true, "error": "No documented public API configured; inspect the official authority manually.", "error_class": "manual_review_required", "status": null}, "WFO": {"availability_status": "not_queried", "candidate_only": true, "error": "No documented public API configured; inspect the official authority manually.", "error_class": "manual_review_required", "status": null}}
+- POWO, WFO and specialist regional authorities require manual review unless an explicit provider result is recorded.
+
+## Morphology
+
+- Recorded trait coverage: 0/18
+- Trait presence is not proof of claim support; verify each trait against inspected sources.
+
+## Candidate sources
+
+| Candidate ID | Publisher | Title | URL | Status |
+|---|---|---|---|---|
+| plant-rosemary-gbif-001-9572995ea4 | GBIF | Salvia rosmarinus Spenn. | https://www.gbif.org/species/10902460 | candidate / uninspected |
+
+## Blocking reasons
+
+- taxon not verified by a human
+- accepted_name missing
+- taxonomic_authority missing
+- taxonomic_rank missing
+- taxonomic_status missing
+- taxonomic_authorship missing
+- taxonomic_family missing
+- taxonomic_genus missing
+- taxonomic_species missing
+- taxonomic authority record URL missing
+- taxonomic authority access date missing or invalid
+- taxonomic_synonyms must be a reviewed list (empty when none are documented)
+- taxonomy conflict review or explicit no-conflict statement missing
+- explicit named-human taxonomy_and_morphology approval is incomplete or invalid
+- diagnostic trait growth_habit missing
+- diagnostic trait mature_height missing
+- diagnostic trait mature_spread missing
+- diagnostic trait root_or_storage_structure missing
+- diagnostic trait stem_characteristics missing
+- diagnostic trait leaf_arrangement missing
+- diagnostic trait leaf_morphology missing
+- diagnostic trait leaf_margins missing
+- diagnostic trait leaf_venation missing
+- diagnostic trait leaf_texture missing
+- diagnostic trait flower_structure missing
+- diagnostic trait inflorescence missing
+- diagnostic trait flower_colour missing
+- diagnostic trait flowering_period missing
+- diagnostic trait fruit_or_seed_structure missing
+- diagnostic trait seed_characteristics missing
+- diagnostic trait diagnostic_features missing
+- diagnostic trait seasonal_changes missing
+- production source 1 missing source_id
+- production source 1 missing title
+- production source 1 missing publisher
+- production source 1 missing publisher_id
+- production source 1 missing source_category
+- production source 1 missing source_type
+- production source 1 missing supports
+- production source 1 missing excerpt
+- production source 1 missing locator
+- production source 1 missing retrieval_method
+- production source 1 missing availability_status
+- production source 1 missing independence_key
+- production source 1 missing independence_assessment
+- production source 1 has no valid exact URL
+- production source 1 is not human-reviewed-approved
+- production source 1 lacks explicit human source approval
+- production source 1 has no claim mapping
+- production source 1 has no valid access date
+- production source 1 publication date must be recorded or unavailable
+- production source 1 needs a content hash or stable source identifier
+- production source 1 was not successfully retrieved
+- production source 2 missing source_id
+- production source 2 missing title
+- production source 2 missing publisher
+- production source 2 missing publisher_id
+- production source 2 missing source_category
+- production source 2 missing source_type
+- production source 2 missing supports
+- production source 2 missing excerpt
+- production source 2 missing locator
+- production source 2 missing retrieval_method
+- production source 2 missing availability_status
+- production source 2 missing independence_key
+- production source 2 missing independence_assessment
+- production source 2 has no valid exact URL
+- production source 2 is not human-reviewed-approved
+- production source 2 lacks explicit human source approval
+- production source 2 has no claim mapping
+- production source 2 has no valid access date
+- production source 2 publication date must be recorded or unavailable
+- production source 2 needs a content hash or stable source identifier
+- production source 2 was not successfully retrieved
+- fewer than two independently reviewed production publishers
+- claim-specific source mapping missing
+- no claim-specific source mapping for growth_habit
+- no claim-specific source mapping for mature_height
+- no claim-specific source mapping for mature_spread
+- no claim-specific source mapping for root_or_storage_structure
+- no claim-specific source mapping for stem_characteristics
+- no claim-specific source mapping for leaf_arrangement
+- no claim-specific source mapping for leaf_morphology
+- no claim-specific source mapping for leaf_margins
+- no claim-specific source mapping for leaf_venation
+- no claim-specific source mapping for leaf_texture
+- no claim-specific source mapping for flower_structure
+- no claim-specific source mapping for inflorescence
+- no claim-specific source mapping for flower_colour
+- no claim-specific source mapping for flowering_period
+- no claim-specific source mapping for fruit_or_seed_structure
+- no claim-specific source mapping for seed_characteristics
+- no claim-specific source mapping for diagnostic_features
+- no claim-specific source mapping for seasonal_changes
+- a reference lacks provenance, taxon, licence or use metadata
+- a reference lacks provenance, taxon, licence or use metadata
+- fewer than two distinct reference photographs
+- verified whole-plant reference photograph missing
+- verified diagnostic close-up reference photograph missing
+
+## Human action
+
+Inspect authoritative sources, resolve taxonomic scope, record claim-specific evidence and locators, review photo identity and rights, and enter explicit human approval. Do not copy candidate records into production `sources` without that review.

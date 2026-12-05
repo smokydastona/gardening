@@ -1,0 +1,54 @@
+name: Botanical Source Integrity
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - botanical_evidence/**
+      - research/candidate_records/**
+      - tools/research/**
+      - src/gardening/research/**
+  push:
+    branches: [main]
+    paths:
+      - botanical_evidence/**
+      - research/candidate_records/**
+      - tools/research/**
+      - src/gardening/research/**
+
+permissions:
+  contents: read
+
+jobs:
+  integrity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install project
+        run: |
+          python -m pip install -r requirements.lock.txt
+          python -m pip install --no-deps -e .
+      - name: Check production/candidate separation and source records
+        run: |
+          python tools/research/verify_candidate_separation.py
+          python tools/research/source_integrity_check.py
+      - name: Audit reference images without approving them
+        if: ${{ always() }}
+        run: python tools/research/reference_image_audit.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ always() }}
+        with:
+          name: botanical-source-integrity-${{ github.run_id }}
+          path: |
+            reports/BOTANICAL_SOURCE_INTEGRITY.*
+            reports/BOTANICAL_REFERENCE_IMAGE_AUDIT.*
+          if-no-files-found: warn
+          retention-days: 30

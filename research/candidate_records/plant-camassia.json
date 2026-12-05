@@ -1,0 +1,126 @@
+{
+  "candidate_only": true,
+  "candidate_sources": [
+    {
+      "availability_status": "not_retrieved",
+      "candidate_only_reason": "search-index lead only; inspect original descriptions and resolve species and subspecies",
+      "candidate_source_id": "plant-camassia-existing-001",
+      "exact_url": "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Camassia%20quamash",
+      "excerpt": "",
+      "http_status": null,
+      "locator": "",
+      "plant_id": "plant-camassia",
+      "potential_claims": "",
+      "publisher": "",
+      "retrieval_method": "existing_dossier_candidate_lead_not_retrieved",
+      "retrieved_at_utc": "",
+      "review_status": "candidate_uninspected",
+      "source_category": "existing_candidate_lead",
+      "source_sha256": "",
+      "title": "Camassia quamash - Burke Herbarium Image Collection"
+    },
+    {
+      "availability_status": "not_retrieved",
+      "candidate_only_reason": "search-index lead only; inspect original description and independence",
+      "candidate_source_id": "plant-camassia-existing-002",
+      "exact_url": "https://efloras.org/florataxon.aspx?flora_id=1&taxon_id=242101517",
+      "excerpt": "",
+      "http_status": null,
+      "locator": "",
+      "plant_id": "plant-camassia",
+      "potential_claims": "",
+      "publisher": "",
+      "retrieval_method": "existing_dossier_candidate_lead_not_retrieved",
+      "retrieved_at_utc": "",
+      "review_status": "candidate_uninspected",
+      "source_category": "existing_candidate_lead",
+      "source_sha256": "",
+      "title": "Camassia quamash - Flora of North America"
+    },
+    {
+      "availability_status": "retrieved_metadata_only",
+      "candidate_only_reason": "API discovery metadata is not inspected claim evidence.",
+      "candidate_source_id": "plant-camassia-gbif-001-c4bd3eaf31",
+      "exact_url": "https://www.gbif.org/species/2769084",
+      "excerpt": "",
+      "http_status": 200,
+      "locator": "",
+      "plant_id": "plant-camassia",
+      "potential_claims": "taxonomy name match only; no morphology",
+      "publisher": "GBIF",
+      "retrieval_method": "official_public_api_candidate_discovery",
+      "retrieved_at_utc": "2026-12-01T05:31:04+00:00",
+      "review_status": "candidate_uninspected",
+      "source_category": "taxonomy_api",
+      "source_sha256": "7b83ab0370331bd43841948253d3d6d5754131d72a571f64bb94222eb364eff9",
+      "title": "Camassia quamash (Pursh) Greene"
+    }
+  ],
+  "common_name": "Camassia",
+  "current_scientific_name": "Camassia quamash",
+  "dossier_path": "botanical_evidence/CAMASSIA.json",
+  "human_verification": "not_performed",
+  "illustration_authorization": "not_authorized",
+  "plant_id": "plant-camassia",
+  "production_sources_modified": false,
+  "providers": {
+    "BC CDC": {
+      "availability_status": "not_queried",
+      "candidate_only": true,
+      "error": "No documented public API configured; inspect the official authority manually.",
+      "error_class": "manual_review_required",
+      "status": null
+    },
+    "Burke Herbarium": {
+      "availability_status": "not_queried",
+      "candidate_only": true,
+      "error": "No documented public API configured; inspect the official authority manually.",
+      "error_class": "manual_review_required",
+      "status": null
+    },
+    "E-Flora BC": {
+      "availability_status": "not_queried",
+      "candidate_only": true,
+      "error": "No documented public API configured; inspect the official authority manually.",
+      "error_class": "manual_review_required",
+      "status": null
+    },
+    "GBIF": {
+      "candidate_only": true,
+      "payload_summary": {
+        "acceptedUsageKey": null,
+        "canonicalName": "Camassia quamash",
+        "confidence": 99,
+        "family": "Asparagaceae",
+        "matchType": "EXACT",
+        "rank": "SPECIES",
+        "scientificName": "Camassia quamash (Pursh) Greene",
+        "status": "ACCEPTED",
+        "usageKey": 2769084
+      },
+      "provenance": "existing checked-in research relay result",
+      "provider": "GBIF",
+      "response_sha256": "7b83ab0370331bd43841948253d3d6d5754131d72a571f64bb94222eb364eff9",
+      "retrieved_at_utc": "2026-12-01T05:31:04+00:00",
+      "status": 200
+    },
+    "POWO": {
+      "availability_status": "not_queried",
+      "candidate_only": true,
+      "error": "No documented public API configured; inspect the official authority manually.",
+      "error_class": "manual_review_required",
+      "status": null
+    },
+    "WFO": {
+      "availability_status": "not_queried",
+      "candidate_only": true,
+      "error": "No documented public API configured; inspect the official authority manually.",
+      "error_class": "manual_review_required",
+      "status": null
+    }
+  },
+  "research_run_at_utc": "2026-12-05T20:00:55+00:00",
+  "research_status": "local_candidate_inventory_complete",
+  "schema_version": 1,
+  "taxonomy_adjudication": "requires_human_review"
+}

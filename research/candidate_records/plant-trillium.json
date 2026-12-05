@@ -1,0 +1,126 @@
+{
+  "candidate_only": true,
+  "candidate_sources": [
+    {
+      "availability_status": "not_retrieved",
+      "candidate_only_reason": "search-index lead only; inspect original descriptions and taxon identity",
+      "candidate_source_id": "plant-trillium-existing-001",
+      "exact_url": "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Trillium+ovatum",
+      "excerpt": "",
+      "http_status": null,
+      "locator": "",
+      "plant_id": "plant-trillium",
+      "potential_claims": "",
+      "publisher": "",
+      "retrieval_method": "existing_dossier_candidate_lead_not_retrieved",
+      "retrieved_at_utc": "",
+      "review_status": "candidate_uninspected",
+      "source_category": "existing_candidate_lead",
+      "source_sha256": "",
+      "title": "Trillium ovatum - Burke Herbarium Image Collection"
+    },
+    {
+      "availability_status": "not_retrieved",
+      "candidate_only_reason": "search-index lead only; inspect source, variety and independence",
+      "candidate_source_id": "plant-trillium-existing-002",
+      "exact_url": "https://www.wnps.org/component/rsdirectory/entry/view/37-trillium-ovatum",
+      "excerpt": "",
+      "http_status": null,
+      "locator": "",
+      "plant_id": "plant-trillium",
+      "potential_claims": "",
+      "publisher": "",
+      "retrieval_method": "existing_dossier_candidate_lead_not_retrieved",
+      "retrieved_at_utc": "",
+      "review_status": "candidate_uninspected",
+      "source_category": "existing_candidate_lead",
+      "source_sha256": "",
+      "title": "Trillium ovatum var. ovatum - Washington Native Plant Society"
+    },
+    {
+      "availability_status": "retrieved_metadata_only",
+      "candidate_only_reason": "API discovery metadata is not inspected claim evidence.",
+      "candidate_source_id": "plant-trillium-gbif-001-9976f5b86d",
+      "exact_url": "https://www.gbif.org/species/2742413",
+      "excerpt": "",
+      "http_status": 200,
+      "locator": "",
+      "plant_id": "plant-trillium",
+      "potential_claims": "taxonomy name match only; no morphology",
+      "publisher": "GBIF",
+      "retrieval_method": "official_public_api_candidate_discovery",
+      "retrieved_at_utc": "2026-12-01T05:31:37+00:00",
+      "review_status": "candidate_uninspected",
+      "source_category": "taxonomy_api",
+      "source_sha256": "313bf024033600db398850ff8cd880c52944d8fe5a5cbcaa67aea3b6e07fea94",
+      "title": "Trillium ovatum Pursh"
+    }
+  ],
+  "common_name": "Trillium",
+  "current_scientific_name": "Trillium ovatum",
+  "dossier_path": "botanical_evidence/TRILLIUM.json",
+  "human_verification": "not_performed",
+  "illustration_authorization": "not_authorized",
+  "plant_id": "plant-trillium",
+  "production_sources_modified": false,
+  "providers": {
+    "BC CDC": {
+      "availability_status": "not_queried",
+      "candidate_only": true,
+      "error": "No documented public API configured; inspect the official authority manually.",
+      "error_class": "manual_review_required",
+      "status": null
+    },
+    "Burke Herbarium": {
+      "availability_status": "not_queried",
+      "candidate_only": true,
+      "error": "No documented public API configured; inspect the official authority manually.",
+      "error_class": "manual_review_required",
+      "status": null
+    },
+    "E-Flora BC": {
+      "availability_status": "not_queried",
+      "candidate_only": true,
+      "error": "No documented public API configured; inspect the official authority manually.",
+      "error_class": "manual_review_required",
+      "status": null
+    },
+    "GBIF": {
+      "candidate_only": true,
+      "payload_summary": {
+        "acceptedUsageKey": null,
+        "canonicalName": "Trillium ovatum",
+        "confidence": 99,
+        "family": "Melanthiaceae",
+        "matchType": "EXACT",
+        "rank": "SPECIES",
+        "scientificName": "Trillium ovatum Pursh",
+        "status": "ACCEPTED",
+        "usageKey": 2742413
+      },
+      "provenance": "existing checked-in research relay result",
+      "provider": "GBIF",
+      "response_sha256": "313bf024033600db398850ff8cd880c52944d8fe5a5cbcaa67aea3b6e07fea94",
+      "retrieved_at_utc": "2026-12-01T05:31:37+00:00",
+      "status": 200
+    },
+    "POWO": {
+      "availability_status": "not_queried",
+      "candidate_only": true,
+      "error": "No documented public API configured; inspect the official authority manually.",
+      "error_class": "manual_review_required",
+      "status": null
+    },
+    "WFO": {
+      "availability_status": "not_queried",
+      "candidate_only": true,
+      "error": "No documented public API configured; inspect the official authority manually.",
+      "error_class": "manual_review_required",
+      "status": null
+    }
+  },
+  "research_run_at_utc": "2026-12-05T20:00:55+00:00",
+  "research_status": "local_candidate_inventory_complete",
+  "schema_version": 1,
+  "taxonomy_adjudication": "requires_human_review"
+}

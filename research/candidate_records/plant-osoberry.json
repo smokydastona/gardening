@@ -1,0 +1,126 @@
+{
+  "candidate_only": true,
+  "candidate_sources": [
+    {
+      "availability_status": "not_retrieved",
+      "candidate_only_reason": "search-index lead only; inspect original descriptions and sex-specific flower morphology",
+      "candidate_source_id": "plant-osoberry-existing-001",
+      "exact_url": "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Oemleria+cerasiformis",
+      "excerpt": "",
+      "http_status": null,
+      "locator": "",
+      "plant_id": "plant-osoberry",
+      "potential_claims": "",
+      "publisher": "",
+      "retrieval_method": "existing_dossier_candidate_lead_not_retrieved",
+      "retrieved_at_utc": "",
+      "review_status": "candidate_uninspected",
+      "source_category": "existing_candidate_lead",
+      "source_sha256": "",
+      "title": "Oemleria cerasiformis - Burke Herbarium Image Collection"
+    },
+    {
+      "availability_status": "not_retrieved",
+      "candidate_only_reason": "search-index lead only; inspect source, sex-specific flowers and independence",
+      "candidate_source_id": "plant-osoberry-existing-002",
+      "exact_url": "https://www.wnps.org/native-plant-directory/172:oemleria-cerasiformis",
+      "excerpt": "",
+      "http_status": null,
+      "locator": "",
+      "plant_id": "plant-osoberry",
+      "potential_claims": "",
+      "publisher": "",
+      "retrieval_method": "existing_dossier_candidate_lead_not_retrieved",
+      "retrieved_at_utc": "",
+      "review_status": "candidate_uninspected",
+      "source_category": "existing_candidate_lead",
+      "source_sha256": "",
+      "title": "Oemleria cerasiformis - Washington Native Plant Society"
+    },
+    {
+      "availability_status": "retrieved_metadata_only",
+      "candidate_only_reason": "API discovery metadata is not inspected claim evidence.",
+      "candidate_source_id": "plant-osoberry-gbif-001-eee43a2ce7",
+      "exact_url": "https://www.gbif.org/species/2988485",
+      "excerpt": "",
+      "http_status": 200,
+      "locator": "",
+      "plant_id": "plant-osoberry",
+      "potential_claims": "taxonomy name match only; no morphology",
+      "publisher": "GBIF",
+      "retrieval_method": "official_public_api_candidate_discovery",
+      "retrieved_at_utc": "2026-12-01T05:31:34+00:00",
+      "review_status": "candidate_uninspected",
+      "source_category": "taxonomy_api",
+      "source_sha256": "d74dd75f832ca5bcd7c68fe042d16a859f75dc094ec1e9861767923a6f60d00d",
+      "title": "Oemleria cerasiformis (Torr. & A.Gray ex Hook. & Arn.) J.W.Landon"
+    }
+  ],
+  "common_name": "Osoberry",
+  "current_scientific_name": "Oemleria cerasiformis",
+  "dossier_path": "botanical_evidence/OSOBERRY.json",
+  "human_verification": "not_performed",
+  "illustration_authorization": "not_authorized",
+  "plant_id": "plant-osoberry",
+  "production_sources_modified": false,
+  "providers": {
+    "BC CDC": {
+      "availability_status": "not_queried",
+      "candidate_only": true,
+      "error": "No documented public API configured; inspect the official authority manually.",
+      "error_class": "manual_review_required",
+      "status": null
+    },
+    "Burke Herbarium": {
+      "availability_status": "not_queried",
+      "candidate_only": true,
+      "error": "No documented public API configured; inspect the official authority manually.",
+      "error_class": "manual_review_required",
+      "status": null
+    },
+    "E-Flora BC": {
+      "availability_status": "not_queried",
+      "candidate_only": true,
+      "error": "No documented public API configured; inspect the official authority manually.",
+      "error_class": "manual_review_required",
+      "status": null
+    },
+    "GBIF": {
+      "candidate_only": true,
+      "payload_summary": {
+        "acceptedUsageKey": null,
+        "canonicalName": "Oemleria cerasiformis",
+        "confidence": 99,
+        "family": "Rosaceae",
+        "matchType": "EXACT",
+        "rank": "SPECIES",
+        "scientificName": "Oemleria cerasiformis (Torr. & A.Gray ex Hook. & Arn.) J.W.Landon",
+        "status": "ACCEPTED",
+        "usageKey": 2988485
+      },
+      "provenance": "existing checked-in research relay result",
+      "provider": "GBIF",
+      "response_sha256": "d74dd75f832ca5bcd7c68fe042d16a859f75dc094ec1e9861767923a6f60d00d",
+      "retrieved_at_utc": "2026-12-01T05:31:34+00:00",
+      "status": 200
+    },
+    "POWO": {
+      "availability_status": "not_queried",
+      "candidate_only": true,
+      "error": "No documented public API configured; inspect the official authority manually.",
+      "error_class": "manual_review_required",
+      "status": null
+    },
+    "WFO": {
+      "availability_status": "not_queried",
+      "candidate_only": true,
+      "error": "No documented public API configured; inspect the official authority manually.",
+      "error_class": "manual_review_required",
+      "status": null
+    }
+  },
+  "research_run_at_utc": "2026-12-05T20:00:55+00:00",
+  "research_status": "local_candidate_inventory_complete",
+  "schema_version": 1,
+  "taxonomy_adjudication": "requires_human_review"
+}

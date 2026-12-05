@@ -248,6 +248,42 @@ quality. Record the font's actual license and any redistribution obligations.
 | ReportLab | https://docs.reportlab.com/ | PDF generation |
 | pypdf | https://pypdf.readthedocs.io/ | PDF inspection |
 | Pillow | https://pillow.readthedocs.io/ | Image processing |
+
+## Candidate-only botanical research campaign
+
+The resumable research client is in `src/gardening/research/`. Run the full local inventory
+without network access using:
+
+```sh
+.venv/bin/python tools/research/research_all_plants.py --offline --all-batches --batch-size 10
+.venv/bin/python tools/research/export_research_report.py
+.venv/bin/python tools/research/verify_candidate_separation.py
+```
+
+Online research is opt-in. The `Botanical Research Campaign` workflow runs bounded batches
+against public GBIF, ITIS, iNaturalist, Crossref, and OpenAlex APIs; it preserves response
+hashes, request metadata, failures, checkpoints, and candidate records. API discovery results
+are metadata leads, not inspected sources or claim evidence. POWO, WFO, and specialist
+regional authorities are explicitly marked for manual review because this client does not
+use undocumented APIs. No search-engine scraping, access-control circumvention, taxonomy
+adjudication, source promotion, photo approval, or illustration authorization is performed.
+
+Use the workflow's `single`, `named_batch`, `failed_only`, `taxonomy_conflicts`,
+`missing_morphology`, or `missing_regional` modes for targeted work. Each workflow run
+uploads a retained research artifact. `Botanical Research Recovery` accepts the originating
+workflow run ID and resumes the checkpoint from that artifact. `Botanical Network
+Diagnostics` tests configured public endpoints independently; connectivity does not verify
+content. Run `.venv/bin/python tools/research/credential_preflight.py` only in the protected `copilot`
+environment to test optional image-provider secrets without displaying their values.
+
+Machine-readable campaign and blocker reports are generated in `reports/`; plant-specific
+reports are written to `research/plant_reports/`, and candidate records/checkpoints are kept
+under `research/candidate_records/` and `research/research_runs/`. The 12-item image review
+queue remains unverified until a human separately verifies each image's taxon, licence,
+intended AI-input permission, and distinct whole-plant/close-up role. Every dossier still
+requires an individually documented taxonomic adjudication, source inspection and claim
+mapping, named human approvals, and independent image-rights review before it can pass the
+illustration evidence gate.
 | pre-commit | https://pre-commit.com/ | Optional developer checks |
 | GitHub code security | https://docs.github.com/en/code-security | Security tooling guidance |
 

@@ -23,7 +23,7 @@ from gardening.illustrations import (
     quality,
     reference_library,
 )
-from gardening.illustrations.evidence import template_for
+from gardening.illustrations.evidence import REQUIRED_TRAITS, template_for
 from gardening.illustrations.prompts import build_prompt
 from gardening.illustrations.publication_gate import publication_problem, sha256_file
 
@@ -1036,33 +1036,96 @@ def _pilot_repo(tmp_path, **changes):
         "display_name": "Bleeding Heart",
         "accepted_name": "Dicentra formosa",
         "taxon_verified": True,
-        "taxonomic_authority": "(Haw.) Walp.",
+        "taxonomic_authority": "POWO",
+        "taxonomic_rank": "SPECIES",
+        "taxonomic_status": "ACCEPTED",
+        "taxonomic_authorship": "(Haw.) Walp.",
+        "taxonomic_family": "Papaveraceae",
+        "taxonomic_genus": "Dicentra",
+        "taxonomic_species": "formosa",
+        "taxonomic_synonyms": [],
+        "taxonomic_record_url": "https://example.org/taxon/dicentra-formosa",
+        "taxonomic_accessed_at": "2024-01-01",
+        "taxonomy_conflict_resolution": "No conflict in this synthetic fixture.",
         "cultivar_or_group": "",
         "diagnostic_traits": {
             "growth_habit": "FIXTURE habit rhizomatous perennial",
+            **{
+                trait: f"FIXTURE documented {trait.replace('_', ' ')}."
+                for trait in REQUIRED_TRAITS if trait != "growth_habit"
+            },
             "leaf_arrangement": "FIXTURE basal leaves",
             "leaf_morphology": "FIXTURE finely divided",
             "diagnostic_features": "FIXTURE nodding flowers",
             "flower_structure": "FIXTURE heart-shaped",
             "fruit_or_seed_structure": "FIXTURE capsule",
             "root_or_storage_structure": "FIXTURE rhizome",
+            "known_variation_or_uncertainty": "",
         },
         "reference_images": [
             {
                 "path": f"refs/r{i}.png",
                 "source_url": "https://example.org/x",
-                "creator": "F",
+                "image_url": f"https://example.org/image{i}.png",
+                "source_category": "botanical photograph",
+                "creator": "Fixture Photographer",
                 "license": "CC0",
+                "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
                 "view": view,
+                "identified_taxon": "Dicentra formosa",
+                "identification_authority": "Jo Botanist",
+                "file_format": "PNG",
+                "image_dimensions": [64, 64],
+                "downloaded_at": "2024-01-01",
+                "collection_or_observation_date": "unavailable",
+                "geographic_location": "unavailable",
+                "commercial_use": "permitted",
+                "modifications_allowed": "permitted",
                 "ai_input_permitted": True,
+                "verified_reference": True,
+                "rights_basis": "Synthetic test fixture.",
+                "sha256": sha256_file(tmp_path / "refs" / f"r{i}.png"),
+                "identity_review": {
+                    "status": "approved", "reviewer": "Jo Botanist", "date": "2024-01-01",
+                    "scope": "image_identity", "notes": "Synthetic approval.",
+                },
+                "rights_review": {
+                    "status": "approved", "reviewer": "Rights Reviewer", "date": "2024-01-01",
+                    "scope": "image_rights", "notes": "Synthetic approval.",
+                },
             }
             for i, view in ((1, "whole plant"), (2, "flower close-up"))
         ],
         "sources": [
-            {"title": "A", "url": "https://a.example.org/p", "supports": "habit"},
-            {"title": "B", "url": "https://b.example.net/p", "supports": "leaf"},
+            {
+                "source_id": source_id, "title": f"Source {index}",
+                "url": f"https://publisher-{index}.example.org/profile",
+                "publisher": f"Publisher {index}", "publisher_id": f"publisher-{index}",
+                "source_category": "institutional", "source_type": "species profile",
+                "supports": "morphology", "excerpt": "Synthetic supporting excerpt.",
+                "locator": "Morphology section", "retrieval_method": "synthetic fixture",
+                "availability_status": "available", "independence_key": f"publisher-{index}",
+                "independence_assessment": "independent synthetic publishers",
+                "review_status": "human-reviewed-approved",
+                "review": {
+                    "status": "approved", "reviewer": "Jo Botanist", "date": "2024-01-01",
+                    "scope": "source_claims", "notes": "Synthetic approval.",
+                },
+                "claims": list(REQUIRED_TRAITS), "accessed_at": "2024-01-01",
+                "published_at": "unavailable", "source_sha256": hashlib.sha256(
+                    source_id.encode()
+                ).hexdigest(), "http_status": 200,
+            }
+            for index, source_id in enumerate(("source-a", "source-b"), 1)
         ],
-        "human_verification": {"reviewer": "Jo Botanist", "date": "2026-02-01", "notes": "fixture"},
+        "claim_support": {
+            trait: ["source-a", "source-b"] for trait in REQUIRED_TRAITS
+        },
+        "candidate_sources": [],
+        "human_verification": {
+            "status": "approved", "scope": "taxonomy_and_morphology",
+            "reviewer": "Jo Botanist", "date": "2024-01-01", "notes": "Synthetic approval.",
+        },
     }
     evidence.update(changes)
     (tmp_path / "botanical_evidence" / "BLEEDING_HEART.json").write_text(json.dumps(evidence))

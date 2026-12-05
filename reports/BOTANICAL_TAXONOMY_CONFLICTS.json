@@ -1,0 +1,1831 @@
+{
+  "records": [
+    {
+      "common_name": "Arugula",
+      "conflict_detected": true,
+      "gbif_name_candidate": "Eruca vesicaria sativa",
+      "gbif_rank": "SUBSPECIES",
+      "gbif_status": "SYNONYM",
+      "plant_id": "plant-arugula",
+      "reasons": [
+        "GBIF canonical name differs from registry candidate; adjudication required",
+        "GBIF status is SYNONYM",
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Eruca vesicaria subsp. sativa",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Asparagus",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Asparagus officinalis",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-asparagus",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Asparagus officinalis",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Beans",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Phaseolus vulgaris",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-beans",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Phaseolus vulgaris",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Beets",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Beta vulgaris",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-beets",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Beta vulgaris",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Bell Pepper",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Capsicum annuum",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-bell-pepper",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Capsicum annuum",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Broccoli",
+      "conflict_detected": true,
+      "gbif_name_candidate": "Brassica oleracea italica",
+      "gbif_rank": "VARIETY",
+      "gbif_status": "SYNONYM",
+      "plant_id": "plant-broccoli",
+      "reasons": [
+        "GBIF canonical name differs from registry candidate; adjudication required",
+        "GBIF status is SYNONYM",
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Brassica oleracea var. italica",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Brussels Sprouts",
+      "conflict_detected": true,
+      "gbif_name_candidate": "Brassica oleracea gemmifera",
+      "gbif_rank": "VARIETY",
+      "gbif_status": "SYNONYM",
+      "plant_id": "plant-brussels-sprouts",
+      "reasons": [
+        "GBIF canonical name differs from registry candidate; adjudication required",
+        "GBIF status is SYNONYM",
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Brassica oleracea var. gemmifera",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Cabbage",
+      "conflict_detected": true,
+      "gbif_name_candidate": "Brassica oleracea capitata",
+      "gbif_rank": "VARIETY",
+      "gbif_status": "SYNONYM",
+      "plant_id": "plant-cabbage",
+      "reasons": [
+        "GBIF canonical name differs from registry candidate; adjudication required",
+        "GBIF status is SYNONYM",
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Brassica oleracea var. capitata",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Cantaloupe",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Cucumis melo",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-cantaloupe",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Cucumis melo",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Carrots",
+      "conflict_detected": true,
+      "gbif_name_candidate": "Apiaceae",
+      "gbif_rank": "FAMILY",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-carrots",
+      "reasons": [
+        "GBIF canonical name differs from registry candidate; adjudication required",
+        "GBIF match rank FAMILY is not species-level",
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Daucus carota subsp. sativus",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Cauliflower",
+      "conflict_detected": true,
+      "gbif_name_candidate": "Brassica oleracea botrytis",
+      "gbif_rank": "VARIETY",
+      "gbif_status": "SYNONYM",
+      "plant_id": "plant-cauliflower",
+      "reasons": [
+        "GBIF canonical name differs from registry candidate; adjudication required",
+        "GBIF status is SYNONYM",
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Brassica oleracea var. botrytis",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Celery",
+      "conflict_detected": true,
+      "gbif_name_candidate": "Apium graveolens dulce",
+      "gbif_rank": "VARIETY",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-celery",
+      "reasons": [
+        "GBIF canonical name differs from registry candidate; adjudication required",
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Apium graveolens var. dulce",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Corn",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Zea mays",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-corn",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Zea mays",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Cucumber",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Cucumis sativus",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-cucumber",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Cucumis sativus",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Garlic",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Allium sativum",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-garlic",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Allium sativum",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Kohlrabi",
+      "conflict_detected": true,
+      "gbif_name_candidate": "Brassica oleracea gongylodes",
+      "gbif_rank": "VARIETY",
+      "gbif_status": "SYNONYM",
+      "plant_id": "plant-kohlrabi",
+      "reasons": [
+        "GBIF canonical name differs from registry candidate; adjudication required",
+        "GBIF status is SYNONYM",
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Brassica oleracea var. gongylodes",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Leeks",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Allium ampeloprasum",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-leeks",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Allium ampeloprasum",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Lettuce",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Lactuca sativa",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-lettuce",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Lactuca sativa",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Eggplant",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Solanum melongena",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-eggplant",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Solanum melongena",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Melons",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Cucumis melo",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-melons",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Cucumis melo",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Okra",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Abelmoschus esculentus",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-okra",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Abelmoschus esculentus",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Parsnips",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Pastinaca sativa",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-parsnips",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Pastinaca sativa",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Peas",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Pisum sativum",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "SYNONYM",
+      "plant_id": "plant-peas",
+      "reasons": [
+        "GBIF status is SYNONYM",
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Pisum sativum",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Potatoes",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Solanum tuberosum",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-potatoes",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Solanum tuberosum",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Spinach",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Spinacia oleracea",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-spinach",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Spinacia oleracea",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Sweet Potato",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Ipomoea batatas",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-sweet-potato",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Ipomoea batatas",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Summer Squash",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Cucurbita pepo",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-summer-squash",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Cucurbita pepo",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Swiss Chard",
+      "conflict_detected": true,
+      "gbif_name_candidate": "Beta vulgaris cicla",
+      "gbif_rank": "SUBSPECIES",
+      "gbif_status": "SYNONYM",
+      "plant_id": "plant-swiss-chard",
+      "reasons": [
+        "GBIF canonical name differs from registry candidate; adjudication required",
+        "GBIF status is SYNONYM",
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Beta vulgaris subsp. cicla",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Tomatoes",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Solanum lycopersicum",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-tomatoes",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Solanum lycopersicum",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Marigold",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Tagetes patula",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "SYNONYM",
+      "plant_id": "plant-marigold",
+      "reasons": [
+        "GBIF status is SYNONYM",
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Tagetes patula",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Zinnia",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Zinnia elegans",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-zinnia",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Zinnia elegans",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Cosmos",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Cosmos bipinnatus",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-cosmos",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Cosmos bipinnatus",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Nasturtium",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Tropaeolum majus",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-nasturtium",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Tropaeolum majus",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Sunflower",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Helianthus annuus",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-sunflower",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Helianthus annuus",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Sweet Pea",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Lathyrus odoratus",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-sweet-pea",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Lathyrus odoratus",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Calendula",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Calendula officinalis",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-calendula",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Calendula officinalis",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Dahlia",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Dahlia pinnata",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-dahlia",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Dahlia pinnata",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Peony",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Paeonia lactiflora",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-peony",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Paeonia lactiflora",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Iris",
+      "conflict_detected": true,
+      "gbif_name_candidate": "Iris germanica",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-iris",
+      "reasons": [
+        "GBIF canonical name differs from registry candidate; adjudication required",
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Iris × germanica",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Daylily",
+      "conflict_detected": true,
+      "gbif_name_candidate": "Hemerocallis hybrida",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-daylily",
+      "reasons": [
+        "GBIF canonical name differs from registry candidate; adjudication required",
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Hemerocallis × hybrida",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Lavender",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Lavandula angustifolia",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-lavender",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Lavandula angustifolia",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Echinacea",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Echinacea purpurea",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-echinacea",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Echinacea purpurea",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Rudbeckia",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Rudbeckia hirta",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-rudbeckia",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Rudbeckia hirta",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Tulip",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Tulipa gesneriana",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-tulip",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Tulipa gesneriana",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Daffodil",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Narcissus pseudonarcissus",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-daffodil",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Narcissus pseudonarcissus",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Crocus",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Crocus vernus",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-crocus",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Crocus vernus",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Allium",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Allium hollandicum",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-allium",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Allium hollandicum",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Hyacinth",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Hyacinthus orientalis",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-hyacinth",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Hyacinthus orientalis",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Hostas",
+      "conflict_detected": true,
+      "gbif_name_candidate": "Tracheophyta",
+      "gbif_rank": "PHYLUM",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-hostas",
+      "reasons": [
+        "GBIF canonical name differs from registry candidate; adjudication required",
+        "GBIF match rank PHYLUM is not species-level",
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Hosta spp.",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Ferns",
+      "conflict_detected": false,
+      "gbif_name_candidate": "",
+      "gbif_rank": "",
+      "gbif_status": "",
+      "plant_id": "plant-ferns",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Fern species / multiple genera",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Ornamental Grasses",
+      "conflict_detected": false,
+      "gbif_name_candidate": "",
+      "gbif_rank": "",
+      "gbif_status": "",
+      "plant_id": "plant-ornamental-grasses",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Ornamental grass species / multiple genera",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Sedum",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Hylotelephium telephium",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-sedum",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Hylotelephium telephium",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Heuchera",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Heuchera sanguinea",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-heuchera",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Heuchera sanguinea",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Astilbe",
+      "conflict_detected": true,
+      "gbif_name_candidate": "Astilbe arendsii",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "SYNONYM",
+      "plant_id": "plant-astilbe",
+      "reasons": [
+        "GBIF canonical name differs from registry candidate; adjudication required",
+        "GBIF status is SYNONYM",
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Astilbe × arendsii",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Rosemary",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Salvia rosmarinus",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-rosemary",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Salvia rosmarinus",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Thyme",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Thymus vulgaris",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-thyme",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Thymus vulgaris",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Oregano",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Origanum vulgare",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-oregano",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Origanum vulgare",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Parsley",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Petroselinum crispum",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-parsley",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Petroselinum crispum",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Chives",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Allium schoenoprasum",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-chives",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Allium schoenoprasum",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Basil",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Ocimum basilicum",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-basil",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Ocimum basilicum",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Dill",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Anethum graveolens",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-dill",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Anethum graveolens",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Cilantro",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Coriandrum sativum",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-cilantro",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Coriandrum sativum",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Chervil",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Anthriscus cerefolium",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-chervil",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Anthriscus cerefolium",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Fennel",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Foeniculum vulgare",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-fennel",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Foeniculum vulgare",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Apple",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Malus domestica",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-apple",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Malus domestica",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Pear",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Pyrus communis",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-pear",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Pyrus communis",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Plum",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Prunus domestica",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-plum",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Prunus domestica",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Cherry",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Prunus avium",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-cherry",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Prunus avium",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Grapes",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Vitis vinifera",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-grapes",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Vitis vinifera",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Strawberries",
+      "conflict_detected": true,
+      "gbif_name_candidate": "Fragaria ananassa",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-strawberries",
+      "reasons": [
+        "GBIF canonical name differs from registry candidate; adjudication required",
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Fragaria × ananassa",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Raspberries",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Rubus idaeus",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-raspberries",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Rubus idaeus",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Blueberries",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Vaccinium corymbosum",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-blueberries",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Vaccinium corymbosum",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Currants",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Ribes rubrum",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-currants",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Ribes rubrum",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Gooseberries",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Ribes uva-crispa",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-gooseberries",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Ribes uva-crispa",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Rhubarb",
+      "conflict_detected": true,
+      "gbif_name_candidate": "Rheum hybridum",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-rhubarb",
+      "reasons": [
+        "GBIF canonical name differs from registry candidate; adjudication required",
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Rheum × hybridum",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Globe Artichoke",
+      "conflict_detected": true,
+      "gbif_name_candidate": "Cynara cardunculus scolymus",
+      "gbif_rank": "VARIETY",
+      "gbif_status": "SYNONYM",
+      "plant_id": "plant-globe-artichoke",
+      "reasons": [
+        "GBIF canonical name differs from registry candidate; adjudication required",
+        "GBIF status is SYNONYM",
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Cynara cardunculus var. scolymus",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Snapdragons",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Antirrhinum majus",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-snapdragons",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Antirrhinum majus",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Petunias",
+      "conflict_detected": true,
+      "gbif_name_candidate": "Petunia atkinsiana",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-petunias",
+      "reasons": [
+        "GBIF canonical name differs from registry candidate; adjudication required",
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Petunia × atkinsiana",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Lobelia",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Lobelia erinus",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-lobelia",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Lobelia erinus",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Pansy",
+      "conflict_detected": true,
+      "gbif_name_candidate": "Viola wittrockiana",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-pansy",
+      "reasons": [
+        "GBIF canonical name differs from registry candidate; adjudication required",
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Viola × wittrockiana",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Stocks",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Matthiola incana",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-stocks",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Matthiola incana",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Statice",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Limonium sinuatum",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-statice",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Limonium sinuatum",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Antirrhinum",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Antirrhinum majus",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-antirrhinum",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Antirrhinum majus",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Impatiens",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Impatiens walleriana",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-impatiens",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Impatiens walleriana",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Nicotiana",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Nicotiana alata",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-nicotiana",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Nicotiana alata",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Cleome",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Cleome hassleriana",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "SYNONYM",
+      "plant_id": "plant-cleome",
+      "reasons": [
+        "GBIF status is SYNONYM",
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Cleome hassleriana",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Larkspur",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Consolida ajacis",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "SYNONYM",
+      "plant_id": "plant-larkspur",
+      "reasons": [
+        "GBIF status is SYNONYM",
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Consolida ajacis",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Poppy",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Papaver rhoeas",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-poppy",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Papaver rhoeas",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Nigella",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Nigella damascena",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-nigella",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Nigella damascena",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Borage",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Borago officinalis",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-borage",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Borago officinalis",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Cornflower",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Centaurea cyanus",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-cornflower",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Centaurea cyanus",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Ammi majus",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Ammi majus",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-ammi-majus",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Ammi majus",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Orlaya",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Orlaya grandiflora",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-orlaya",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Orlaya grandiflora",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Celosia",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Celosia argentea",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-celosia",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Celosia argentea",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Strawflower",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Xerochrysum bracteatum",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-strawflower",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Xerochrysum bracteatum",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Scabiosa",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Scabiosa atropurpurea",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "SYNONYM",
+      "plant_id": "plant-scabiosa",
+      "reasons": [
+        "GBIF status is SYNONYM",
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Scabiosa atropurpurea",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Hellebores",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Helleborus orientalis",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-hellebores",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Helleborus orientalis",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Snowdrops",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Galanthus nivalis",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-snowdrops",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Galanthus nivalis",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Delphinium",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Delphinium elatum",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-delphinium",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Delphinium elatum",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Salvia nemorosa",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Salvia nemorosa",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-salvia-nemorosa",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Salvia nemorosa",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Gaillardia",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Gaillardia aristata",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-gaillardia",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Gaillardia aristata",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Asters",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Symphyotrichum novi-belgii",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-asters",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Symphyotrichum novi-belgii",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Primula",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Primula vulgaris",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-primula",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Primula vulgaris",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Wallflower",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Erysimum cheiri",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-wallflower",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Erysimum cheiri",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Aubretia",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Aubrieta deltoidea",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-aubretia",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Aubrieta deltoidea",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Iberis",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Iberis sempervirens",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-iberis",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Iberis sempervirens",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Hyacinths",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Hyacinthus orientalis",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-hyacinths",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Hyacinthus orientalis",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Muscari",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Muscari armeniacum",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-muscari",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Muscari armeniacum",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Gladiolus",
+      "conflict_detected": true,
+      "gbif_name_candidate": "Gladiolus hortulanus",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-gladiolus",
+      "reasons": [
+        "GBIF canonical name differs from registry candidate; adjudication required",
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Gladiolus × hortulanus",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Anemone",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Anemone coronaria",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-anemone",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Anemone coronaria",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Camassia",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Camassia quamash",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-camassia",
+      "reasons": [
+        "no human taxonomic adjudication recorded",
+        "Separate registry records retained. Decide whether common name/production scope is duplicate or intentional; no merge performed."
+      ],
+      "registry_name_candidate": "Camassia quamash",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Witch Hazel",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Hamamelis virginiana",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-witch-hazel",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Hamamelis virginiana",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Buddleja",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Buddleja davidii",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-buddleja",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Buddleja davidii",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Deutzia",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Deutzia gracilis",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-deutzia",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Deutzia gracilis",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Hydrangea paniculata",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Hydrangea paniculata",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-hydrangea-paniculata",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Hydrangea paniculata",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Roses",
+      "conflict_detected": true,
+      "gbif_name_candidate": "Rosa",
+      "gbif_rank": "GENUS",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-roses",
+      "reasons": [
+        "GBIF canonical name differs from registry candidate; adjudication required",
+        "GBIF match rank GENUS is not species-level",
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Rosa spp.",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Forsythia",
+      "conflict_detected": true,
+      "gbif_name_candidate": "Forsythia intermedia",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-forsythia",
+      "reasons": [
+        "GBIF canonical name differs from registry candidate; adjudication required",
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Forsythia × intermedia",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Philadelphus",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Philadelphus coronarius",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-philadelphus",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Philadelphus coronarius",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Pieris",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Pieris japonica",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-pieris",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Pieris japonica",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Magnolia",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Magnolia stellata",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-magnolia",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Magnolia stellata",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Camellia",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Camellia japonica",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-camellia",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Camellia japonica",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Rhododendron",
+      "conflict_detected": true,
+      "gbif_name_candidate": "Rhododendron",
+      "gbif_rank": "GENUS",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-rhododendron",
+      "reasons": [
+        "GBIF canonical name differs from registry candidate; adjudication required",
+        "GBIF match rank GENUS is not species-level",
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Rhododendron spp.",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Spiraea",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Spiraea japonica",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-spiraea",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Spiraea japonica",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Azalea",
+      "conflict_detected": true,
+      "gbif_name_candidate": "Rhododendron",
+      "gbif_rank": "GENUS",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-azalea",
+      "reasons": [
+        "GBIF canonical name differs from registry candidate; adjudication required",
+        "GBIF match rank GENUS is not species-level",
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Rhododendron spp.",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Kerria",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Kerria japonica",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-kerria",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Kerria japonica",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Garry Oak",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Quercus garryana",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-garry-oak",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Quercus garryana",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Wisteria",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Wisteria sinensis",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-wisteria",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Wisteria sinensis",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Clematis Group 3",
+      "conflict_detected": true,
+      "gbif_name_candidate": "Clematis",
+      "gbif_rank": "GENUS",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-clematis-group-3",
+      "reasons": [
+        "GBIF canonical name differs from registry candidate; adjudication required",
+        "GBIF match rank GENUS is not species-level",
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Clematis spp. (pruning Group 3)",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Clematis montana",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Clematis montana",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-clematis-montana",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Clematis montana",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Honeysuckle",
+      "conflict_detected": false,
+      "gbif_name_candidate": "",
+      "gbif_rank": "",
+      "gbif_status": "",
+      "plant_id": "plant-honeysuckle",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Lonicera spp.",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Morning Glory",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Ipomoea purpurea",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-morning-glory",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Ipomoea purpurea",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Osoberry",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Oemleria cerasiformis",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-osoberry",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Oemleria cerasiformis",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Red-flowering Currant",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Ribes sanguineum",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-red-flowering-currant",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Ribes sanguineum",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Trillium",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Trillium ovatum",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-trillium",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Trillium ovatum",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Bleeding Heart",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Dicentra formosa",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-bleeding-heart",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Dicentra formosa",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Camas",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Camassia quamash",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-camas",
+      "reasons": [
+        "no human taxonomic adjudication recorded",
+        "Separate registry records retained. Decide whether common name/production scope is duplicate or intentional; no merge performed."
+      ],
+      "registry_name_candidate": "Camassia quamash",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    },
+    {
+      "common_name": "Sword Fern",
+      "conflict_detected": false,
+      "gbif_name_candidate": "Polystichum munitum",
+      "gbif_rank": "SPECIES",
+      "gbif_status": "ACCEPTED",
+      "plant_id": "plant-sword-fern",
+      "reasons": [
+        "no human taxonomic adjudication recorded"
+      ],
+      "registry_name_candidate": "Polystichum munitum",
+      "status": "REQUIRES_HUMAN_REVIEW"
+    }
+  ]
+}

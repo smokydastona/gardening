@@ -1,0 +1,41 @@
+name: Botanical Taxonomy Reconciliation
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install project
+        run: |
+          python -m pip install -r requirements.lock.txt
+          python -m pip install --no-deps -e .
+      - name: Collect taxonomy candidates for all dossiers
+        run: python tools/research/research_all_plants.py --mode taxonomy_conflicts --batch-size 10 --all-batches
+      - name: Export conflict report
+        if: ${{ always() }}
+        run: python tools/research/taxonomy_crosscheck.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ always() }}
+        with:
+          name: botanical-taxonomy-reconciliation-${{ github.run_id }}
+          path: |
+            research/candidate_records/
+            research/research_runs/
+            research/plant_reports/
+            reports/BOTANICAL_TAXONOMY_CONFLICTS.*
+          if-no-files-found: warn
+          retention-days: 90

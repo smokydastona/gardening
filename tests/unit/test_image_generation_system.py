@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 import io
 import json
 import sys
@@ -15,7 +16,12 @@ sys.path.insert(0, str(ROOT))
 
 import generate_illustrations as legacy  # noqa: E402
 from gardening.illustrations import annotate, commands, manager, providers, quality  # noqa: E402
-from gardening.illustrations.evidence import check_evidence, evidence_snapshot, load_evidence  # noqa: E402
+from gardening.illustrations.evidence import (  # noqa: E402
+    REQUIRED_TRAITS,
+    check_evidence,
+    evidence_snapshot,
+    load_evidence,
+)
 from gardening.illustrations.prompts import build_prompt  # noqa: E402
 from gardening.illustrations.publication_gate import publication_problem, sha256_file  # noqa: E402
 
@@ -47,38 +53,110 @@ def repo(tmp_path):
     (tmp_path / "botanical_evidence").mkdir()
     for i in (1, 2):
         Image.new("RGB", (64, 64), (i * 40, 90, 30)).save(tmp_path / "refs" / f"r{i}.png")
+    claim_names = list(REQUIRED_TRAITS)
+    reviews = {
+        "status": "approved",
+        "reviewer": "Fixture Reviewer",
+        "date": "2024-01-01",
+        "scope": "source_claims",
+        "notes": "Synthetic test approval.",
+    }
+    sources = []
+    for index, (source_id, publisher_id) in enumerate((("source-a", "publisher-a"),
+                                                        ("source-b", "publisher-b")), 1):
+        sources.append({
+            "source_id": source_id,
+            "title": f"Reference {index}",
+            "publisher": f"Publisher {index}",
+            "publisher_id": publisher_id,
+            "source_category": "institutional",
+            "source_type": "institutional species profile",
+            "supports": "fixture morphology",
+            "excerpt": "Synthetic supporting excerpt for tests.",
+            "locator": "Morphology section",
+            "retrieval_method": "synthetic fixture",
+            "availability_status": "available",
+            "independence_key": publisher_id,
+            "independence_assessment": "independent publisher for test fixture",
+            "url": f"https://{publisher_id}.example.org/profile",
+            "review_status": "human-reviewed-approved",
+            "review": {**reviews, "reviewer": "Fixture Reviewer"},
+            "claims": claim_names,
+            "accessed_at": "2024-01-01",
+            "published_at": "unavailable",
+            "source_sha256": hashlib.sha256(source_id.encode()).hexdigest(),
+            "http_status": 200,
+        })
+    references = []
+    for i, view in ((1, "whole plant"), (2, "leaf close-up")):
+        image_path = tmp_path / "refs" / f"r{i}.png"
+        references.append({
+            "path": f"refs/r{i}.png",
+            "source_url": f"https://example.org/reference/{i}",
+            "source_category": "botanical photograph",
+            "image_url": f"https://example.org/image/{i}.png",
+            "creator": "Fixture Photographer",
+            "license": "CC0",
+            "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "view": view,
+            "identified_taxon": "Testus plantus",
+            "identification_authority": "Fixture Reviewer",
+            "verified_reference": True,
+            "commercial_use": "permitted",
+            "modifications_allowed": "permitted",
+            "ai_input_permitted": True,
+            "rights_basis": "Synthetic test fixture.",
+            "file_format": "PNG",
+            "image_dimensions": [64, 64],
+            "downloaded_at": "2024-01-01",
+            "collection_or_observation_date": "unavailable",
+            "geographic_location": "unavailable",
+            "sha256": sha256_file(image_path),
+            "identity_review": {
+                "status": "approved", "reviewer": "Fixture Reviewer", "date": "2024-01-01",
+                "scope": "image_identity", "notes": "Synthetic test approval.",
+            },
+            "rights_review": {
+                "status": "approved", "reviewer": "Fixture Reviewer", "date": "2024-01-01",
+                "scope": "image_rights", "notes": "Synthetic test approval.",
+            },
+        })
     evidence = {
         "plant_key": "TEST_PLANT",
         "display_name": "Test Plant",
         "accepted_name": "Testus plantus",
         "taxon_verified": True,
         "taxonomic_authority": "L.",
+        "taxonomic_rank": "SPECIES",
+        "taxonomic_status": "ACCEPTED",
+        "taxonomic_authorship": "L.",
+        "taxonomic_family": "Fixtureaceae",
+        "taxonomic_genus": "Testus",
+        "taxonomic_species": "plantus",
+        "taxonomic_synonyms": [],
+        "taxonomic_record_url": "https://example.org/taxon/testus-plantus",
+        "taxonomic_accessed_at": "2024-01-01",
+        "taxonomy_conflict_resolution": "No conflict in this synthetic fixture.",
         "cultivar_or_group": "",
         "diagnostic_traits": {
-            "growth_habit": "upright annual",
-            "leaf_arrangement": "alternate",
-            "leaf_morphology": "lobed",
-            "diagnostic_features": "fixture only",
+            name: {
+                "growth_habit": "upright annual",
+                "leaf_arrangement": "alternate",
+                "leaf_morphology": "lobed",
+                "diagnostic_features": "fixture only",
+            }.get(name, f"Verified fixture description for {name}.")
+            for name in claim_names
         },
-        "reference_images": [
-            {
-                "path": f"refs/r{i}.png",
-                "source_url": "https://example.org/x",
-                "creator": "Fixture",
-                "license": "CC0",
-                "view": view,
-                "ai_input_permitted": True,
-            }
-            for i, view in ((1, "whole plant"), (2, "leaf close-up"))
-        ],
-        "sources": [
-            {"title": "A", "url": "https://a.example.org/p", "supports": "habit"},
-            {"title": "B", "url": "https://b.example.net/p", "supports": "leaf"},
-        ],
+        "reference_images": references,
+        "sources": sources,
+        "claim_support": {trait: ["source-a", "source-b"] for trait in claim_names},
+        "candidate_sources": [],
         "human_verification": {
+            "status": "approved",
+            "scope": "taxonomy_and_morphology",
             "reviewer": "Fixture Reviewer",
-            "date": "2026-01-01",
-            "notes": "fixture",
+            "date": "2024-01-01",
+            "notes": "Synthetic test approval.",
         },
     }
     (tmp_path / "botanical_evidence" / "TEST_PLANT.json").write_text(json.dumps(evidence))
@@ -350,19 +428,82 @@ def test_evidence_gate_blocks_incomplete_and_unauthorised_references(repo):
     assert load_evidence(repo, ROW).eligible
     data = json.loads((repo / "botanical_evidence" / "TEST_PLANT.json").read_text())
     data["reference_images"][0]["ai_input_permitted"] = False
-    data["sources"][1]["url"] = "https://a.example.org/other"
+    data["sources"][1]["independence_key"] = "publisher-a"
     data["taxon_verified"] = False
     problems = check_evidence(data, ROW, repo).problems
     assert any("AI input" in p for p in problems)
-    assert any("independent source hosts" in p for p in problems)
+    assert any("independently reviewed production publishers" in p for p in problems)
     assert any("taxon not verified" in p for p in problems)
+
+
+@pytest.mark.parametrize(
+    ("mutate", "expected"),
+    [
+        (lambda data: (data.update(sources=[]), data.update(candidate_sources=[
+            {"url": "https://search.example.org/result", "review_status": "candidate"}
+        ])), "fewer than two independently reviewed production publishers"),
+        (lambda data: data["human_verification"].update(reviewer="GitHub Actions Bot"),
+         "explicit named-human"),
+        (lambda data: data["sources"][0].update(locator=""), "missing locator"),
+        (lambda data: data["reference_images"][0].update(license_url=""), "lacks provenance"),
+        (lambda data: data["reference_images"][0].update(ai_input_permitted=None), "AI input"),
+        (lambda data: data["reference_images"][0].update(path="historical_artwork/old.png"),
+         "historical artwork"),
+        (lambda data: data["diagnostic_traits"].update(leaf_arrangement=""), "leaf_arrangement"),
+        (lambda data: data.update(taxonomic_rank="FAMILY"), "not a resolved species"),
+        (lambda data: data["sources"][1].update(independence_key="publisher-a"),
+         "independently reviewed production publishers"),
+        (lambda data: data["sources"][1].update(
+            source_sha256=data["sources"][0]["source_sha256"]
+        ), "mirrors are not independent"),
+        (lambda data: data["sources"][0].update(source_type="search engine result"),
+         "discovery metadata"),
+    ],
+)
+def test_hardened_gate_rejects_candidate_or_incomplete_evidence(repo, mutate, expected):
+    evidence = json.loads((repo / "botanical_evidence" / "TEST_PLANT.json").read_text())
+    mutate(evidence)
+    problems = check_evidence(evidence, ROW, repo).problems
+    assert any(expected in problem for problem in problems)
+
+
+def test_candidate_source_cannot_claim_production_approval(repo):
+    evidence = json.loads((repo / "botanical_evidence" / "TEST_PLANT.json").read_text())
+    evidence["candidate_sources"] = [{"review_status": "human-reviewed-approved"}]
+    assert any("cannot be marked" in problem
+               for problem in check_evidence(evidence, ROW, repo).problems)
+
+
+def test_failed_research_request_never_creates_production_source(repo, monkeypatch):
+    from gardening.research import campaign
+
+    before = json.loads((repo / "botanical_evidence" / "TEST_PLANT.json").read_text())
+
+    class FailedClient:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def get(self, url, *, provider, accept="application/json"):
+            return {"provider": provider, "request_url": url, "status": None,
+                    "error_class": "dns_error", "error": "DNS unavailable"}
+
+    monkeypatch.setattr(campaign, "ResearchClient", FailedClient)
+    result = campaign.run_campaign(repo, mode="single", plant_id="plant-test", batch_size=10)
+    after = json.loads((repo / "botanical_evidence" / "TEST_PLANT.json").read_text())
+    record = json.loads((repo / "research" / "candidate_records" / "plant-test.json").read_text())
+    assert result["failed_requests"]
+    assert after == before
+    assert record["candidate_only"] is True
+    assert record["production_sources_modified"] is False
+    assert record["human_verification"] == "not_performed"
+    assert record["providers"]["GBIF"]["error_class"] == "dns_error"
 
 
 def test_prompt_contains_only_documented_traits_and_is_reproducible(repo):
     evidence = load_evidence(repo, ROW).evidence
     first = build_prompt(evidence, "vegetable", "")
     assert first == build_prompt(evidence, "vegetable", "")
-    assert "upright annual" in first["prompt"] and "flower structure" not in first["prompt"]
+    assert "upright annual" in first["prompt"] and "flower structure" in first["prompt"]
     assert "no lettering" in first["sections"]["F_output"]
     assert set(first["sections"]) == {
         "0_priority",

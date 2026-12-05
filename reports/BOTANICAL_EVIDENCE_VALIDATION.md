@@ -10,17 +10,17 @@ Taxonomic acceptance and cultivar identity are verified by a person; an automate
 
 ## Most common blockers
 
-- 274 × a source lacks title, supports or a valid URL
-- 274 × a reference lacks path, creator, licence, view or source URL
+- 274 × a reference lacks provenance, taxon, licence or use metadata
 - 137 × taxon not verified by a human
 - 137 × accepted_name missing
 - 137 × taxonomic_authority missing
-- 137 × human_verification incomplete
-- 137 × diagnostic trait growth_habit missing
-- 137 × diagnostic trait leaf_arrangement missing
-- 137 × diagnostic trait leaf_morphology missing
-- 137 × diagnostic trait diagnostic_features missing
-- 137 × fewer than two independent source hosts
-- 137 × fewer than two distinct reference photographs
+- 137 × taxonomic_rank missing
+- 137 × taxonomic_status missing
+- 137 × taxonomic_authorship missing
+- 137 × taxonomic_family missing
+- 137 × taxonomic_genus missing
+- 137 × taxonomic_species missing
+- 137 × taxonomic authority record URL missing
+- 137 × taxonomic authority access date missing or invalid
 
 Per-plant detail: `reports/BOTANICAL_EVIDENCE_VALIDATION.csv`.

@@ -19,22 +19,22 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 
-from illustration_assets import ORGANS, REVIEW_FIELDS, keyify, sha256_file, sha256_json
-from gardening.illustrations.publication_gate import approval_metadata_sha256
 from gardening.illustrations.art_direction import (
     IllustrationSubject,
     SubjectKind,
     available_styles,
     build_prompt,
 )
+from gardening.illustrations.art_direction.style_references import load_style_reference
 from gardening.illustrations.art_direction.style_validation import (
     StyleConfiguration,
     load_style_configuration,
 )
-from gardening.illustrations.art_direction.style_references import load_style_reference
+from gardening.illustrations.evidence import REQUIRED_TRAITS
+from gardening.illustrations.publication_gate import approval_metadata_sha256
+from illustration_assets import ORGANS, REVIEW_FIELDS, keyify, sha256_file, sha256_json
 
-
-TRAITS = ("growth_habit", "leaf_arrangement", "leaf_morphology", "diagnostic_features")
+TRAITS = REQUIRED_TRAITS
 DEFAULT_MODEL = "gpt-image-2.6-sunburst"
 DEFAULT_GEMINI_MODEL = "gemini-2.5-flash-image"
 DEFAULT_FONT = Path(__file__).with_name("fonts") / "ReenieBeanie.ttf"
@@ -81,14 +81,48 @@ def evidence_template(row: dict[str, str]) -> dict:
         "accepted_name": "",
         "taxon_verified": False,
         "taxonomic_authority": "",
+        "taxonomic_rank": "",
+        "taxonomic_status": "",
+        "taxonomic_authorship": "",
+        "taxonomic_family": "",
+        "taxonomic_genus": "",
+        "taxonomic_species": "",
+        "taxonomic_synonyms": [],
+        "taxonomic_record_url": "",
+        "taxonomic_accessed_at": "",
+        "taxonomy_conflict_resolution": "",
         "cultivar_or_group": "",
-        "diagnostic_traits": {name: "" for name in (*TRAITS, "flower_structure", "fruit_or_seed_structure", "root_or_storage_structure", "known_variation_or_uncertainty")},
+        "diagnostic_traits": {name: "" for name in (*TRAITS, "known_variation_or_uncertainty")},
         "reference_images": [
-            {"path": "", "source_url": "", "creator": "", "license": "", "view": view}
+            {
+                "path": "", "source_url": "", "creator": "", "license": "", "license_url": "",
+                "source_category": "",
+                "view": view, "identified_taxon": "", "identification_authority": "",
+                "verified_reference": False, "commercial_use": "", "modifications_allowed": "",
+                "ai_input_permitted": False, "rights_basis": "", "sha256": "", "image_url": "",
+                "downloaded_at": "", "collection_or_observation_date": "",
+                "geographic_location": "", "image_dimensions": [], "file_format": "",
+                "identity_review": {"status": "", "reviewer": "", "date": "", "scope": "image_identity", "notes": ""},
+                "rights_review": {"status": "", "reviewer": "", "date": "", "scope": "image_rights", "notes": ""},
+            }
             for view in ("whole plant", "diagnostic close-up")
         ],
-        "sources": [{"title": "", "url": "", "supports": ""} for _ in range(2)],
-        "human_verification": {"reviewer": "", "date": "", "notes": ""},
+        "sources": [{
+            "source_id": "", "title": "", "publisher": "", "publisher_id": "",
+            "source_category": "", "source_type": "", "supports": "", "excerpt": "",
+            "locator": "", "retrieval_method": "", "availability_status": "",
+            "independence_key": "", "independence_assessment": "", "url": "",
+            "review_status": "", "review": {
+                "status": "", "reviewer": "", "date": "", "scope": "source_claims", "notes": ""
+            },
+            "claims": [], "accessed_at": "", "published_at": "",
+            "source_sha256": "", "stable_source_id": "", "http_status": None,
+        } for _ in range(2)],
+        "candidate_sources": [],
+        "claim_support": {},
+        "human_verification": {
+            "status": "", "scope": "taxonomy_and_morphology", "reviewer": "", "date": "", "notes": ""
+        },
         "plantgen_species": "",
     }
 
@@ -146,6 +180,11 @@ def read_evidence(path: Path, row: dict[str, str], repo: Path) -> tuple[dict, li
         paths.append(path)
     if len({sha256_file(p) for p in paths}) < 2:
         raise ValueError("Reference photographs must contain at least two distinct images")
+    from gardening.illustrations.evidence import check_evidence
+
+    hardened = check_evidence(evidence, row, repo)
+    if hardened.problems:
+        raise ValueError("Evidence dossier is not eligible: " + "; ".join(hardened.problems))
     return evidence, paths
 
 
