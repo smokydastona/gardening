@@ -46,6 +46,17 @@ The inventory's `repository.commit_sha` identifies the source snapshot used to c
 records, not the later Git commit that contains the generated inventory itself. That commit
 is the release-attestation commit. This one-way provenance avoids a self-referential
 inventory/commit cycle; verify both commits from Git history when preparing a release.
+For a commit-matched local snapshot without modifying tracked reports, first validate sources
+and then build an inventory directly from a clean checkout:
+
+```sh
+gardening validate
+mkdir -p build
+python -c 'import json; from pathlib import Path; from gardening.reporting.repository_inventory import build_inventory; i = build_inventory(Path.cwd()); assert not i["repository"]["worktree_dirty"], "worktree must be clean"; Path("build/commit-inventory.json").write_text(json.dumps(i, indent=2, sort_keys=True) + "\n")'
+```
+
+The ignored `build/commit-inventory.json` identifies the checked-out commit and the actual
+locally available evidence; it does not attest to CI, approval, or evidence absent from the checkout.
 
 `gardening calendar review-audit` creates the per-entry evidence register at
 `reports/calendar_audit/CALENDAR_REVIEW_REGISTER.csv` only if it does not exist, then
@@ -73,8 +84,8 @@ visually inspect the exact rendered page and record hash-bound findings.
 Existing valid previews at the requested resolution or higher are reused. If a reviewed preview
 is missing, invalid, or below the requested resolution, rendering stops rather than replacing it;
 reconcile its recorded review evidence before generating a replacement.
-Previews are local, ignored build artifacts, not tracked release assets: a fresh checkout must
-regenerate them before its inventory can validate the recorded render hashes.
+New previews are ignored build artifacts, although some earlier previews are tracked. A fresh
+checkout must regenerate missing previews before its inventory can validate their recorded hashes.
 The supplemental `reports/AI_PAGE_VISUAL_INSPECTION.csv` records the AI-only anomaly screen.
 The repository inventory counts an AI screen only when its PDF and preview hashes match the
 current page, its reviewer/date/status are valid, and its publication approval remains
