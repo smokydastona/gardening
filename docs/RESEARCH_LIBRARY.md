@@ -348,6 +348,10 @@ and why those terms cover this material. If rights are uncertain or prohibit pub
 redistribution, do not archive or commit the content; retain only permissible metadata and
 seek permission or a suitable alternative.
 
+The [gardening reference catalogue](GARDENING_REFERENCE_CATALOG.md) records distinct
+publisher leads, checked access, selected PDF hashes and outstanding rights questions;
+it is a catalogue rather than an offline archive or claim verification.
+
 ```sh
 gardening research capture-source --source-id source-1 --title "Record title" \
   --url EXACT_INSTITUTIONAL_URL --locator "Exact record text"
