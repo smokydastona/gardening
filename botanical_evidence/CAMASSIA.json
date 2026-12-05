@@ -6,6 +6,18 @@
   "taxon_verified": false,
   "taxonomic_authority": "",
   "cultivar_or_group": "",
+  "candidate_sources": [
+    {
+      "title": "Camassia quamash - Burke Herbarium Image Collection",
+      "url": "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Camassia%20quamash",
+      "review_status": "search-index lead only; inspect original descriptions and resolve species and subspecies"
+    },
+    {
+      "title": "Camassia quamash - Flora of North America",
+      "url": "https://efloras.org/florataxon.aspx?flora_id=1&taxon_id=242101517",
+      "review_status": "search-index lead only; inspect original description and independence"
+    }
+  ],
   "diagnostic_traits": {
     "growth_habit": "",
     "leaf_arrangement": "",

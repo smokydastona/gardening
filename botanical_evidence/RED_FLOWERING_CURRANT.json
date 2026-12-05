@@ -6,6 +6,22 @@
   "taxon_verified": false,
   "taxonomic_authority": "",
   "cultivar_or_group": "",
+  "candidate_reference_artifact": {
+    "workflow_run": "https://github.com/smokydastona/gardening/actions/runs/47558639205",
+    "review_status": "unverified candidates; artifact retained for 14 days, identify taxa and inspect licence and AI-use rights"
+  },
+  "candidate_sources": [
+    {
+      "title": "Ribes sanguineum - Burke Herbarium Image Collection",
+      "url": "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Ribes%20sanguineum",
+      "review_status": "search-index lead only; inspect original descriptions, variety and cultivar identity"
+    },
+    {
+      "title": "Ribes sanguineum - Flora of North America",
+      "url": "https://efloras.org/florataxon.aspx?flora_id=1&taxon_id=250065814",
+      "review_status": "search-index lead only; inspect original description and independence"
+    }
+  ],
   "diagnostic_traits": {
     "growth_habit": "",
     "leaf_arrangement": "",

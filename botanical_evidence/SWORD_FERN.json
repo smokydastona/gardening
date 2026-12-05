@@ -6,6 +6,22 @@
   "taxon_verified": false,
   "taxonomic_authority": "",
   "cultivar_or_group": "",
+  "candidate_reference_artifact": {
+    "workflow_run": "https://github.com/smokydastona/gardening/actions/runs/47558634804",
+    "review_status": "unverified candidates; artifact retained for 14 days, identify taxa and inspect licence and AI-use rights"
+  },
+  "candidate_sources": [
+    {
+      "title": "Polystichum munitum - Burke Herbarium Image Collection",
+      "url": "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Polystichum+munitum",
+      "review_status": "search-index lead only; inspect original descriptions and taxon identity"
+    },
+    {
+      "title": "Polystichum munitum - Washington Native Plant Society",
+      "url": "https://www.wnps.org/native-plant-directory/203:polystichum-munitum",
+      "review_status": "search-index lead only; inspect source and independence"
+    }
+  ],
   "diagnostic_traits": {
     "growth_habit": "",
     "leaf_arrangement": "",

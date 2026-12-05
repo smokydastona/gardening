@@ -6,6 +6,28 @@
   "taxon_verified": false,
   "taxonomic_authority": "",
   "cultivar_or_group": "",
+  "candidate_reference_artifact": {
+    "workflow_run": "https://github.com/smokydastona/gardening/actions/runs/47558370337",
+    "expires_at_utc": "2026-12-19T19:15:05Z",
+    "review_status": "unverified candidates; identify taxa and inspect licence and AI-use rights"
+  },
+  "candidate_sources": [
+    {
+      "title": "Dicentra formosa - Burke Herbarium Image Collection",
+      "url": "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Dicentra+formosa",
+      "review_status": "search-index lead only; inspect original descriptions, taxon identity and references"
+    },
+    {
+      "title": "Dicentra formosa - Flora of North America",
+      "url": "http://efloras.org/florataxon.aspx?flora_id=1&taxon_id=233500574",
+      "review_status": "search-index lead only; inspect original description and subspecies"
+    },
+    {
+      "title": "Dicentra formosa ssp. formosa - Washington Native Plant Society",
+      "url": "https://www.wnps.org/native-plant-directory/102-dicentra-formosa",
+      "review_status": "search-index lead only; inspect source and independence"
+    }
+  ],
   "diagnostic_traits": {
     "growth_habit": "",
     "leaf_arrangement": "",

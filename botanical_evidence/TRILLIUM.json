@@ -6,6 +6,22 @@
   "taxon_verified": false,
   "taxonomic_authority": "",
   "cultivar_or_group": "",
+  "candidate_reference_artifact": {
+    "workflow_run": "https://github.com/smokydastona/gardening/actions/runs/47558641202",
+    "review_status": "unverified candidates; artifact retained for 14 days, identify taxa and inspect licence and AI-use rights"
+  },
+  "candidate_sources": [
+    {
+      "title": "Trillium ovatum - Burke Herbarium Image Collection",
+      "url": "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Trillium+ovatum",
+      "review_status": "search-index lead only; inspect original descriptions and taxon identity"
+    },
+    {
+      "title": "Trillium ovatum var. ovatum - Washington Native Plant Society",
+      "url": "https://www.wnps.org/component/rsdirectory/entry/view/37-trillium-ovatum",
+      "review_status": "search-index lead only; inspect source, variety and independence"
+    }
+  ],
   "diagnostic_traits": {
     "growth_habit": "",
     "leaf_arrangement": "",
