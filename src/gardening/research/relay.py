@@ -1,9 +1,8 @@
 """Network relay: run web retrieval on a GitHub-hosted runner and pull the evidence back.
 
-Direct retrieval can fail in restricted environments (DNS, proxy, firewall) even though
-the GitHub API stays reachable. The relay dispatches ``research-relay.yml``, which stores
-raw responses to ``research_evidence/relay/`` on ``main``, and this module reads them back through
-the GitHub API. Failures are recorded, never converted into evidence.
+Direct retrieval can fail in restricted environments even though GitHub is reachable.
+The relay stages raw responses as Actions artifacts. Failures are recorded, never
+converted into evidence.
 """
 
 from __future__ import annotations
@@ -12,7 +11,9 @@ import base64
 import hashlib
 import json
 import re
+import shutil
 import subprocess
+import tempfile
 import time
 import uuid
 from datetime import datetime, timezone
@@ -163,6 +164,7 @@ def dispatch(
     if job not in JOBS:
         raise ValueError(f"unknown relay job {job!r}; expected one of {JOBS}")
     request_id = request_id or f"{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}-{uuid.uuid4().hex[:8]}"
+    _validate_request_id(request_id)
     gh(
         [
             "workflow",
@@ -187,6 +189,34 @@ def _contents(repo: str, path: str, gh: GhRunner) -> str:
     return gh(["api", f"repos/{repo}/contents/{path}?ref={EVIDENCE_BRANCH}"])
 
 
+def _validate_request_id(request_id: str) -> None:
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,99}", request_id, flags=re.ASCII):
+        raise ValueError("invalid relay request ID")
+
+
+def _artifact_run(repo: str, request_id: str, gh: GhRunner) -> int | None:
+    _validate_request_id(request_id)
+    name = f"research-relay-{request_id}"
+    pages = json.loads(
+        gh(
+            [
+                "api",
+                "--paginate",
+                "--slurp",
+                f"repos/{repo}/actions/artifacts?name={name}&per_page=100",
+            ]
+        )
+    )
+    matches = [item for page in pages for item in page["artifacts"] if item["name"] == name]
+    if len(matches) > 1:
+        raise ValueError(f"multiple relay artifacts named {name}; use a unique request ID")
+    if not matches:
+        return None
+    if matches[0]["expired"]:
+        raise ValueError(f"relay artifact {name} has expired")
+    return int(matches[0]["workflow_run"]["id"])
+
+
 def wait_for_index(
     repo: str,
     request_id: str,
@@ -197,17 +227,70 @@ def wait_for_index(
 ) -> bool:
     deadline = time.monotonic() + timeout
     while True:
-        try:
-            _contents(repo, f"{EVIDENCE_ROOT}/{request_id}/index.json", gh)
+        if _artifact_run(repo, request_id, gh) is not None:
             return True
-        except RuntimeError:
-            if time.monotonic() >= deadline:
-                return False
-            sleep(poll)
+        if time.monotonic() >= deadline:
+            return False
+        sleep(poll)
 
 
-def pull(repo: str, request_id: str, out_dir: Path, gh: GhRunner = default_gh) -> list[Path]:
-    """Download every file the relay stored for ``request_id`` into ``out_dir``."""
+def pull(
+    repo: str, request_id: str, out_dir: Path, gh: GhRunner = default_gh, *, legacy: bool = False
+) -> list[Path]:
+    """Download a staged artifact or explicitly requested historical relay records."""
+    _validate_request_id(request_id)
+    if not legacy:
+        run_id = _artifact_run(repo, request_id, gh)
+        if run_id is None:
+            raise ValueError(f"no staged artifact found for relay request {request_id}")
+        if out_dir.exists():
+            raise ValueError(f"relay output already exists: {out_dir}")
+        out_dir.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=out_dir.parent) as temp:
+            gh(
+                [
+                    "run",
+                    "download",
+                    str(run_id),
+                    "--repo",
+                    repo,
+                    "--name",
+                    f"research-relay-{request_id}",
+                    "--dir",
+                    temp,
+                ]
+            )
+            source = Path(temp) / request_id
+            index = json.loads((source / "index.json").read_text(encoding="utf-8"))
+            if not isinstance(index, dict) or not (
+                isinstance(index.get("results"), list)
+                or (isinstance(index.get("job"), str) and isinstance(index.get("exit_code"), int))
+                or (
+                    index.get("job") == "hardiness-sample"
+                    and isinstance(index.get("samples"), list)
+                )
+            ):
+                raise ValueError("invalid relay index")
+            for entry in index.get("results", []):
+                if not isinstance(entry, dict) or not isinstance(entry.get("fetch_status"), str):
+                    raise ValueError("invalid relay result")
+                name = entry.get("body_file")
+                if entry["fetch_status"] == "OK" and not name:
+                    raise ValueError("successful relay result has no body")
+                if name:
+                    if (
+                        not isinstance(name, str)
+                        or not re.fullmatch(r"[A-Za-z0-9_.-]+", name)
+                        or name in {".", ".."}
+                    ):
+                        raise ValueError(f"invalid relay body filename: {name}")
+                    if hashlib.sha256((source / name).read_bytes()).hexdigest() != entry.get(
+                        "sha256"
+                    ):
+                        raise ValueError(f"relay body hash mismatch: {name}")
+            shutil.move(str(source), str(out_dir))
+        return sorted(path for path in out_dir.iterdir() if path.is_file())
+
     listing = json.loads(_contents(repo, f"{EVIDENCE_ROOT}/{request_id}", gh))
     out_dir.mkdir(parents=True, exist_ok=True)
     written: list[Path] = []

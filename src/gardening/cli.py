@@ -438,6 +438,9 @@ def build_parser() -> argparse.ArgumentParser:
         "pull", parents=[relay_common], help="Download results of an earlier relay request"
     )
     pull_parser.add_argument("request_id")
+    pull_parser.add_argument(
+        "--legacy", action="store_true", help="Pull previously committed historical relay records"
+    )
     pull_parser.set_defaults(handler=_relay_pull)
 
     calendar = commands.add_parser("calendar", help="Calendar validation")
@@ -710,16 +713,26 @@ def _relay_run(args: argparse.Namespace) -> int:
         return 2
 
 
-def _relay_pull_id(repo: str, request_id: str, output_dir: Path) -> int:
-    files = relay.pull(repo, request_id, output_dir / request_id)
+def _relay_pull_id(repo: str, request_id: str, output_dir: Path, *, legacy: bool = False) -> int:
+    files = relay.pull(repo, request_id, output_dir / request_id, legacy=legacy)
     print(f"Pulled {len(files)} file(s) to {output_dir / request_id}")
+    if not legacy:
+        index = json.loads((output_dir / request_id / "index.json").read_text(encoding="utf-8"))
+        failed = (
+            index.get("exit_code", 0) != 0
+            or any(item.get("fetch_status") != "OK" for item in index.get("results", []))
+            or any(item.get("error") for item in index.get("samples", []))
+        )
+        if failed:
+            LOGGER.error("relay retrieval reported failures; inspect the staged index")
+            return 1
     return 0
 
 
 def _relay_pull(args: argparse.Namespace) -> int:
     try:
         repo = args.github_repo or relay.github_repository(args.repo)
-        return _relay_pull_id(repo, args.request_id, args.output_dir)
+        return _relay_pull_id(repo, args.request_id, args.output_dir, legacy=args.legacy)
     except (RuntimeError, ValueError, OSError) as error:
         LOGGER.error("relay pull failed: %s", error)
         return 2

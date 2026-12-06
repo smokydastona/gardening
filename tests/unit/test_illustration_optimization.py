@@ -747,10 +747,18 @@ def test_jobs_that_see_secrets_or_run_generation_never_hold_write_permission(nam
                 f"{name}:{job_name}"
             )
             assert (
-                name == "research-relay.yml"
-                or "verify-artifact" in text
+                "verify-artifact" in text
                 or "verify-historical" in text
             ), f"{name}:{job_name} publishes without verifying the artifact"
+
+
+def test_research_relay_stages_artifacts_without_repository_write():
+    wf = load("research-relay.yml")
+    assert wf["permissions"]["contents"] == "read"
+    assert all((job.get("permissions") or {}).get("contents") != "write" for job in wf["jobs"].values())
+    text = json.dumps(wf["jobs"])
+    assert "upload-artifact" in text
+    assert "git push" not in text
 
 
 def test_free_generation_defaults_to_dry_run_and_gates_on_evidence_first():

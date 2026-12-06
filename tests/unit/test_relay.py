@@ -2,10 +2,15 @@ from __future__ import annotations
 
 import base64
 import functools
+import hashlib
 import http.server
 import json
 import threading
+from pathlib import Path
 
+import pytest
+
+from gardening import cli
 from gardening.research import relay
 
 
@@ -48,7 +53,7 @@ def test_fetch_urls_records_success_and_failures_without_aborting(tmp_path):
     )
 
 
-def test_dispatch_pull_and_wait_use_gh_api(tmp_path):
+def test_dispatch_pull_and_wait_use_staged_artifact(tmp_path):
     calls = []
     payload = b"\x00binary"
 
@@ -56,23 +61,134 @@ def test_dispatch_pull_and_wait_use_gh_api(tmp_path):
         calls.append(list(args))
         if args[0] == "workflow":
             return ""
-        path = args[1]
-        if path.endswith("/research_evidence/relay/req1?ref=main"):
-            return json.dumps([{"type": "file", "name": "x.body"}])
-        return json.dumps({"content": base64.b64encode(payload).decode(), "sha": "s"})
+        if args[0] == "run":
+            target = Path(args[args.index("--dir") + 1]) / "req1"
+            target.mkdir()
+            (target / "x.body").write_bytes(payload)
+            (target / "index.json").write_text(
+                json.dumps(
+                    {
+                        "results": [
+                            {
+                                "body_file": "x.body",
+                                "sha256": hashlib.sha256(payload).hexdigest(),
+                                "fetch_status": "OK",
+                            }
+                        ]
+                    }
+                )
+            )
+            return ""
+        return json.dumps(
+            [
+                {
+                    "artifacts": [
+                        {
+                            "name": "research-relay-req1",
+                            "expired": False,
+                            "workflow_run": {"id": 42},
+                        }
+                    ]
+                }
+            ]
+        )
 
     rid = relay.dispatch("o/r", "fetch-urls", ["https://example.org"], request_id="req1", gh=gh)
     assert rid == "req1" and "job=fetch-urls" in calls[0]
     assert relay.wait_for_index("o/r", "req1", timeout=1, gh=gh)
-    written = relay.pull("o/r", "req1", tmp_path, gh=gh)
-    assert written[0].read_bytes() == payload
+    written = relay.pull("o/r", "req1", tmp_path / "result", gh=gh)
+    assert (tmp_path / "result" / "x.body").read_bytes() == payload
+    assert len(written) == 2
+    assert ["run", "download", "42"] == calls[-1][:3]
 
 
-def test_wait_times_out_when_no_results(tmp_path):
+def test_wait_times_out_when_no_results():
     def gh(args):
-        raise RuntimeError("404")
+        return '[{"artifacts":[]}]'
 
     assert not relay.wait_for_index("o/r", "x", timeout=0, poll=0, gh=gh, sleep=lambda _: None)
+
+
+def test_legacy_relay_requires_explicit_opt_in(tmp_path):
+    payload = b"historical"
+
+    def gh(args):
+        if args[-1].endswith("/research_evidence/relay/req1?ref=main"):
+            return json.dumps([{"type": "file", "name": "x.body"}])
+        return json.dumps({"content": base64.b64encode(payload).decode(), "sha": "s"})
+
+    relay.pull("o/r", "req1", tmp_path, gh=gh, legacy=True)
+    assert (tmp_path / "x.body").read_bytes() == payload
+
+
+@pytest.mark.parametrize("request_id", ["../escape", "a/b", "", "-invalid", "a" * 101])
+def test_relay_rejects_unsafe_request_ids(request_id, tmp_path):
+    with pytest.raises(ValueError, match="request ID"):
+        relay.pull("o/r", request_id, tmp_path, gh=lambda _: "")
+
+
+def test_artifact_errors_are_not_silently_treated_as_pending():
+    def gh(_):
+        raise RuntimeError("GitHub API unavailable")
+
+    with pytest.raises(RuntimeError, match="unavailable"):
+        relay.wait_for_index("o/r", "req1", timeout=0, gh=gh)
+
+
+@pytest.mark.parametrize("expired,duplicate", [(True, False), (False, True)])
+def test_expired_or_ambiguous_artifacts_fail(expired, duplicate):
+    item = {"name": "research-relay-req1", "expired": expired, "workflow_run": {"id": 42}}
+    with pytest.raises(ValueError):
+        relay.wait_for_index(
+            "o/r",
+            "req1",
+            timeout=0,
+            gh=lambda _: json.dumps([{"artifacts": [item] * (2 if duplicate else 1)}]),
+        )
+
+
+def test_artifact_body_hash_mismatch_does_not_publish_output(tmp_path):
+    def gh(args):
+        if args[0] == "run":
+            target = Path(args[args.index("--dir") + 1]) / "req1"
+            target.mkdir()
+            (target / "x.body").write_bytes(b"altered")
+            (target / "index.json").write_text(
+                json.dumps(
+                    {"results": [{"body_file": "x.body", "sha256": "wrong", "fetch_status": "OK"}]}
+                )
+            )
+            return ""
+        return json.dumps(
+            [
+                {
+                    "artifacts": [
+                        {
+                            "name": "research-relay-req1",
+                            "expired": False,
+                            "workflow_run": {"id": 42},
+                        }
+                    ]
+                }
+            ]
+        )
+
+    with pytest.raises(ValueError, match="hash mismatch"):
+        relay.pull("o/r", "req1", tmp_path / "result", gh=gh)
+    assert not (tmp_path / "result").exists()
+
+
+def test_failed_retrieval_remains_staged_and_returns_failure(tmp_path, monkeypatch):
+    def pull(_repo, _request, out_dir, **_kwargs):
+        out_dir.mkdir()
+        (out_dir / "index.json").write_text(
+            json.dumps({"results": [{"fetch_status": "HTTP_ERROR"}]})
+        )
+        return [out_dir / "index.json"]
+
+    monkeypatch.setattr(relay, "pull", pull)
+    assert cli._relay_pull_id("o/r", "req1", tmp_path) == 1
+    assert (tmp_path / "req1" / "index.json").is_file()
 
 
 def test_openplantdb_crossref_matches_species_and_marks_leads_unverified():

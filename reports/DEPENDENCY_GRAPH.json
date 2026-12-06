@@ -424,7 +424,6 @@
       "python_imports": [],
       "workflow_references": [
         "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-        "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
         "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
         "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
         "requirements.lock.txt",
@@ -27476,7 +27475,9 @@
         "json",
         "pathlib",
         "re",
+        "shutil",
         "subprocess",
+        "tempfile",
         "time",
         "typing",
         "urllib.error",
@@ -28137,9 +28138,13 @@
         "__future__",
         "base64",
         "functools",
+        "gardening",
         "gardening.research",
+        "hashlib",
         "http.server",
         "json",
+        "pathlib",
+        "pytest",
         "threading"
       ],
       "workflow_references": []
@@ -29474,11 +29479,6 @@
       "kind": "workflow-action",
       "source": ".github/workflows/research-relay.yml",
       "target": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
-    },
-    {
-      "kind": "workflow-action",
-      "source": ".github/workflows/research-relay.yml",
-      "target": "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333"
     },
     {
       "kind": "workflow-action",
@@ -31338,6 +31338,11 @@
     {
       "kind": "python-import",
       "source": "tests/unit/test_relay.py",
+      "target": "src/gardening"
+    },
+    {
+      "kind": "python-import",
+      "source": "tests/unit/test_relay.py",
       "target": "src/gardening/research"
     },
     {
@@ -31512,6 +31517,6 @@
     }
   ],
   "schema_version": 1,
-  "source_commit": "17917b9c8c3d55b6193af84bf29c1923a6711587",
+  "source_commit": "1cc84f959f6f631da1b1a6beeb3ada5898368d7e",
   "tracked_file_count": 3808
 }

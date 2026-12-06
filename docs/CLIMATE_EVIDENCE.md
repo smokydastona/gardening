@@ -1,7 +1,8 @@
 # Climate Evidence Method
 
-1. Raw retrieval runs through `.github/workflows/research-relay.yml` (the sandbox only reaches the GitHub API);
-   results are stored under `research_evidence/relay/<request_id>/`. A successful fetch is not verification.
+1. Raw retrieval can run through `.github/workflows/research-relay.yml`; results are staged as
+   expiring Actions artifacts and downloaded to `build/research/relay/<request_id>/`. Previously
+   committed records remain under `research_evidence/relay/`. A successful fetch is not verification.
 2. `gardening audit-climate` computes the station inventory, frost statistics and annual summaries from the stored ECCC daily data
    (`reports/VANCOUVER_ISLAND_CLIMATE_STATIONS.csv`, `reports/ERRINGTON_FROST_STATISTICS.csv`,
    `reports/climate_audit/STATION_ANNUAL_SUMMARY.csv`). Percentiles are nearest-rank; years with insufficient coverage are excluded; nothing is interpolated.

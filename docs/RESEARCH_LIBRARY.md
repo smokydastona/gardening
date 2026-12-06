@@ -504,11 +504,21 @@ gardening research relay taxonomy                      # GBIF candidates for all
 gardening research relay fetch URL [URL ...]           # any http(s) pages or APIs
 gardening research relay validate                      # candidate-link check
 gardening research relay pull REQUEST_ID               # collect an earlier/--no-wait request
+gardening research relay pull REQUEST_ID --legacy      # previously committed relay records
 ```
 
-`.github/workflows/research-relay.yml` runs the job and commits raw bodies, headers, redirect
-chains, SHA-256 hashes and failures to `main` under
-`research_evidence/relay/<request_id>/`; the CLI downloads them to `build/research/relay/<request_id>/`. The
-workflow must exist on the default branch (or pass `--ref`), and it also runs monthly for GBIF.
-Per-URL failures are recorded in `index.json`, never dropped. Relay output is retrieval
-evidence only: it does not verify claims or approve names.
+`.github/workflows/research-relay.yml` stages raw retrievals as GitHub Actions artifacts,
+not commits to `main`. The CLI finds the uniquely named artifact, downloads it to
+`build/research/relay/<request_id>/`, and checks recorded body hashes before exposing files.
+It refuses to overwrite an existing output or choose between duplicate artifact names. Artifact
+access requires Actions read permission and artifacts expire according to repository retention
+policy; an expired or missing artifact is not a permanent archive. Previously committed records
+remain available with `--legacy`. The workflow must exist on the default branch (or pass
+`--ref`), and it also runs monthly for GBIF. Per-URL failures remain in `index.json` and cause
+the CLI to return failure after preserving the diagnostic output. Relay output is untrusted
+retrieval data, not verified evidence or permission to redistribute; use the existing source
+capture and archive review process for deliberate promotion.
+
+The relay's URL and raster retrieval paths do not yet guarantee protection against private
+network destinations or DNS rebinding. Run only trusted URLs and do not expose dispatch to
+untrusted users until those paths enforce destination restrictions at connection time.

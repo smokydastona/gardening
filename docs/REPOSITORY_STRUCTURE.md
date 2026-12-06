@@ -36,3 +36,18 @@ The live file and publication inventories are
 
 Never infer scientific verification, artwork approval, or publication readiness from a
 successful build or from a file being present in a particular directory.
+
+## Storage audit (2026-12-06)
+
+The local Git pack was 1.41 GiB; tracked files totaled approximately 1,300 MiB. Of these,
+1,978 tracked `build/pdf_qa` previews accounted for approximately 816 MiB. The root handbook
+was 30.8 MiB and `reports/PAGE_VISUAL_QA.json` 14.2 MiB. The largest packed object was a
+historical 37.0 MiB `Errington_Gardening_Encyclopedia.pdf`. These measurements describe this
+checkout, not GitHub's independently reported repository size.
+
+The previews are currently required by the hash-bound visual QA gate; removing them without
+first designing durable, verifiable preview storage would invalidate review evidence. The
+primary handbook remains at its canonical root path. Future storage migration must preserve
+all protected sources, evidence and historical assets, and update consumers and tests before
+removing tracked files. Git LFS alone does not remove existing Git history. Rewriting history
+requires explicit approval and a coordinated migration; no history was rewritten by this audit.
