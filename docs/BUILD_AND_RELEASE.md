@@ -120,6 +120,11 @@ The repository inventory counts an AI screen only when its PDF and preview hashe
 current page, its reviewer/date/status are valid, and its publication approval remains
 `NOT_APPROVED`. AI-screened pages remain separate from human-inspected and approved page
 counts; this mechanical screen does not replace print-scale human inspection.
+For older screen records containing only a PDF basename, the inventory accepts the basename
+only when it uniquely identifies an inventoried publication. A second record for that page,
+an ambiguous basename, or a stale PDF or preview hash still invalidates the screen. The
+original records are retained unchanged; missing local previews must be regenerated to
+their exact recorded hashes before they can count.
 
 After committing all changes and waiting for GitHub Actions to finish on that exact `main`
 commit, run `gardening audit-hosted-ci --require-ready`. It checks the current commit's CPU

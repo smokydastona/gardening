@@ -275,6 +275,35 @@ def test_publisher_difference_does_not_establish_independence(tmp_path):
     assert not assessment.claim_corroboration["growth_habit"]["documented_independent_pair"]
 
 
+def test_doi_aliases_and_citing_the_other_publication_do_not_corroborate(tmp_path):
+    evidence = _dossier(tmp_path)
+    kew, flora = evidence["assessment_sources"][:2]
+    kew["source_lineage"] = ["doi:10.1234/Example"]
+    flora["source_lineage"] = ["https://doi.org/10.1234/example"]
+    assert not assess_dossier(evidence, tmp_path).claim_corroboration["growth_habit"][
+        "documented_independent_pair"
+    ]
+
+    flora["source_lineage"] = [kew["publication_id"]]
+    assert not assess_dossier(evidence, tmp_path).claim_corroboration["growth_habit"][
+        "documented_independent_pair"
+    ]
+
+    flora["source_lineage"] = ["different-source"]
+    kew["source_lineage"] = [flora["publication_id"]]
+    assert not assess_dossier(evidence, tmp_path).claim_corroboration["growth_habit"][
+        "documented_independent_pair"
+    ]
+
+    kew["source_lineage"] = ["different-kew-source"]
+    flora["source_lineage"] = ["different-source"]
+    kew["publication_id"] = "doi:10.1234/example"
+    flora["publication_id"] = "https://dx.doi.org/10.1234/%45XAMPLE"
+    assert not assess_dossier(evidence, tmp_path).claim_corroboration["growth_habit"][
+        "documented_independent_pair"
+    ]
+
+
 def test_missing_lineage_or_same_publication_fails_corroboration(tmp_path):
     evidence = _dossier(tmp_path)
     flora = evidence["assessment_sources"][1]

@@ -129,7 +129,6 @@ def _iso_date(value: str) -> bool:
 
 
 def _valid_ai_visual_screen(
-    root: Path,
     row: dict[str, str] | None,
     *,
     filename: str,
@@ -138,8 +137,9 @@ def _valid_ai_visual_screen(
 ) -> bool:
     if row is None:
         return False
+    if (row.get("pdf_filename") or "").strip() not in {filename, Path(filename).name}:
+        return False
     expected = {
-        "pdf_filename": filename,
         "pdf_sha256": pdf_sha256,
         "page_number": str(page.get("page")),
         "preview_filename": str(page.get("preview") or ""),
@@ -156,7 +156,7 @@ def _valid_ai_visual_screen(
         return False
     if not _iso_date(row.get("inspection_date") or ""):
         return False
-    return visual_qa._preview_validation(root, page)[0]
+    return True
 
 
 def build_inventory(root: Path) -> dict:
@@ -173,9 +173,20 @@ def build_inventory(root: Path) -> dict:
     calendar_review_path = root / "reports/calendar_audit/CALENDAR_REVIEW_REGISTER.csv"
     ai_visual_rows = csv_rows["reports/AI_PAGE_VISUAL_INSPECTION.csv"]
     ai_visual_index: dict[tuple[str, str], list[dict[str, str]]] = {}
+    publication_paths = {relative for _, relative, _ in visual_qa.PUBLICATIONS}
+    paths_by_basename: dict[str, list[str]] = {}
+    for path in publication_paths:
+        paths_by_basename.setdefault(Path(path).name, []).append(path)
     for row in ai_visual_rows:
-        key = ((row.get("pdf_filename") or "").strip(), (row.get("page_number") or "").strip())
-        ai_visual_index.setdefault(key, []).append(row)
+        name = (row.get("pdf_filename") or "").strip()
+        if name == Path(name).name:
+            matches = paths_by_basename.get(name, [])
+            path = matches[0] if len(matches) == 1 else None
+        else:
+            path = name if name in publication_paths else None
+        if path is not None:
+            key = (path, (row.get("page_number") or "").strip())
+            ai_visual_index.setdefault(key, []).append(row)
     calendar_review_audit = (
         calendar_audit.validate_review_register(root)
         if calendar_review_path.is_file()
@@ -236,7 +247,6 @@ def build_inventory(root: Path) -> dict:
             matching_ai_rows = ai_visual_index.get((relative, str(expected_page)), [])
             ai_row = matching_ai_rows[0] if len(matching_ai_rows) == 1 else None
             ai_screen_valid = valid and _valid_ai_visual_screen(
-                root,
                 ai_row,
                 filename=relative,
                 pdf_sha256=record.get("sha256", ""),

@@ -80,6 +80,11 @@ the records, interpretation and geographic applicability before publication. Leg
 still use their separate named-human evidence gate and are not represented as satisfying this
 automated claim-level rule.
 
+DOI identifiers in `doi:`, `doi.org`, `dx.doi.org`, or bare forms are compared in a common
+case-insensitive form. A source also cannot corroborate a publication listed in its own
+lineage. Other aliases and incomplete lineage still require investigation; disjoint strings
+alone do not prove independence.
+
 Classification is deterministic:
 
 | Tier | Rule | Result |

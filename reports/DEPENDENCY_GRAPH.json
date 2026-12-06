@@ -1,5 +1,5 @@
 {
-  "node_count": 3808,
+  "node_count": 3809,
   "nodes": {
     ".gitattributes": {
       "kind": "file",
@@ -20440,6 +20440,13 @@
       "python_imports": [],
       "workflow_references": []
     },
+    "reports/CLAIM_CONTRADICTIONS.csv": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "reports/CLAIM_CONTRADICTIONS.csv",
+      "python_imports": [],
+      "workflow_references": []
+    },
     "reports/CLIMATE_CHARACTERIZATION.md": {
       "kind": "file",
       "markdown_links": [],
@@ -31530,6 +31537,6 @@
     }
   ],
   "schema_version": 1,
-  "source_commit": "0442f7bac3f02e78c987c048c888306e05088759",
-  "tracked_file_count": 3808
+  "source_commit": "45198ce075c2ed29540ff95562c73e91bdabd778",
+  "tracked_file_count": 3809
 }

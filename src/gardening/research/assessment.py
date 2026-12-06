@@ -11,7 +11,7 @@ from datetime import date, datetime, timezone
 from itertools import combinations
 from pathlib import Path
 from typing import Any
-from urllib.parse import parse_qsl, urlsplit
+from urllib.parse import parse_qsl, unquote, urlsplit
 
 from PIL import Image, UnidentifiedImageError
 
@@ -114,6 +114,17 @@ def _json_pointer(value: object, pointer: object) -> object:
     return value
 
 
+def _lineage_identifier(value: str) -> str:
+    value = value.strip().casefold()
+    candidate = value
+    doi_url = re.fullmatch(r"https?://(?:dx\.)?doi\.org/([^?#]+)", value)
+    if doi_url:
+        candidate = unquote(doi_url.group(1)).casefold()
+    elif value.startswith("doi:"):
+        candidate = value[4:].strip()
+    return candidate if re.fullmatch(r"10\.\d{4,9}/\S+", candidate) else value
+
+
 def _independence_metadata(source: dict) -> dict[str, Any]:
     def meaningful(value: object) -> bool:
         return (
@@ -137,7 +148,7 @@ def _independence_metadata(source: dict) -> dict[str, Any]:
         return {}
     return {
         "independent_source_group": group.strip().casefold(),
-        "source_lineage": sorted({item.strip().casefold() for item in lineage}),
+        "source_lineage": sorted({_lineage_identifier(item) for item in lineage}),
         "independence_assessment": assessment.strip(),
     }
 
@@ -152,6 +163,8 @@ def _has_independent_pair(sources: list[dict[str, Any]]) -> bool:
             and first["publication_id"] != second["publication_id"]
             and first["sha256"] != second["sha256"]
             and set(first["source_lineage"]).isdisjoint(second["source_lineage"])
+            and first["publication_id"] not in second["source_lineage"]
+            and second["publication_id"] not in first["source_lineage"]
         ):
             return True
     return False
@@ -248,7 +261,7 @@ def _assessment_source(repo: Path, source: object, accepted_name: str) -> tuple[
         problems.append("source record does not identify the exact accepted taxon")
     if adapter == "quoted_evidence_v1" and accepted_name not in record["_raw_text"]:
         problems.append("quoted source does not identify the exact accepted taxon")
-    result["publication_id"] = str(source.get("publication_id", "")).strip().casefold()
+    result["publication_id"] = _lineage_identifier(str(source.get("publication_id", "")))
     result["sha256"] = source.get("sha256", "")
     result["url"] = url
     result.update(_independence_metadata(source))

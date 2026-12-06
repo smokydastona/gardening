@@ -117,7 +117,8 @@ def test_repository_inventory_binds_render_and_inspection_to_current_pdf(tmp_pat
 
 
 def test_ai_page_screening_is_hash_bound_and_never_counts_as_human_approval(tmp_path, monkeypatch):
-    pdf = tmp_path / "sample.pdf"
+    pdf = tmp_path / "publications" / "sample.pdf"
+    pdf.parent.mkdir()
     writer = PdfWriter()
     writer.add_blank_page(width=72, height=72)
     with pdf.open("wb") as stream:
@@ -132,7 +133,7 @@ def test_ai_page_screening_is_hash_bound_and_never_counts_as_human_approval(tmp_
         json.dumps(
             {
                 "publications": {
-                    "sample.pdf": {
+                    "publications/sample.pdf": {
                         "sha256": pdf_hash,
                         "page_count": 1,
                         "pages": [
@@ -170,7 +171,7 @@ def test_ai_page_screening_is_hash_bound_and_never_counts_as_human_approval(tmp_
     monkeypatch.setattr(
         repository_inventory.visual_qa,
         "PUBLICATIONS",
-        (("Sample PDF", "sample.pdf", "test fixture"),),
+        (("Sample PDF", "publications/sample.pdf", "test fixture"),),
     )
 
     screened = repository_inventory.build_inventory(tmp_path)
@@ -178,6 +179,32 @@ def test_ai_page_screening_is_hash_bound_and_never_counts_as_human_approval(tmp_
     assert screened["counts"]["pages_ai_flagged_with_valid_preview"] == 0
     assert screened["counts"]["pages_visually_inspected_with_valid_preview"] == 0
     assert screened["counts"]["pages_approved_with_valid_preview"] == 0
+
+    ai_report.write_text(row + row.splitlines(keepends=True)[1].replace(
+        "sample.pdf,", "publications/sample.pdf,", 1
+    ), encoding="utf-8")
+    assert repository_inventory.build_inventory(tmp_path)["counts"][
+        "pages_ai_screened_with_valid_preview"
+    ] == 0
+
+    ai_report.write_text(row, encoding="utf-8")
+    other = tmp_path / "other" / "sample.pdf"
+    other.parent.mkdir()
+    other.write_bytes(pdf.read_bytes())
+    monkeypatch.setattr(
+        repository_inventory.visual_qa,
+        "PUBLICATIONS",
+        (("Sample PDF", "publications/sample.pdf", "test fixture"),
+         ("Other PDF", "other/sample.pdf", "test fixture")),
+    )
+    assert repository_inventory.build_inventory(tmp_path)["counts"][
+        "pages_ai_screened_with_valid_preview"
+    ] == 0
+    monkeypatch.setattr(
+        repository_inventory.visual_qa,
+        "PUBLICATIONS",
+        (("Sample PDF", "publications/sample.pdf", "test fixture"),),
+    )
 
     ai_report.write_text(
         row.replace("PASS_NO_OBVIOUS_ANOMALIES", "FAIL_NEEDS_VISUAL_REVIEW"),
@@ -188,6 +215,14 @@ def test_ai_page_screening_is_hash_bound_and_never_counts_as_human_approval(tmp_
     assert flagged["counts"]["pages_ai_flagged_with_valid_preview"] == 1
     assert flagged["counts"]["pages_visually_inspected_with_valid_preview"] == 0
     assert flagged["counts"]["pages_approved_with_valid_preview"] == 0
+
+    ai_report.write_text(row, encoding="utf-8")
+    original_preview = preview.read_bytes()
+    Image.new("RGB", (300, 300), "black").save(preview)
+    assert repository_inventory.build_inventory(tmp_path)["counts"][
+        "pages_ai_screened_with_valid_preview"
+    ] == 0
+    preview.write_bytes(original_preview)
 
     ai_report.write_text(row.replace(pdf_hash, "0" * 64), encoding="utf-8")
     stale = repository_inventory.build_inventory(tmp_path)

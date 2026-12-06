@@ -3,11 +3,11 @@
 **Release decision: NOT_READY.** Automated build and render evidence do not imply
 scientific verification, rights clearance, or human visual approval.
 
-- Generated UTC: `2026-12-06T04:21:43+00:00`
+- Generated UTC: `2026-12-06T04:41:06+00:00`
 - Branch: `main`
-- Source commit: `0442f7bac3f02e78c987c048c888306e05088759`
+- Source commit: `45198ce075c2ed29540ff95562c73e91bdabd778`
 - Worktree dirty when generated: `True`
-- Inventory ID: `1cdc3476466e24066299cc9ecb37f6224f8c979b885a37d512a901c346d19ace`
+- Inventory ID: `7ead36b352511d551446fae1840fd4ce73301fdb9950aaca7ab395fccd01fedb`
 - Authoritative inventory: `reports/REPOSITORY_INVENTORY.json`
 
 ## Current scope and gates
@@ -19,7 +19,7 @@ scientific verification, rights clearance, or human visual approval.
 | Botanical artwork | 137 candidates; 0 approved | BLOCKED |
 | Educational figures | 57 figures; 0 approved | BLOCKED |
 | Historical-image rights | 70 records; 0 approved | BLOCKED |
-| PDF rendering and inspection | 2621 pages across 11 PDFs; 1275 hash-verified renders; 0 human-inspected; 0 approved; 106 AI-screened, 0 AI flags, 2515 not AI-screened | BLOCKED |
+| PDF rendering and inspection | 2621 pages across 11 PDFs; 1275 hash-verified renders; 0 human-inspected; 0 approved; 585 AI-screened, 0 AI flags, 2036 not AI-screened | BLOCKED |
 
 Calendar status counts are recorded as follows:
 
@@ -264,7 +264,7 @@ machine-readable inventory:
 - `scripts/validation/redundancy_audit.py` — SHA-256 `edab9aa009abced641b6bc1139dcb221de354ffa2b39814510f811014d1c4c6a`
 - `src/gardening/cli.py` — SHA-256 `14cf84204ff3a56454dbf565e1ce74776b321eaf67554e7be002d6bcf3239839`
 - `src/gardening/reporting/project_reports.py` — SHA-256 `51a96bb0b1c9f9f9bcf2502901462ed023ab299ad411bf49047661c7f04290a2`
-- `src/gardening/reporting/repository_inventory.py` — SHA-256 `b175e324a70440b2b66a770261b053a32c253681a7305b411d114cfaa4e7ef27`
+- `src/gardening/reporting/repository_inventory.py` — SHA-256 `6ceef17da5c2096e74cb9cc76cd826544ef9d6baea37793e5af8da6be2c0dc69`
 - `src/gardening/validation/pipeline.py` — SHA-256 `7bc928bbe2047aa26d5fa7f6ff6ee4019fe7fdc1798b6654df0e0fcf928cbe45`
 - `src/gardening/validation/visual_qa.py` — SHA-256 `60d8ac096e623282c28b7616331eefe482efab5190600ad007b1816d02f0616b`
 - `src/gardening/verification/dashboard.py` — SHA-256 `b2c1850fe8319b77db4cdb3e6a999360e864dac1cc4f1525a861523683be0302`

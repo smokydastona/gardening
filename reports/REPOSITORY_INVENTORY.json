@@ -1,7 +1,7 @@
 {
   "counts": {
     "ai_visual_screen_records": 1970,
-    "ai_visual_screen_records_invalid_or_ambiguous": 1864,
+    "ai_visual_screen_records_invalid_or_ambiguous": 1385,
     "botanical_asset_approved": 0,
     "botanical_asset_manifest_records": 137,
     "botanical_concept_candidates": 137,
@@ -23,21 +23,21 @@
     "historical_images": 70,
     "historical_images_approved": 0,
     "pages_ai_flagged_with_valid_preview": 0,
-    "pages_ai_screened_with_valid_preview": 106,
+    "pages_ai_screened_with_valid_preview": 585,
     "pages_approved_with_valid_preview": 0,
     "pages_render_records": 1275,
     "pages_render_records_invalidated": 3578,
     "pages_rendered_with_valid_preview": 1275,
     "pages_visually_inspected_with_valid_preview": 0,
-    "pages_without_valid_ai_screen": 2515,
+    "pages_without_valid_ai_screen": 2036,
     "pdf_files": 11,
     "pdf_pages": 2621,
     "plants": 137,
     "plants_profile_verified": 0,
     "plants_taxonomy_verified": 0
   },
-  "generated_at_utc": "2026-12-06T04:21:43+00:00",
-  "inventory_id": "1cdc3476466e24066299cc9ecb37f6224f8c979b885a37d512a901c346d19ace",
+  "generated_at_utc": "2026-12-06T04:41:06+00:00",
+  "inventory_id": "7ead36b352511d551446fae1840fd4ce73301fdb9950aaca7ab395fccd01fedb",
   "pdfs": [
     {
       "page_count": 335,
@@ -163,7 +163,7 @@
   ],
   "repository": {
     "branch": "main",
-    "commit_sha": "0442f7bac3f02e78c987c048c888306e05088759",
+    "commit_sha": "45198ce075c2ed29540ff95562c73e91bdabd778",
     "dependencies": {
       "Pillow": "13.0.0",
       "pypdf": "7.1.1",
@@ -392,7 +392,7 @@
     "scripts/validation/redundancy_audit.py": "edab9aa009abced641b6bc1139dcb221de354ffa2b39814510f811014d1c4c6a",
     "src/gardening/cli.py": "14cf84204ff3a56454dbf565e1ce74776b321eaf67554e7be002d6bcf3239839",
     "src/gardening/reporting/project_reports.py": "51a96bb0b1c9f9f9bcf2502901462ed023ab299ad411bf49047661c7f04290a2",
-    "src/gardening/reporting/repository_inventory.py": "b175e324a70440b2b66a770261b053a32c253681a7305b411d114cfaa4e7ef27",
+    "src/gardening/reporting/repository_inventory.py": "6ceef17da5c2096e74cb9cc76cd826544ef9d6baea37793e5af8da6be2c0dc69",
     "src/gardening/validation/pipeline.py": "7bc928bbe2047aa26d5fa7f6ff6ee4019fe7fdc1798b6654df0e0fcf928cbe45",
     "src/gardening/validation/visual_qa.py": "60d8ac096e623282c28b7616331eefe482efab5190600ad007b1816d02f0616b",
     "src/gardening/verification/dashboard.py": "b2c1850fe8319b77db4cdb3e6a999360e864dac1cc4f1525a861523683be0302",

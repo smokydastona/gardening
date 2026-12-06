@@ -28341,7 +28341,7 @@
     "publications/review/Errington_Image_Review_Checklist.pdf": "0c708b210931f0e20d0cf4742e7c9eb37f18783e92492fe4c8d0a010fbbe20e0",
     "reports/AI_PAGE_VISUAL_INSPECTION.csv": "1d58f8a3353398ed1fe89f1b203c4b733b38240f8f87a32423ca495f59168057",
     "reports/ERRINGTON_FROST_STATISTICS.csv": "5e82056f7c0ee28180d0ccbf2a8e3221eafe060da25b09c9bea336809e6b4260",
-    "reports/PAGE_VISUAL_QA.json": "8b3fc04fb8771826bf65734611acf2ee84e6e33324380f23e9bbd61b2c8343c3",
+    "reports/PAGE_VISUAL_QA.json": "65d3b4e1602291dc86c71a34e8729cee96102611ac7a43a45004f1ea1ff24f89",
     "reports/VANCOUVER_ISLAND_CLIMATE_STATIONS.csv": "042f0fdf1736dcd3b924fc9804172e0e2aae33be778268a02bc0565ed39d45af",
     "reports/calendar_audit/CALENDAR_REVIEW_REGISTER.csv": "dd33f5c6a1880f6d547f74a8f4aad1c5036e34926148479e621a9708b54001b9",
     "reports/climate_audit/STATION_ANNUAL_SUMMARY.csv": "fa2aee66abae352c87200ec1992b7c1c80b3c86dfd54283ccc7a1471048c55d1",
@@ -28413,10 +28413,10 @@
     },
     "pdf_pages": {
       "ai_flagged_pages": 0,
-      "ai_screened_percent": 4.04,
+      "ai_screened_percent": 22.32,
       "documents": 11,
       "full_automated_visual_qa_passes": 0,
-      "hash_bound_ai_screened_pages": 106,
+      "hash_bound_ai_screened_pages": 585,
       "human_inspected_pages": 0,
       "human_inspected_percent": 0.0,
       "note": "Rendered pages and partial AI screens are not a complete automated visual QA pass or human inspection.",
@@ -28449,8 +28449,8 @@
   "policy_version": "automation-coverage-v1",
   "publication_readiness": "NOT_READY",
   "report_snapshot": {
-    "expected_inventory_id": "1cdc3476466e24066299cc9ecb37f6224f8c979b885a37d512a901c346d19ace",
-    "expected_source_commit": "0442f7bac3f02e78c987c048c888306e05088759",
+    "expected_inventory_id": "7ead36b352511d551446fae1840fd4ce73301fdb9950aaca7ab395fccd01fedb",
+    "expected_source_commit": "45198ce075c2ed29540ff95562c73e91bdabd778",
     "report_status": {
       "CALENDAR_REVIEW_REPORT.md": "CURRENT",
       "ILLUSTRATION_AUDIT.md": "CURRENT",
@@ -28475,6 +28475,6 @@
     "stale_or_missing_reports": []
   },
   "schema_version": 1,
-  "source_commit": "0442f7bac3f02e78c987c048c888306e05088759",
-  "source_inventory_id": "1cdc3476466e24066299cc9ecb37f6224f8c979b885a37d512a901c346d19ace"
+  "source_commit": "45198ce075c2ed29540ff95562c73e91bdabd778",
+  "source_inventory_id": "7ead36b352511d551446fae1840fd4ce73301fdb9950aaca7ab395fccd01fedb"
 }

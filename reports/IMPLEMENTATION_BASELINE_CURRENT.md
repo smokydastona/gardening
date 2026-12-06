@@ -1,10 +1,10 @@
 # Current implementation baseline
 
-- **Generated:** 2026-12-06T04:21:43+00:00
-- **Commit:** `0442f7bac3f02e78c987c048c888306e05088759` (main)
+- **Generated:** 2026-12-06T04:41:06+00:00
+- **Commit:** `45198ce075c2ed29540ff95562c73e91bdabd778` (main)
 - **Worktree dirty at inventory:** True
 - **Python:** `3.12.3`
-- **Inventory ID:** `1cdc3476466e24066299cc9ecb37f6224f8c979b885a37d512a901c346d19ace`
+- **Inventory ID:** `7ead36b352511d551446fae1840fd4ce73301fdb9950aaca7ab395fccd01fedb`
 - **Source SHA-256 manifest:** `reports/REPOSITORY_INVENTORY.json` (`source_files_sha256`)
 
 ## Scope and verification
@@ -26,7 +26,7 @@
 
 **11 PDFs; 2621 pages total; 1275 pages have a current, hash-verified 300-DPI preview; 0 visually inspected; 0 approved.**
 
-AI-only anomaly screen: 106 pages hash-bound to the current PDF and preview; 0 flagged for follow-up; 2515 pages lack a valid AI screen. This does not count as human inspection or approval.
+AI-only anomaly screen: 585 pages hash-bound to the current PDF and preview; 0 flagged for follow-up; 2036 pages lack a valid AI screen. This does not count as human inspection or approval.
 
 A `rendered` flag without an existing preview, matching SHA-256, recorded dimensions, and print-scale resolution is not counted as successfully rendered.
 
