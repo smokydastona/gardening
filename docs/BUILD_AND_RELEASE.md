@@ -22,6 +22,10 @@ publication set. The build fails on source, build, or publication validation err
 It also verifies the committed research archive index and each archived object's SHA-256
 without network access; missing, changed, or unindexed archive objects fail validation.
 See [permanent research archive](RESEARCH_LIBRARY.md#permanent-research-archive).
+The repository-wide editorial redevelopment requirements and release acceptance criteria are
+defined in [EDITORIAL_IMPLEMENTATION_SPEC.md](EDITORIAL_IMPLEMENTATION_SPEC.md). The
+specification is not evidence that editorial, scientific, artwork, rights, accessibility, or
+page-proof gates have passed.
 
 ## Required handbook freshness
 

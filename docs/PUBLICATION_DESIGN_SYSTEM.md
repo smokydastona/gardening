@@ -2,6 +2,11 @@
 
 Status: shared design tokens, topic-color accents, supporting-volume front matter, plant indexes, source-calendar cross-references, post-pagination profile page maps, and reader-edition quick navigation are implemented. The publication remains `NOT_READY`.
 
+The shared voice, terminology, five-volume editorial roles, change-register requirements,
+and human review acceptance gates are specified in
+[EDITORIAL_IMPLEMENTATION_SPEC.md](EDITORIAL_IMPLEMENTATION_SPEC.md). That specification
+does not represent completed editorial review or approval.
+
 ## Page standard
 All five volumes and the combined handbook use one portrait book page, 6.125 × 9.25 in (the existing encyclopedia
 format), margins 0.62 in sides and 0.72 in top/bottom. Landscape is no longer used; the monthly guide was the only
