@@ -1,8 +1,8 @@
 # Automated verification and review dashboard
 
 - **Publication readiness:** NOT_READY
-- **Source commit:** `8369fd96e741b72807fb97d2a35af66fc6715997`
-- **Source inventory:** `427797435f1b2f978a6ec6a508a71d08b6999e20b495e9054dfa155c8e32be69`
+- **Source commit:** `14d66cf557702a9040a8fea7b79fbf03cfd89ed5`
+- **Source inventory:** `c6586d14b66a18a057ded93528317f762f80cc20e449635d2105f07acfb060ab`
 - **Related reports current:** 16/16
 - **Policy:** `automation-coverage-v1`
 

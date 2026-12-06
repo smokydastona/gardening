@@ -50,9 +50,12 @@ Percentiles are date-of-year of the empirical distribution, not forecasts.
 
 Nanaimo A 1025365 (current) has too few years (8 / 7) for percentiles to be stable.
 
-Probability of at least one ≤ 0 °C day on or after 15 Apr: QBA Airport 0.50, Little Qualicum Hatchery 0.89,
-Port Alberni 0.83. After 1 May: QBA 0.10, Hatchery 0.44. The spread between stations only a few
-kilometres apart shows that a single "Errington frost date" cannot be asserted.
+Empirical share of eligible years with at least one ≤ 0 °C day on or after 15 Apr: QBA Airport
+0.50 (20 years), Little Qualicum Hatchery 0.889 (18 years), Port Alberni 0.83. On or after 1 May:
+QBA 0.10, Hatchery 0.44. The corresponding share with a frost on or before 15 Oct was 0.211
+at QBA Airport and 0.632 at the Hatchery (19 eligible autumns each). These are observed
+station-level frequencies, not forecasts or site-specific probabilities. The spread between
+stations shows that a single "Errington frost date" cannot be asserted.
 
 ## 4. Precipitation, temperature extremes, degree-days
 
@@ -72,7 +75,7 @@ for totals/GDD, ≥95% for extremes).
 |---|---|---|
 | Errington is Zone 8a | **Supported (mapped, not human-approved)** | Official NRCan 1991–2020 polygon layer returns 8a at the gazetteer point; raster index 83 agrees. See reconciliation report. |
 | Charts say Zone 8b | **Contradicted at the gazetteer point** | The source images are preserved unchanged. |
-| Last frost about 15 Apr | **Supported as a median at QBA Airport only** | Half of years still frost after that date; Hatchery median is 23 Apr and Port Alberni 28 Apr. Not a safe-planting date. |
+| Last frost about 15 Apr | **Supported as a median at QBA Airport only** | Half of eligible years had frost on or after that date; Hatchery median is 23 Apr and Port Alberni 28 Apr. Not a safe-planting date. |
 | First frost about 15 Oct | **Mixed** | Median 27 Oct at QBA Airport, 10 Oct at the Hatchery. |
 | About 183 frost-free days | **Unresolved, location-dependent** | Station medians 165–197. |
 | About 1,200 mm annual rainfall | **Contradicted at QBA Airport (736 mm); supported only at wetter sites** | Errington's own value unknown. |

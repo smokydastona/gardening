@@ -150,6 +150,54 @@ def test_calendar_source_text_audit_extracts_each_reused_page_only_once(tmp_path
     assert page.extraction_count == 1
 
 
+def test_reconstructed_transcriptions_preserve_originals_and_fix_checked_cells(tmp_path):
+    shutil.copyfile(
+        ROOT / "errington_calendar_entries.csv", tmp_path / "errington_calendar_entries.csv"
+    )
+    shutil.copyfile(ROOT / calendar_audit.SOURCE_PDF, tmp_path / calendar_audit.SOURCE_PDF)
+    (tmp_path / "data").mkdir()
+    shutil.copyfile(
+        ROOT / "data/calendar_transcription_corrections.json",
+        tmp_path / "data/calendar_transcription_corrections.json",
+    )
+    before = _sha(tmp_path / "errington_calendar_entries.csv")
+    summary = calendar_audit.write_reconstructed_transcriptions(tmp_path)
+    rows = list(
+        csv.DictReader(
+            (tmp_path / calendar_audit.OUT_DIR / "CALENDAR_RECONSTRUCTED_TRANSCRIPTIONS.csv").open(
+                encoding="utf-8"
+            )
+        )
+    )
+    by_id = {row["entry_id"]: row for row in rows}
+    assert summary == {"entries": 359, "preliminary_corrections": 4}
+    assert _sha(tmp_path / "errington_calendar_entries.csv") == before
+    assert "❄" in by_id["CAL-0061"]["reconstructed_direct_sow_or_transplant"]
+    assert by_id["CAL-0074"]["reconstructed_section"] == "LEGUMES"
+    assert by_id["CAL-0074"]["original_plant_text"] == "LEGUMES Peas"
+    assert "All dormant underground" in by_id["CAL-0319"]["reconstructed_harvest_bloom_action"]
+    assert by_id["CAL-0320"]["reconstructed_plant_text"] == "Stored Dahlia tubers / Gladiolus corms"
+    assert {row["horticultural_status"] for row in rows} == {"NOT_ASSESSED_BY_RECONSTRUCTION"}
+
+
+def test_reconstruction_rejects_stale_pdf_and_changed_original(tmp_path):
+    shutil.copyfile(
+        ROOT / "errington_calendar_entries.csv", tmp_path / "errington_calendar_entries.csv"
+    )
+    shutil.copyfile(ROOT / calendar_audit.SOURCE_PDF, tmp_path / calendar_audit.SOURCE_PDF)
+    (tmp_path / "data").mkdir()
+    path = tmp_path / "data/calendar_transcription_corrections.json"
+    corrections = json.loads((ROOT / "data/calendar_transcription_corrections.json").read_text())
+    corrections["corrections"][0]["changes"]["direct_sow_or_transplant"]["from"] = "stale"
+    path.write_text(json.dumps(corrections), encoding="utf-8")
+    with pytest.raises(ValueError, match="original value mismatch"):
+        calendar_audit.reconstruct_transcriptions(tmp_path)
+    corrections["source_pdf_sha256"] = "0" * 64
+    path.write_text(json.dumps(corrections), encoding="utf-8")
+    with pytest.raises(ValueError, match="PDF SHA-256"):
+        calendar_audit.reconstruct_transcriptions(tmp_path)
+
+
 def test_calendar_review_register_detects_duplicates_invalid_dates_and_unsupported_approval(
     tmp_path,
 ):

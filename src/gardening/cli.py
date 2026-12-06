@@ -273,6 +273,10 @@ def build_parser() -> argparse.ArgumentParser:
         help="Layered mechanical audit of the 359 calendar entries (report only; source untouched)",
     ).set_defaults(handler=_audit_calendar)
     commands.add_parser(
+        "reconstruct-calendar-transcriptions",
+        help="Apply hash-bound preliminary source-page corrections to a separate calendar view",
+    ).set_defaults(handler=_reconstruct_calendar_transcriptions)
+    commands.add_parser(
         "audit-climate",
         help="Compute station frost and climate statistics from retrieved ECCC data (report only)",
     ).set_defaults(handler=_audit_climate)
@@ -781,6 +785,22 @@ def _audit_calendar(args: argparse.Namespace) -> int:
         f"{summary['entries']} entries, {summary['grouped_rows']} grouped rows ({summary['members']} members), "
         f"{summary['entries_with_any_flag']} flagged, {summary['reviewed']} reviewed, {summary['verified']} verified. "
         f"Report: {calendar_audit.OUT_DIR / 'CALENDAR_AUDIT.md'}"
+    )
+    return 0
+
+
+def _reconstruct_calendar_transcriptions(args: argparse.Namespace) -> int:
+    from gardening.validation import calendar_audit
+
+    try:
+        summary = calendar_audit.write_reconstructed_transcriptions(args.repo)
+    except (OSError, KeyError, ValueError) as error:
+        LOGGER.error("Calendar transcription reconstruction failed: %s", error)
+        return 2
+    print(
+        f"{summary['entries']} original entries preserved; "
+        f"{summary['preliminary_corrections']} preliminary image-checked corrections. "
+        "No horticultural recommendations were verified."
     )
     return 0
 

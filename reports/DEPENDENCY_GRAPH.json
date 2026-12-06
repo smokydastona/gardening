@@ -1,5 +1,5 @@
 {
-  "node_count": 3809,
+  "node_count": 3811,
   "nodes": {
     ".gitattributes": {
       "kind": "file",
@@ -15691,6 +15691,13 @@
       "python_imports": [],
       "workflow_references": []
     },
+    "data/calendar_transcription_corrections.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "data/calendar_transcription_corrections.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
     "data/local_climate_evidence.json": {
       "kind": "file",
       "markdown_links": [],
@@ -20849,6 +20856,13 @@
       "kind": "file",
       "markdown_links": [],
       "path": "reports/calendar_audit/CALENDAR_LAYERS.csv",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "reports/calendar_audit/CALENDAR_RECONSTRUCTED_TRANSCRIPTIONS.csv": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "reports/calendar_audit/CALENDAR_RECONSTRUCTED_TRANSCRIPTIONS.csv",
       "python_imports": [],
       "workflow_references": []
     },
@@ -27526,6 +27540,7 @@
         "datetime",
         "gardening.validation.plan_reconciliation",
         "hashlib",
+        "json",
         "pathlib",
         "pypdf",
         "re",
@@ -31543,6 +31558,6 @@
     }
   ],
   "schema_version": 1,
-  "source_commit": "8369fd96e741b72807fb97d2a35af66fc6715997",
-  "tracked_file_count": 3809
+  "source_commit": "14d66cf557702a9040a8fea7b79fbf03cfd89ed5",
+  "tracked_file_count": 3811
 }

@@ -3,7 +3,7 @@
 **Release decision: NOT READY FOR PUBLICATION.** This report reads current source, verification, asset, and PDF records. It does not treat populated fields or generated artwork as independent verification or approval.
 
 Regenerate with `python generate_release_status.py`.
-Repository inventory: `reports/REPOSITORY_INVENTORY.json` (ID `427797435f1b2f978a6ec6a508a71d08b6999e20b495e9054dfa155c8e32be69`, generated 2026-12-06T05:14:20+00:00; branch `copilot/refresh-visual-qa-reports`; source commit `8369fd96e741b72807fb97d2a35af66fc6715997`). Source SHA-256 values are listed in the machine-readable inventory.
+Repository inventory: `reports/REPOSITORY_INVENTORY.json` (ID `c6586d14b66a18a057ded93528317f762f80cc20e449635d2105f07acfb060ab`, generated 2026-12-06T05:25:16+00:00; branch `copilot/refresh-visual-qa-reports`; source commit `14d66cf557702a9040a8fea7b79fbf03cfd89ed5`). Source SHA-256 values are listed in the machine-readable inventory.
 Current scope inventory: 137 plants, 359 calendar entries, 57 educational figures, 70 historical images, 11 tracked publications and 2621 PDF pages. Valid current 300-DPI renders: 2621; human-inspected: 0; AI-screened: 585 (0 flagged; 2036 without valid AI screening). AI screening is not human inspection or publication approval.
 
 ## Source and scope

@@ -1,0 +1,47 @@
+{
+  "source_pdf": "Errington BC Zone 8a Planting Calendar.pdf",
+  "source_pdf_sha256": "12c570c5f225fa9dcfeba3af7f9b01a655acf86961341a58e8b89778d9860ca7",
+  "review_status": "AI_PRELIMINARY_IMAGE_CHECK",
+  "corrections": [
+    {
+      "entry_id": "CAL-0061",
+      "page_number": "18",
+      "original_row_text": "Peas — Wk 3–4 (cold-tolerant) 🌿 —",
+      "changes": {
+        "direct_sow_or_transplant": {"from": "Wk 3–4 (cold-tolerant) 🌿", "to": "🌿 Wk 3–4 (cold-tolerant) ❄"}
+      },
+      "reason": "The source direct-sow cell includes a frost-risk symbol on a second line."
+    },
+    {
+      "entry_id": "CAL-0074",
+      "page_number": "19",
+      "original_row_text": "LEGUMES Peas — Wk 3–4 outdoors ❄🌿 —",
+      "changes": {
+        "section": {"from": "ROOTS & TUBERS", "to": "LEGUMES"},
+        "plant_text": {"from": "LEGUMES Peas", "to": "Peas"},
+        "plant_normalized": {"from": "LEGUMES_PEAS", "to": "PEAS"}
+      },
+      "reason": "LEGUMES is a section heading; Peas is the first row in that section."
+    },
+    {
+      "entry_id": "CAL-0319",
+      "page_number": "79",
+      "original_row_text": "Daffodil / Crocus / Allium / Muscari / Tulips — Last chance to plant 🍅 Wk 1–2",
+      "changes": {
+        "direct_sow_or_transplant": {"from": "", "to": "🍅 Last chance to plant Wk 1–2"},
+        "harvest_bloom_action": {"from": "Last chance to plant 🍅 Wk 1–2", "to": "All dormant underground ❄"}
+      },
+      "reason": "The source places planting in the direct-sow/transplant cell and dormancy in the adjacent bloom/action cell."
+    },
+    {
+      "entry_id": "CAL-0320",
+      "page_number": "79",
+      "original_row_text": "All dormant underground Stored Dahlia tubers / Gladiolus corms — — Check stored bulbs for rot; remove soft areas",
+      "changes": {
+        "plant_text": {"from": "All dormant underground Stored Dahlia tubers / Gladiolus corms", "to": "Stored Dahlia tubers / Gladiolus corms"},
+        "plant_normalized": {"from": "ALL_DORMANT_UNDERGROUND_STORED_DAHLIA_TUBERS_GLADIOLUS_CORMS", "to": "STORED_DAHLIA_TUBERS_GLADIOLUS_CORMS"}
+      },
+      "reason": "All dormant underground belongs to the preceding row's bloom/action cell, not this plant label."
+    }
+  ]
+}

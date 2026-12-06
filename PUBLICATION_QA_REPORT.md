@@ -3,11 +3,11 @@
 **Release decision: NOT_READY.** Automated build and render evidence do not imply
 scientific verification, rights clearance, or human visual approval.
 
-- Generated UTC: `2026-12-06T05:14:20+00:00`
+- Generated UTC: `2026-12-06T05:25:16+00:00`
 - Branch: `copilot/refresh-visual-qa-reports`
-- Source commit: `8369fd96e741b72807fb97d2a35af66fc6715997`
+- Source commit: `14d66cf557702a9040a8fea7b79fbf03cfd89ed5`
 - Worktree dirty when generated: `True`
-- Inventory ID: `427797435f1b2f978a6ec6a508a71d08b6999e20b495e9054dfa155c8e32be69`
+- Inventory ID: `c6586d14b66a18a057ded93528317f762f80cc20e449635d2105f07acfb060ab`
 - Authoritative inventory: `reports/REPOSITORY_INVENTORY.json`
 
 ## Current scope and gates
@@ -262,7 +262,7 @@ machine-readable inventory:
 - `requirements.lock.txt` — SHA-256 `3be7da9ca82509b9d89d37214ba833ac24384192e2ae0ae836814ff679820839`
 - `scripts/validation/build_dependency_graph.py` — SHA-256 `d8e939f53d8c744bd313f1451db590bd53e3950139f86fa5552fc103d67aaa9d`
 - `scripts/validation/redundancy_audit.py` — SHA-256 `edab9aa009abced641b6bc1139dcb221de354ffa2b39814510f811014d1c4c6a`
-- `src/gardening/cli.py` — SHA-256 `14cf84204ff3a56454dbf565e1ce74776b321eaf67554e7be002d6bcf3239839`
+- `src/gardening/cli.py` — SHA-256 `a56899b43ada7d35f5ad5cc747d0dc2e210c58941ba7a54139891079e182e8a3`
 - `src/gardening/reporting/project_reports.py` — SHA-256 `51a96bb0b1c9f9f9bcf2502901462ed023ab299ad411bf49047661c7f04290a2`
 - `src/gardening/reporting/repository_inventory.py` — SHA-256 `e172176cabd9c0117662cc0d6d53bbab30b5c99e2f4765437f4ffc6777060df6`
 - `src/gardening/validation/hosted_ci.py` — SHA-256 `601045addfac4aef359b0f6f7e198d7c48615b741c08a4251a624ff666b961d5`

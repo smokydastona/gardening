@@ -15,4 +15,4 @@ The candidate-generation workflow can use optional OpenAI or Gemini backends. No
 Before approval, retrieve the external assets under controlled review, check identity, anatomy, resolution, duplicates, attribution, and license, then record reviewer notes against the stable plant ID. Preserve originals when rejecting an image.
 
 
-Repository inventory: `reports/REPOSITORY_INVENTORY.json` (ID `427797435f1b2f978a6ec6a508a71d08b6999e20b495e9054dfa155c8e32be69`; branch `copilot/refresh-visual-qa-reports`; source commit `8369fd96e741b72807fb97d2a35af66fc6715997`; generated 2026-12-06T05:14:03+00:00). Source SHA-256 values and the full scope counts are recorded in that inventory.
+Repository inventory: `reports/REPOSITORY_INVENTORY.json` (ID `c6586d14b66a18a057ded93528317f762f80cc20e449635d2105f07acfb060ab`; branch `copilot/refresh-visual-qa-reports`; source commit `14d66cf557702a9040a8fea7b79fbf03cfd89ed5`; generated 2026-12-06T05:24:59+00:00). Source SHA-256 values and the full scope counts are recorded in that inventory.

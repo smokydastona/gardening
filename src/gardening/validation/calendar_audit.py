@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import json
 import re
 import unicodedata
 from collections import Counter
@@ -76,6 +77,14 @@ LAYER_FIELDS = (
     "review_date",
 )
 MEMBER_FIELDS = ("entry_id", "month", "section", "member_text", "registry_candidates", "status")
+RECONSTRUCTED_FIELDS = (
+    "section",
+    "plant_text",
+    "plant_normalized",
+    "indoor_sow",
+    "direct_sow_or_transplant",
+    "harvest_bloom_action",
+)
 REVIEW_FIELDS = (
     "calendar_entry_id",
     "source_id",
@@ -160,6 +169,93 @@ def source_text_audit(root: Path) -> dict:
             ),
             "source_pdf_sha256": source_hash,
         },
+    }
+
+
+def reconstruct_transcriptions(root: Path) -> list[dict[str, str]]:
+    """Apply image-checked corrections to a separate view, never to the source records."""
+    entries = _read(root / "errington_calendar_entries.csv")
+    if not entries:
+        raise ValueError("Calendar source transcription contains no entries")
+    corrections = json.loads(
+        (root / "data/calendar_transcription_corrections.json").read_text(encoding="utf-8")
+    )
+    if corrections["source_pdf"] != SOURCE_PDF:
+        raise ValueError("Transcription corrections refer to a different source PDF")
+    source_hash = hashlib.sha256((root / SOURCE_PDF).read_bytes()).hexdigest()
+    if source_hash != corrections["source_pdf_sha256"]:
+        raise ValueError("Transcription corrections do not match the source PDF SHA-256")
+    if corrections["review_status"] != "AI_PRELIMINARY_IMAGE_CHECK":
+        raise ValueError("Unsupported transcription correction review status")
+
+    amendments = {}
+    for correction in corrections["corrections"]:
+        entry_id = correction["entry_id"]
+        if entry_id in amendments:
+            raise ValueError(f"Duplicate transcription correction: {entry_id}")
+        amendments[entry_id] = correction
+    expected_ids = {f"CAL-{number:04d}" for number in range(1, len(entries) + 1)}
+    unknown = set(amendments) - expected_ids
+    if unknown:
+        raise ValueError(f"Unknown transcription correction IDs: {', '.join(sorted(unknown))}")
+
+    rows = []
+    for number, entry in enumerate(entries, 1):
+        entry_id = f"CAL-{number:04d}"
+        corrected = {field: entry[field] for field in RECONSTRUCTED_FIELDS}
+        correction = amendments.get(entry_id)
+        if correction:
+            if (
+                correction["page_number"] != entry["page_number"]
+                or correction["original_row_text"] != entry["row_text"]
+            ):
+                raise ValueError(f"{entry_id}: correction does not match the original row")
+            changes = correction["changes"]
+            if not changes or not correction["reason"].strip():
+                raise ValueError(f"{entry_id}: correction requires changes and a reason")
+            for field, change in changes.items():
+                if field not in RECONSTRUCTED_FIELDS or corrected[field] != change["from"]:
+                    raise ValueError(
+                        f"{entry_id}: correction field or original value mismatch: {field}"
+                    )
+                if not isinstance(change["to"], str) or change["to"] == change["from"]:
+                    raise ValueError(f"{entry_id}: invalid replacement for {field}")
+                corrected[field] = change["to"]
+        rows.append(
+            {
+                "entry_id": entry_id,
+                "source_pdf": SOURCE_PDF,
+                "source_pdf_sha256": source_hash,
+                "page_number": entry["page_number"],
+                "month": entry["month"],
+                "original_row_text": entry["row_text"],
+                **{f"original_{field}": entry[field] for field in RECONSTRUCTED_FIELDS},
+                **{f"reconstructed_{field}": corrected[field] for field in RECONSTRUCTED_FIELDS},
+                "transcription_status": (
+                    corrections["review_status"] if correction else "NOT_IMAGE_REVIEWED"
+                ),
+                "correction_reason": correction["reason"] if correction else "",
+                "horticultural_status": "NOT_ASSESSED_BY_RECONSTRUCTION",
+            }
+        )
+    return rows
+
+
+def write_reconstructed_transcriptions(root: Path) -> dict[str, int]:
+    rows = reconstruct_transcriptions(root)
+    out = root / OUT_DIR
+    out.mkdir(parents=True, exist_ok=True)
+    with (out / "CALENDAR_RECONSTRUCTED_TRANSCRIPTIONS.csv").open(
+        "w", newline="", encoding="utf-8"
+    ) as handle:
+        writer = csv.DictWriter(handle, fieldnames=rows[0].keys(), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+    return {
+        "entries": len(rows),
+        "preliminary_corrections": sum(
+            row["transcription_status"] == "AI_PRELIMINARY_IMAGE_CHECK" for row in rows
+        ),
     }
 
 
