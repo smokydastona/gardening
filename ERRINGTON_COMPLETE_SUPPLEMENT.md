@@ -4457,7 +4457,8 @@ For the full field layout and evidence requirements, see the Grower's Handbook.
 
 **Available plant-claim research notes**
 
-- No claim-level research record is currently linked to this plant.
+- **source-transcribed** — The Burke Herbarium lists Dicentra formosa (Haw.) Walp. as an accepted name. Source: [Dicentra formosa - Burke Herbarium Image Collection (University of Washington Burke Herbarium)](https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Dicentra+formosa). Page/section: Accepted Name. Publication date: not recorded. Access date: 2026-12-06. Evidence type: taxonomic-authority. Confidence: unassessed. Geographic scope: Washington flora; not an identification of a particular garden plant. Review note: Source record only; the registry common name and taxonomic concept require human review. Full page not archived pending redistribution-rights review.
+- **source-transcribed** — The Washington Native Plant Society describes Dicentra formosa subsp. formosa as a perennial with rhizomes. Source: [Dicentra formosa ssp. formosa - Native Plant Directory (Washington Native Plant Society)](https://www.wnps.org/native-plant-directory/102-dicentra-formosa). Page/section: Description. Publication date: not recorded. Access date: 2026-12-06. Evidence type: botanical-description. Confidence: unassessed. Geographic scope: Washington native-plant directory; not an identification of a particular garden plant. Review note: The page cites Burke Herbarium; independence from that source cannot be assumed. The subspecies and registry identity remain unverified. Full page not archived pending redistribution-rights review.
 
 ### Camas
 

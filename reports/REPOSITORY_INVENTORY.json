@@ -16,7 +16,7 @@
     "calendar_entries_verified": 0,
     "calendar_review_audit_errors": 0,
     "calendar_review_records": 359,
-    "claim_evidence_records": 21,
+    "claim_evidence_records": 23,
     "educational_figure_hashes_verified": 57,
     "educational_figures": 57,
     "educational_figures_approved": 0,
@@ -36,8 +36,8 @@
     "plants_profile_verified": 0,
     "plants_taxonomy_verified": 0
   },
-  "generated_at_utc": "2026-12-06T03:30:20+00:00",
-  "inventory_id": "9fd73a317bab52ffe52c25a807d6f4f27db279fc240b19cb2e44a14de53ba700",
+  "generated_at_utc": "2026-12-06T04:06:07+00:00",
+  "inventory_id": "d9c9d0b37d7b06a109a0d3b21e8a31a45d88fda3ef74f05d8bef6fd8b908b441",
   "pdfs": [
     {
       "page_count": 335,
@@ -45,8 +45,8 @@
       "path": "publications/components/Errington_Gardening_Encyclopedia.pdf",
       "registered_page_count": 335,
       "role": "component",
-      "sha256": "95202d0f6ae27cf5113963e35e78c3423da2e4ef9272ab9c630413b026abc9f5",
-      "size_bytes": 7792241,
+      "sha256": "ee2ec581093d5be1fada230ecc097c80996c79c2cadbcc79bccf32152817814a",
+      "size_bytes": 7793965,
       "status": "PRESENT",
       "title": "Errington Gardening Encyclopedia"
     },
@@ -100,8 +100,8 @@
       "path": "Errington_Complete_Gardening_Handbook.pdf",
       "registered_page_count": 1011,
       "role": "primary reader edition",
-      "sha256": "23c1c25b2af2cd9c0815750e8ec0eab4f3925af8aa9d8a12fb67b18d09fbe0d1",
-      "size_bytes": 32331031,
+      "sha256": "fd464fc198ec3812dd0dba5f123576301791fed387dde39f85c07a5fbc48ee96",
+      "size_bytes": 32332911,
       "status": "PRESENT",
       "title": "Complete Gardening Handbook"
     },
@@ -163,7 +163,7 @@
   ],
   "repository": {
     "branch": "main",
-    "commit_sha": "cbf3f42a63c684cb71768a2b3e5624efbd8cc787",
+    "commit_sha": "c4c6550beea16b46f4b89672254136c489c4a307",
     "dependencies": {
       "Pillow": "13.0.0",
       "pypdf": "7.1.1",
@@ -177,10 +177,10 @@
   },
   "schema_version": 1,
   "source_files_sha256": {
-    "SOURCE_SHA256SUMS.txt": "dae2566ddc34e5868c4b2345e32f243717bf91736ba38c4b20ce4befeb03082d",
+    "SOURCE_SHA256SUMS.txt": "4ad0ce46ac99e02b8c577047ef503329da5c27b1516b7b66e37f2e4247ed8da3",
     "build_all.py": "128c02bdab3153f073cea30c183da2f4f2c71ac03988498d080a042e7df63cad",
     "calendar_review.csv": "5ce37fcbf19d254ab3b7af30c213bd4be11a69ec1ffe1216709ca7bf7b2ab29e",
-    "claims/CLAIM_SOURCES.csv": "5f6e43b63a06f1d6ad1ff94ca1c8772ae21aa6f9bf4ccd6fd2f54b9243a3b43b",
+    "claims/CLAIM_SOURCES.csv": "860dc1349afa016ea48c960142bfad1a8fd7370abe54ff74c5c10e010859c0b8",
     "data/local_climate_evidence.json": "f7d1ad501543b9d88ebf6385149ce43add521c1b016c677f55c416f7b92ff1c1",
     "educational_figures/FIG-001-plant-anatomy.png": "dad763b8bb8f191c3e4c3deb958bbce17402399c79af85eff240746c0646b477",
     "educational_figures/FIG-002-root-comparison.png": "6b6dc102224429a3bc5aa88ef26ea1e52509b0dba549d3ce38cc1c585a86dd65",
@@ -421,7 +421,7 @@
     },
     "claim_evidence": {
       "conflicting-evidence": 6,
-      "source-transcribed": 15
+      "source-transcribed": 17
     },
     "educational_figures": {
       "CANDIDATE_SOURCE_REVIEW_PENDING": 57

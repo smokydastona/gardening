@@ -15,7 +15,11 @@
     {
       "title": "Dicentra formosa - Burke Herbarium Image Collection",
       "url": "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Dicentra+formosa",
-      "review_status": "search-index lead only; inspect original descriptions, taxon identity and references"
+      "publisher": "University of Washington, Burke Herbarium",
+      "supports": "candidate taxon name and morphology",
+      "retrieved_at_utc": "2026-12-06",
+      "source_sha256": "77fe7cbe3212918cc2dc099bf6591e1ee8de29f98f8cf48bc02dfa3d2853e63a",
+      "review_status": "page inspected; candidate only, registry identity and human review unresolved; full page not archived pending rights review"
     },
     {
       "title": "Dicentra formosa - Flora of North America",
@@ -25,7 +29,11 @@
     {
       "title": "Dicentra formosa ssp. formosa - Washington Native Plant Society",
       "url": "https://www.wnps.org/native-plant-directory/102-dicentra-formosa",
-      "review_status": "search-index lead only; inspect source and independence"
+      "publisher": "Washington Native Plant Society",
+      "supports": "candidate subspecies morphology and rhizomes",
+      "retrieved_at_utc": "2026-12-06",
+      "source_sha256": "4d865220d58b205bb3dd4627488f6bbec3f2dcba4b49807b825d6bad4d05357f",
+      "review_status": "page inspected; candidate only; references Burke Herbarium and cannot be counted as independent corroboration of that page; full page not archived pending rights review"
     }
   ],
   "diagnostic_traits": {

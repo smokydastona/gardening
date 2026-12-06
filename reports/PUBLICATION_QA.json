@@ -6,7 +6,7 @@
       "internal_link_count": 459,
       "metadata_author": "Errington Gardening Encyclopedia Editorial Project",
       "page_dimensions": "441.0x666.0",
-      "pdf_bytes": 32331031,
+      "pdf_bytes": 32332911,
       "pdf_pages": 1011
     },
     "publications/components/Errington_Botanical_Illustration_Collection.pdf": {
@@ -33,7 +33,7 @@
       "internal_link_count": 36,
       "metadata_author": "Errington Gardening Encyclopedia Editorial Project",
       "page_dimensions": "441.0x666.0",
-      "pdf_bytes": 7792241,
+      "pdf_bytes": 7793965,
       "pdf_pages": 335
     },
     "publications/components/Errington_Illustrated_Plant_Directory.pdf": {
@@ -55,6 +55,6 @@
       "pdf_pages": 44
     }
   },
-  "repository_inventory_id": "9fd73a317bab52ffe52c25a807d6f4f27db279fc240b19cb2e44a14de53ba700",
+  "repository_inventory_id": "d9c9d0b37d7b06a109a0d3b21e8a31a45d88fda3ef74f05d8bef6fd8b908b441",
   "status": "PASS"
 }

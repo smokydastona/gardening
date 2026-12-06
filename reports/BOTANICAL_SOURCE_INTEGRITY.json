@@ -6924,7 +6924,6 @@
       "problems": [
         "candidate metadata missing candidate_source_id",
         "candidate metadata missing plant_id",
-        "candidate metadata missing publisher",
         "candidate metadata missing source_category",
         "candidate metadata missing retrieval_method",
         "candidate metadata missing availability_status",
@@ -6962,7 +6961,6 @@
       "problems": [
         "candidate metadata missing candidate_source_id",
         "candidate metadata missing plant_id",
-        "candidate metadata missing publisher",
         "candidate metadata missing source_category",
         "candidate metadata missing retrieval_method",
         "candidate metadata missing availability_status",

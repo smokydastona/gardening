@@ -30,13 +30,13 @@ def test_audit_reports_each_plant_and_keeps_project_unverified():
 
     assert report["scope"]["plants"] == 137
     assert report["scope"]["calendar_entries"] == 359
-    assert report["scope"]["claim_source_records"] == 21
+    assert report["scope"]["claim_source_records"] == 23
     assert report["claim_sources"]["status_counts"] == {
         "CONFLICTING_EVIDENCE": 6,
-        "REQUIRES_HUMAN_REVIEW": 15,
+        "REQUIRES_HUMAN_REVIEW": 17,
     }
-    assert report["claim_sources"]["scope_counts"] == {"plant": 10, "project": 11}
-    assert report["claim_sources"]["records_with_supporting_location_or_extract"] == 19
+    assert report["claim_sources"]["scope_counts"] == {"plant": 12, "project": 11}
+    assert report["claim_sources"]["records_with_supporting_location_or_extract"] == 21
     claim_records = {record["claim_id"]: record for record in report["claim_sources"]["records"]}
     assert claim_records["arugula-identity-kew"]["contradicts_claim_ids"] == (
         "arugula-identity-wfo"

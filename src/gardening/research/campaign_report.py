@@ -578,9 +578,10 @@ def export_reports(repo: Path) -> dict[str, Any]:
                 url = source.get("exact_url") or source.get("url") or ""
                 title = str(source.get("title", "")).replace("|", "\\|")
                 publisher = str(source.get("publisher", "")).replace("|", "\\|")
+                status = str(source.get("review_status") or "uninspected").replace("|", "\\|")
                 lines.append(
                     f"| {source.get('candidate_source_id', '')} | {publisher} | {title} | "
-                    f"{url} | candidate / uninspected |"
+                    f"{url} | candidate / {status} |"
                 )
         if not source_rows:
             lines.append("| — | — | No candidate source recorded | — | manual research required |")

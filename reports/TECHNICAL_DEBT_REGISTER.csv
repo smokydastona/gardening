@@ -1,7 +1,7 @@
 id,area,item,severity,status,evidence,next_action
 TD-01,botanical,0 of 137 plants human-verified (taxonomy/profile/timing),critical,open,reports/CURRENT_RELEASE_STATUS.md,Human reviewer verifies each plant against cited sources
 TD-02,botanical,15 taxonomy records require species/cultivar resolution,high,open,reports/CURRENT_RELEASE_STATUS.md,Research and human decision per record
-TD-03,botanical,132 plants have no claim-source row in the current inventory,critical,open,reports/CURRENT_RELEASE_STATUS.md,Claim-level research with reviewed sources
+TD-03,botanical,131 plants have no claim-source row in the current inventory,critical,open,reports/CURRENT_RELEASE_STATUS.md,Claim-level research with reviewed sources
 TD-04,calendar,0 of 359 entries reviewed against PDF; 158 grouped,high,open,reports/calendar_audit/,Page-by-page human review
 TD-05,climate,Frost and rainfall are station-level; no garden elevation or local normals established,medium,open,reports/CLIMATE_EVIDENCE_AUDIT.md,Obtain garden-specific context and review local applicability; Comox normals are not Errington normals
 TD-06,climate,BEC catalogue confirms edition 13.1; queried layer version not established,low,open,reports/BEC_CLASSIFICATION_REVIEW.md,Verify layer edition and location-specific classification

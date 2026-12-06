@@ -22,7 +22,7 @@ Current overall outcome: **UNRESOLVED**.
 
 | Category | Outcome | Claims |
 |---|---|---|
-| accepted_name_and_authority | UNRESOLVED | 0 |
+| accepted_name_and_authority | UNRESOLVED | 1 |
 | synonyms_and_common_names | UNRESOLVED | 0 |
 | bc_native_or_introduced_status | UNRESOLVED | 0 |
 | regional_suitability_errington | UNRESOLVED | 0 |
@@ -32,7 +32,8 @@ Current overall outcome: **UNRESOLVED**.
 
 ## Existing claims
 
-- none
+- `bleeding-heart-name-burke` [UNRESOLVED]: The Burke Herbarium lists Dicentra formosa (Haw.) Walp. as an accepted name. (source: Dicentra formosa - Burke Herbarium Image Collection; https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Dicentra+formosa)
+- `bleeding-heart-rhizome-wnps` [UNRESOLVED]: The Washington Native Plant Society describes Dicentra formosa subsp. formosa as a perennial with rhizomes. (source: Dicentra formosa ssp. formosa - Native Plant Directory; https://www.wnps.org/native-plant-directory/102-dicentra-formosa)
 
 ## Reviewer sign-off
 

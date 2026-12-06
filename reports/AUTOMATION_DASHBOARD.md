@@ -1,8 +1,8 @@
 # Automated verification and review dashboard
 
 - **Publication readiness:** NOT_READY
-- **Source commit:** `cbf3f42a63c684cb71768a2b3e5624efbd8cc787`
-- **Source inventory:** `9fd73a317bab52ffe52c25a807d6f4f27db279fc240b19cb2e44a14de53ba700`
+- **Source commit:** `c4c6550beea16b46f4b89672254136c489c4a307`
+- **Source inventory:** `d9c9d0b37d7b06a109a0d3b21e8a31a45d88fda3ef74f05d8bef6fd8b908b441`
 - **Related reports current:** 16/16
 - **Policy:** `automation-coverage-v1`
 
@@ -12,7 +12,7 @@
 |---|---|
 | Plant evidence | 0/137 Tier 1/2 (0.0%); 137 legacy dossiers |
 | Plant illustration file integrity | 137/137 (100.0%); 0 approved |
-| Claim matrix | 0/21 verified under its named-review policy |
+| Claim matrix | 0/23 verified under its named-review policy |
 | Calendar transcription | 356/359 text-layer matches (99.16%); 0 recommendations publication-approved |
 | Climate | 67 station records; 858 frost and 220 annual statistic rows; recommendation calculations validated: 0 |
 | Educational figures | 57/57 files mechanically checked; 0 approved |

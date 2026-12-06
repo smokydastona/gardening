@@ -5,8 +5,10 @@
 - Accepted name: not adjudicated
 - Taxonomic authority: not adjudicated
 - Research status: local_candidate_inventory_complete
+- Evidence classification: legacy_human_review (confidence not assessed, completeness not assessed)
+- Eligible for publication: False; illustration: False
 - Last research run: 2026-12-05T20:00:56+00:00
-- Candidate-only: automated research has not inspected or approved evidence.
+- Automated assessment validates recorded provenance and claim citations; it does not independently prove botanical interpretation.
 
 ## Taxonomy and adjudication
 
@@ -23,13 +25,13 @@
 
 | Candidate ID | Publisher | Title | URL | Status |
 |---|---|---|---|---|
-|  |  | Dicentra formosa - Burke Herbarium Image Collection | https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Dicentra+formosa | candidate / uninspected |
-|  |  | Dicentra formosa - Flora of North America | http://efloras.org/florataxon.aspx?flora_id=1&taxon_id=233500574 | candidate / uninspected |
-|  |  | Dicentra formosa ssp. formosa - Washington Native Plant Society | https://www.wnps.org/native-plant-directory/102-dicentra-formosa | candidate / uninspected |
-| plant-bleeding-heart-existing-001 |  | Dicentra formosa - Burke Herbarium Image Collection | https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Dicentra+formosa | candidate / uninspected |
-| plant-bleeding-heart-existing-002 |  | Dicentra formosa - Flora of North America | http://efloras.org/florataxon.aspx?flora_id=1&taxon_id=233500574 | candidate / uninspected |
-| plant-bleeding-heart-existing-003 |  | Dicentra formosa ssp. formosa - Washington Native Plant Society | https://www.wnps.org/native-plant-directory/102-dicentra-formosa | candidate / uninspected |
-| plant-bleeding-heart-gbif-001-8808b2f48d | GBIF | Dicentra formosa (Andrews) Walp. | https://www.gbif.org/species/2888553 | candidate / uninspected |
+|  | University of Washington, Burke Herbarium | Dicentra formosa - Burke Herbarium Image Collection | https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Dicentra+formosa | candidate / page inspected; candidate only, registry identity and human review unresolved; full page not archived pending rights review |
+|  |  | Dicentra formosa - Flora of North America | http://efloras.org/florataxon.aspx?flora_id=1&taxon_id=233500574 | candidate / search-index lead only; inspect original description and subspecies |
+|  | Washington Native Plant Society | Dicentra formosa ssp. formosa - Washington Native Plant Society | https://www.wnps.org/native-plant-directory/102-dicentra-formosa | candidate / page inspected; candidate only; references Burke Herbarium and cannot be counted as independent corroboration of that page; full page not archived pending rights review |
+| plant-bleeding-heart-existing-001 |  | Dicentra formosa - Burke Herbarium Image Collection | https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Dicentra+formosa | candidate / candidate_uninspected |
+| plant-bleeding-heart-existing-002 |  | Dicentra formosa - Flora of North America | http://efloras.org/florataxon.aspx?flora_id=1&taxon_id=233500574 | candidate / candidate_uninspected |
+| plant-bleeding-heart-existing-003 |  | Dicentra formosa ssp. formosa - Washington Native Plant Society | https://www.wnps.org/native-plant-directory/102-dicentra-formosa | candidate / candidate_uninspected |
+| plant-bleeding-heart-gbif-001-8808b2f48d | GBIF | Dicentra formosa (Andrews) Walp. | https://www.gbif.org/species/2888553 | candidate / candidate_uninspected |
 
 ## Blocking reasons
 
@@ -129,10 +131,10 @@
 - no claim-specific source mapping for seasonal_changes
 - a reference lacks provenance, taxon, licence or use metadata
 - a reference lacks provenance, taxon, licence or use metadata
-- fewer than two distinct reference photographs
+- fewer than two distinct images (reference photographs)
 - verified whole-plant reference photograph missing
 - verified diagnostic close-up reference photograph missing
 
 ## Human action
 
-Inspect authoritative sources, resolve taxonomic scope, record claim-specific evidence and locators, review photo identity and rights, and enter explicit human approval. Do not copy candidate records into production `sources` without that review.
+Resolve only entries in the targeted review queue. Unsupported details are excluded from illustration prompts. Candidate-discovery records are not production evidence; do not copy them into assessed sources without an exact-source snapshot, claim locator, and supporting excerpt. Human visual, art-direction, and publication-rights review remains mandatory for artwork.

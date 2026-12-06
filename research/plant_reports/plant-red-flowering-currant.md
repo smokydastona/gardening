@@ -5,8 +5,10 @@
 - Accepted name: not adjudicated
 - Taxonomic authority: not adjudicated
 - Research status: local_candidate_inventory_complete
+- Evidence classification: legacy_human_review (confidence not assessed, completeness not assessed)
+- Eligible for publication: False; illustration: False
 - Last research run: 2026-12-05T20:00:55+00:00
-- Candidate-only: automated research has not inspected or approved evidence.
+- Automated assessment validates recorded provenance and claim citations; it does not independently prove botanical interpretation.
 
 ## Taxonomy and adjudication
 
@@ -23,11 +25,11 @@
 
 | Candidate ID | Publisher | Title | URL | Status |
 |---|---|---|---|---|
-|  |  | Ribes sanguineum - Burke Herbarium Image Collection | https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Ribes%20sanguineum | candidate / uninspected |
-|  |  | Ribes sanguineum - Flora of North America | https://efloras.org/florataxon.aspx?flora_id=1&taxon_id=250065814 | candidate / uninspected |
-| plant-red-flowering-currant-existing-001 |  | Ribes sanguineum - Burke Herbarium Image Collection | https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Ribes%20sanguineum | candidate / uninspected |
-| plant-red-flowering-currant-existing-002 |  | Ribes sanguineum - Flora of North America | https://efloras.org/florataxon.aspx?flora_id=1&taxon_id=250065814 | candidate / uninspected |
-| plant-red-flowering-currant-gbif-001-0b48ea92ea | GBIF | Ribes sanguineum Pursh | https://www.gbif.org/species/2986130 | candidate / uninspected |
+|  |  | Ribes sanguineum - Burke Herbarium Image Collection | https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Ribes%20sanguineum | candidate / search-index lead only; inspect original descriptions, variety and cultivar identity |
+|  |  | Ribes sanguineum - Flora of North America | https://efloras.org/florataxon.aspx?flora_id=1&taxon_id=250065814 | candidate / search-index lead only; inspect original description and independence |
+| plant-red-flowering-currant-existing-001 |  | Ribes sanguineum - Burke Herbarium Image Collection | https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Ribes%20sanguineum | candidate / candidate_uninspected |
+| plant-red-flowering-currant-existing-002 |  | Ribes sanguineum - Flora of North America | https://efloras.org/florataxon.aspx?flora_id=1&taxon_id=250065814 | candidate / candidate_uninspected |
+| plant-red-flowering-currant-gbif-001-0b48ea92ea | GBIF | Ribes sanguineum Pursh | https://www.gbif.org/species/2986130 | candidate / candidate_uninspected |
 
 ## Blocking reasons
 
@@ -127,10 +129,10 @@
 - no claim-specific source mapping for seasonal_changes
 - a reference lacks provenance, taxon, licence or use metadata
 - a reference lacks provenance, taxon, licence or use metadata
-- fewer than two distinct reference photographs
+- fewer than two distinct images (reference photographs)
 - verified whole-plant reference photograph missing
 - verified diagnostic close-up reference photograph missing
 
 ## Human action
 
-Inspect authoritative sources, resolve taxonomic scope, record claim-specific evidence and locators, review photo identity and rights, and enter explicit human approval. Do not copy candidate records into production `sources` without that review.
+Resolve only entries in the targeted review queue. Unsupported details are excluded from illustration prompts. Candidate-discovery records are not production evidence; do not copy them into assessed sources without an exact-source snapshot, claim locator, and supporting excerpt. Human visual, art-direction, and publication-rights review remains mandatory for artwork.

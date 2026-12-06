@@ -5,8 +5,10 @@
 - Accepted name: not adjudicated
 - Taxonomic authority: not adjudicated
 - Research status: local_candidate_inventory_complete
+- Evidence classification: legacy_human_review (confidence not assessed, completeness not assessed)
+- Eligible for publication: False; illustration: False
 - Last research run: 2026-12-05T20:00:56+00:00
-- Candidate-only: automated research has not inspected or approved evidence.
+- Automated assessment validates recorded provenance and claim citations; it does not independently prove botanical interpretation.
 
 ## Taxonomy and adjudication
 
@@ -23,11 +25,11 @@
 
 | Candidate ID | Publisher | Title | URL | Status |
 |---|---|---|---|---|
-|  |  | Polystichum munitum - Burke Herbarium Image Collection | https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Polystichum+munitum | candidate / uninspected |
-|  |  | Polystichum munitum - Washington Native Plant Society | https://www.wnps.org/native-plant-directory/203:polystichum-munitum | candidate / uninspected |
-| plant-sword-fern-existing-001 |  | Polystichum munitum - Burke Herbarium Image Collection | https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Polystichum+munitum | candidate / uninspected |
-| plant-sword-fern-existing-002 |  | Polystichum munitum - Washington Native Plant Society | https://www.wnps.org/native-plant-directory/203:polystichum-munitum | candidate / uninspected |
-| plant-sword-fern-gbif-001-50c42a2c04 | GBIF | Polystichum munitum (Kaulf.) C.Presl | https://www.gbif.org/species/2651122 | candidate / uninspected |
+|  |  | Polystichum munitum - Burke Herbarium Image Collection | https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Polystichum+munitum | candidate / search-index lead only; inspect original descriptions and taxon identity |
+|  |  | Polystichum munitum - Washington Native Plant Society | https://www.wnps.org/native-plant-directory/203:polystichum-munitum | candidate / search-index lead only; inspect source and independence |
+| plant-sword-fern-existing-001 |  | Polystichum munitum - Burke Herbarium Image Collection | https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Polystichum+munitum | candidate / candidate_uninspected |
+| plant-sword-fern-existing-002 |  | Polystichum munitum - Washington Native Plant Society | https://www.wnps.org/native-plant-directory/203:polystichum-munitum | candidate / candidate_uninspected |
+| plant-sword-fern-gbif-001-50c42a2c04 | GBIF | Polystichum munitum (Kaulf.) C.Presl | https://www.gbif.org/species/2651122 | candidate / candidate_uninspected |
 
 ## Blocking reasons
 
@@ -127,10 +129,10 @@
 - no claim-specific source mapping for seasonal_changes
 - a reference lacks provenance, taxon, licence or use metadata
 - a reference lacks provenance, taxon, licence or use metadata
-- fewer than two distinct reference photographs
+- fewer than two distinct images (reference photographs)
 - verified whole-plant reference photograph missing
 - verified diagnostic close-up reference photograph missing
 
 ## Human action
 
-Inspect authoritative sources, resolve taxonomic scope, record claim-specific evidence and locators, review photo identity and rights, and enter explicit human approval. Do not copy candidate records into production `sources` without that review.
+Resolve only entries in the targeted review queue. Unsupported details are excluded from illustration prompts. Candidate-discovery records are not production evidence; do not copy them into assessed sources without an exact-source snapshot, claim locator, and supporting excerpt. Human visual, art-direction, and publication-rights review remains mandatory for artwork.

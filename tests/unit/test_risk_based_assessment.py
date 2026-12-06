@@ -383,3 +383,23 @@ def test_campaign_report_counts_legacy_dossiers_outside_tier_three(tmp_path):
     assert "Legacy dossiers requiring the legacy review workflow: **1**." in (
         tmp_path / "reports" / "BOTANICAL_RESEARCH_CAMPAIGN.md"
     ).read_text()
+
+
+def test_campaign_report_preserves_candidate_review_status(tmp_path):
+    (tmp_path / "plant_registry.csv").write_text(
+        "plant_id,display_name,latin_name,category,subcategory\n"
+        "plant-example,Example planta,Example planta,perennial,\n"
+    )
+    records = tmp_path / "research" / "candidate_records"
+    records.mkdir(parents=True)
+    (records / "plant-example.json").write_text(json.dumps({
+        "candidate_sources": [
+            {"title": "Inspected", "review_status": "page inspected; candidate only"},
+            {"title": "Lead"},
+        ],
+    }))
+
+    export_reports(tmp_path)
+    report = (tmp_path / "research" / "plant_reports" / "plant-example.md").read_text()
+    assert "| Inspected |  | candidate / page inspected; candidate only |" in report
+    assert "| Lead |  | candidate / uninspected |" in report

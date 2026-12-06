@@ -3,11 +3,11 @@
 **Release decision: NOT_READY.** Automated build and render evidence do not imply
 scientific verification, rights clearance, or human visual approval.
 
-- Generated UTC: `2026-12-06T03:30:20+00:00`
+- Generated UTC: `2026-12-06T04:06:07+00:00`
 - Branch: `main`
-- Source commit: `cbf3f42a63c684cb71768a2b3e5624efbd8cc787`
+- Source commit: `c4c6550beea16b46f4b89672254136c489c4a307`
 - Worktree dirty when generated: `True`
-- Inventory ID: `9fd73a317bab52ffe52c25a807d6f4f27db279fc240b19cb2e44a14de53ba700`
+- Inventory ID: `d9c9d0b37d7b06a109a0d3b21e8a31a45d88fda3ef74f05d8bef6fd8b908b441`
 - Authoritative inventory: `reports/REPOSITORY_INVENTORY.json`
 
 ## Current scope and gates
@@ -32,12 +32,12 @@ Calendar status counts are recorded as follows:
 
 | PDF | Role | Pages | SHA-256 |
 |---|---|---:|---|
-| `publications/components/Errington_Gardening_Encyclopedia.pdf` | component | 335 | `95202d0f6ae27cf5113963e35e78c3423da2e4ef9272ab9c630413b026abc9f5` |
+| `publications/components/Errington_Gardening_Encyclopedia.pdf` | component | 335 | `ee2ec581093d5be1fada230ecc097c80996c79c2cadbcc79bccf32152817814a` |
 | `publications/components/Errington_Monthly_Gardening_Guide.pdf` | component | 44 | `e7b28eaa8cb5263db06da37908dcb3e1abdde5fc41c0fb0b62ca24b0e5c6a27c` |
 | `publications/components/Errington_Illustrated_Plant_Directory.pdf` | component | 293 | `c8bdb5181eee47391b85241829830fbe9f303529930996f74da8479bc47b3676` |
 | `publications/components/Errington_Botanical_Illustration_Collection.pdf` | component | 277 | `d526e11521d68404f844e3d5c3189adda892d6701b85d686c52a49ae1390dfed` |
 | `publications/components/Errington_Educational_Figure_Collection.pdf` | component | 60 | `c901e7ec18126252fe685756f51af5fbb0911e2494def6cb79ba293129678891` |
-| `Errington_Complete_Gardening_Handbook.pdf` | primary reader edition | 1011 | `23c1c25b2af2cd9c0815750e8ec0eab4f3925af8aa9d8a12fb67b18d09fbe0d1` |
+| `Errington_Complete_Gardening_Handbook.pdf` | primary reader edition | 1011 | `fd464fc198ec3812dd0dba5f123576301791fed387dde39f85c07a5fbc48ee96` |
 | `publications/review/Errington_Educational_Figure_Review.pdf` | internal review artifact | 60 | `6d0a539a4272394b3240f21f61f02b82e7636e4d5635911d8cb8ec7097e263b1` |
 | `Errington BC Zone 8a Planting Calendar.pdf` | historical source document; not a current recommendation | 89 | `12c570c5f225fa9dcfeba3af7f9b01a655acf86961341a58e8b89778d9860ca7` |
 | `publications/review/Errington_Image_Review_Checklist.pdf` | internal review artifact | 174 | `0c708b210931f0e20d0cf4742e7c9eb37f18783e92492fe4c8d0a010fbbe20e0` |
@@ -49,10 +49,10 @@ Calendar status counts are recorded as follows:
 The following protected source and implementation inputs are hashed in the
 machine-readable inventory:
 
-- `SOURCE_SHA256SUMS.txt` — SHA-256 `dae2566ddc34e5868c4b2345e32f243717bf91736ba38c4b20ce4befeb03082d`
+- `SOURCE_SHA256SUMS.txt` — SHA-256 `4ad0ce46ac99e02b8c577047ef503329da5c27b1516b7b66e37f2e4247ed8da3`
 - `build_all.py` — SHA-256 `128c02bdab3153f073cea30c183da2f4f2c71ac03988498d080a042e7df63cad`
 - `calendar_review.csv` — SHA-256 `5ce37fcbf19d254ab3b7af30c213bd4be11a69ec1ffe1216709ca7bf7b2ab29e`
-- `claims/CLAIM_SOURCES.csv` — SHA-256 `5f6e43b63a06f1d6ad1ff94ca1c8772ae21aa6f9bf4ccd6fd2f54b9243a3b43b`
+- `claims/CLAIM_SOURCES.csv` — SHA-256 `860dc1349afa016ea48c960142bfad1a8fd7370abe54ff74c5c10e010859c0b8`
 - `data/local_climate_evidence.json` — SHA-256 `f7d1ad501543b9d88ebf6385149ce43add521c1b016c677f55c416f7b92ff1c1`
 - `educational_figures/FIG-001-plant-anatomy.png` — SHA-256 `dad763b8bb8f191c3e4c3deb958bbce17402399c79af85eff240746c0646b477`
 - `educational_figures/FIG-002-root-comparison.png` — SHA-256 `6b6dc102224429a3bc5aa88ef26ea1e52509b0dba549d3ce38cc1c585a86dd65`

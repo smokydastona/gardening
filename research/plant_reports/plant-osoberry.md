@@ -5,8 +5,10 @@
 - Accepted name: not adjudicated
 - Taxonomic authority: not adjudicated
 - Research status: local_candidate_inventory_complete
+- Evidence classification: legacy_human_review (confidence not assessed, completeness not assessed)
+- Eligible for publication: False; illustration: False
 - Last research run: 2026-12-05T20:00:55+00:00
-- Candidate-only: automated research has not inspected or approved evidence.
+- Automated assessment validates recorded provenance and claim citations; it does not independently prove botanical interpretation.
 
 ## Taxonomy and adjudication
 
@@ -23,11 +25,11 @@
 
 | Candidate ID | Publisher | Title | URL | Status |
 |---|---|---|---|---|
-|  |  | Oemleria cerasiformis - Burke Herbarium Image Collection | https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Oemleria+cerasiformis | candidate / uninspected |
-|  |  | Oemleria cerasiformis - Washington Native Plant Society | https://www.wnps.org/native-plant-directory/172:oemleria-cerasiformis | candidate / uninspected |
-| plant-osoberry-existing-001 |  | Oemleria cerasiformis - Burke Herbarium Image Collection | https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Oemleria+cerasiformis | candidate / uninspected |
-| plant-osoberry-existing-002 |  | Oemleria cerasiformis - Washington Native Plant Society | https://www.wnps.org/native-plant-directory/172:oemleria-cerasiformis | candidate / uninspected |
-| plant-osoberry-gbif-001-eee43a2ce7 | GBIF | Oemleria cerasiformis (Torr. & A.Gray ex Hook. & Arn.) J.W.Landon | https://www.gbif.org/species/2988485 | candidate / uninspected |
+|  |  | Oemleria cerasiformis - Burke Herbarium Image Collection | https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Oemleria+cerasiformis | candidate / search-index lead only; inspect original descriptions and sex-specific flower morphology |
+|  |  | Oemleria cerasiformis - Washington Native Plant Society | https://www.wnps.org/native-plant-directory/172:oemleria-cerasiformis | candidate / search-index lead only; inspect source, sex-specific flowers and independence |
+| plant-osoberry-existing-001 |  | Oemleria cerasiformis - Burke Herbarium Image Collection | https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Oemleria+cerasiformis | candidate / candidate_uninspected |
+| plant-osoberry-existing-002 |  | Oemleria cerasiformis - Washington Native Plant Society | https://www.wnps.org/native-plant-directory/172:oemleria-cerasiformis | candidate / candidate_uninspected |
+| plant-osoberry-gbif-001-eee43a2ce7 | GBIF | Oemleria cerasiformis (Torr. & A.Gray ex Hook. & Arn.) J.W.Landon | https://www.gbif.org/species/2988485 | candidate / candidate_uninspected |
 
 ## Blocking reasons
 
@@ -127,10 +129,10 @@
 - no claim-specific source mapping for seasonal_changes
 - a reference lacks provenance, taxon, licence or use metadata
 - a reference lacks provenance, taxon, licence or use metadata
-- fewer than two distinct reference photographs
+- fewer than two distinct images (reference photographs)
 - verified whole-plant reference photograph missing
 - verified diagnostic close-up reference photograph missing
 
 ## Human action
 
-Inspect authoritative sources, resolve taxonomic scope, record claim-specific evidence and locators, review photo identity and rights, and enter explicit human approval. Do not copy candidate records into production `sources` without that review.
+Resolve only entries in the targeted review queue. Unsupported details are excluded from illustration prompts. Candidate-discovery records are not production evidence; do not copy them into assessed sources without an exact-source snapshot, claim locator, and supporting excerpt. Human visual, art-direction, and publication-rights review remains mandatory for artwork.

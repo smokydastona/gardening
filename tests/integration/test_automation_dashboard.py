@@ -21,7 +21,7 @@ def test_dashboard_measures_coverage_without_promoting_integrity_to_approval():
     assert metrics["plants"]["automatically_evidence_eligible"] == 0
     assert metrics["plants"]["mechanically_checked_illustration_files"] == 137
     assert metrics["plants"]["approved_illustrations"] == 0
-    assert metrics["claims"]["claims"] == 21
+    assert metrics["claims"]["claims"] == 23
     assert metrics["claims"]["verified_claims"] == 0
     assert metrics["calendar"]["entries"] == 359
     assert metrics["calendar"]["recommendations_resolved_for_publication"] == 0

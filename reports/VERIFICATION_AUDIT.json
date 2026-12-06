@@ -86,6 +86,58 @@
         "url": "https://www.worldfloraonline.org/taxon/wfo-0000677418"
       },
       {
+        "access_date": "2026-12-06",
+        "author": "David Giblin",
+        "claim_id": "bleeding-heart-name-burke",
+        "claim_scope": "plant",
+        "contradicts_claim_ids": "",
+        "evidence_quality": "source-transcribed",
+        "evidence_type": "taxonomic-authority",
+        "has_evidence_extract": true,
+        "has_source_location": true,
+        "independent_source_group": "burke-herbarium",
+        "notes": "Source record only; the registry common name and taxonomic concept require human review. Full page not archived pending redistribution-rights review.",
+        "organization": "University of Washington Burke Herbarium",
+        "page_or_section": "Accepted Name",
+        "plant_id": "plant-bleeding-heart",
+        "publication_date": "",
+        "review_date": "",
+        "reviewer": "",
+        "source_id": "burke-dicentra-formosa",
+        "source_sha256": "77fe7cbe3212918cc2dc099bf6591e1ee8de29f98f8cf48bc02dfa3d2853e63a",
+        "source_title": "Dicentra formosa - Burke Herbarium Image Collection",
+        "source_version": "HTTP response retrieved 2026-12-06; body not archived",
+        "status": "REQUIRES_HUMAN_REVIEW",
+        "supporting_passage": "Accepted Name: Dicentra formosa (Haw.) Walp.",
+        "url": "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Dicentra+formosa"
+      },
+      {
+        "access_date": "2026-12-06",
+        "author": "Gerald B. Stanley",
+        "claim_id": "bleeding-heart-rhizome-wnps",
+        "claim_scope": "plant",
+        "contradicts_claim_ids": "",
+        "evidence_quality": "source-transcribed",
+        "evidence_type": "botanical-description",
+        "has_evidence_extract": true,
+        "has_source_location": true,
+        "independent_source_group": "burke-herbarium",
+        "notes": "The page cites Burke Herbarium; independence from that source cannot be assumed. The subspecies and registry identity remain unverified. Full page not archived pending redistribution-rights review.",
+        "organization": "Washington Native Plant Society",
+        "page_or_section": "Description",
+        "plant_id": "plant-bleeding-heart",
+        "publication_date": "",
+        "review_date": "",
+        "reviewer": "",
+        "source_id": "wnps-dicentra-formosa-formosa",
+        "source_sha256": "4d865220d58b205bb3dd4627488f6bbec3f2dcba4b49807b825d6bad4d05357f",
+        "source_title": "Dicentra formosa ssp. formosa - Native Plant Directory",
+        "source_version": "HTTP response retrieved 2026-12-06; body not archived",
+        "status": "REQUIRES_HUMAN_REVIEW",
+        "supporting_passage": "Description: perennial from rhizomes",
+        "url": "https://www.wnps.org/native-plant-directory/102-dicentra-formosa"
+      },
+      {
         "access_date": "2026-11-29",
         "author": "",
         "claim_id": "buddleja-bc-status-eflora",
@@ -554,14 +606,14 @@
         "url": "https://api.gbif.org/v1/species/match?name=Solanum%20lycopersicum&verbose=true"
       }
     ],
-    "records_with_supporting_location_or_extract": 19,
+    "records_with_supporting_location_or_extract": 21,
     "scope_counts": {
-      "plant": 10,
+      "plant": 12,
       "project": 11
     },
     "status_counts": {
       "CONFLICTING_EVIDENCE": 6,
-      "REQUIRES_HUMAN_REVIEW": 15
+      "REQUIRES_HUMAN_REVIEW": 17
     }
   },
   "findings": [
@@ -749,10 +801,10 @@
     }
   ],
   "inputs_sha256": {
-    "Errington_Complete_Gardening_Handbook.pdf": "23c1c25b2af2cd9c0815750e8ec0eab4f3925af8aa9d8a12fb67b18d09fbe0d1",
-    "SOURCE_SHA256SUMS.txt": "dae2566ddc34e5868c4b2345e32f243717bf91736ba38c4b20ce4befeb03082d",
+    "Errington_Complete_Gardening_Handbook.pdf": "fd464fc198ec3812dd0dba5f123576301791fed387dde39f85c07a5fbc48ee96",
+    "SOURCE_SHA256SUMS.txt": "4ad0ce46ac99e02b8c577047ef503329da5c27b1516b7b66e37f2e4247ed8da3",
     "calendar_actions.csv": "dcbda05d8f36a382638bee5cd3fc1bbeea5d1864cea2e36c834ed4bdf6321789",
-    "claims/CLAIM_SOURCES.csv": "5f6e43b63a06f1d6ad1ff94ca1c8772ae21aa6f9bf4ccd6fd2f54b9243a3b43b",
+    "claims/CLAIM_SOURCES.csv": "860dc1349afa016ea48c960142bfad1a8fd7370abe54ff74c5c10e010859c0b8",
     "educational_figures/figure_manifest.csv": "3ee32c0742f432b5601145a75da7912385cc892039b455184c15718221e9befa",
     "errington_calendar_entries.csv": "27088264f5f16905a164fdb14495bfe37134d57ce139b0f3bf09eadf6a5aa8aa",
     "plant_illustrations/concept_candidates/candidate_manifest.csv": "fa9acfaba13b8ce0a4cadc34e6ef26709b8661e1fc199bdb12905bf60830df7e",
@@ -760,7 +812,7 @@
     "plant_verification_register.csv": "c8c22849fd6ff3c6cafa6de61ac083f9c0227ddc80e02c170943097d854012a2",
     "publications/components/Errington_Botanical_Illustration_Collection.pdf": "d526e11521d68404f844e3d5c3189adda892d6701b85d686c52a49ae1390dfed",
     "publications/components/Errington_Educational_Figure_Collection.pdf": "c901e7ec18126252fe685756f51af5fbb0911e2494def6cb79ba293129678891",
-    "publications/components/Errington_Gardening_Encyclopedia.pdf": "95202d0f6ae27cf5113963e35e78c3423da2e4ef9272ab9c630413b026abc9f5",
+    "publications/components/Errington_Gardening_Encyclopedia.pdf": "ee2ec581093d5be1fada230ecc097c80996c79c2cadbcc79bccf32152817814a",
     "publications/components/Errington_Illustrated_Plant_Directory.pdf": "c8bdb5181eee47391b85241829830fbe9f303529930996f74da8479bc47b3676",
     "publications/components/Errington_Monthly_Gardening_Guide.pdf": "e7b28eaa8cb5263db06da37908dcb3e1abdde5fc41c0fb0b62ca24b0e5c6a27c"
   },
@@ -3331,11 +3383,11 @@
     "errors": 0,
     "note": "A successful audit or build does not establish scientific, licensing, or human approval."
   },
-  "repository_inventory_id": "9fd73a317bab52ffe52c25a807d6f4f27db279fc240b19cb2e44a14de53ba700",
+  "repository_inventory_id": "d9c9d0b37d7b06a109a0d3b21e8a31a45d88fda3ef74f05d8bef6fd8b908b441",
   "schema_version": "1.0",
   "scope": {
     "calendar_entries": 359,
-    "claim_source_records": 21,
+    "claim_source_records": 23,
     "educational_figures": 57,
     "grouped_calendar_entries": 158,
     "plant_verification_records": 137,
@@ -3360,7 +3412,7 @@
         "internal_link_count": 459,
         "metadata_author": "Errington Gardening Encyclopedia Editorial Project",
         "page_dimensions": "441.0x666.0",
-        "pdf_bytes": 32331031,
+        "pdf_bytes": 32332911,
         "pdf_pages": 1011
       },
       "publications/components/Errington_Botanical_Illustration_Collection.pdf": {
@@ -3387,7 +3439,7 @@
         "internal_link_count": 36,
         "metadata_author": "Errington Gardening Encyclopedia Editorial Project",
         "page_dimensions": "441.0x666.0",
-        "pdf_bytes": 7792241,
+        "pdf_bytes": 7793965,
         "pdf_pages": 335
       },
       "publications/components/Errington_Illustrated_Plant_Directory.pdf": {
@@ -3411,7 +3463,7 @@
     },
     "registry": {
       "calendar_entries": 359,
-      "claim_records": 21,
+      "claim_records": 23,
       "plant_records": 137
     },
     "source_hashes": "PASS"
