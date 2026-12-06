@@ -1,6 +1,6 @@
 {
   "status": "INCOMPLETE",
-  "inventory_date": "2026-12-05",
+  "inventory_date": "2026-12-06",
   "source_commit": "Not bound to PDF build; see build_commit per file.",
   "target_print_inspection_dpi": 300,
   "note": "This inventory is not visual approval. Every page remains NOT_VERIFIED until it is rendered at readable print scale and inspected by a reviewer.",
@@ -426728,5 +426728,5 @@
       ]
     }
   },
-  "repository_inventory_id": "1caeee996b15b733f1b14039edd6633e7f52915f497a458e0bd0a2dd9bc5628d"
+  "repository_inventory_id": "38bf88fd4918f4ae806ed523b55dacbe304802ba2ef7a0915ef988ec33ed34ff"
 }

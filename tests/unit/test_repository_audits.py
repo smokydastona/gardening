@@ -32,8 +32,10 @@ def test_dependency_and_redundancy_audits_are_complete() -> None:
     )
 
     assert graph["source_commit"]
+    assert not graph["source_commit"].endswith("\n")
     assert graph["node_count"] == graph["tracked_file_count"]
     assert graph["reference_count"] >= 1
     assert redundancy["source_commit"]
+    assert not redundancy["source_commit"].endswith("\n")
     assert redundancy["tracked_files_scanned"] >= 1
     assert isinstance(redundancy["duplicate_groups"], list)

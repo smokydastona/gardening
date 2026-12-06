@@ -1,6 +1,9 @@
 from pathlib import Path
 
-from gardening.verification.dashboard import build_automation_dashboard
+from gardening.verification.dashboard import (
+    _report_snapshot_status,
+    build_automation_dashboard,
+)
 
 REPOSITORY = Path(__file__).resolve().parents[2]
 
@@ -44,3 +47,25 @@ def test_dashboard_targets_each_unresolved_calendar_and_plant_record():
     assert backlog["calendar_recommendations"][0]["page"]
     assert backlog["plant_evidence"][0]["record_id"].startswith("plant-")
     assert "Errington BC Zone 8a Planting Calendar.pdf" in report["inputs_sha256"]
+
+
+def test_report_snapshot_status_distinguishes_current_stale_and_missing(tmp_path):
+    inventory_id = "inventory-current"
+    source_commit = "commit-current"
+    (tmp_path / "reports").mkdir()
+    (tmp_path / "reports/REPOSITORY_INVENTORY.json").write_text(
+        '{"inventory_id":"inventory-current","repository":{"commit_sha":"commit-current"}}',
+        encoding="utf-8",
+    )
+    (tmp_path / "reports/VERIFICATION_AUDIT.json").write_text(
+        '{"repository_inventory_id":"inventory-old"}',
+        encoding="utf-8",
+    )
+
+    status = _report_snapshot_status(tmp_path, inventory_id, source_commit)
+
+    assert status["report_status"]["reports/REPOSITORY_INVENTORY.json"] == "CURRENT"
+    assert status["report_status"]["reports/VERIFICATION_AUDIT.json"] == "STALE"
+    assert status["report_status"]["reports/PUBLICATION_QA.json"] == "MISSING_OR_INVALID"
+    assert status["reports_current"] == 1
+    assert status["reports_stale_or_missing"] == status["reports_checked"] - 1

@@ -3,9 +3,10 @@
 This dashboard is generated from `reports/REPOSITORY_INVENTORY.json`, the build and hosted-CI attestations,
 and the current source registers. Regenerate it with `python3.12 build_all.py`.
 
-- **Branch / source commit:** `main` / `1da2ea6cdc9a3f1c295455432b7474ddedfff950`
-- **Inventory generated:** `2026-12-05T23:47:13+00:00`
-- **Latest successful build:** NOT VERIFIED — no successful build attestation matches this source commit and inventory
+- **Branch / source commit:** `main` / `0da763a9e215914cc00a36df35e8cb3e56b89c72`
+- **Inventory ID:** `38bf88fd4918f4ae806ed523b55dacbe304802ba2ef7a0915ef988ec33ed34ff`
+- **Inventory generated:** `2026-12-06T01:38:00+00:00`
+- **Latest successful build:** PASS — 2026-12-06T01:33:54+00:00 on `0da763a9e215914cc00a36df35e8cb3e56b89c72`
 - **Latest hosted CI:** NOT VERIFIED — no hosted CI attestation matches this source commit
 - **Handbook:** `Errington_Complete_Gardening_Handbook.pdf` — 1010 pages,
   SHA-256 `d51bd8aff915b91d7529f04491fe97af0a6652dd62da6e96342c2be59e8ba8c2`; edition version `0.2.0`

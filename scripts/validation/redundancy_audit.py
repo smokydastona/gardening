@@ -20,7 +20,7 @@ def git(*args: str) -> str:
         check=True,
         capture_output=True,
         text=True,
-    ).stdout
+    ).stdout.strip()
 
 
 def sha256(path: Path) -> str:

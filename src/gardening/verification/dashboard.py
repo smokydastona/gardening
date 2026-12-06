@@ -212,6 +212,109 @@ def _pdf_review_queue(repository: Path) -> list[dict[str, Any]]:
     return queue
 
 
+def _nested_value(payload: dict[str, Any], dotted_key: str) -> Any:
+    value: Any = payload
+    for key in dotted_key.split("."):
+        if not isinstance(value, dict):
+            return None
+        value = value.get(key)
+    return value
+
+
+def _report_snapshot_status(
+    repository: Path, inventory_id: str, source_commit: str
+) -> dict[str, Any]:
+    json_reports = {
+        "reports/REPOSITORY_INVENTORY.json": {
+            "inventory_id": inventory_id,
+            "repository.commit_sha": source_commit,
+        },
+        "reports/VERIFICATION_AUDIT.json": {
+            "repository_inventory_id": inventory_id,
+        },
+        "reports/PUBLICATION_QA.json": {
+            "repository_inventory_id": inventory_id,
+        },
+        "reports/PAGE_VISUAL_QA.json": {
+            "repository_inventory_id": inventory_id,
+        },
+        "reports/BUILD_STATUS.json": {
+            "inventory_id": inventory_id,
+            "source_commit": source_commit,
+        },
+        "publications/manifests/PUBLICATION_REGISTER.json": {
+            "inventory_id": inventory_id,
+            "source_commit": source_commit,
+        },
+        "reports/DEPENDENCY_GRAPH.json": {"source_commit": source_commit},
+        "reports/REDUNDANCY_AUDIT.json": {"source_commit": source_commit},
+    }
+    markdown_reports = {
+        "reports/IMPLEMENTATION_BASELINE_CURRENT.md": (
+            f"`{source_commit}`",
+            f"`{inventory_id}`",
+        ),
+        "PUBLICATION_QA_REPORT.md": (
+            f"`{source_commit}`",
+            f"`{inventory_id}`",
+        ),
+        "reports/PUBLICATION_QA.md": (f"`{inventory_id}`",),
+        "CALENDAR_REVIEW_REPORT.md": (
+            f"`{source_commit}`",
+            f"`{inventory_id}`",
+        ),
+        "ILLUSTRATION_AUDIT.md": (
+            f"`{source_commit}`",
+            f"`{inventory_id}`",
+        ),
+        "PLANT_VERIFICATION_REPORT.md": (
+            f"`{source_commit}`",
+            f"`{inventory_id}`",
+        ),
+        "docs/project/PROJECT_STATUS.md": (
+            f"`{source_commit}`",
+            f"`{inventory_id}`",
+        ),
+        "reports/CURRENT_RELEASE_STATUS.md": (
+            f"source commit `{source_commit}`",
+            f"ID `{inventory_id}`",
+        ),
+    }
+    reports: dict[str, str] = {}
+    for relative, expected in json_reports.items():
+        path = repository / relative
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            reports[relative] = "MISSING_OR_INVALID"
+            continue
+        matches = True
+        for key, value in expected.items():
+            observed = _nested_value(payload, key)
+            if key == "source_commit" and isinstance(observed, str):
+                observed = observed.strip()
+            matches = matches and observed == value
+        reports[relative] = "CURRENT" if matches else "STALE"
+    for relative, tokens in markdown_reports.items():
+        path = repository / relative
+        try:
+            content = path.read_text(encoding="utf-8")
+        except OSError:
+            reports[relative] = "MISSING"
+            continue
+        reports[relative] = "CURRENT" if all(token in content for token in tokens) else "STALE"
+    stale = sorted(path for path, status in reports.items() if status != "CURRENT")
+    return {
+        "expected_inventory_id": inventory_id,
+        "expected_source_commit": source_commit,
+        "reports_checked": len(reports),
+        "reports_current": len(reports) - len(stale),
+        "reports_stale_or_missing": len(stale),
+        "stale_or_missing_reports": stale,
+        "report_status": dict(sorted(reports.items())),
+    }
+
+
 def build_automation_dashboard(repository: Path) -> dict[str, Any]:
     """Build a current coverage report without mutating evidence or approval records."""
     repository = repository.resolve()
@@ -255,6 +358,10 @@ def build_automation_dashboard(repository: Path) -> dict[str, Any]:
     annual_rows = len(_read_csv(annual_path)) if annual_path.is_file() else 0
     local_climate = json.loads(
         (repository / "data/local_climate_evidence.json").read_text(encoding="utf-8")
+    )
+    source_commit = inventory.get("repository", {}).get("commit_sha", "")
+    report_snapshot = _report_snapshot_status(
+        repository, inventory["inventory_id"], source_commit
     )
 
     pdf_pages = counts["pdf_pages"]
@@ -304,7 +411,8 @@ def build_automation_dashboard(repository: Path) -> dict[str, Any]:
         "schema_version": 1,
         "policy_version": POLICY_VERSION,
         "source_inventory_id": inventory["inventory_id"],
-        "source_commit": inventory.get("repository", {}).get("commit_sha", ""),
+        "source_commit": source_commit,
+        "report_snapshot": report_snapshot,
         "inputs_sha256": dict(sorted(input_hashes.items())),
         "publication_readiness": "NOT_READY",
         "metrics": {
@@ -422,6 +530,7 @@ def render_markdown(report: dict[str, Any]) -> str:
         f"- **Publication readiness:** {report['publication_readiness']}",
         f"- **Source commit:** `{report['source_commit']}`",
         f"- **Source inventory:** `{report['source_inventory_id']}`",
+        f"- **Related reports current:** {report['report_snapshot']['reports_current']}/{report['report_snapshot']['reports_checked']}",
         f"- **Policy:** `{report['policy_version']}`",
         "",
         "## Measured coverage",
@@ -446,6 +555,8 @@ def render_markdown(report: dict[str, Any]) -> str:
         f"- PDF pages without human inspection: {backlog['pdf_pages_without_human_inspection']}",
         "",
         "The machine-readable JSON contains stable record IDs, unresolved fields, reason text, and SHA-256 digests for the inputs. These are outstanding review items, not approvals or corrections.",
+        "",
+        f"Related reports stale or missing for this snapshot: {report['report_snapshot']['reports_stale_or_missing']}.",
         "",
         "## Measurement limits",
         "",

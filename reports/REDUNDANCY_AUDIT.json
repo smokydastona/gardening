@@ -3954,6 +3954,6 @@
   "duplicate_payload_groups": 561,
   "duplicate_payload_records": 1134,
   "schema_version": 1,
-  "source_commit": "bede24e068f48fd4600728fd0d2ce0557f235cde\n",
-  "tracked_files_scanned": 3796
+  "source_commit": "0da763a9e215914cc00a36df35e8cb3e56b89c72",
+  "tracked_files_scanned": 3808
 }

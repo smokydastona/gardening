@@ -65,6 +65,10 @@ with `.venv/bin/python -m gardening.reporting.repository_inventory`.
 hash-bound subsystem coverage and record-level review queues without changing evidence or
 approval states. PDF review records identify individual document pages; valid renders, AI
 screens, and human inspections remain separate measures.
+`gardening reports generate` refreshes the PDF inventory and publication QA before generating
+dependent status reports. The dashboard compares the inventory ID and source commit across the
+generated report set and exits nonzero when a report is missing, malformed, or tied to a
+different snapshot.
 The generated `reports/IMPLEMENTATION_BASELINE_CURRENT.md` is a human-readable snapshot from
 that inventory; the older implementation baseline retains its historical commit context.
 The inventory's `repository.commit_sha` identifies the source snapshot used to create its

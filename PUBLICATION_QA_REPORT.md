@@ -3,11 +3,11 @@
 **Release decision: NOT_READY.** Automated build and render evidence do not imply
 scientific verification, rights clearance, or human visual approval.
 
-- Generated UTC: `2026-12-05T23:47:13+00:00`
+- Generated UTC: `2026-12-06T01:38:00+00:00`
 - Branch: `main`
-- Source commit: `1da2ea6cdc9a3f1c295455432b7474ddedfff950`
+- Source commit: `0da763a9e215914cc00a36df35e8cb3e56b89c72`
 - Worktree dirty when generated: `True`
-- Inventory ID: `1caeee996b15b733f1b14039edd6633e7f52915f497a458e0bd0a2dd9bc5628d`
+- Inventory ID: `38bf88fd4918f4ae806ed523b55dacbe304802ba2ef7a0915ef988ec33ed34ff`
 - Authoritative inventory: `reports/REPOSITORY_INVENTORY.json`
 
 ## Current scope and gates
@@ -260,10 +260,14 @@ machine-readable inventory:
 - `reports/calendar_audit/CALENDAR_REVIEW_REGISTER.csv` — SHA-256 `dd33f5c6a1880f6d547f74a8f4aad1c5036e34926148479e621a9708b54001b9`
 - `reports/historical_review/REVIEW_MANIFEST.csv` — SHA-256 `662c0883ca60763dc8afbbdb1f9c6618fe181128f9dce91b4110f0048f4170cb`
 - `requirements.lock.txt` — SHA-256 `198737204909364c5cdbbfca1549adf1006a33af4b642517ea220bc2063662bd`
+- `scripts/validation/build_dependency_graph.py` — SHA-256 `d8e939f53d8c744bd313f1451db590bd53e3950139f86fa5552fc103d67aaa9d`
+- `scripts/validation/redundancy_audit.py` — SHA-256 `edab9aa009abced641b6bc1139dcb221de354ffa2b39814510f811014d1c4c6a`
+- `src/gardening/cli.py` — SHA-256 `bd0d6457fa0f7a69af9c5811b45798b3e2e53b4ea85cbfe4ceb2f98abd749467`
 - `src/gardening/reporting/project_reports.py` — SHA-256 `51a96bb0b1c9f9f9bcf2502901462ed023ab299ad411bf49047661c7f04290a2`
-- `src/gardening/reporting/repository_inventory.py` — SHA-256 `9f357b721086a3f4d238095001775aafbbd8f637d1313d2b27e518cc6b3b5644`
+- `src/gardening/reporting/repository_inventory.py` — SHA-256 `b175e324a70440b2b66a770261b053a32c253681a7305b411d114cfaa4e7ef27`
 - `src/gardening/validation/pipeline.py` — SHA-256 `7bc928bbe2047aa26d5fa7f6ff6ee4019fe7fdc1798b6654df0e0fcf928cbe45`
 - `src/gardening/validation/visual_qa.py` — SHA-256 `60d8ac096e623282c28b7616331eefe482efab5190600ad007b1816d02f0616b`
+- `src/gardening/verification/dashboard.py` — SHA-256 `a6ea02089db6b7690c9a3ac4247f14d656762e13c2388124714f8158dc05bde1`
 - `src/gardening/verification/engine.py` — SHA-256 `d7b8b230ff8199d00796a94d7d1822bafdba711972cac09d71fbf430be185d16`
 
 Automated tests are not run or asserted by this inventory generator. Consult the

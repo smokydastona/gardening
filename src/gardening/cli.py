@@ -182,9 +182,13 @@ def _run_automation_dashboard(repository: Path) -> int:
         "Wrote reports/AUTOMATION_DASHBOARD.json and .md; "
         f"plant Tier 1/2={report['metrics']['plants']['automatically_evidence_eligible']}, "
         f"unresolved calendar={counts['calendar_entries']}, "
-        f"PDF pages without human inspection={counts['pdf_pages_without_human_inspection']}."
+        f"PDF pages without human inspection={counts['pdf_pages_without_human_inspection']}, "
+        f"related reports current={report['report_snapshot']['reports_current']}/"
+        f"{report['report_snapshot']['reports_checked']}."
     )
-    return 0
+    for path in report["report_snapshot"]["stale_or_missing_reports"]:
+        print(f"STALE OR MISSING REPORT: {path}", file=sys.stderr)
+    return int(report["report_snapshot"]["reports_stale_or_missing"] > 0)
 
 
 def _run_claim_matrix(repository: Path) -> int:
@@ -552,6 +556,8 @@ def build_parser() -> argparse.ArgumentParser:
     report_commands = reports.add_subparsers(dest="report_command", required=True)
     _external_command(
         report_commands.add_parser("generate", help="Regenerate all status reports"),
+        ("-m", "gardening.cli", "audit-visual-qa"),
+        ("validate_pipeline.py", "--publication"),
         ("build_project_reports.py",),
         (
             "-m",
@@ -561,9 +567,9 @@ def build_parser() -> argparse.ArgumentParser:
             "--output",
             "reports/VERIFICATION_AUDIT.json",
         ),
-        ("-m", "gardening.cli", "verify", "dashboard"),
         ("-m", "gardening.cli", "verify", "claims"),
         ("generate_release_status.py",),
+        ("-m", "gardening.cli", "verify", "dashboard"),
     )
 
     build = commands.add_parser("build", help="Build and validate project outputs")

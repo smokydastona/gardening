@@ -1,5 +1,5 @@
 {
-  "node_count": 3796,
+  "node_count": 3808,
   "nodes": {
     ".gitattributes": {
       "kind": "file",
@@ -66,13 +66,20 @@
       "workflow_references": [
         "ERRINGTON_CALENDAR_FULL_TEXT.md",
         "Errington BC Zone 8a Planting Calendar.pdf",
+        "Errington_Complete_Gardening_Handbook.pdf",
         "Planting Calander-Crops.png",
         "Planting Calander-Ornamentals.png",
         "SOURCE_SHA256SUMS.txt",
         "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
         "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+        "claims/CLAIM_SOURCES.csv",
         "errington_calendar_entries.csv",
         "plant_registry.csv",
+        "publications/components/Errington_Botanical_Illustration_Collection.pdf",
+        "publications/components/Errington_Educational_Figure_Collection.pdf",
+        "publications/components/Errington_Gardening_Encyclopedia.pdf",
+        "publications/components/Errington_Illustrated_Plant_Directory.pdf",
+        "publications/components/Errington_Monthly_Gardening_Guide.pdf",
         "requirements.lock.txt",
         "tests/integration/test_combined_pdf.py"
       ]
@@ -240,6 +247,7 @@
         "calendar_actions.csv",
         "calendar_review.csv",
         "capture_research_sources.py",
+        "check_research_links.py",
         "data_model.py",
         "errington_illustration_briefs.csv",
         "inspect_research_sources.py",
@@ -447,6 +455,13 @@
       "kind": "file",
       "markdown_links": [],
       "path": ".gitignore",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    ".mcp.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": ".mcp.json",
       "python_imports": [],
       "workflow_references": []
     },
@@ -15710,10 +15725,18 @@
       "python_imports": [],
       "workflow_references": []
     },
+    "docs/BROWSER_USE_MCP.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "docs/BROWSER_USE_MCP.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
     "docs/BUILD_AND_RELEASE.md": {
       "kind": "file",
       "markdown_links": [
         "docs/RESEARCH_LIBRARY.md",
+        "docs/EDITORIAL_IMPLEMENTATION_SPEC.md",
         "docs/ILLUSTRATION_ART_DIRECTION.md"
       ],
       "path": "docs/BUILD_AND_RELEASE.md",
@@ -15765,6 +15788,13 @@
         "docs/ILLUSTRATION_STYLE_SCRIPT.md"
       ],
       "path": "docs/EDITION_SPECIFICATION.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "docs/EDITORIAL_IMPLEMENTATION_SPEC.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "docs/EDITORIAL_IMPLEMENTATION_SPEC.md",
       "python_imports": [],
       "workflow_references": []
     },
@@ -15896,7 +15926,9 @@
     },
     "docs/PUBLICATION_DESIGN_SYSTEM.md": {
       "kind": "file",
-      "markdown_links": [],
+      "markdown_links": [
+        "docs/EDITORIAL_IMPLEMENTATION_SPEC.md"
+      ],
       "path": "docs/PUBLICATION_DESIGN_SYSTEM.md",
       "python_imports": [],
       "workflow_references": []
@@ -20246,6 +20278,20 @@
       "python_imports": [],
       "workflow_references": []
     },
+    "reports/AUTOMATION_DASHBOARD.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "reports/AUTOMATION_DASHBOARD.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "reports/AUTOMATION_DASHBOARD.md": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "reports/AUTOMATION_DASHBOARD.md",
+      "python_imports": [],
+      "workflow_references": []
+    },
     "reports/BEC_CLASSIFICATION_REVIEW.md": {
       "kind": "file",
       "markdown_links": [],
@@ -20851,6 +20897,20 @@
       "kind": "file",
       "markdown_links": [],
       "path": "reports/historical_review/CONTACT_SHEET.pdf",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "reports/historical_review/HISTORICAL_LABEL_OCR.json": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "reports/historical_review/HISTORICAL_LABEL_OCR.json",
+      "python_imports": [],
+      "workflow_references": []
+    },
+    "reports/historical_review/HISTORICAL_LABEL_OCR.png": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "reports/historical_review/HISTORICAL_LABEL_OCR.png",
       "python_imports": [],
       "workflow_references": []
     },
@@ -26675,6 +26735,26 @@
       ],
       "workflow_references": []
     },
+    "src/gardening/illustrations/historical_label_audit.py": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "src/gardening/illustrations/historical_label_audit.py",
+      "python_imports": [
+        "PIL",
+        "__future__",
+        "argparse",
+        "csv",
+        "difflib",
+        "gardening.illustrations.quality",
+        "hashlib",
+        "importlib.metadata",
+        "json",
+        "pathlib",
+        "rapidocr_onnxruntime",
+        "re"
+      ],
+      "workflow_references": []
+    },
     "src/gardening/illustrations/historical_review.py": {
       "kind": "file",
       "markdown_links": [],
@@ -27552,6 +27632,26 @@
       ],
       "workflow_references": []
     },
+    "src/gardening/verification/dashboard.py": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "src/gardening/verification/dashboard.py",
+      "python_imports": [
+        "__future__",
+        "collections",
+        "csv",
+        "gardening.assets",
+        "gardening.reporting.repository_inventory",
+        "gardening.research.campaign_report",
+        "gardening.validation.calendar_audit",
+        "gardening.verification.claim_matrix",
+        "hashlib",
+        "json",
+        "pathlib",
+        "typing"
+      ],
+      "workflow_references": []
+    },
     "src/gardening/verification/engine.py": {
       "kind": "file",
       "markdown_links": [],
@@ -27573,6 +27673,16 @@
         "tempfile",
         "typing",
         "urllib.parse"
+      ],
+      "workflow_references": []
+    },
+    "tests/integration/test_automation_dashboard.py": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "tests/integration/test_automation_dashboard.py",
+      "python_imports": [
+        "gardening.verification.dashboard",
+        "pathlib"
       ],
       "workflow_references": []
     },
@@ -27767,9 +27877,13 @@
         "email.message",
         "inspect_research_sources",
         "io",
+        "pathlib",
         "socket",
+        "subprocess",
+        "sys",
         "unittest.mock",
-        "urllib.error"
+        "urllib.error",
+        "yaml"
       ],
       "workflow_references": []
     },
@@ -27869,6 +27983,29 @@
         "pytest",
         "urllib.error",
         "urllib.parse"
+      ],
+      "workflow_references": []
+    },
+    "tests/unit/test_handbook_freshness_workflow.py": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "tests/unit/test_handbook_freshness_workflow.py",
+      "python_imports": [
+        "__future__",
+        "gardening.publishing.combined_pdf",
+        "os",
+        "pathlib",
+        "subprocess",
+        "yaml"
+      ],
+      "workflow_references": []
+    },
+    "tests/unit/test_historical_label_audit.py": {
+      "kind": "file",
+      "markdown_links": [],
+      "path": "tests/unit/test_historical_label_audit.py",
+      "python_imports": [
+        "gardening.illustrations.historical_label_audit"
       ],
       "workflow_references": []
     },
@@ -28303,7 +28440,7 @@
       "workflow_references": []
     }
   },
-  "reference_count": 590,
+  "reference_count": 609,
   "references": [
     {
       "kind": "workflow-action",
@@ -28413,6 +28550,11 @@
     {
       "kind": "workflow-action",
       "source": ".github/workflows/auto-rebuild-deliverables.yml",
+      "target": "Errington_Complete_Gardening_Handbook.pdf"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/auto-rebuild-deliverables.yml",
       "target": "Planting Calander-Crops.png"
     },
     {
@@ -28438,12 +28580,42 @@
     {
       "kind": "workflow-action",
       "source": ".github/workflows/auto-rebuild-deliverables.yml",
+      "target": "claims/CLAIM_SOURCES.csv"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/auto-rebuild-deliverables.yml",
       "target": "errington_calendar_entries.csv"
     },
     {
       "kind": "workflow-action",
       "source": ".github/workflows/auto-rebuild-deliverables.yml",
       "target": "plant_registry.csv"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/auto-rebuild-deliverables.yml",
+      "target": "publications/components/Errington_Botanical_Illustration_Collection.pdf"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/auto-rebuild-deliverables.yml",
+      "target": "publications/components/Errington_Educational_Figure_Collection.pdf"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/auto-rebuild-deliverables.yml",
+      "target": "publications/components/Errington_Gardening_Encyclopedia.pdf"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/auto-rebuild-deliverables.yml",
+      "target": "publications/components/Errington_Illustrated_Plant_Directory.pdf"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/auto-rebuild-deliverables.yml",
+      "target": "publications/components/Errington_Monthly_Gardening_Guide.pdf"
     },
     {
       "kind": "workflow-action",
@@ -28879,6 +29051,11 @@
       "kind": "workflow-action",
       "source": ".github/workflows/build-encyclopedia.yml",
       "target": "capture_research_sources.py"
+    },
+    {
+      "kind": "workflow-action",
+      "source": ".github/workflows/build-encyclopedia.yml",
+      "target": "check_research_links.py"
     },
     {
       "kind": "workflow-action",
@@ -29723,6 +29900,11 @@
     {
       "kind": "markdown-link",
       "source": "docs/BUILD_AND_RELEASE.md",
+      "target": "docs/EDITORIAL_IMPLEMENTATION_SPEC.md"
+    },
+    {
+      "kind": "markdown-link",
+      "source": "docs/BUILD_AND_RELEASE.md",
       "target": "docs/ILLUSTRATION_ART_DIRECTION.md"
     },
     {
@@ -29814,6 +29996,11 @@
       "kind": "markdown-link",
       "source": "docs/ILLUSTRATION_STYLE_SCRIPT.md",
       "target": "src/gardening/illustrations/art_direction/styles.json"
+    },
+    {
+      "kind": "markdown-link",
+      "source": "docs/PUBLICATION_DESIGN_SYSTEM.md",
+      "target": "docs/EDITORIAL_IMPLEMENTATION_SPEC.md"
     },
     {
       "kind": "markdown-link",
@@ -30507,6 +30694,11 @@
     },
     {
       "kind": "python-import",
+      "source": "src/gardening/illustrations/historical_label_audit.py",
+      "target": "src/gardening/illustrations/quality"
+    },
+    {
+      "kind": "python-import",
       "source": "src/gardening/illustrations/manager.py",
       "target": "src/gardening/illustrations/art_direction/style_references"
     },
@@ -30852,6 +31044,31 @@
     },
     {
       "kind": "python-import",
+      "source": "src/gardening/verification/dashboard.py",
+      "target": "src/gardening/assets"
+    },
+    {
+      "kind": "python-import",
+      "source": "src/gardening/verification/dashboard.py",
+      "target": "src/gardening/reporting/repository_inventory"
+    },
+    {
+      "kind": "python-import",
+      "source": "src/gardening/verification/dashboard.py",
+      "target": "src/gardening/research/campaign_report"
+    },
+    {
+      "kind": "python-import",
+      "source": "src/gardening/verification/dashboard.py",
+      "target": "src/gardening/validation/calendar_audit"
+    },
+    {
+      "kind": "python-import",
+      "source": "src/gardening/verification/dashboard.py",
+      "target": "src/gardening/verification/claim_matrix"
+    },
+    {
+      "kind": "python-import",
       "source": "src/gardening/verification/engine.py",
       "target": "src/gardening/assets"
     },
@@ -30869,6 +31086,11 @@
       "kind": "python-import",
       "source": "src/gardening/verification/engine.py",
       "target": "src/gardening/validation/pipeline"
+    },
+    {
+      "kind": "python-import",
+      "source": "tests/integration/test_automation_dashboard.py",
+      "target": "src/gardening/verification/dashboard"
     },
     {
       "kind": "python-import",
@@ -30994,6 +31216,16 @@
       "kind": "python-import",
       "source": "tests/unit/test_gbif_taxonomy.py",
       "target": "src/gardening/research/gbif"
+    },
+    {
+      "kind": "python-import",
+      "source": "tests/unit/test_handbook_freshness_workflow.py",
+      "target": "src/gardening/publishing/combined_pdf"
+    },
+    {
+      "kind": "python-import",
+      "source": "tests/unit/test_historical_label_audit.py",
+      "target": "src/gardening/illustrations/historical_label_audit"
     },
     {
       "kind": "python-import",
@@ -31257,6 +31489,6 @@
     }
   ],
   "schema_version": 1,
-  "source_commit": "bede24e068f48fd4600728fd0d2ce0557f235cde\n",
-  "tracked_file_count": 3796
+  "source_commit": "0da763a9e215914cc00a36df35e8cb3e56b89c72",
+  "tracked_file_count": 3808
 }

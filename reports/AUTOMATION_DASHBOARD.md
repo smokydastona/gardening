@@ -1,8 +1,9 @@
 # Automated verification and review dashboard
 
 - **Publication readiness:** NOT_READY
-- **Source commit:** `bede24e068f48fd4600728fd0d2ce0557f235cde`
-- **Source inventory:** `663ed25c345a088826d66a4be3af01999b34ffe805cf4695f0ee19ef5c93bf25`
+- **Source commit:** `0da763a9e215914cc00a36df35e8cb3e56b89c72`
+- **Source inventory:** `38bf88fd4918f4ae806ed523b55dacbe304802ba2ef7a0915ef988ec33ed34ff`
+- **Related reports current:** 16/16
 - **Policy:** `automation-coverage-v1`
 
 ## Measured coverage
@@ -16,7 +17,7 @@
 | Climate | 67 station records; 858 frost and 220 annual statistic rows; recommendation calculations validated: 0 |
 | Educational figures | 57/57 files mechanically checked; 0 approved |
 | Historical images | 0/70 rights-cleared |
-| PDF pages | 1978/2619 current renders; 106 AI-screened; 0 human-inspected |
+| PDF pages | 2619/2619 current renders; 106 AI-screened; 0 human-inspected |
 
 ## Targeted review backlog
 
@@ -27,6 +28,8 @@
 - PDF pages without human inspection: 2619
 
 The machine-readable JSON contains stable record IDs, unresolved fields, reason text, and SHA-256 digests for the inputs. These are outstanding review items, not approvals or corrections.
+
+Related reports stale or missing for this snapshot: 0.
 
 ## Measurement limits
 

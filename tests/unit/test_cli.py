@@ -42,6 +42,8 @@ def test_reports_generate_audit_between_registers_and_release_status(monkeypatch
 
     assert cli.main(["--repo", str(tmp_path), "reports", "generate"]) == 0
     assert commands == [
+        ("-m", "gardening.cli", "audit-visual-qa"),
+        ("validate_pipeline.py", "--publication"),
         ("build_project_reports.py",),
         (
             "-m",
@@ -51,9 +53,9 @@ def test_reports_generate_audit_between_registers_and_release_status(monkeypatch
             "--output",
             "reports/VERIFICATION_AUDIT.json",
         ),
-        ("-m", "gardening.cli", "verify", "dashboard"),
         ("-m", "gardening.cli", "verify", "claims"),
         ("generate_release_status.py",),
+        ("-m", "gardening.cli", "verify", "dashboard"),
     ]
 
 
