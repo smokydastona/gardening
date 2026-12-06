@@ -1,8 +1,13 @@
 import io
 import socket
+import subprocess
+import sys
 import urllib.error
 from email.message import Message
+from pathlib import Path
 from unittest.mock import patch
+
+import yaml
 
 import check_research_links as links
 import inspect_research_sources as sources
@@ -76,3 +81,18 @@ def test_source_inspection_reports_fetch_errors():
         result = sources.inspect("https://example.org", "html")
     assert result["status"] == "error"
     assert "offline" in result["error"]
+
+
+def test_research_link_workflow_runs_without_cli_dependencies():
+    root = Path(__file__).resolve().parents[2]
+    workflow = yaml.safe_load(
+        (root / ".github/workflows/build-encyclopedia.yml").read_text(encoding="utf-8")
+    )
+    steps = workflow["jobs"]["research-links"]["steps"]
+    link_step = next(step for step in steps if step.get("name") == "Check candidate research links")
+    assert link_step["run"] == "python check_research_links.py"
+    subprocess.run(
+        [sys.executable, "-S", "-c", "import check_research_links"],
+        cwd=root,
+        check=True,
+    )
