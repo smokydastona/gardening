@@ -3,11 +3,11 @@
 **Release decision: NOT_READY.** Automated build and render evidence do not imply
 scientific verification, rights clearance, or human visual approval.
 
-- Generated UTC: `2026-12-06T02:48:31+00:00`
+- Generated UTC: `2026-12-06T03:00:57+00:00`
 - Branch: `main`
-- Source commit: `9f9942e81ce50acdd2b4703cafdc1fa2c191e4a9`
+- Source commit: `c6379cc6bb6693009f2283094664340271c15234`
 - Worktree dirty when generated: `True`
-- Inventory ID: `e408d2186bded058546686a7901b545e4d94a0f1e5085e72093b6687de7c8ba3`
+- Inventory ID: `397da3d8323594e27e44d13c219db993531e4b42da2f821042eb759fb27ae35d`
 - Authoritative inventory: `reports/REPOSITORY_INVENTORY.json`
 
 ## Current scope and gates
@@ -255,11 +255,11 @@ machine-readable inventory:
 - `plant_illustrations/illustration_asset_manifest.csv` — SHA-256 `b67c840eaede6dd9eca09ae3bbdf2e347a89850e9788a9a14464eac5e556fe58`
 - `plant_registry.csv` — SHA-256 `5aba284b476990c144b568b7e5f829c2a11e622aa612f0016676f53e9a189f89`
 - `plant_verification_register.csv` — SHA-256 `c8c22849fd6ff3c6cafa6de61ac083f9c0227ddc80e02c170943097d854012a2`
-- `pyproject.toml` — SHA-256 `29456a1adcea5ec175e8dc5091a80467591e6d4adf20c69a69bc31f3076d5d50`
+- `pyproject.toml` — SHA-256 `a6486b57c3d0e731623982815076160ad86ec0fb45e09e12ae06626f4b00463c`
 - `reports/AI_PAGE_VISUAL_INSPECTION.csv` — SHA-256 `1d58f8a3353398ed1fe89f1b203c4b733b38240f8f87a32423ca495f59168057`
 - `reports/calendar_audit/CALENDAR_REVIEW_REGISTER.csv` — SHA-256 `dd33f5c6a1880f6d547f74a8f4aad1c5036e34926148479e621a9708b54001b9`
 - `reports/historical_review/REVIEW_MANIFEST.csv` — SHA-256 `662c0883ca60763dc8afbbdb1f9c6618fe181128f9dce91b4110f0048f4170cb`
-- `requirements.lock.txt` — SHA-256 `198737204909364c5cdbbfca1549adf1006a33af4b642517ea220bc2063662bd`
+- `requirements.lock.txt` — SHA-256 `3be7da9ca82509b9d89d37214ba833ac24384192e2ae0ae836814ff679820839`
 - `scripts/validation/build_dependency_graph.py` — SHA-256 `d8e939f53d8c744bd313f1451db590bd53e3950139f86fa5552fc103d67aaa9d`
 - `scripts/validation/redundancy_audit.py` — SHA-256 `edab9aa009abced641b6bc1139dcb221de354ffa2b39814510f811014d1c4c6a`
 - `src/gardening/cli.py` — SHA-256 `14cf84204ff3a56454dbf565e1ce74776b321eaf67554e7be002d6bcf3239839`

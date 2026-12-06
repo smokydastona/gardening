@@ -28320,7 +28320,7 @@
     "publications/review/Errington_Image_Review_Checklist.pdf": "0c708b210931f0e20d0cf4742e7c9eb37f18783e92492fe4c8d0a010fbbe20e0",
     "reports/AI_PAGE_VISUAL_INSPECTION.csv": "1d58f8a3353398ed1fe89f1b203c4b733b38240f8f87a32423ca495f59168057",
     "reports/ERRINGTON_FROST_STATISTICS.csv": "5e82056f7c0ee28180d0ccbf2a8e3221eafe060da25b09c9bea336809e6b4260",
-    "reports/PAGE_VISUAL_QA.json": "ee3795e25f49fcf7f6dc6e8bf3db370bbf4344bbe6c717870071dc8cc28ff0a1",
+    "reports/PAGE_VISUAL_QA.json": "4fb255dbc303127407e588ca08faaca87270d7fb59302155e3fc4b8a063b02db",
     "reports/VANCOUVER_ISLAND_CLIMATE_STATIONS.csv": "042f0fdf1736dcd3b924fc9804172e0e2aae33be778268a02bc0565ed39d45af",
     "reports/calendar_audit/CALENDAR_REVIEW_REGISTER.csv": "dd33f5c6a1880f6d547f74a8f4aad1c5036e34926148479e621a9708b54001b9",
     "reports/climate_audit/STATION_ANNUAL_SUMMARY.csv": "fa2aee66abae352c87200ec1992b7c1c80b3c86dfd54283ccc7a1471048c55d1",
@@ -28428,8 +28428,8 @@
   "policy_version": "automation-coverage-v1",
   "publication_readiness": "NOT_READY",
   "report_snapshot": {
-    "expected_inventory_id": "e408d2186bded058546686a7901b545e4d94a0f1e5085e72093b6687de7c8ba3",
-    "expected_source_commit": "9f9942e81ce50acdd2b4703cafdc1fa2c191e4a9",
+    "expected_inventory_id": "397da3d8323594e27e44d13c219db993531e4b42da2f821042eb759fb27ae35d",
+    "expected_source_commit": "c6379cc6bb6693009f2283094664340271c15234",
     "report_status": {
       "CALENDAR_REVIEW_REPORT.md": "CURRENT",
       "ILLUSTRATION_AUDIT.md": "CURRENT",
@@ -28454,6 +28454,6 @@
     "stale_or_missing_reports": []
   },
   "schema_version": 1,
-  "source_commit": "9f9942e81ce50acdd2b4703cafdc1fa2c191e4a9",
-  "source_inventory_id": "e408d2186bded058546686a7901b545e4d94a0f1e5085e72093b6687de7c8ba3"
+  "source_commit": "c6379cc6bb6693009f2283094664340271c15234",
+  "source_inventory_id": "397da3d8323594e27e44d13c219db993531e4b42da2f821042eb759fb27ae35d"
 }

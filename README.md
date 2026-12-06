@@ -2,7 +2,7 @@
 
 [Download the Complete Gardening Handbook](Errington_Complete_Gardening_Handbook.pdf)
 
-**700 pages · working reader edition · not approved for publication.** The handbook is
+**Working reader edition · not approved for publication.** The handbook is
 the primary all-in-one reference for gardeners in Errington and Central Vancouver Island,
 British Columbia. It brings together the encyclopedia, monthly gardening guide, illustrated
 plant directory, botanical illustration collection, and educational figure collection.
@@ -17,7 +17,7 @@ establish scientific accuracy or publication approval.
 
 The [authoritative project dashboard](docs/project/PROJECT_STATUS.md) and
 [current release status](reports/CURRENT_RELEASE_STATUS.md) report generated counts and
-current blockers. Current records include:
+current blockers, including the handbook's current page count. Current records include:
 
 - **Plants:** 137 records; independent taxonomy and plant-profile verification remains
   incomplete.

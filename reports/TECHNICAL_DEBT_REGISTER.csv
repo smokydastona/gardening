@@ -1,19 +1,19 @@
 id,area,item,severity,status,evidence,next_action
 TD-01,botanical,0 of 137 plants human-verified (taxonomy/profile/timing),critical,open,reports/CURRENT_RELEASE_STATUS.md,Human reviewer verifies each plant against cited sources
 TD-02,botanical,15 taxonomy records require species/cultivar resolution,high,open,reports/CURRENT_RELEASE_STATUS.md,Research and human decision per record
-TD-03,botanical,136 plants have no claim-source row,critical,open,reports/CURRENT_RELEASE_STATUS.md,Claim-level research with reviewed sources
+TD-03,botanical,132 plants have no claim-source row in the current inventory,critical,open,reports/CURRENT_RELEASE_STATUS.md,Claim-level research with reviewed sources
 TD-04,calendar,0 of 359 entries reviewed against PDF; 158 grouped,high,open,reports/calendar_audit/,Page-by-page human review
-TD-05,climate,Frost/rainfall are station-level; no garden elevation,medium,open,reports/CLIMATE_EVIDENCE_AUDIT.md,Owner supplies elevation; retrieve ECCC 1991-2020 normals
-TD-06,climate,BEC "v13.1" unverified (v13 May 2026 confirmed),low,open,reports/BEC_CLASSIFICATION_REVIEW.md,Locate version 13.1 source
+TD-05,climate,Frost and rainfall are station-level; no garden elevation or local normals established,medium,open,reports/CLIMATE_EVIDENCE_AUDIT.md,Obtain garden-specific context and review local applicability; Comox normals are not Errington normals
+TD-06,climate,BEC catalogue confirms edition 13.1; queried layer version not established,low,open,reports/BEC_CLASSIFICATION_REVIEW.md,Verify layer edition and location-specific classification
 TD-07,climate,Hardiness index bands from owner not independently sourced; official PDF map not cross-checked,low,open,reports/ERRINGTON_HARDINESS_ZONE_RECONCILIATION.md,Fetch NRCan classification table and static map
 TD-08,illustration,0 approved illustrations; no live generation,critical,open,reports/ILLUSTRATION_IMPLEMENTATION_STATUS.csv,Owner sets licence flags; run Kaggle/Colab; human review
 TD-09,illustration,70 recovered images unreviewed,high,open,reports/historical_review/,Human visual review
 TD-10,illustration,IP-Adapter/ControlNet not implemented,medium,open,reports/IMPLEMENTATION_REGISTER.md,Implement after a real generation test
 TD-11,figures,57 candidate figures generated; source and accuracy review pending,medium,open,educational_figures/,Subject-expert review and source verification
 TD-12,editorial,Worked examples and handbook not re-reviewed,medium,open,ERRINGTON_GROWER_HANDBOOK.md,Programmatic verification and editorial pass
-TD-13,publication,No full-page human visual QA recorded,high,open,PUBLICATION_QA_REPORT.md,Render contact sheets; human checklist
+TD-13,publication,No full-page human visual QA recorded,high,open,reports/CURRENT_RELEASE_STATUS.md,Review current hash-bound renders and complete human checklist
 TD-14,architecture,Flat root with legacy scripts duplicating src/gardening,medium,open,reports/REPOSITORY_MIGRATION_MANIFEST.csv,Incremental migration with compatibility wrappers
-TD-15,security,No dependency vulnerability scan executed (no network),medium,open,reports/DEPENDENCY_AUDIT.md,Run pip-audit in CI
+TD-15,security,Locked dependencies audited and mistune upgraded; continuing monitoring required,medium,monitoring,reports/DEPENDENCY_AUDIT.md,Repeat vulnerability scan and review advisories when dependencies change
 TD-16,repo-size,research_evidence/relay ~58 MB of raw bodies,low,open,research_evidence/,Consider release artifacts or LFS
-TD-17,ci,CPU-only PR test workflow with path filters,medium,dispatch-passed-pr-filter-unconfirmed,.github/workflows/cpu-ci.yml,Run 46229197659 passed on 3a9678f7476a; confirm PR trigger and current-commit CI
+TD-17,ci,Required hosted workflows reported action_required with zero jobs,high,open,reports/HOSTED_CI_STATUS.json,Repository administrator resolves Actions restrictions and confirms successful jobs on exact release commit
 TD-18,static-site,No reader-facing static site,low,open,,Optional

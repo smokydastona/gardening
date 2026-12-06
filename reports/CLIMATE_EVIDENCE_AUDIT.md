@@ -1,6 +1,7 @@
 # Climate Evidence Audit — Errington and Central Vancouver Island
 
-Retrieval date: 2026-11-29. Raw evidence: `research_evidence/relay/` (climate-*, bec-*, hardiness-*).
+Original retrieval date: 2026-11-29; updated 2026-12-06. Raw earlier evidence:
+`research_evidence/relay/` (climate-*, bec-*, hardiness-*).
 Computation: `gardening audit-climate` (`src/gardening/validation/climate_audit.py`).
 
 **Status: PARTIAL (hardiness zone now resolved to 8a on the official map). All figures are station-level, not Errington-specific. Nothing here is approved
@@ -11,8 +12,8 @@ encyclopedia content, and no manuscript text has been changed.**
 | Assigned source | Retrieved? | Notes |
 |---|---|---|
 | NRCan 1991–2020 hardiness zones (2025 update) | Yes, via official alternatives | `planthardiness.gc.ca` failed SSL verification (technical limitation). Open Government dataset `adda404d-…` polygon layer queried point-in-polygon: Errington = 8a. Rasters sampled (index 83). The "2025 update" label is not confirmed; the Atlas page says 4th edition, 1991–2020, modified 2026-08-11. |
-| BEC Map "v13.1 (July 2026)" | Layer queried; **"13.1" unverified** | BEC Web states "Version 13, published May 2026". The catalogue record was modified 2026-07-09. The layer carries no version attribute. |
-| ECCC 1991–2020 normals | **Not retrieved** | The API's `climate-normals` collection only holds 1981–2010, and the 1991–2020 web pages are form/session based. Daily observations were used instead. |
+| BEC Map "v13.1 (July 2026)" | Catalogue confirms 13.1; layer queried | The queried layer carries no version attribute, so its edition is not established. See `reports/BEC_CLASSIFICATION_REVIEW.md`. |
+| ECCC 1991–2020 normals | Comox retrieved; local applicability unresolved | The earlier API collection held 1981–2010; the Comox 1991–2020 web table is now accessible. See §10. |
 | PCIC (Plan2Adapt, Climate Explorer) | **Not retrieved** | JS applications; the services endpoint returned 503. Assessed from documentation only (§6). |
 | ClimateBC v7.70 (April 2026) | Version confirmed on `climatebc.ca/Versions`; **model not run** | Windows/web tool; no Errington output was generated. |
 | Scientific Reports 2025 (McKenney et al.) | HTML retrieved, doi:10.1038/s41598-025-00931-5, 2 July 2025 | Tables were not in the retrieved HTML; no zone for Errington was read from it. |
@@ -102,10 +103,10 @@ decoded legend and the three rasters differ in grid and nodata handling, so the 
 ## 8. Limitations
 
 Short station records (QBA temperature from 2006), distance and elevation differences, gazetteer
-points rather than garden plots, missing official 1991–2020 normals, an unreachable NRCan page,
-an unconfirmed BEC "13.1" and the lack of any ClimateBC or PCIC output.
+points rather than garden plots, no locally established 1991–2020 normals, an unreachable NRCan
+page, an unconfirmed version for the queried BEC layer and the lack of any ClimateBC or PCIC output.
 
-## 9. ECCC 1991–2020 normals retrieval status (2026-11-29)
+## 9. Earlier ECCC 1991–2020 normals retrieval status (2026-11-29)
 
 Retrieval was attempted and did **not** produce usable 1991–2020 normals; nothing was substituted.
 
@@ -120,3 +121,24 @@ Retrieval was attempted and did **not** produce usable 1991–2020 normals; noth
 
 Next options: the ECCC bulk-download service or the published 1991–2020 normals data files; otherwise publish only named
 station observations as decided in `docs/CLIMATE_PUBLICATION_DECISIONS.md`.
+
+## 10. Comox ECCC normals retrieved (2026-12-06)
+
+The [ECCC 1991–2020 Comox composite station page](https://climate.weather.gc.ca/climate_normals/results_1991_2020_e.html?lstProvince=BC&searchType=stnProv&climate_id=1021830&dispBack=0)
+returned a populated data table. Its daily mean temperature and precipitation threads both
+use COMOX A (climate ID 1021830) from 1991-01-01 through 2020-12-31. The source lists
+49°43′ N, 124°54′ W and elevation 25.6 m. The existing station inventory places Comox
+approximately 61 km from the Errington gazetteer point.
+
+The page reports annual daily mean temperature **10.2 °C** and annual precipitation
+**1,152.2 mm**, each marked code A. These are Comox station normals, not Errington
+measurements, garden-specific values, or frost probabilities. They should not be substituted
+for local normals or treated as directly comparable to QBA Airport summaries from different
+periods. The page notes that further quality assurance may change values.
+
+The retrieved HTML response had SHA-256
+`431a1a7b14996ff747d1360e1ac062940c37702ac363f8043f35c289b77ad1d2`.
+The full response is not archived in the repository: its page-level
+[terms](https://www.canada.ca/en/transparency/terms.html) restrict commercial redistribution
+and include official symbols. The hash identifies the response inspected, not an archived
+or independently reviewed source. Human review and local applicability remain open.

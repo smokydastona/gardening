@@ -27,7 +27,8 @@ instruction exists only in the session record, not as a signed document, so the 
 - Never merge different stations into an "Errington average", and do not present a station's frost dates as the frost dates
   of every garden in the area.
 - Formal regional normals must come from the Environment and Climate Change Canada 1991–2020 normals (composite normals
-  need at least 15 years of data in the period). Those have not been retrieved yet.
+  need at least 15 years of data in the period). Comox normals have been retrieved as distant station context;
+  they do not establish normals for Errington. See `reports/CLIMATE_EVIDENCE_AUDIT.md`.
 - Coombs and Qualicum Beach Airport are the nearby stations named by the owner. The third-party site used for their
   distances and record lengths is not an authoritative source; confirm against ECCC station metadata before publishing figures.
 - April 15 and October 15 are **provisional calendar planning dates, not verified frost probabilities**, and are not
@@ -55,5 +56,5 @@ instruction exists only in the session record, not as a signed document, so the 
 
 ## Still open
 
-Garden elevation and exact location, ECCC 1991–2020 normals, and
+Garden elevation and exact location, locally applicable climate normals, and
 site-specific frost exposure.

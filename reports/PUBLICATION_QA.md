@@ -1,7 +1,7 @@
 # Publication QA
 
 Overall navigation status: **PASS**.
-Repository inventory: `reports/REPOSITORY_INVENTORY.json` (`e408d2186bded058546686a7901b545e4d94a0f1e5085e72093b6687de7c8ba3`).
+Repository inventory: `reports/REPOSITORY_INVENTORY.json` (`397da3d8323594e27e44d13c219db993531e4b42da2f821042eb759fb27ae35d`).
 
 | PDF | Pages | Dimensions (pt) | Bookmarks | Internal links | Broken links | Bytes |
 |---|---:|---|---:|---:|---:|---:|
