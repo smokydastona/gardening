@@ -45,6 +45,17 @@ plant, climate, or rights questions. The Environment Canada
 was indexed as a possible alternative to the `www.climat` URL below, but its live availability
 and any redirect from the original are unconfirmed.
 
+The standalone link checker caches successful HTTP checks for seven days under
+`build/research/link-cache/`; each cached result retains its original check timestamp and is
+labelled `fresh`. Pass `--refresh` to bypass the cache, or `--cache-ttl-days 0` to disable
+reuse. Failed, stale, and inaccessible URLs never become successful cache entries. Requests
+are serialized per host, transient failures receive bounded retries, and an HTTP 429 or
+`Retry-After` defers later uncached URLs on that host until the recorded retry time, including
+across runs that restore the cache. The job still fails for blocked, deferred, or failed URLs
+and uploads its report; its Actions cache preserves successful results even when a check fails.
+Caching availability does not verify content or claims, and it does not bypass host access
+restrictions.
+
 The opt-in command `gardening research taxonomy --provider gbif` queries the GBIF Species
 Match API for recorded plant names, with a one-second interval between registry requests
 and a 90-day cache under `build/research/gbif-cache/`. It writes a JSON candidate report

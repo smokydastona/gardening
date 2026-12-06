@@ -1,9 +1,12 @@
+import datetime
 import io
 import socket
 import subprocess
 import sys
+import threading
 import urllib.error
 from email.message import Message
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from unittest.mock import patch
 
@@ -62,6 +65,103 @@ def test_dns_and_http_errors_are_distinct():
     assert result["final_url"] == "https://example.org/final"
 
 
+def test_link_cache_reuses_only_fresh_success_and_preserves_check_time(tmp_path, monkeypatch):
+    url = "https://example.org/page"
+    success = {
+        "url": url, "status": "reachable", "http_status": 200,
+        "final_url": url, "content_type": "text/html",
+    }
+    calls = []
+    monkeypatch.setattr(links, "check_url", lambda value: calls.append(value) or success.copy())
+
+    original = links.check_host([url], tmp_path, 60, sleep=lambda _: None)[0]
+    cached = links.check_host([url], tmp_path, 60, sleep=lambda _: None)[0]
+    assert calls == [url]
+    assert cached["cache"] == "fresh"
+    assert cached["checked_at_utc"] == original["checked_at_utc"]
+
+    stale = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=1)
+    entry_path = links._cache_path(tmp_path, url)
+    entry_path.write_text(entry_path.read_text().replace(original["checked_at_utc"], stale.isoformat()))
+    links.check_host([url], tmp_path, 60, sleep=lambda _: None)
+    assert calls == [url, url]
+
+
+def test_failed_refresh_removes_previous_success_and_remains_failure(tmp_path, monkeypatch):
+    url = "https://example.org/page"
+    monkeypatch.setattr(links, "check_url", lambda value: {
+        "url": value, "status": "reachable", "http_status": 200,
+        "final_url": value, "content_type": "text/html",
+    })
+    links.check_host([url], tmp_path, 60, sleep=lambda _: None)
+    monkeypatch.setattr(links, "check_url", lambda value: {
+        "url": value, "status": "http-error", "http_status": 403,
+    })
+    result = links.check_host([url], tmp_path, 60, refresh=True, sleep=lambda _: None)[0]
+    assert result["status"] == "http-error"
+    assert result["attempts"] == 1
+    assert not links._cache_path(tmp_path, url).exists()
+
+
+def test_transient_retry_and_rate_limit_defers_other_urls(tmp_path, monkeypatch):
+    urls = ["https://example.org/one", "https://example.org/two"]
+    responses = iter([
+        {"url": urls[0], "status": "network-error"},
+        {"url": urls[0], "status": "http-error", "http_status": 429, "retry_after": "120"},
+    ])
+    calls = []
+    monkeypatch.setattr(links, "check_url", lambda url: calls.append(url) or next(responses))
+    waits = []
+    result = links.check_host(urls, tmp_path, 60, sleep=waits.append)
+    assert calls == [urls[0], urls[0]]
+    assert result[0]["attempts"] == 2
+    assert result[0]["retry_after_seconds"] == 120
+    assert result[1]["status"] == "deferred-host"
+    assert not links._cache_path(tmp_path, urls[0]).exists()
+    resumed = links.check_host(urls, tmp_path, 60, sleep=lambda _: None)
+    assert [row["status"] for row in resumed] == ["deferred-host", "deferred-host"]
+    assert waits == [1, 0.5]
+
+
+def test_cache_rejects_malformed_or_non_success_records(tmp_path):
+    url = "https://example.org/page"
+    path = links._cache_path(tmp_path, url)
+    path.write_text('{"url":"https://example.org/page","status":"reachable","http_status":403}')
+    assert links._cached_success(
+        tmp_path, url, datetime.datetime.now(datetime.timezone.utc), 60
+    ) is None
+
+
+def test_real_local_http_retry_and_cache(tmp_path):
+    class Handler(BaseHTTPRequestHandler):
+        requests = 0
+
+        def do_GET(self):
+            Handler.requests += 1
+            self.send_response(503 if Handler.requests == 1 else 200)
+            self.send_header("Content-Type", "text/plain")
+            self.end_headers()
+            self.wfile.write(b"ok")
+
+        def log_message(self, format, *args):
+            pass
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    thread = threading.Thread(target=server.serve_forever)
+    thread.start()
+    try:
+        url = f"http://127.0.0.1:{server.server_port}/source"
+        result = links.check_host([url], tmp_path, 60, sleep=lambda _: None)[0]
+        assert result["status"] == "reachable"
+        assert result["attempts"] == 2
+        assert links.check_host([url], tmp_path, 60, sleep=lambda _: None)[0]["cache"] == "fresh"
+        assert Handler.requests == 2
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join()
+
+
 def test_source_metadata_extracts_headings_and_taxon_match():
     assert sources.describe_content("html", b"<title>Climate</title><h1>Nanaimo</h1>") == {
         "title": "Climate",
@@ -91,6 +191,8 @@ def test_research_link_workflow_runs_without_cli_dependencies():
     steps = workflow["jobs"]["research-links"]["steps"]
     link_step = next(step for step in steps if step.get("name") == "Check candidate research links")
     assert link_step["run"] == "python check_research_links.py"
+    save_step = next(step for step in steps if step.get("name") == "Save successful link checks")
+    assert "always()" in save_step["if"]
     subprocess.run(
         [sys.executable, "-S", "-c", "import check_research_links"],
         cwd=root,
