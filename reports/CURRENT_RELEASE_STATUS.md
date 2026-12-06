@@ -3,7 +3,7 @@
 **Release decision: NOT READY FOR PUBLICATION.** This report reads current source, verification, asset, and PDF records. It does not treat populated fields or generated artwork as independent verification or approval.
 
 Regenerate with `python generate_release_status.py`.
-Repository inventory: `reports/REPOSITORY_INVENTORY.json` (ID `8b1c6961ca6e363a3296cac921e44d1356fc5a5b48401fd8b6eab51ad1e472d0`, generated 2026-12-06T02:22:03+00:00; branch `main`; source commit `4b7b473be146c3bed3f3de4e0827b970901bad45`). Source SHA-256 values are listed in the machine-readable inventory.
+Repository inventory: `reports/REPOSITORY_INVENTORY.json` (ID `b192887f3cdef17154662aa1579db5acab1fe61d83f458261b78bc065afb1329`, generated 2026-12-06T02:34:49+00:00; branch `main`; source commit `9a62bbefe555286a54de2313251c76824b3099c8`). Source SHA-256 values are listed in the machine-readable inventory.
 Current scope inventory: 137 plants, 359 calendar entries, 57 educational figures, 70 historical images, 11 tracked publications and 2619 PDF pages. Valid current 300-DPI renders: 2619; human-inspected: 0; AI-screened: 106 (0 flagged; 2513 without valid AI screening). AI screening is not human inspection or publication approval.
 
 ## Source and scope

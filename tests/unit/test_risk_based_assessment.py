@@ -37,12 +37,14 @@ PROVIDERS = {
     "powo": ("Kew POWO", "https://powo.science.kew.org/taxon/1"),
     "eflora": ("E-Flora BC", "https://linnet.geog.ubc.ca/record/1"),
     "bcgov": ("BC Species and Ecosystems Explorer", "https://a100.gov.bc.ca/record/1"),
+    "burke": ("Burke Herbarium", "https://burkeherbarium.org/record/1"),
+    "osu": ("Oregon State Extension", "https://extension.oregonstate.edu/record/1"),
 }
 
 
 def _source(repo: Path, source_id: str, provider: str, claims: dict, taxon=TAXON) -> dict:
     publisher, url = PROVIDERS[provider]
-    lines = ["Species profile"]
+    lines = ["Species profile", f"Publisher: {publisher}"]
     lines.extend(f"{name}: {value}" for name, value in taxon.items())
     lines.extend(f"{name}: {value}" for name, value in claims.items())
     path = repo / "snapshots" / f"{source_id}.json"
@@ -58,6 +60,9 @@ def _source(repo: Path, source_id: str, provider: str, claims: dict, taxon=TAXON
         "sha256": hashlib.sha256(raw).hexdigest(),
         "accessed_at": date.today().isoformat(),
         "publication_id": f"profile-{source_id}",
+        "independent_source_group": provider,
+        "source_lineage": [f"original-{provider}"],
+        "independence_assessment": "Separate original synthetic fixture",
         "retrieval_method": "official_institution_record",
         "content_type": "text/plain; charset=utf-8",
         "http_status": 200,
@@ -128,6 +133,8 @@ def _dossier(repo: Path, *, corroborated: bool = True) -> dict:
         _source(repo, "kew", "powo", kew_claims),
         _source(repo, "flora", "eflora", {**TRAITS, "ecology": claims["ecology"]}),
         _source(repo, "safety", "bcgov", {"safety": claims["safety"]}),
+        _source(repo, "ecology-second", "burke", {"ecology": claims["ecology"]}),
+        _source(repo, "safety-second", "osu", {"safety": claims["safety"]}),
     ]
     citations = {}
     for claim, value in claims.items():
@@ -142,17 +149,6 @@ def _dossier(repo: Path, *, corroborated: bool = True) -> dict:
                     "excerpt": f"{claim}: {observed}",
                     "observed_value": observed,
                 })
-            if claim in TAXON:
-                available = False
-            else:
-                available = claim in {
-                    key
-                    for key in ({**TRAITS} if source["source_id"] == "kew" else
-                                {**TRAITS, "ecology": claims["ecology"]} if source["source_id"] == "flora" else
-                                {"safety": claims["safety"]})
-                }
-            if available and claim not in facts:
-                raise AssertionError(f"test citation missing {claim}")
         citations[claim] = {"value": value, "citations": ids}
     if not corroborated:
         for claim, assertion in citations.items():
@@ -220,6 +216,10 @@ def test_tier_one_authorizes_illustration_with_independent_sources_and_cc0(tmp_p
     assert assessment.classification == "tier_1"
     assert assessment.publication_eligible and assessment.illustration_eligible
     assert assessment.completeness == 1
+    assert assessment.claim_corroboration["growth_habit"] == {
+        "supporting_source_ids": ["flora", "kew"],
+        "documented_independent_pair": True,
+    }
     check = check_evidence(evidence, _row(), tmp_path)
     assert check.eligible
     assert check.assessment["classification"] == "tier_1"
@@ -244,7 +244,7 @@ def test_gbif_record_adapter_maps_only_exact_taxonomic_fields(tmp_path):
 
 
 def test_tier_two_omits_unsupported_traits_and_remains_qualified(tmp_path):
-    evidence = _dossier(tmp_path, corroborated=False)
+    evidence = _dossier(tmp_path)
     evidence["assessment_claims"].pop("flower_colour")
     evidence["trait_applicability"]["flower_colour"] = "unknown"
     assessment = assess_dossier(evidence, tmp_path)
@@ -254,6 +254,35 @@ def test_tier_two_omits_unsupported_traits_and_remains_qualified(tmp_path):
     prompt = build_prompt(check.prompt_evidence, "perennial", "")["prompt"]
     assert "flower colour: document" not in prompt
     assert "lanceolate" in prompt
+
+
+def test_single_source_claims_do_not_authorize_publication(tmp_path):
+    evidence = _dossier(tmp_path, corroborated=False)
+    assessment = assess_dossier(evidence, tmp_path)
+    assert assessment.classification == "tier_3"
+    assert not assessment.publication_eligible and not assessment.illustration_eligible
+    assert "claim growth_habit lacks documented independent corroboration" in assessment.blockers
+    assert not check_evidence(evidence, _row(), tmp_path).eligible
+
+
+def test_publisher_difference_does_not_establish_independence(tmp_path):
+    evidence = _dossier(tmp_path)
+    flora = evidence["assessment_sources"][1]
+    flora["source_lineage"] = list(evidence["assessment_sources"][0]["source_lineage"])
+    assessment = assess_dossier(evidence, tmp_path)
+    assert not assessment.publication_eligible
+    assert "claim growth_habit lacks documented independent corroboration" in assessment.blockers
+    assert not assessment.claim_corroboration["growth_habit"]["documented_independent_pair"]
+
+
+def test_missing_lineage_or_same_publication_fails_corroboration(tmp_path):
+    evidence = _dossier(tmp_path)
+    flora = evidence["assessment_sources"][1]
+    flora.pop("source_lineage")
+    assert not assess_dossier(evidence, tmp_path).publication_eligible
+    flora["source_lineage"] = ["original-eflora"]
+    flora["publication_id"] = evidence["assessment_sources"][0]["publication_id"]
+    assert not assess_dossier(evidence, tmp_path).publication_eligible
 
 
 def test_conflicting_taxonomy_and_morphology_only_prompts_conflict_block(tmp_path):

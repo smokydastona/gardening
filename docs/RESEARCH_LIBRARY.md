@@ -85,6 +85,10 @@ targeted review results; the shared illustration gate and prompt builder consume
 assessment. Tier 2 cannot draw unsupported traits, and final artwork still requires
 hash-bound botanical, art-direction, and publication-rights reviews. The assessor's
 deterministic source/citation checks do not replace expert interpretation of ambiguous prose.
+For automated dossiers, every supported claim also requires a documented independent
+source pair with distinct publisher, publication, source group, hash and non-overlapping
+recorded lineage. See [botanical verification](BOTANICAL_VERIFICATION.md) for the required
+metadata and limitations; distinct domains or two copies of one study are not independence.
 
 The [all-plant hosted discovery run](https://github.com/smokydastona/gardening/actions/runs/47567632984)
 failed with 37 provider errors: one OpenAlex rate limit, 33 subsequent OpenAlex open-circuit
@@ -115,6 +119,7 @@ Flora Online can disagree; document differences rather than silently selecting a
 |---|---|---|
 | Plants of the World Online | https://powo.science.kew.org/ | Kew names, synonymy, distributions, descriptions |
 | Kew name and synonymy resources | https://www.kew.org/science/collections-and-resources/data-and-digital/names-and-taxonomy | World Checklist of Vascular Plants and related resources |
+| International Plant Names Index | https://www.ipni.org/ | Nomenclatural names and publications; not itself an accepted-name determination |
 | World Flora Online | https://www.worldfloraonline.org/ | Independent taxonomy comparison |
 | World Flora Online search | https://www.worldfloraonline.org/search?query= | Taxon search; record the resulting taxon URL |
 | eFloras | https://www.efloras.org/ | Flora treatments |
@@ -197,6 +202,7 @@ claim-level evidence.
 | Historical data search, supplied URL | https://www.climat.meteo.gc.ca/historical_data/search_historic_data_e.html | Historical observations; hostname and redirect unconfirmed |
 | Historical data search | https://climate.weather.gc.ca/historical_data/search_historic_data_e.html | Indexed alternative; live access unconfirmed |
 | ClimateData.ca | https://climatedata.ca/ | Climate data and projections |
+| Pacific Climate Impacts Consortium | https://pacificclimate.org/ | Regional climate research and datasets; distinguish projections from observations |
 | Canadian plant hardiness | https://planthardiness.gc.ca/ | Canadian zone information |
 | Canadian hardiness page | https://planthardiness.gc.ca/index.php?lang=en&m=15 | Interactive information candidate |
 | Canadian hardiness dataset | https://open.canada.ca/data/en/dataset/adda404d-93e4-48e9-b6bf-5d1d3952ff22 | Canadian zones and data |
@@ -227,6 +233,13 @@ without independent local justification.
 | Royal Horticultural Society | https://www.rhs.org.uk/ | Plant profiles and cultivation |
 | University of Minnesota vegetables | https://extension.umn.edu/vegetables | General vegetable growing |
 | Utah State yard and garden | https://extension.usu.edu/yardandgarden/ | General horticultural guidance |
+| PNW insect handbook | https://pnwhandbooks.org/insect | Pest identification and management research lead |
+| PNW plant disease handbook | https://pnwhandbooks.org/plantdisease | Disease identification and management research lead |
+| PNW weed handbook | https://pnwhandbooks.org/weed | Weed identification and management research lead |
+
+Check the date and source of each handbook entry. US pesticide guidance is not Canadian
+registration or a Canadian label; check the current applicable Canadian product label and BC
+requirements before proposing any treatment.
 
 ## Images, illustration, and rights
 

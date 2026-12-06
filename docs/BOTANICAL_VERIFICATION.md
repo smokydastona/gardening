@@ -58,13 +58,27 @@ source citation. No missing value is inferred. Unsupported non-critical morpholo
 excluded from illustration prompts; the four critical illustration traits and unresolved
 safety/ecology claims block eligibility.
 
+For each claim actually supported in an automated dossier, policy `risk-evidence-v2` requires
+two cited, hash-distinct sources with different approved publishers, publication IDs, and
+`independent_source_group` values. Each source must also provide a non-empty `source_lineage`
+list of underlying publication or dataset identifiers and an `independence_assessment`
+explaining the basis for its grouping. The two lineage lists must not overlap. These fields
+must reflect examined provenance, not assumptions derived from different domains. Missing or
+unknown lineage, a shared original publication or dataset, or single-source support blocks
+automated eligibility. The assessment emits supporting source IDs and whether a documented
+pair exists for each supported claim. These checks do not prove that the declared lineage is
+complete, that the sources agree scientifically, or that a claim applies to Errington; review
+the records, interpretation and geographic applicability before publication. Legacy dossiers
+still use their separate named-human evidence gate and are not represented as satisfying this
+automated claim-level rule.
+
 Classification is deterministic:
 
 | Tier | Rule | Result |
 |---|---|---|
-| 1 — strong | Exact taxon and every applicable morphology field are sourced; taxonomy and critical morphology claims have independent publishers; risk claims are resolved; image identity, integrity, usage rights, and required views pass | Publication eligible and illustration candidate may be generated |
-| 2 — adequate | At least one authoritative source supports the exact taxon, each critical illustration claim and each risk claim; non-critical unknown details are omitted; no material conflict or unresolved photo-rights/identity issue exists | Qualified publication; illustration only if its used details and references pass |
-| 3 — insufficient | Taxonomy is unresolved, sources conflict, a critical/risk claim lacks support, or a proposed reference has unresolved identity, integrity, or rights | Targeted review queue; no automatic authorization |
+| 1 — strong | All supported claims have documented independent corroboration; exact taxon and all applicable morphology are sourced; risk and image checks pass | Evidence eligible; illustration candidate may be generated |
+| 2 — adequate | All supported claims have documented independent corroboration; critical and risk claims are supported; non-critical unknown details are omitted; no material conflict or unresolved photo-rights/identity issue exists | Qualified evidence eligibility; illustration only if its used details and references pass |
+| 3 — insufficient | Any supported claim lacks documented independent corroboration, taxonomy is unresolved, sources conflict, a critical/risk claim lacks support, or a proposed reference has unresolved identity, integrity, or rights | Targeted review queue; no automatic authorization |
 
 The assessment stores its classification, confidence label, morphology completeness, accepted
 claims, per-source integrity results, image issues, blockers, and targeted review queue. This

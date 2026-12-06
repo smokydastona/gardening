@@ -19,6 +19,17 @@ header; the data-model validator rejects rows with missing or extra cells.
 independence group until shared authorship or underlying evidence has been assessed.
 `contradicts_claim_ids` uses semicolon-separated claim IDs.
 
+### Automated dossier source lineage
+
+Schema-v1 `assessment_sources` can record `independent_source_group` (a reviewed group
+identifier), `source_lineage` (a non-empty list of underlying publication or dataset IDs),
+and `independence_assessment` (the rationale for the grouping). The version-2 assessment
+policy requires a corroborating pair for each supported claim, including distinct publishers,
+groups, publication IDs and hashes, and non-overlapping lineage identifiers. It records
+`claim_corroboration` per claim in its output. These fields describe assessed provenance;
+they are not auto-populated from hostnames, and their presence does not prove independence.
+Missing or unknown values fail closed for automated eligibility.
+
 ### Standards informing the evidence schema
 
 The claim-source schema is informed by, not derived from, FAIR Principles, Dublin Core

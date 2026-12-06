@@ -16006,6 +16006,7 @@
         "docs/SOURCE_POLICY.md",
         "docs/BOTANICAL_VERIFICATION.md",
         "docs/LOCAL_CLIMATE_METHODOLOGY.md",
+        "docs/BOTANICAL_VERIFICATION.md",
         "docs/ILLUSTRATION_POLICY.md",
         "docs/GARDENING_REFERENCE_CATALOG.md",
         "claims/CLAIM_SOURCES.csv",
@@ -27267,6 +27268,7 @@
         "gardening.illustrations.evidence",
         "gardening.research.client",
         "hashlib",
+        "itertools",
         "json",
         "pathlib",
         "re",
@@ -28461,7 +28463,7 @@
       "workflow_references": []
     }
   },
-  "reference_count": 611,
+  "reference_count": 612,
   "references": [
     {
       "kind": "workflow-action",
@@ -30221,6 +30223,11 @@
     {
       "kind": "markdown-link",
       "source": "docs/RESEARCH_LIBRARY.md",
+      "target": "docs/BOTANICAL_VERIFICATION.md"
+    },
+    {
+      "kind": "markdown-link",
+      "source": "docs/RESEARCH_LIBRARY.md",
       "target": "docs/GARDENING_REFERENCE_CATALOG.md"
     },
     {
@@ -31520,6 +31527,6 @@
     }
   ],
   "schema_version": 1,
-  "source_commit": "4b7b473be146c3bed3f3de4e0827b970901bad45",
+  "source_commit": "9a62bbefe555286a54de2313251c76824b3099c8",
   "tracked_file_count": 3808
 }

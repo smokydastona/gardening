@@ -8,6 +8,7 @@ import re
 from collections import Counter
 from dataclasses import dataclass, field
 from datetime import date, datetime, timezone
+from itertools import combinations
 from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qsl, urlsplit
@@ -17,7 +18,7 @@ from PIL import Image, UnidentifiedImageError
 from gardening.research.client import ResearchClient
 
 GBIF_BACKBONE = "d7dddbf4-2cf0-4f39-9b2a-bb099caae36c"
-POLICY_VERSION = "risk-evidence-v1"
+POLICY_VERSION = "risk-evidence-v2"
 SEARCH_PATH = re.compile(r"(?:^|/)(?:search|match|autocomplete)(?:/|$)", re.I)
 TAXON_CLAIMS = (
     "accepted_name", "taxonomic_authorship", "taxonomic_family",
@@ -62,6 +63,7 @@ class DossierAssessment:
     publication_eligible: bool = False
     illustration_eligible: bool = False
     supported_claims: dict[str, str] = field(default_factory=dict)
+    claim_corroboration: dict[str, dict[str, Any]] = field(default_factory=dict)
     trait_status: dict[str, str] = field(default_factory=dict)
     sources: list[dict[str, Any]] = field(default_factory=list)
     image_issues: list[str] = field(default_factory=list)
@@ -77,6 +79,7 @@ class DossierAssessment:
             "publication_eligible": self.publication_eligible,
             "illustration_eligible": self.illustration_eligible,
             "supported_claims": self.supported_claims,
+            "claim_corroboration": self.claim_corroboration,
             "trait_status": self.trait_status,
             "sources": self.sources,
             "image_issues": self.image_issues,
@@ -109,6 +112,49 @@ def _json_pointer(value: object, pointer: object) -> object:
         else:
             return None
     return value
+
+
+def _independence_metadata(source: dict) -> dict[str, Any]:
+    def meaningful(value: object) -> bool:
+        return (
+            isinstance(value, str)
+            and bool(value.strip())
+            and value.strip().casefold() not in {
+                "unknown", "unverified", "pending", "none", "n/a", "not assessed"
+            }
+        )
+
+    group = source.get("independent_source_group")
+    lineage = source.get("source_lineage")
+    assessment = source.get("independence_assessment")
+    if not (
+        meaningful(group)
+        and meaningful(assessment)
+        and isinstance(lineage, list)
+        and lineage
+        and all(meaningful(item) for item in lineage)
+    ):
+        return {}
+    return {
+        "independent_source_group": group.strip().casefold(),
+        "source_lineage": sorted({item.strip().casefold() for item in lineage}),
+        "independence_assessment": assessment.strip(),
+    }
+
+
+def _has_independent_pair(sources: list[dict[str, Any]]) -> bool:
+    for first, second in combinations(sources, 2):
+        if not first.get("source_lineage") or not second.get("source_lineage"):
+            continue
+        if (
+            first["independence_key"] != second["independence_key"]
+            and first["independent_source_group"] != second["independent_source_group"]
+            and first["publication_id"] != second["publication_id"]
+            and first["sha256"] != second["sha256"]
+            and set(first["source_lineage"]).isdisjoint(second["source_lineage"])
+        ):
+            return True
+    return False
 
 
 def _assessment_source(repo: Path, source: object, accepted_name: str) -> tuple[dict, dict | None]:
@@ -202,9 +248,10 @@ def _assessment_source(repo: Path, source: object, accepted_name: str) -> tuple[
         problems.append("source record does not identify the exact accepted taxon")
     if adapter == "quoted_evidence_v1" and accepted_name not in record["_raw_text"]:
         problems.append("quoted source does not identify the exact accepted taxon")
-    result["publication_id"] = str(source.get("publication_id", "")).casefold()
+    result["publication_id"] = str(source.get("publication_id", "")).strip().casefold()
     result["sha256"] = source.get("sha256", "")
     result["url"] = url
+    result.update(_independence_metadata(source))
     result["accepted"] = not problems
     return result, record if not problems else None
 
@@ -238,7 +285,7 @@ def assess_dossier(evidence: dict, repo: Path) -> DossierAssessment:
     if not isinstance(claims, dict):
         claims = {}
         out.blockers.append("assessment_claims must be an object")
-    support: dict[str, dict[str, str]] = {}
+    support: dict[str, list[dict[str, Any]]] = {}
     allowed = {*TAXON_CLAIMS, *MORPHOLOGY_CLAIMS, *RISK_CLAIMS}
     for claim, assertion in claims.items():
         if claim not in allowed or not isinstance(assertion, dict):
@@ -254,8 +301,7 @@ def assess_dossier(evidence: dict, repo: Path) -> DossierAssessment:
             and not (claim in MORPHOLOGY_CLAIMS and value.strip().casefold() == "not applicable")
         ):
             continue
-        valid_support: dict[str, str] = {}
-        cited_hashes: set[str] = set()
+        valid_support: list[dict[str, Any]] = []
         observed_values = set()
         for citation in citations:
             if not isinstance(citation, dict) or citation.get("source_id") not in records:
@@ -297,10 +343,7 @@ def assess_dossier(evidence: dict, repo: Path) -> DossierAssessment:
                 continue
             observed_values.add(observed)
             if observed == value:
-                content_hash = source_info.get("sha256", "")
-                if content_hash not in cited_hashes:
-                    valid_support[source_info["independence_key"]] = content_hash
-                    cited_hashes.add(content_hash)
+                valid_support.append(source_info)
         if len(observed_values) > 1:
             out.blockers.append(f"contradictory authoritative records for {claim}")
         if assertion.get("conflicting_evidence") is True:
@@ -355,12 +398,22 @@ def assess_dossier(evidence: dict, repo: Path) -> DossierAssessment:
         if risk not in out.supported_claims:
             out.blockers.append(f"{risk} risk assessment is unresolved")
 
+    for claim in out.supported_claims:
+        supporting_sources = support.get(claim, [])
+        corroborated = _has_independent_pair(supporting_sources)
+        out.claim_corroboration[claim] = {
+            "supporting_source_ids": sorted({source["source_id"] for source in supporting_sources}),
+            "documented_independent_pair": corroborated,
+        }
+        if not corroborated:
+            out.blockers.append(
+                f"claim {claim} lacks documented independent corroboration"
+            )
+
     image_issues, _ = _assessed_references(evidence, repo, accepted_name)
     out.image_issues = image_issues
     if not out.blockers:
         out.publication_eligible = True
-        tier_one_claims = {*TAXON_CLAIMS, *CRITICAL_CLAIMS}
-        strong_support = all(len(support.get(claim, {})) >= 2 for claim in tier_one_claims)
         complete = all(status in {"documented", "not_applicable"} for status in out.trait_status.values())
         unresolved_image_identity_or_rights = any(
             any(term in issue.casefold() for term in (
@@ -372,7 +425,7 @@ def assess_dossier(evidence: dict, repo: Path) -> DossierAssessment:
         if unresolved_image_identity_or_rights:
             out.publication_eligible = False
             out.classification, out.confidence = "tier_3", "insufficient"
-        elif strong_support and complete and not image_issues:
+        elif complete and not image_issues:
             out.classification, out.confidence = "tier_1", "strong"
             out.illustration_eligible = True
         else:
