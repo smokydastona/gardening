@@ -228,3 +228,90 @@ def test_openplantdb_crossref_matches_species_and_marks_leads_unverified():
     assert rows[1]["match_level"] == "none" and {r["status"] for r in rows} == {
         "secondary-lead-unverified"
     }
+
+
+def test_openplantdb_ambiguous_species_does_not_select_arbitrary_cultivar():
+    from gardening.research import openplantdb
+
+    registry = [
+        {
+            "plant_id": "p1",
+            "display_name": "Bean",
+            "latin_name": "Phaseolus vulgaris",
+            "category": "vegetable",
+        }
+    ]
+    plants = [
+        {"slug": "one", "scientific_name": "Phaseolus vulgaris", "sun": "full"},
+        {"slug": "two", "scientific_name": "Phaseolus vulgaris", "sun": "shade"},
+    ]
+    for candidates in (plants, list(reversed(plants))):
+        row = openplantdb.crossref(registry, candidates, "commit", "sha256")[0]
+        assert row["match_level"] == "species" and row["matched_records"] == 2
+        assert row["species_level_slug"] == row["sun"] == ""
+        assert row["source_dataset_sha256"] == "sha256"
+        assert row["status"] == "secondary-lead-unverified"
+
+
+def test_openplantdb_does_not_treat_missing_or_group_names_as_species():
+    from gardening.research import openplantdb
+
+    registry = [
+        {"plant_id": "p1", "display_name": "Unknown", "latin_name": "", "category": "flower"},
+        {
+            "plant_id": "p2",
+            "display_name": "Group",
+            "latin_name": "Rosa spp.",
+            "category": "flower",
+        },
+        {
+            "plant_id": "p3",
+            "display_name": "Hybrid",
+            "latin_name": "Rosa × alba",
+            "category": "flower",
+        },
+    ]
+    plants = [
+        {"slug": "unknown", "scientific_name": ""},
+        {"slug": "group", "scientific_name": "Rosa spp."},
+        {"slug": "rose", "scientific_name": "Rosa alba"},
+    ]
+    rows = openplantdb.crossref(registry, plants, "commit")
+    assert [row["match_level"] for row in rows] == ["none", "genus-only", "genus-only"]
+    assert all(not row["species_level_slug"] for row in rows)
+
+
+def test_openplantdb_rejects_mismatched_dataset_blob(tmp_path, monkeypatch):
+    from gardening.research import openplantdb
+
+    (tmp_path / "plants.json").write_text("[]")
+    monkeypatch.chdir(tmp_path)
+    with pytest.raises(SystemExit):
+        openplantdb.main([str(tmp_path), "a" * 40, "--expected-blob-sha", "b" * 40])
+    assert not (tmp_path / "reports" / "OPENPLANTDB_CROSSREF.csv").exists()
+
+
+def test_openplantdb_cli_generates_hash_bound_candidate_report(tmp_path, monkeypatch):
+    import csv
+
+    from gardening.research import openplantdb
+
+    data = json.dumps([
+        {"slug": "one", "scientific_name": "Phaseolus vulgaris", "category": "vegetable"},
+        {"slug": "two", "scientific_name": "Phaseolus vulgaris", "category": "vegetable"},
+    ]).encode()
+    (tmp_path / "plants.json").write_bytes(data)
+    (tmp_path / "plant_registry.csv").write_text(
+        "plant_id,display_name,latin_name,category\n"
+        "p1,Bean,Phaseolus vulgaris,vegetable\n"
+    )
+    blob = hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
+    monkeypatch.chdir(tmp_path)
+    assert openplantdb.main([str(tmp_path), "a" * 40, "--expected-blob-sha", blob]) == 0
+    with (tmp_path / "reports" / "OPENPLANTDB_CROSSREF.csv").open(newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    assert len(rows) == 1
+    assert rows[0]["matched_records"] == "2" and rows[0]["species_level_slug"] == ""
+    assert rows[0]["source_commit"] == "a" * 40
+    assert rows[0]["source_dataset_sha256"] == hashlib.sha256(data).hexdigest()
+    assert rows[0]["status"] == "secondary-lead-unverified"
