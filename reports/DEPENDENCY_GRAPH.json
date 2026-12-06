@@ -560,8 +560,7 @@
     "ERRINGTON_GROWER_HANDBOOK.md": {
       "kind": "file",
       "markdown_links": [
-        "docs/LOCAL_CLIMATE_METHODOLOGY.md",
-        "claims/CLAIM_SOURCES.csv",
+        "reports/ERRINGTON_HARDINESS_ZONE_RECONCILIATION.md",
         "docs/RESEARCH_LIBRARY.md",
         "ERRINGTON_MASTER_PLAN.md",
         "ERRINGTON_CALENDAR_FULL_TEXT.md"
@@ -623,8 +622,7 @@
         "ERRINGTON_CALENDAR_FULL_TEXT.md",
         "publications/historical/Vegetable_Gardening_Encyclopedia_With_Sp.pdf",
         "plant_registry.csv",
-        "docs/LOCAL_CLIMATE_METHODOLOGY.md",
-        "claims/CLAIM_SOURCES.csv",
+        "reports/ERRINGTON_HARDINESS_ZONE_RECONCILIATION.md",
         "docs/RESEARCH_LIBRARY.md",
         "ERRINGTON_MASTER_PLAN.md",
         "ERRINGTON_CALENDAR_FULL_TEXT.md",
@@ -27698,8 +27696,10 @@
       "markdown_links": [],
       "path": "tests/integration/test_automation_dashboard.py",
       "python_imports": [
+        "gardening.validation.visual_qa",
         "gardening.verification.dashboard",
-        "pathlib"
+        "pathlib",
+        "pypdf"
       ],
       "workflow_references": []
     },
@@ -28465,7 +28465,7 @@
       "workflow_references": []
     }
   },
-  "reference_count": 612,
+  "reference_count": 611,
   "references": [
     {
       "kind": "workflow-action",
@@ -29705,17 +29705,12 @@
     {
       "kind": "markdown-link",
       "source": "ERRINGTON_GROWER_HANDBOOK.md",
-      "target": "claims/CLAIM_SOURCES.csv"
-    },
-    {
-      "kind": "markdown-link",
-      "source": "ERRINGTON_GROWER_HANDBOOK.md",
-      "target": "docs/LOCAL_CLIMATE_METHODOLOGY.md"
-    },
-    {
-      "kind": "markdown-link",
-      "source": "ERRINGTON_GROWER_HANDBOOK.md",
       "target": "docs/RESEARCH_LIBRARY.md"
+    },
+    {
+      "kind": "markdown-link",
+      "source": "ERRINGTON_GROWER_HANDBOOK.md",
+      "target": "reports/ERRINGTON_HARDINESS_ZONE_RECONCILIATION.md"
     },
     {
       "kind": "markdown-link",
@@ -29750,16 +29745,6 @@
     {
       "kind": "markdown-link",
       "source": "Errington_Gardening_Encyclopedia_Compiled.md",
-      "target": "claims/CLAIM_SOURCES.csv"
-    },
-    {
-      "kind": "markdown-link",
-      "source": "Errington_Gardening_Encyclopedia_Compiled.md",
-      "target": "docs/LOCAL_CLIMATE_METHODOLOGY.md"
-    },
-    {
-      "kind": "markdown-link",
-      "source": "Errington_Gardening_Encyclopedia_Compiled.md",
       "target": "docs/RESEARCH_LIBRARY.md"
     },
     {
@@ -29776,6 +29761,11 @@
       "kind": "markdown-link",
       "source": "Errington_Gardening_Encyclopedia_Compiled.md",
       "target": "publications/historical/Vegetable_Gardening_Encyclopedia_With_Sp.pdf"
+    },
+    {
+      "kind": "markdown-link",
+      "source": "Errington_Gardening_Encyclopedia_Compiled.md",
+      "target": "reports/ERRINGTON_HARDINESS_ZONE_RECONCILIATION.md"
     },
     {
       "kind": "markdown-link",
@@ -31125,6 +31115,11 @@
     {
       "kind": "python-import",
       "source": "tests/integration/test_automation_dashboard.py",
+      "target": "src/gardening/validation/visual_qa"
+    },
+    {
+      "kind": "python-import",
+      "source": "tests/integration/test_automation_dashboard.py",
       "target": "src/gardening/verification/dashboard"
     },
     {
@@ -31529,6 +31524,6 @@
     }
   ],
   "schema_version": 1,
-  "source_commit": "f0f0ab8967552e8ef7352f3f0ddbfac3ae93476c",
+  "source_commit": "cbf3f42a63c684cb71768a2b3e5624efbd8cc787",
   "tracked_file_count": 3808
 }

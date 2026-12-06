@@ -1,5 +1,8 @@
 from pathlib import Path
 
+from pypdf import PdfReader
+
+from gardening.validation.visual_qa import PUBLICATIONS
 from gardening.verification.dashboard import (
     _report_snapshot_status,
     build_automation_dashboard,
@@ -28,7 +31,9 @@ def test_dashboard_measures_coverage_without_promoting_integrity_to_approval():
     assert metrics["educational_figures"]["approved"] == 0
     assert metrics["historical_images"]["records"] == 70
     assert metrics["historical_images"]["rights_cleared"] == 0
-    assert metrics["pdf_pages"]["pages"] == 2619
+    assert metrics["pdf_pages"]["pages"] == sum(
+        len(PdfReader(REPOSITORY / filename).pages) for _, filename, _ in PUBLICATIONS
+    )
     assert metrics["pdf_pages"]["human_inspected_pages"] == 0
     assert metrics["pdf_pages"]["full_automated_visual_qa_passes"] == 0
     assert metrics["remediation"]["automatic_corrections_applied"] == 0

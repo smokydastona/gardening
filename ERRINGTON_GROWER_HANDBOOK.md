@@ -3,8 +3,10 @@
 This working handbook is for the moment when you have a question in the garden and a pencil in
 your pocket. It extends the core chapters; it does not turn the source calendar or the plant
 registry into verified recommendations. The source-reported frost anchors are approximately
-April 15 and October 15, not guarantees. The calendar's Zone 8a and the charts' Zone 8b remain
-unreconciled. Check current conditions, the plant's identity, and a suitable source before acting.
+April 15 and October 15, not guarantees. The calendar says Zone 8a and the charts say Zone 8b;
+the official Canadian map places the Errington gazetteer point in 8a. This is a provisional
+regional planning baseline, not a result for every garden. Check current conditions, the plant's
+identity, and a suitable source before acting.
 
 The extension resources at the end support general principles, not specific Errington dates.
 They were located through indexed summaries; their full pages were not accessible for this draft
@@ -21,13 +23,15 @@ calendar describes wet winters and dry summer spells; it is not a set of indepen
 local rainfall normals. A site's rain gauge and thermometer are useful observations, but a
 single year cannot establish a climate normal.
 
-**Hardiness planning label: 8a, provisional.** The supplied Errington calendar uses 8a
+**Canadian Plant Hardiness Zone 8a (1991–2020): provisional regional planning baseline.**
+The supplied Errington calendar uses 8a
 (PDF page 1, accessed 2026-11-28); the two supplied charts use 8b (title bands, accessed
-2026-11-28). The source documents do not identify their map system or edition. Neither an
-official map result for an Errington location nor an 8b microclimate has been independently
-verified. Treat 8a as the calendar's planning label, not a confirmed NRCan classification.
-See [local climate methodology](docs/LOCAL_CLIMATE_METHODOLOGY.md) and
-the [claim register](claims/CLAIM_SOURCES.csv) for sources and verification status.
+2026-11-28). The source documents do not identify their map system or edition. The NRCan
+1991–2020 Canadian hardiness polygon places the Errington gazetteer point in 8a; it does not
+establish conditions at an individual garden, and the result has not been independently
+human-verified. Canadian and USDA zones are different systems. See the
+[hardiness reconciliation](reports/ERRINGTON_HARDINESS_ZONE_RECONCILIATION.md) for the
+query, source, and limits.
 
 Growing degree days (GDD) are another way to describe accumulated warmth, not a planting date.
 One common daily calculation is the average of that day's maximum and minimum temperatures,

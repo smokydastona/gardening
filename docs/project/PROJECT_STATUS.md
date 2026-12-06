@@ -3,13 +3,13 @@
 This dashboard is generated from `reports/REPOSITORY_INVENTORY.json`, the build and hosted-CI attestations,
 and the current source registers. Regenerate it with `python3.12 build_all.py`.
 
-- **Branch / source commit:** `main` / `f0f0ab8967552e8ef7352f3f0ddbfac3ae93476c`
-- **Inventory ID:** `1a4dbae5c542210327bfd0c36953fca06096f665750e9ddd37737b6fd43b179d`
-- **Inventory generated:** `2026-12-06T03:12:58+00:00`
-- **Latest successful build:** PASS — 2026-12-06T03:10:32+00:00 on `f0f0ab8967552e8ef7352f3f0ddbfac3ae93476c`
+- **Branch / source commit:** `main` / `cbf3f42a63c684cb71768a2b3e5624efbd8cc787`
+- **Inventory ID:** `9fd73a317bab52ffe52c25a807d6f4f27db279fc240b19cb2e44a14de53ba700`
+- **Inventory generated:** `2026-12-06T03:30:20+00:00`
+- **Latest successful build:** PASS — 2026-12-06T03:20:35+00:00 on `cbf3f42a63c684cb71768a2b3e5624efbd8cc787`
 - **Latest hosted CI:** NOT VERIFIED — no hosted CI attestation matches this source commit
-- **Handbook:** `Errington_Complete_Gardening_Handbook.pdf` — 1010 pages,
-  SHA-256 `d51bd8aff915b91d7529f04491fe97af0a6652dd62da6e96342c2be59e8ba8c2`; edition version `0.2.0`
+- **Handbook:** `Errington_Complete_Gardening_Handbook.pdf` — 1011 pages,
+  SHA-256 `23c1c25b2af2cd9c0815750e8ec0eab4f3925af8aa9d8a12fb67b18d09fbe0d1`; edition version `0.2.0`
 
 ## Evidence and publication state
 
@@ -23,8 +23,8 @@ and the current source registers. Regenerate it with `python3.12 build_all.py`.
 | Educational figures | 57 | PASS — records retained |
 | Approved educational figures | 0 / 57 | NOT APPROVED |
 | Historical image records | 70 | PASS — review records retained |
-| Human-inspected publication pages | 0 / 2619 | PENDING |
-| Current hash-verified renders | 2619 / 2619 | PASS |
+| Human-inspected publication pages | 0 / 2621 | PENDING |
+| Current hash-verified renders | 1275 / 2621 | PENDING |
 
 ## Outstanding blockers
 

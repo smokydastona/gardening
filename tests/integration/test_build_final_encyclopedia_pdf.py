@@ -42,6 +42,24 @@ def test_compiled_encyclopedia_includes_core_handbook(tmp_path: Path) -> None:
     assert (tmp_path / OUTPUT_MD).read_text(encoding="utf-8") == compiled
 
 
+def test_compiled_climate_guidance_preserves_map_and_calendar_limits(tmp_path: Path) -> None:
+    root = Path(__file__).resolve().parents[2]
+    relevant = {"ERRINGTON_GROWER_HANDBOOK.md", "ERRINGTON_GARDENING_ENCYCLOPEDIA_MANUSCRIPT.md"}
+    for _title, file_name, _deck in SOURCE_FILES:
+        target = tmp_path / file_name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(
+            (root / file_name).read_text(encoding="utf-8") if file_name in relevant else "",
+            encoding="utf-8",
+        )
+    compiled = compile_markdown(tmp_path, load_sections(tmp_path))
+    assert "Errington gazetteer point in 8a" in compiled
+    assert "not a result for every garden" in compiled
+    assert "Transcription alone does not establish a recommendation" in compiled
+    assert "Neither an\nofficial map result" not in compiled
+    assert "calendar materials govern timing" not in compiled
+
+
 def test_pdf_build_has_paginated_contents_metadata_and_markdown_formatting(
     tmp_path: Path, monkeypatch
 ) -> None:

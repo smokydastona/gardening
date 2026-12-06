@@ -1,8 +1,8 @@
 # Automated verification and review dashboard
 
 - **Publication readiness:** NOT_READY
-- **Source commit:** `f0f0ab8967552e8ef7352f3f0ddbfac3ae93476c`
-- **Source inventory:** `1a4dbae5c542210327bfd0c36953fca06096f665750e9ddd37737b6fd43b179d`
+- **Source commit:** `cbf3f42a63c684cb71768a2b3e5624efbd8cc787`
+- **Source inventory:** `9fd73a317bab52ffe52c25a807d6f4f27db279fc240b19cb2e44a14de53ba700`
 - **Related reports current:** 16/16
 - **Policy:** `automation-coverage-v1`
 
@@ -17,7 +17,7 @@
 | Climate | 67 station records; 858 frost and 220 annual statistic rows; recommendation calculations validated: 0 |
 | Educational figures | 57/57 files mechanically checked; 0 approved |
 | Historical images | 0/70 rights-cleared |
-| PDF pages | 2619/2619 current renders; 106 AI-screened; 0 human-inspected |
+| PDF pages | 1275/2621 current renders; 106 AI-screened; 0 human-inspected |
 
 ## Targeted review backlog
 
@@ -25,7 +25,7 @@
 - Calendar recommendations: 359
 - Educational figures: 57
 - Historical images: 70
-- PDF pages without human inspection: 2619
+- PDF pages without human inspection: 2621
 
 The machine-readable JSON contains stable record IDs, unresolved fields, reason text, and SHA-256 digests for the inputs. These are outstanding review items, not approvals or corrections.
 
