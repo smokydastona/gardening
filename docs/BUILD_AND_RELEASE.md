@@ -131,8 +131,10 @@ commit, run `gardening audit-hosted-ci --require-ready`. It checks the current c
 CI, Build Encyclopedia, and Auto-rebuild deliverables runs and requires a completed successful
 conclusion with at least one successful job in each. Missing runs, failed jobs, zero-job
 `action_required` runs, stale commits, and a dirty worktree do not pass. Its local
-`reports/HOSTED_CI_STATUS.json` output is ignored because a CI record cannot remain current
-after another commit. CPU CI runs on pushes to `main` as well as pull requests.
+`build/hosted_ci/HOSTED_CI_STATUS.json` output is ignored because a CI record cannot remain
+current after another commit. The older tracked `reports/HOSTED_CI_STATUS.json` is a
+historical snapshot and is not used as current evidence. CPU CI runs on pushes to `main` as
+well as pull requests.
 
 ## Reader-facing deliverable
 

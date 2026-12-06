@@ -7,7 +7,7 @@ import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 
-OUT_PATH = Path("reports") / "HOSTED_CI_STATUS.json"
+OUT_PATH = Path("build") / "hosted_ci" / "HOSTED_CI_STATUS.json"
 REQUIRED_WORKFLOWS = (
     "CPU CI",
     "Build Encyclopedia",
@@ -96,6 +96,9 @@ def evaluate_workflows(
             }
         else:
             workflows[name] = _workflow_result(run, run.get("details"))
+            if workflows[name]["head_sha"] != head_sha:
+                workflows[name]["passed"] = False
+                workflows[name]["reason"] = "Workflow job evidence is for a different commit."
     return {
         "branch": branch,
         "head_sha": head_sha,
@@ -155,16 +158,8 @@ def audit(root: Path) -> dict:
     }
 
 
-def validate_report(root: Path) -> dict:
-    path = root / OUT_PATH
-    if not path.is_file():
-        return {
-            "errors": [f"Missing hosted CI status report: {OUT_PATH}"],
-            "ready": False,
-            "workflows": {},
-        }
-    report = json.loads(path.read_text(encoding="utf-8"))
-    branch, head_sha, worktree_clean = _git_state(root, ignore_status_report=True)
+def validate_evidence(report: dict, branch: str, head_sha: str, worktree_clean: bool) -> dict:
+    """Validate recorded run and job evidence for a specific clean checkout."""
     errors = []
     if branch != "main":
         errors.append(f"Hosted CI report is being checked on non-main branch {branch!r}.")
@@ -195,6 +190,19 @@ def validate_report(root: Path) -> dict:
                 f"{name}: successful job evidence is incomplete or not for the current commit."
             )
     return {"errors": errors, "ready": not errors, "workflows": workflows}
+
+
+def validate_report(root: Path) -> dict:
+    path = root / OUT_PATH
+    if not path.is_file():
+        return {
+            "errors": [f"Missing hosted CI status report: {OUT_PATH}"],
+            "ready": False,
+            "workflows": {},
+        }
+    report = json.loads(path.read_text(encoding="utf-8"))
+    branch, head_sha, worktree_clean = _git_state(root, ignore_status_report=True)
+    return validate_evidence(report, branch, head_sha, worktree_clean)
 
 
 def write_report(root: Path) -> dict:

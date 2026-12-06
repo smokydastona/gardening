@@ -17,7 +17,7 @@ from pathlib import Path
 from pypdf import PdfReader
 
 from gardening.publishing.encyclopedia_pdf import VERSION as ENCYCLOPEDIA_VERSION
-from gardening.validation import calendar_audit, visual_qa
+from gardening.validation import calendar_audit, hosted_ci, visual_qa
 
 INVENTORY_PATH = Path("reports/REPOSITORY_INVENTORY.json")
 CURRENT_BASELINE_PATH = Path("reports/IMPLEMENTATION_BASELINE_CURRENT.md")
@@ -25,7 +25,7 @@ PUBLICATION_QA_PATH = Path("PUBLICATION_QA_REPORT.md")
 PROJECT_STATUS_PATH = Path("docs/project/PROJECT_STATUS.md")
 PUBLICATION_REGISTER_PATH = Path("publications/manifests/PUBLICATION_REGISTER.json")
 BUILD_STATUS_PATH = Path("reports/BUILD_STATUS.json")
-HOSTED_CI_STATUS_PATH = Path("reports/HOSTED_CI_STATUS.json")
+HOSTED_CI_STATUS_PATH = hosted_ci.OUT_PATH
 CSV_INPUTS = (
     "plant_registry.csv",
     "errington_calendar_entries.csv",
@@ -43,6 +43,7 @@ HASH_INPUTS = (
     "SOURCE_SHA256SUMS.txt",
     "data/local_climate_evidence.json",
     "src/gardening/validation/visual_qa.py",
+    "src/gardening/validation/hosted_ci.py",
     "src/gardening/validation/pipeline.py",
     "src/gardening/reporting/repository_inventory.py",
     "src/gardening/reporting/project_reports.py",
@@ -757,14 +758,24 @@ def render_project_status(root: Path, inventory: dict) -> str:
     counts = inventory["counts"]
     repository = inventory["repository"]
     build_status = _read_json(root, BUILD_STATUS_PATH)
-    hosted_ci = _read_json(root, HOSTED_CI_STATUS_PATH)
+    ci_report = _read_json(root, HOSTED_CI_STATUS_PATH)
     source_commit = repository["commit_sha"]
     build_is_current = (
         build_status.get("status") == "PASS"
         and build_status.get("source_commit") == source_commit
         and build_status.get("inventory_id") == inventory["inventory_id"]
     )
-    ci_is_current = hosted_ci.get("commit_sha") == source_commit
+    ci_passed = hosted_ci.validate_evidence(
+        ci_report, repository["branch"], source_commit, not repository["worktree_dirty"]
+    )["ready"]
+    botanical_complete = (
+        counts["botanical_asset_manifest_records"] > 0
+        and counts["botanical_asset_approved"] == counts["botanical_asset_manifest_records"]
+    )
+    figures_complete = (
+        counts["educational_figures"] > 0
+        and counts["educational_figures_approved"] == counts["educational_figures"]
+    )
     blockers = [
         (
             "Botanical profile and taxonomy verification",
@@ -774,15 +785,21 @@ def render_project_status(root: Path, inventory: dict) -> str:
             "Calendar review and recommendation resolution",
             counts["calendar_entries_unresolved"] > 0,
         ),
-        ("Botanical illustration review and approval", counts["botanical_asset_approved"] == 0),
-        ("Educational figure review and approval", counts["educational_figures_approved"] == 0),
+        (
+            "Botanical illustration review and approval",
+            not botanical_complete,
+        ),
+        (
+            "Educational figure review and approval",
+            not figures_complete,
+        ),
         (
             "Human inspection of publication pages",
             counts["pages_visually_inspected_with_valid_preview"] < counts["pdf_pages"],
         ),
         (
             "Successful hosted CI on this commit",
-            not (ci_is_current and hosted_ci.get("status") == "PASS"),
+            not ci_passed,
         ),
     ]
     latest_build = (
@@ -791,9 +808,9 @@ def render_project_status(root: Path, inventory: dict) -> str:
         else "NOT VERIFIED — no successful build attestation matches this source commit and inventory"
     )
     latest_ci = (
-        f"{hosted_ci.get('status')} — commit `{source_commit}`"
-        if ci_is_current
-        else "NOT VERIFIED — no hosted CI attestation matches this source commit"
+        f"PASS — commit `{source_commit}`"
+        if ci_passed
+        else "NOT VERIFIED — no valid hosted CI attestation for this clean source snapshot"
     )
     handbook = next(
         (
@@ -830,11 +847,11 @@ def render_project_status(root: Path, inventory: dict) -> str:
         f"{'PASS' if counts['calendar_entries_unresolved'] == 0 else 'PENDING'} |",
         f"| Approved botanical illustrations | {counts['botanical_asset_approved']} / "
         f"{counts['botanical_asset_manifest_records']} | "
-        f"{'PASS' if counts['botanical_asset_approved'] else 'NOT APPROVED'} |",
+        f"{'PASS' if botanical_complete else 'NOT APPROVED'} |",
         f"| Educational figures | {counts['educational_figures']} | PASS — records retained |",
         f"| Approved educational figures | {counts['educational_figures_approved']} / "
         f"{counts['educational_figures']} | "
-        f"{'PASS' if counts['educational_figures_approved'] else 'NOT APPROVED'} |",
+        f"{'PASS' if figures_complete else 'NOT APPROVED'} |",
         f"| Historical image records | {counts['historical_images']} | PASS — review records retained |",
         f"| Human-inspected publication pages | {counts['pages_visually_inspected_with_valid_preview']} / "
         f"{counts['pdf_pages']} | "

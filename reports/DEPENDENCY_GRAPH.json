@@ -28043,6 +28043,7 @@
       "path": "tests/unit/test_hosted_ci.py",
       "python_imports": [
         "__future__",
+        "gardening.reporting",
         "gardening.validation",
         "json"
       ],
@@ -28473,7 +28474,7 @@
       "workflow_references": []
     }
   },
-  "reference_count": 612,
+  "reference_count": 613,
   "references": [
     {
       "kind": "workflow-action",
@@ -31273,6 +31274,11 @@
     {
       "kind": "python-import",
       "source": "tests/unit/test_hosted_ci.py",
+      "target": "src/gardening/reporting"
+    },
+    {
+      "kind": "python-import",
+      "source": "tests/unit/test_hosted_ci.py",
       "target": "src/gardening/validation"
     },
     {
@@ -31537,6 +31543,6 @@
     }
   ],
   "schema_version": 1,
-  "source_commit": "45198ce075c2ed29540ff95562c73e91bdabd778",
+  "source_commit": "7838b50032bda49ccfaf67cf54269340d37d0040",
   "tracked_file_count": 3809
 }
