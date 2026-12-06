@@ -1,8 +1,7 @@
 name: Auto-rebuild deliverables
 
-# Keeps the generated deliverables (the primary handbook PDF, component PDFs and status registers) in step with
-# their sources on main. CPU only; no secrets, models, generation or approvals. A rebuild never changes source
-# files, and nothing is committed unless the deterministic build produced different bytes.
+# Keeps the primary handbook and its component PDFs in step with their sources on main.
+# This is a fallback for direct pushes, not a substitute for the required pre-merge freshness check.
 
 on:
   push:
@@ -24,10 +23,10 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Check out main
+      - name: Check out triggering commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: main
+          ref: ${{ github.sha }}
           persist-credentials: true
 
       - name: Set up Python
@@ -54,25 +53,42 @@ jobs:
           python -m pytest -q tests/integration/test_combined_pdf.py
           if ! git diff --quiet -- SOURCE_SHA256SUMS.txt "Errington BC Zone 8a Planting Calendar.pdf" \
               "Planting Calander-Crops.png" "Planting Calander-Ornamentals.png" plant_registry.csv \
-              errington_calendar_entries.csv ERRINGTON_CALENDAR_FULL_TEXT.md; then
+              errington_calendar_entries.csv ERRINGTON_CALENDAR_FULL_TEXT.md claims/CLAIM_SOURCES.csv; then
             echo "::error::A rebuild modified protected source files; refusing to commit."
             exit 1
           fi
 
-      - name: Commit rebuilt deliverables when they changed
+      - name: Commit rebuilt PDFs when they changed
         run: |
           set -euo pipefail
-          if git diff --quiet && [ -z "$(git ls-files --others --exclude-standard)" ]; then
-            echo "Deliverables are already current; nothing to commit." | tee -a "$GITHUB_STEP_SUMMARY"
+          pdfs=(
+            Errington_Complete_Gardening_Handbook.pdf
+            publications/components/Errington_Gardening_Encyclopedia.pdf
+            publications/components/Errington_Monthly_Gardening_Guide.pdf
+            publications/components/Errington_Illustrated_Plant_Directory.pdf
+            publications/components/Errington_Botanical_Illustration_Collection.pdf
+            publications/components/Errington_Educational_Figure_Collection.pdf
+          )
+          for pdf in "${pdfs[@]}"; do
+            git ls-files --error-unmatch -- "$pdf" > /dev/null
+            test -s "$pdf"
+          done
+          git add -- "${pdfs[@]}"
+          if git diff --cached --quiet; then
+            echo "Handbook and components are already current; nothing to commit." | tee -a "$GITHUB_STEP_SUMMARY"
             exit 0
+          fi
+          git fetch --no-tags origin main
+          if [ "$(git rev-parse HEAD)" != "$(git rev-parse FETCH_HEAD)" ]; then
+            echo "::error::main advanced during the rebuild; refusing to publish stale PDFs."
+            exit 1
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit --quiet -m "Rebuild deliverables from current sources"
-          for attempt in 1 2 3; do
-            git push --quiet origin HEAD:main && { echo "Rebuilt deliverables committed." | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; }
-            git pull --quiet --rebase origin main
-          done
-          echo "::error::Could not push rebuilt deliverables; main is stale until this is resolved."
-          exit 1
+          git commit --quiet -m "Rebuild handbook from current sources" \
+            -m "Co-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>"
+          git push origin HEAD:main || {
+            echo "::error::Could not publish the rebuilt PDFs; main may have advanced."
+            exit 1
+          }
+          echo "Rebuilt handbook and components committed." | tee -a "$GITHUB_STEP_SUMMARY"

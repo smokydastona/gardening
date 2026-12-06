@@ -13,6 +13,7 @@ on:
   pull_request:
     branches:
       - main
+  merge_group:
 
 permissions:
   contents: read
@@ -80,6 +81,7 @@ jobs:
             build/chart-source-review.json
 
   build:
+    name: Handbook freshness
     if: github.event_name != 'workflow_dispatch' || !inputs.capture_sources
     runs-on: ubuntu-latest
 
@@ -121,17 +123,34 @@ jobs:
           python validate_pipeline.py
 
       - name: Build registers and publications
+        run: gardening build all
+
+      - name: Require current committed handbook
         run: |
-          gardening build all
+          pdfs=(
+            Errington_Complete_Gardening_Handbook.pdf
+            publications/components/Errington_Gardening_Encyclopedia.pdf
+            publications/components/Errington_Monthly_Gardening_Guide.pdf
+            publications/components/Errington_Illustrated_Plant_Directory.pdf
+            publications/components/Errington_Botanical_Illustration_Collection.pdf
+            publications/components/Errington_Educational_Figure_Collection.pdf
+          )
+          for pdf in "${pdfs[@]}"; do
+            if ! git ls-files --error-unmatch -- "$pdf" > /dev/null 2>&1 || [ ! -s "$pdf" ]; then
+              echo "::error::$pdf must be a non-empty tracked file."
+              exit 1
+            fi
+          done
+          if ! git diff --quiet HEAD -- "${pdfs[@]}"; then
+            echo "::error::Committed handbook or component PDFs differ from a fresh build. Run 'gardening build all' and commit the regenerated PDFs."
+            exit 1
+          fi
+
+      - name: Render handbook pages
+        run: |
           python render_publication.py \
             --pdf Errington_Complete_Gardening_Handbook.pdf \
             --output-dir build/pdf_qa/complete-handbook
-
-      - name: Report whether the committed handbook is current
-        run: |
-          if ! git diff --quiet -- Errington_Complete_Gardening_Handbook.pdf; then
-            echo "::warning::Errington_Complete_Gardening_Handbook.pdf differs from a fresh build. The auto-rebuild-deliverables workflow commits the rebuilt PDF on main; run 'gardening build all' to update it locally."
-          fi
 
       - name: Upload encyclopedia outputs
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

@@ -23,6 +23,27 @@ It also verifies the committed research archive index and each archived object's
 without network access; missing, changed, or unindexed archive objects fail validation.
 See [permanent research archive](RESEARCH_LIBRARY.md#permanent-research-archive).
 
+## Required handbook freshness
+
+Every change proposed for `main` must include the current
+`Errington_Complete_Gardening_Handbook.pdf` and its five component PDFs. Before committing,
+run `gardening build all` and include any changed PDFs in the same commit. A rebuild whose
+contents have not changed may produce identical bytes; do not change the PDF merely to record
+a new commit.
+
+The **Handbook freshness** job in **Build Encyclopedia** rebuilds from source for every push
+to `main`, pull request targeting `main`, and merge-group check. It fails if the tracked
+handbook or any component is missing, empty, or differs from the rebuild. The separate
+**Auto-rebuild deliverables** workflow is a post-push fallback: it publishes only the six PDFs
+and refuses to push if `main` advanced while rebuilding. It cannot retroactively make a stale
+commit current or guarantee execution when Actions is blocked.
+
+For this check to be a hard merge requirement, a repository administrator must enable Actions
+and require the **Handbook freshness** status check on `main`, with direct and force pushes
+restricted and checks required to be current. A failed, missing, or `action_required` run is
+not a pass. Local Git commits and branch protection bypasses cannot be enforced by a workflow.
+This freshness gate does not grant scientific, artwork, rights, or publication approval.
+
 `generate_release_status.py` validates source checksums and the authoritative registry,
 reconciles all historical master-plan entries against the retained registry, checks asset
 hashes and approval states, and reports the current PDF files and page counts. It writes
