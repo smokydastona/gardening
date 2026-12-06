@@ -24,4 +24,4 @@ The calendar PDF reports Zone 8a; both chart images report Zone 8b. The publicat
 Structured records in `calendar_actions.csv` preserve the source text, page number, and mechanical action classification. Classifications are not editorially reviewed and must not be treated as local advice.
 
 
-Repository inventory: `reports/REPOSITORY_INVENTORY.json` (ID `397da3d8323594e27e44d13c219db993531e4b42da2f821042eb759fb27ae35d`; branch `main`; source commit `c6379cc6bb6693009f2283094664340271c15234`; generated 2026-12-06T03:00:41+00:00). Source SHA-256 values and the full scope counts are recorded in that inventory.
+Repository inventory: `reports/REPOSITORY_INVENTORY.json` (ID `1a4dbae5c542210327bfd0c36953fca06096f665750e9ddd37737b6fd43b179d`; branch `main`; source commit `f0f0ab8967552e8ef7352f3f0ddbfac3ae93476c`; generated 2026-12-06T03:12:41+00:00). Source SHA-256 values and the full scope counts are recorded in that inventory.
