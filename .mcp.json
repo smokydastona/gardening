@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "browser-use": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": ["--from", "browser-use==1.0.9", "browser-use", "--cli-mcp"],
+      "env": {
+        "ANONYMIZED_TELEMETRY": "false",
+        "BH_TELEMETRY": "0",
+        "BROWSER_USE_AUTO_LOGIN": "false",
+        "BROWSER_USE_NO_UPDATE_CHECK": "1"
+      },
+      "tools": ["*"]
+    }
+  }
+}
