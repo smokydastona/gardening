@@ -25,6 +25,7 @@ OUTCOMES = ("VERIFIED", "DISPUTED", "UNRESOLVED")
 CATEGORY_FILE = "claims/CLAIM_CATEGORIES.csv"
 MATRIX_FILE = "reports/PLANT_CLAIM_MATRIX.csv"
 CATEGORY_REPORT_FILE = "reports/CLAIM_CATEGORY_REPORT.csv"
+CONTRADICTION_REPORT_FILE = "reports/CLAIM_CONTRADICTIONS.csv"
 PACKET_DIR = "reports/reviewer_packets"
 
 _VERIFIED_STATUSES = {"verified", "approved"}
@@ -68,6 +69,58 @@ def claim_outcome(claim: dict[str, str]) -> str:
     return "UNRESOLVED"
 
 
+def claim_outcomes(claims: list[dict[str, str]]) -> dict[str, str]:
+    """Treat an explicit contradiction as disputed on both ends."""
+    outcomes = {claim["claim_id"]: claim_outcome(claim) for claim in claims}
+    for claim in claims:
+        for target in claim.get("contradicts_claim_ids", "").split(";"):
+            target = target.strip()
+            if target in outcomes:
+                outcomes[target] = "DISPUTED"
+    return outcomes
+
+
+def contradiction_report(claims: list[dict[str, str]]) -> list[dict[str, str]]:
+    """List recorded directional links and unlinked disputed statuses, without adjudicating."""
+    by_id = {claim["claim_id"]: claim for claim in claims}
+    rows = []
+    for claim in claims:
+        targets = sorted({
+            item.strip() for item in claim.get("contradicts_claim_ids", "").split(";")
+            if item.strip()
+        })
+        if not targets and _norm(claim.get("status", "")) in _DISPUTED_STATUSES:
+            targets = [""]
+        for target in targets:
+            other = by_id.get(target, {})
+            rows.append({
+                "claim_id": claim["claim_id"],
+                "claim_plant_id": claim.get("plant_id", ""),
+                "claim_text": claim.get("claim_text", ""),
+                "claim_status": claim.get("status", ""),
+                "claim_source_url": claim.get("url", ""),
+                "contradicts_claim_id": target,
+                "other_plant_id": other.get("plant_id", ""),
+                "other_claim_text": other.get("claim_text", ""),
+                "other_claim_status": other.get("status", ""),
+                "other_source_url": other.get("url", ""),
+                "reference_status": "found" if other else "missing" if target else "not linked",
+            })
+    return sorted(rows, key=lambda row: (row["claim_id"], row["contradicts_claim_id"]))
+
+
+def render_contradiction_report(rows: list[dict[str, str]]) -> str:
+    buffer = io.StringIO()
+    writer = csv.DictWriter(buffer, fieldnames=[
+        "claim_id", "claim_plant_id", "claim_text", "claim_status", "claim_source_url",
+        "contradicts_claim_id", "other_plant_id", "other_claim_text", "other_claim_status",
+        "other_source_url", "reference_status",
+    ], lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(rows)
+    return buffer.getvalue()
+
+
 def category_outcome(outcomes: list[str]) -> str:
     if "DISPUTED" in outcomes:
         return "DISPUTED"
@@ -87,7 +140,9 @@ def plant_outcome(category_outcomes: dict[str, str]) -> str:
 
 def build_matrix(repository: Path) -> list[dict[str, str]]:
     plants = [row["plant_id"] for row in _read(repository / "plant_registry.csv")]
-    claims = {row["claim_id"]: row for row in _read(repository / "claims" / "CLAIM_SOURCES.csv")}
+    claim_rows = _read(repository / "claims" / "CLAIM_SOURCES.csv")
+    claims = {row["claim_id"]: row for row in claim_rows}
+    outcomes = claim_outcomes(claim_rows)
     category_path = repository / CATEGORY_FILE
     mapping = _read(category_path) if category_path.is_file() else []
     by_plant: dict[str, dict[str, list[str]]] = {
@@ -103,7 +158,7 @@ def build_matrix(repository: Path) -> list[dict[str, str]]:
         plant = claim["plant_id"].strip()
         if plant not in by_plant:
             raise ClaimMatrixError(f"{claim_id}: claim is not attached to a registered plant")
-        by_plant[plant][category].append(claim_outcome(claim))
+        by_plant[plant][category].append(outcomes[claim_id])
     rows = []
     for plant in plants:
         outcomes = {c: category_outcome(by_plant[plant][c]) for c in CATEGORIES}
@@ -137,13 +192,15 @@ def summarize(rows: list[dict[str, str]]) -> dict[str, int]:
 
 def category_report(repository: Path) -> list[dict[str, str]]:
     """Claim-level counts per category (not plant totals); also shows plants with no claim at all."""
-    claims = {row["claim_id"]: row for row in _read(repository / "claims" / "CLAIM_SOURCES.csv")}
+    claim_rows = _read(repository / "claims" / "CLAIM_SOURCES.csv")
+    claims = {row["claim_id"]: row for row in claim_rows}
+    outcomes = claim_outcomes(claim_rows)
     category_path = repository / CATEGORY_FILE
     mapping = _read(category_path) if category_path.is_file() else []
     counts = {c: Counter() for c in CATEGORIES}
     for row in mapping:
         if row["category"] in counts and row["claim_id"] in claims:
-            counts[row["category"]][claim_outcome(claims[row["claim_id"]])] += 1
+            counts[row["category"]][outcomes[row["claim_id"]]] += 1
     plants = build_matrix(repository)
     rows = []
     for category in CATEGORIES:
@@ -178,6 +235,10 @@ def write_matrix(repository: Path, output: Path | None = None) -> Path:
         (repository / CATEGORY_REPORT_FILE).write_text(
             render_category_report(category_report(repository)), encoding="utf-8", newline=""
         )
+        claims = _read(repository / "claims" / "CLAIM_SOURCES.csv")
+        (repository / CONTRADICTION_REPORT_FILE).write_text(
+            render_contradiction_report(contradiction_report(claims)), encoding="utf-8", newline=""
+        )
     return target
 
 
@@ -202,6 +263,7 @@ def render_packet(
     matrix_row: dict[str, str],
     claims: list[dict[str, str]],
     calendar: list[dict[str, str]],
+    outcomes: dict[str, str],
 ) -> str:
     lines = [
         f"# Reviewer packet: {plant['display_name']} (`{plant['plant_id']}`)",
@@ -225,7 +287,7 @@ def render_packet(
     ]
     lines += ["", "## Existing claims", ""]
     lines += [
-        f"- `{c['claim_id']}` [{claim_outcome(c)}]: {_cell(c['claim_text'])} (source: {_cell(c['source_title'])}; {_cell(c['url'])})"
+        f"- `{c['claim_id']}` [{outcomes[c['claim_id']]}]: {_cell(c['claim_text'])} (source: {_cell(c['source_title'])}; {_cell(c['url'])})"
         for c in claims
     ] or ["- none"]
     lines += [
@@ -247,6 +309,7 @@ def build_packets(repository: Path) -> dict[str, str]:
     registry = _read(repository / "plant_registry.csv")
     matrix = {row["plant_id"]: row for row in build_matrix(repository)}
     claims = _read(repository / "claims" / "CLAIM_SOURCES.csv")
+    outcomes = claim_outcomes(claims)
     calendar_path = repository / "errington_calendar_plant_summary.csv"
     calendar = _read(calendar_path) if calendar_path.is_file() else []
     packets = {}
@@ -257,6 +320,7 @@ def build_packets(repository: Path) -> dict[str, str]:
             matrix[plant["plant_id"]],
             [c for c in claims if c["plant_id"] == plant["plant_id"]],
             [r for r in calendar if key and r["plant_normalized"].strip().casefold() == key],
+            outcomes,
         )
     return packets
 

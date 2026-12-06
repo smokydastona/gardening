@@ -120,7 +120,7 @@ Flora Online can disagree; document differences rather than silently selecting a
 | Plants of the World Online | https://powo.science.kew.org/ | Kew names, synonymy, distributions, descriptions |
 | Kew name and synonymy resources | https://www.kew.org/science/collections-and-resources/data-and-digital/names-and-taxonomy | World Checklist of Vascular Plants and related resources |
 | International Plant Names Index | https://www.ipni.org/ | Nomenclatural names and publications; not itself an accepted-name determination |
-| World Flora Online | https://www.worldfloraonline.org/ | Independent taxonomy comparison |
+| World Flora Online | https://www.worldfloraonline.org/ | Taxonomic comparison; inspect the record's underlying lineage before treating it as independent |
 | World Flora Online search | https://www.worldfloraonline.org/search?query= | Taxon search; record the resulting taxon URL |
 | eFloras | https://www.efloras.org/ | Flora treatments |
 | Flora of North America | http://floranorthamerica.org/ | North American descriptions and identification |
@@ -129,6 +129,18 @@ Flora Online can disagree; document differences rather than silently selecting a
 | GBIF API reference | https://techdocs.gbif.org/en/openapi/ | Programmatic data access |
 | GBIF occurrence API | https://techdocs.gbif.org/en/openapi/v1/occurrence | Occurrence API candidate URL |
 | GBIF species API | https://techdocs.gbif.org/en/openapi/v1/species | Species API candidate URL; the indexed API reference describes Species as deprecated in favor of Taxon |
+| Integrated Taxonomic Information System | https://www.itis.gov/ | Taxonomic comparison; inspect the underlying source and concept |
+| ITIS services | https://www.itis.gov/ws_description.html | Candidate machine-readable taxon records |
+| Catalogue of Life | https://www.catalogueoflife.org/ | Taxonomic comparison; inspect contributing dataset lineage |
+| Tropicos | https://www.tropicos.org/ | Nomenclatural and specimen discovery |
+| World Plants | https://www.worldplants.de/ | Taxonomic comparison |
+| Plant Ontology | https://www.plantontology.org/ | Anatomical terminology, not species-level evidence |
+| Planteome | https://planteome.org/ | Plant anatomy and trait terminology |
+| TRY Plant Trait Database | https://www.try-db.org/ | Trait-data discovery; check original dataset and applicability |
+
+POWO/WCVP, GBIF, WFO and Catalogue of Life records can share underlying name datasets;
+do not infer independence from different portals. Check the provenance of each specific
+record. IPNI is a nomenclatural resource, not by itself a current accepted-name decision.
 
 ## British Columbia and Vancouver Island
 
@@ -147,6 +159,12 @@ or absence.
 | KPU Plant Database | https://plantdatabase.kpu.ca/ | Plant identification and horticultural descriptions |
 | Satinflower Cotyledon Library | https://satinflower.ca/pages/cotyledon-library | Regional native-plant information from a nursery |
 | BC plant health | https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/animals-and-crops/plant-health | Provincial plant health and pest resources |
+| BC Conservation Data Centre | https://www2.gov.bc.ca/gov/content/environment/plants-animals-ecosystems/conservation-data-centre | Provincial species status discovery |
+| E-Flora data documentation | https://linnet.geog.ubc.ca/biodiversity/eflora/data.html | Underlying records and limitations |
+| Pacific Northwest Herbaria | https://www.pnwherbaria.org/ | Regional specimen discovery |
+| UBC Herbarium | https://botany.ubc.ca/herbarium/ | Specimen collections |
+| Species at Risk Public Registry | https://species-registry.canada.ca/ | Federal species and legal status |
+| iNaturalist observations | https://www.inaturalist.org/ | Observations, not automatic proof of native status |
 
 ## Climate, hardiness, and frost
 
@@ -209,6 +227,10 @@ claim-level evidence.
 | Canadian hardiness atlas | https://atlas.gc.ca/PlantHardiness/plantHardinessZones.html | Map candidate |
 | USDA plant hardiness | https://planthardiness.ars.usda.gov/ | U.S. zone system |
 | USDA map creation | https://planthardiness.ars.usda.gov/pages/map-creation | Map methodology candidate |
+| ECCC 1991–2020 station inventory | https://climate.weather.gc.ca/climate_normals/station_select_1991_2020_e.html?lstProvince=BC&searchType=stnProv | Candidate stations; compare location, elevation and completeness |
+| ClimateBC | https://climatebc.ca/ | Modelled estimates; distinguish from station observations |
+| BC Data Catalogue | https://catalogue.data.gov.bc.ca/ | Provincial geospatial dataset discovery |
+| Canadian Digital Elevation Model | https://open.canada.ca/data/en/dataset/7f245e4d-76c2-4caa-951a-45d1d2051333 | Elevation dataset discovery, not site observation |
 
 Record the system, time period, map resolution, location, station, elevation and limitations.
 Canadian zones use multiple climate variables; USDA zones use average annual extreme minimum
@@ -236,6 +258,15 @@ without independent local justification.
 | PNW insect handbook | https://pnwhandbooks.org/insect | Pest identification and management research lead |
 | PNW plant disease handbook | https://pnwhandbooks.org/plantdisease | Disease identification and management research lead |
 | PNW weed handbook | https://pnwhandbooks.org/weed | Weed identification and management research lead |
+| WSU Pacific Northwest Gardener's Handbook | https://csanr.wsu.edu/products/pacific-northwest-gardeners-handbook/ | Regional horticultural reference; check chapter and edition |
+| WSU vegetable gardening | https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/ | Regional growing guidance |
+| OSU Growing Your Own | https://extension.oregonstate.edu/catalog/em-9027-growing-your-own | Regional vegetable gardening reference |
+| BC soil nutrient management | https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/agricultural-land-and-environment/soil-nutrients | Provincial soil and fertility guidance |
+| Canadian Soil Information Service | https://sis.agr.gc.ca/cansis/ | Soil data and surveys, not garden-specific test results |
+| Cornell Composting | https://compost.css.cornell.edu/ | Composting research and education |
+| BC irrigation and water | https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/agricultural-land-and-environment/water | Provincial water management guidance |
+| Xerces pollinator conservation | https://www.xerces.org/pollinator-conservation | Pollinator habitat research leads |
+| Pollinator Partnership guides | https://pollinator.org/guides | Regional pollinator guides; check geographic scope |
 
 Check the date and source of each handbook entry. US pesticide guidance is not Canadian
 registration or a Canadian label; check the current applicable Canadian product label and BC
@@ -252,6 +283,8 @@ requirements before proposing any treatment.
 | GBIF occurrence search | https://www.gbif.org/occurrence/search | Occurrence records and media |
 | iNaturalist | https://www.inaturalist.org/ | Observations and reference photographs |
 | iNaturalist API | https://www.inaturalist.org/api | Observation and media access |
+| iNaturalist media reuse | https://help.inaturalist.org/en/support/solutions/articles/151000169918 | Inspect each individual image's licence |
+| Pl@ntNet image licensing | https://docs.plantnet.org/en/reference/data-and-image-licensing/ | Inspect each individual image's licence and conditions |
 | Openverse | https://openverse.org/ | Licensed media discovery |
 | Openverse API | https://api.openverse.org/v1/ | Programmatic media discovery |
 | Creative Commons licenses | https://creativecommons.org/licenses/ | License terms |
@@ -277,6 +310,50 @@ anatomical review; a photograph or historical plate is not proof of a modern cul
 Check habit, leaves, flowers, fruits or seeds, roots or bulbs where useful, and distinguishing
 features. Keep image approval separate from botanical verification, following
 [illustration policy](ILLUSTRATION_POLICY.md).
+
+## Research discovery and evidence provenance
+
+These are discovery and methodology leads, not reviewed plant records or proof of source
+independence. Obtain the exact paper, dataset, specimen or record and its applicable
+rights before linking it to a claim.
+
+| Resource | URL | Use |
+|---|---|---|
+| Crossref API | https://api.crossref.org/ | Publication metadata discovery |
+| OpenAlex API | https://docs.openalex.org/ | Research discovery |
+| Europe PMC API | https://europepmc.org/RestfulWebService | Literature discovery |
+| PubMed | https://pubmed.ncbi.nlm.nih.gov/ | Biomedical literature discovery |
+| DataCite | https://datacite.org/ | Dataset identifier metadata |
+| W3C PROV | https://www.w3.org/TR/prov-overview/ | Provenance concepts |
+| FAIR principles | https://www.go-fair.org/fair-principles/ | Research data stewardship |
+| RO-Crate | https://www.researchobject.org/ro-crate/ | Research object packaging |
+| BagIt | https://www.loc.gov/preservation/digital/formats/fdd/fdd000362.shtml | Data transfer and preservation format |
+| Biodiversity Heritage Library rights | https://about.biodiversitylibrary.org/help/copyright-and-reuse/ | Assess rights of individual historical works |
+
+For each claim, retain its exact source, locator, supporting passage, dates, source
+lineage and rights assessment. Compare directness, authority, independence, recency and
+geographic applicability separately. A database record, citation count, working URL or
+hash alone does not establish a claim. A lack of documented lineage is not independence.
+
+## Candidate visual analysis and generation tools
+
+| Resource | URL | Use |
+|---|---|---|
+| BioCLIP | https://github.com/Imageomics/bioclip | Candidate biological image classification |
+| Pl@ntNet identification API | https://my.plantnet.org/doc/api/identify | Candidate identification; access and terms must be checked |
+| DINOv2 | https://github.com/facebookresearch/dinov2 | Visual similarity research |
+| SAM 2 | https://github.com/facebookresearch/sam2 | Segmentation research |
+| PlantNet-300K | https://github.com/plantnet/PlantNet-300K | Dataset discovery; inspect each use and licence |
+| OpenAI image generation | https://developers.openai.com/api/docs/guides/image-generation | Image generation workflow discovery |
+| Google image generation | https://ai.google.dev/gemini-api/docs/image-generation | Image generation workflow discovery |
+| ComfyUI | https://github.com/Comfy-Org/ComfyUI | Reproducible image workflow discovery |
+| Inkscape | https://inkscape.org/ | Vector artwork editing |
+| Fiji/ImageJ | https://imagej.net/software/fiji/ | Image analysis |
+
+Model suggestions are not taxonomic, anatomical or rights approval. Independently reviewed
+real reference images, not the generated artwork itself, are needed for meaningful
+evaluation. Check model, dataset and image rights and any data-transfer conditions before
+using an external service. No listed tool is enabled, installed or approved by this catalogue.
 
 ## Accessibility and PDF publication
 

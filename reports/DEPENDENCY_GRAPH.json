@@ -27916,6 +27916,7 @@
         "gardening.config",
         "gardening.illustrations",
         "gardening.verification",
+        "gardening.verification.dashboard",
         "hashlib",
         "html",
         "pathlib",
@@ -28465,7 +28466,7 @@
       "workflow_references": []
     }
   },
-  "reference_count": 611,
+  "reference_count": 612,
   "references": [
     {
       "kind": "workflow-action",
@@ -31204,6 +31205,11 @@
     },
     {
       "kind": "python-import",
+      "source": "tests/unit/test_claim_matrix.py",
+      "target": "src/gardening/verification/dashboard"
+    },
+    {
+      "kind": "python-import",
       "source": "tests/unit/test_cli.py",
       "target": "src/gardening"
     },
@@ -31524,6 +31530,6 @@
     }
   ],
   "schema_version": 1,
-  "source_commit": "c4c6550beea16b46f4b89672254136c489c4a307",
+  "source_commit": "0442f7bac3f02e78c987c048c888306e05088759",
   "tracked_file_count": 3808
 }

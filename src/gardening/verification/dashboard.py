@@ -13,7 +13,7 @@ from gardening.assets import audit_assets
 from gardening.reporting.repository_inventory import build_inventory
 from gardening.research.campaign_report import audit_rows as audit_plant_dossiers
 from gardening.validation.calendar_audit import source_text_audit, validate_review_register
-from gardening.verification.claim_matrix import claim_outcome
+from gardening.verification.claim_matrix import claim_outcomes
 
 JSON_REPORT = "reports/AUTOMATION_DASHBOARD.json"
 MARKDOWN_REPORT = "reports/AUTOMATION_DASHBOARD.md"
@@ -70,7 +70,7 @@ def _source_hashes(repository: Path) -> dict[str, str]:
 
 def _claim_metrics(repository: Path) -> dict[str, Any]:
     rows = _read_csv(repository / "claims/CLAIM_SOURCES.csv")
-    outcomes = Counter(claim_outcome(row) for row in rows)
+    outcomes = Counter(claim_outcomes(rows).values())
     total = len(rows)
     verified = outcomes["VERIFIED"]
     return {

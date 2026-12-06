@@ -32,6 +32,53 @@ def test_conflict_or_contradiction_is_disputed_even_if_marked_verified():
     assert cm.claim_outcome({**FULL, "contradicts_claim_ids": "other"}) == "DISPUTED"
 
 
+def test_one_sided_contradiction_reaches_matrix_dashboard_and_packets(tmp_path: Path):
+    import csv
+
+    from gardening.verification.dashboard import _claim_metrics
+
+    (tmp_path / "claims").mkdir()
+    (tmp_path / "plant_registry.csv").write_text(
+        "plant_id,display_name,normalized_name\np1,First,first\np2,Second,second\n"
+    )
+    claims = [
+        {"claim_id": "c1", "plant_id": "p1", **FULL, "contradicts_claim_ids": "c2"},
+        {"claim_id": "c2", "plant_id": "p2", **FULL},
+    ]
+    with (tmp_path / "claims/CLAIM_SOURCES.csv").open("w", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(claims[0]))
+        writer.writeheader()
+        writer.writerows(claims)
+    (tmp_path / cm.CATEGORY_FILE).write_text(
+        "claim_id,category\nc1,accepted_name_and_authority\nc2,regional_suitability_errington\n"
+    )
+    matrix = {row["plant_id"]: row for row in cm.build_matrix(tmp_path)}
+    assert matrix["p1"]["accepted_name_and_authority"] == "DISPUTED"
+    assert matrix["p2"]["regional_suitability_errington"] == "DISPUTED"
+    categories = {row["category"]: row for row in cm.category_report(tmp_path)}
+    assert categories["regional_suitability_errington"]["claims_disputed"] == "1"
+    assert _claim_metrics(tmp_path)["disputed_claims"] == 2
+    assert "`c2` [DISPUTED]" in cm.build_packets(tmp_path)["p2.md"]
+    cm.write_matrix(tmp_path)
+    with (tmp_path / cm.CONTRADICTION_REPORT_FILE).open(newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    assert len(rows) == 1
+    assert rows[0]["claim_id"] == "c1"
+    assert rows[0]["contradicts_claim_id"] == "c2"
+    assert rows[0]["other_source_url"] == FULL["url"]
+    assert rows[0]["reference_status"] == "found"
+
+
+def test_contradiction_register_preserves_unlinked_and_missing_references():
+    rows = cm.contradiction_report([
+        {"claim_id": "a", "status": "conflicting-evidence"},
+        {"claim_id": "b", "status": "verified", "contradicts_claim_ids": "missing; missing"},
+    ])
+    assert [(row["claim_id"], row["contradicts_claim_id"], row["reference_status"]) for row in rows] == [
+        ("a", "", "not linked"), ("b", "missing", "missing"),
+    ]
+
+
 def test_plant_not_verified_when_only_taxonomy_is_verified():
     outcomes = {c: "UNRESOLVED" for c in cm.CATEGORIES}
     outcomes["accepted_name_and_authority"] = "VERIFIED"

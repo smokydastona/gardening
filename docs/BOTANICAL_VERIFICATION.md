@@ -26,6 +26,14 @@ does not support a claim until the relevant record is examined and linked to the
 The Arugula pair of POWO and WFO records is retained as `conflicting-evidence`, not resolved
 by preference.
 
+`gardening verify claims` generates `reports/CLAIM_CONTRADICTIONS.csv` from explicit
+contradiction links and unlinked disputed statuses. A one-sided link marks both recorded
+claims disputed in the plant matrix, category counts, dashboard, and reviewer packets,
+even when either row says verified. The register preserves link direction and exposes
+missing references; it does not discover unrecorded conflicts or adjudicate them. Resolve
+the evidence and update the underlying records through qualified review, rather than
+editing the generated report.
+
 ## Risk-based automated assessment
 
 Evidence dossiers may opt into schema version `assessment_schema_version: 1`. Candidate
