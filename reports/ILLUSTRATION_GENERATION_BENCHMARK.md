@@ -1,7 +1,7 @@
 # Illustration generation benchmark
 
 Pilot forms: 10. Rows with generated candidates: 0.
-Scores are human-entered (`plant_illustrations/reports/benchmark_scores.csv`); no score is computed or inferred, and no model is ranked here.
+Scores are human-entered (`plant_illustrations/reports/benchmark_scores.csv`), bound to the exact candidate set and sidecars; no score is computed or inferred, and no model is ranked here.
 A plant only enters generation when its evidence dossier passes; a similarity score never verifies anatomy.
 
 | Form | Plant | Evidence | Run group | Candidates | Status |

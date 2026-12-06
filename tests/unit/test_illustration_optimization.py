@@ -25,7 +25,7 @@ from gardening.illustrations import (
 )
 from gardening.illustrations.evidence import REQUIRED_TRAITS, template_for
 from gardening.illustrations.prompts import build_prompt
-from gardening.illustrations.publication_gate import publication_problem, sha256_file
+from gardening.illustrations.publication_gate import publication_problem, sha256_file, sha256_json
 
 ROOT = Path(__file__).resolve().parents[2]
 WORKFLOWS = ROOT / ".github" / "workflows"
@@ -661,9 +661,18 @@ def test_benchmark_reads_human_scores_only_from_the_scores_file(tmp_path):
     shutil.copy(ROOT / "plant_registry.csv", tmp_path / "plant_registry.csv")
     folder = tmp_path / manager.PENDING / "IRIS"
     folder.mkdir(parents=True)
+    image = folder / "c.png"
+    image.write_bytes(png_bytes())
+    iris = next(r for r in benchmark.read_registry(tmp_path) if r["display_name"] == "Iris")
     (folder / "c.json").write_text(
         json.dumps(
             {
+                "plant_id": iris["plant_id"],
+                "file": image.name,
+                "status": "pending-human-review",
+                "image_sha256": sha256_file(image),
+                "evidence": {"fixture": "evidence"},
+                "evidence_sha256": sha256_json({"fixture": "evidence"}),
                 "backend": "comfyui",
                 "model": "workflow",
                 "provider_parameters": {"workflow_sha256": "ab" * 32},
@@ -678,18 +687,62 @@ def test_benchmark_reads_human_scores_only_from_the_scores_file(tmp_path):
     scores = tmp_path / benchmark.SCORES_CSV
     scores.parent.mkdir(parents=True, exist_ok=True)
     with scores.open("w", newline="") as handle:
-        writer = csv.DictWriter(handle, ["plant_id", "run_group", *benchmark.SCORE_FIELDS])
+        writer = csv.DictWriter(
+            handle,
+            [
+                "plant_id",
+                "run_group",
+                "candidate_set_sha256",
+                "reviewer",
+                "reviewed_at_utc",
+                *benchmark.SCORE_FIELDS,
+            ],
+        )
         writer.writeheader()
         writer.writerow(
             {
                 "plant_id": rows[0]["plant_id"],
                 "run_group": rows[0]["run_group"],
+                "candidate_set_sha256": rows[0]["candidate_set_sha256"],
+                "reviewer": "Example reviewer",
+                "reviewed_at_utc": "2025-01-01T12:00:00Z",
                 **{f: "4" for f in benchmark.SCORE_FIELDS},
             }
         )
     assert [r for r in benchmark.run_benchmark(tmp_path) if r["display_name"] == "Iris"][0][
         "botanical_fidelity"
     ] == "4"
+    (folder / "c.json").write_text((folder / "c.json").read_text() + "\n")
+    stale = [r for r in benchmark.run_benchmark(tmp_path) if r["display_name"] == "Iris"][0]
+    assert stale["botanical_fidelity"] == "NOT_SCORED"
+    assert "stale" in stale["status"]
+    image.write_bytes(png_bytes(color=(1, 2, 3)))
+    with pytest.raises(ValueError, match="invalid benchmark candidate"):
+        benchmark.run_benchmark(tmp_path)
+    (folder / "c.json").unlink()
+    with pytest.raises(ValueError, match="missing its sidecar"):
+        benchmark.run_benchmark(tmp_path)
+
+
+@pytest.mark.parametrize(
+    "overrides",
+    [
+        {"reviewer": ""},
+        {"reviewed_at_utc": ""},
+        {"reviewed_at_utc": "2025-01-01T12:00:00"},
+        {"candidate_set_sha256": "old"},
+        {"botanical_fidelity": ""},
+    ],
+)
+def test_benchmark_rejects_unbound_or_incomplete_scoring(overrides):
+    row = {
+        "reviewer": "Example reviewer",
+        "reviewed_at_utc": "2025-01-01T12:00:00Z",
+        "candidate_set_sha256": "current",
+        "botanical_fidelity": "4",
+        **overrides,
+    }
+    assert not benchmark._review_matches(row, "current")
 
 
 # --------------------------------------------------------- GitHub Actions

@@ -43,6 +43,19 @@ ComfyUI server, the configured workflow file and a model-specific license review
 benchmark is claimed until comparable candidates have been generated and assessed by
 human botanical reviewers.
 
+`gardening illustrations benchmark` checks that each pending candidate matches its sidecar,
+and reports a candidate-set SHA-256 binding the image and sidecar bytes, plus the evidence
+hash used by the group. Runs with different evidence hashes are reported separately.
+Record scores in `plant_illustrations/reports/benchmark_scores.csv`
+with `plant_id`, `run_group`, `candidate_set_sha256`, `reviewer`, `reviewed_at_utc` (UTC),
+and the score columns listed in `src/gardening/illustrations/benchmark.py`. Copy the
+candidate-set hash from the benchmark report after preparing the candidate set. Missing
+reviewer details or a changed candidate set make the recorded scores stale or invalid;
+they are not reported as human scores. A changed set requires a new review. Compare
+providers only when their evidence hashes and briefs are genuinely comparable; grouping
+or a hash alone does not establish fair comparisons, botanical accuracy, rights, or approval.
+The benchmark does not validate the expertise or identity of the named reviewer.
+
 ## Model manifest and ComfyUI gate
 
 `comfyui/model_manifest.json` lists every permitted checkpoint, VAE, LoRA and custom node with

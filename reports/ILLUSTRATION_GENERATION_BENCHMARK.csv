@@ -1,11 +1,11 @@
-form,plant_id,display_name,evidence_status,run_group,candidates,native_dimensions,mechanical_failures,botanical_fidelity,leaf_accuracy,flower_accuracy,growth_habit,reference_adherence,historical_style_fidelity,detail_quality,print_suitability,repeatability,status
-flowering perennial,plant-iris,Iris,blocked: taxon not verified by a human,,0,,,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN: evidence incomplete
-shrub,plant-forsythia,Forsythia,blocked: taxon not verified by a human,,0,,,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN: evidence incomplete
-tree,plant-magnolia,Magnolia,blocked: taxon not verified by a human,,0,,,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN: evidence incomplete
-bulb,plant-daffodil,Daffodil,blocked: taxon not verified by a human,,0,,,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN: evidence incomplete
-vegetable,plant-carrots,Carrots,blocked: taxon not verified by a human,,0,,,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN: evidence incomplete
-fruit,plant-strawberries,Strawberries,blocked: taxon not verified by a human,,0,,,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN: evidence incomplete
-herb,plant-thyme,Thyme,blocked: taxon not verified by a human,,0,,,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN: evidence incomplete
-climbing plant,plant-clematis-montana,Clematis montana,blocked: taxon not verified by a human,,0,,,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN: evidence incomplete
-fern,plant-ferns,Ferns,blocked: taxon not verified by a human,,0,,,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN: evidence incomplete
-native Vancouver Island species,plant-trillium,Trillium,blocked: taxon not verified by a human,,0,,,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN: evidence incomplete
+form,plant_id,display_name,evidence_status,run_group,candidates,candidate_set_sha256,evidence_sha256,native_dimensions,mechanical_failures,reviewer,reviewed_at_utc,botanical_fidelity,leaf_accuracy,flower_accuracy,growth_habit,reference_adherence,historical_style_fidelity,detail_quality,print_suitability,repeatability,status
+flowering perennial,plant-iris,Iris,blocked: taxon not verified by a human,,0,,,,,,,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN: evidence incomplete
+shrub,plant-forsythia,Forsythia,blocked: taxon not verified by a human,,0,,,,,,,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN: evidence incomplete
+tree,plant-magnolia,Magnolia,blocked: taxon not verified by a human,,0,,,,,,,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN: evidence incomplete
+bulb,plant-daffodil,Daffodil,blocked: taxon not verified by a human,,0,,,,,,,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN: evidence incomplete
+vegetable,plant-carrots,Carrots,blocked: taxon not verified by a human,,0,,,,,,,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN: evidence incomplete
+fruit,plant-strawberries,Strawberries,blocked: taxon not verified by a human,,0,,,,,,,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN: evidence incomplete
+herb,plant-thyme,Thyme,blocked: taxon not verified by a human,,0,,,,,,,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN: evidence incomplete
+climbing plant,plant-clematis-montana,Clematis montana,blocked: taxon not verified by a human,,0,,,,,,,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN: evidence incomplete
+fern,plant-ferns,Ferns,blocked: taxon not verified by a human,,0,,,,,,,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN: evidence incomplete
+native Vancouver Island species,plant-trillium,Trillium,blocked: taxon not verified by a human,,0,,,,,,,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN: evidence incomplete
