@@ -3,11 +3,11 @@
 **Release decision: NOT_READY.** Automated build and render evidence do not imply
 scientific verification, rights clearance, or human visual approval.
 
-- Generated UTC: `2026-12-06T05:02:10+00:00`
-- Branch: `main`
-- Source commit: `a069616dab77766732cb8b8a2fe551518adbb7a2`
+- Generated UTC: `2026-12-06T05:14:20+00:00`
+- Branch: `copilot/refresh-visual-qa-reports`
+- Source commit: `8369fd96e741b72807fb97d2a35af66fc6715997`
 - Worktree dirty when generated: `True`
-- Inventory ID: `a51c300d540567c76337a28d92ef799a8927e2aa9a71d7f43d47d226670b886b`
+- Inventory ID: `427797435f1b2f978a6ec6a508a71d08b6999e20b495e9054dfa155c8e32be69`
 - Authoritative inventory: `reports/REPOSITORY_INVENTORY.json`
 
 ## Current scope and gates
@@ -19,7 +19,7 @@ scientific verification, rights clearance, or human visual approval.
 | Botanical artwork | 137 candidates; 0 approved | BLOCKED |
 | Educational figures | 57 figures; 0 approved | BLOCKED |
 | Historical-image rights | 70 records; 0 approved | BLOCKED |
-| PDF rendering and inspection | 2621 pages across 11 PDFs; 1275 hash-verified renders; 0 human-inspected; 0 approved; 585 AI-screened, 0 AI flags, 2036 not AI-screened | BLOCKED |
+| PDF rendering and inspection | 2621 pages across 11 PDFs; 2621 hash-verified renders; 0 human-inspected; 0 approved; 585 AI-screened, 0 AI flags, 2036 not AI-screened | BLOCKED |
 
 Calendar status counts are recorded as follows:
 

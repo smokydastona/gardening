@@ -1,8 +1,8 @@
 # Automated verification and review dashboard
 
 - **Publication readiness:** NOT_READY
-- **Source commit:** `a069616dab77766732cb8b8a2fe551518adbb7a2`
-- **Source inventory:** `a51c300d540567c76337a28d92ef799a8927e2aa9a71d7f43d47d226670b886b`
+- **Source commit:** `8369fd96e741b72807fb97d2a35af66fc6715997`
+- **Source inventory:** `427797435f1b2f978a6ec6a508a71d08b6999e20b495e9054dfa155c8e32be69`
 - **Related reports current:** 16/16
 - **Policy:** `automation-coverage-v1`
 
@@ -17,7 +17,7 @@
 | Climate | 67 station records; 858 frost and 220 annual statistic rows; recommendation calculations validated: 0 |
 | Educational figures | 57/57 files mechanically checked; 0 approved |
 | Historical images | 0/70 rights-cleared |
-| PDF pages | 1275/2621 current renders; 585 AI-screened; 0 human-inspected |
+| PDF pages | 2621/2621 current renders; 585 AI-screened; 0 human-inspected |
 
 ## Targeted review backlog
 

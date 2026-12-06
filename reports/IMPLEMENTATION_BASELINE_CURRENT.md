@@ -1,10 +1,10 @@
 # Current implementation baseline
 
-- **Generated:** 2026-12-06T05:02:10+00:00
-- **Commit:** `a069616dab77766732cb8b8a2fe551518adbb7a2` (main)
+- **Generated:** 2026-12-06T05:14:20+00:00
+- **Commit:** `8369fd96e741b72807fb97d2a35af66fc6715997` (copilot/refresh-visual-qa-reports)
 - **Worktree dirty at inventory:** True
 - **Python:** `3.12.3`
-- **Inventory ID:** `a51c300d540567c76337a28d92ef799a8927e2aa9a71d7f43d47d226670b886b`
+- **Inventory ID:** `427797435f1b2f978a6ec6a508a71d08b6999e20b495e9054dfa155c8e32be69`
 - **Source SHA-256 manifest:** `reports/REPOSITORY_INVENTORY.json` (`source_files_sha256`)
 
 ## Scope and verification
@@ -24,7 +24,7 @@
 
 ## PDF and visual-QA inventory
 
-**11 PDFs; 2621 pages total; 1275 pages have a current, hash-verified 300-DPI preview; 0 visually inspected; 0 approved.**
+**11 PDFs; 2621 pages total; 2621 pages have a current, hash-verified 300-DPI preview; 0 visually inspected; 0 approved.**
 
 AI-only anomaly screen: 585 pages hash-bound to the current PDF and preview; 0 flagged for follow-up; 2036 pages lack a valid AI screen. This does not count as human inspection or approval.
 

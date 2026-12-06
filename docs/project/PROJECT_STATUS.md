@@ -3,10 +3,10 @@
 This dashboard is generated from `reports/REPOSITORY_INVENTORY.json`, the build and hosted-CI attestations,
 and the current source registers. Regenerate it with `python3.12 build_all.py`.
 
-- **Branch / source commit:** `main` / `a069616dab77766732cb8b8a2fe551518adbb7a2`
-- **Inventory ID:** `a51c300d540567c76337a28d92ef799a8927e2aa9a71d7f43d47d226670b886b`
-- **Inventory generated:** `2026-12-06T05:02:10+00:00`
-- **Latest successful build:** PASS — 2026-12-06T05:01:02+00:00 on `a069616dab77766732cb8b8a2fe551518adbb7a2`
+- **Branch / source commit:** `copilot/refresh-visual-qa-reports` / `8369fd96e741b72807fb97d2a35af66fc6715997`
+- **Inventory ID:** `427797435f1b2f978a6ec6a508a71d08b6999e20b495e9054dfa155c8e32be69`
+- **Inventory generated:** `2026-12-06T05:14:20+00:00`
+- **Latest successful build:** PASS — 2026-12-06T05:12:11+00:00 on `8369fd96e741b72807fb97d2a35af66fc6715997`
 - **Latest hosted CI:** NOT VERIFIED — no valid hosted CI attestation for this clean source snapshot
 - **Handbook:** `Errington_Complete_Gardening_Handbook.pdf` — 1011 pages,
   SHA-256 `fd464fc198ec3812dd0dba5f123576301791fed387dde39f85c07a5fbc48ee96`; edition version `0.2.0`
@@ -24,7 +24,7 @@ and the current source registers. Regenerate it with `python3.12 build_all.py`.
 | Approved educational figures | 0 / 57 | NOT APPROVED |
 | Historical image records | 70 | PASS — review records retained |
 | Human-inspected publication pages | 0 / 2621 | PENDING |
-| Current hash-verified renders | 1275 / 2621 | PENDING |
+| Current hash-verified renders | 2621 / 2621 | PASS |
 
 ## Outstanding blockers
 

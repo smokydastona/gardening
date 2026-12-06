@@ -25,9 +25,9 @@
     "pages_ai_flagged_with_valid_preview": 0,
     "pages_ai_screened_with_valid_preview": 585,
     "pages_approved_with_valid_preview": 0,
-    "pages_render_records": 1275,
+    "pages_render_records": 2621,
     "pages_render_records_invalidated": 3578,
-    "pages_rendered_with_valid_preview": 1275,
+    "pages_rendered_with_valid_preview": 2621,
     "pages_visually_inspected_with_valid_preview": 0,
     "pages_without_valid_ai_screen": 2036,
     "pdf_files": 11,
@@ -36,8 +36,8 @@
     "plants_profile_verified": 0,
     "plants_taxonomy_verified": 0
   },
-  "generated_at_utc": "2026-12-06T05:02:10+00:00",
-  "inventory_id": "a51c300d540567c76337a28d92ef799a8927e2aa9a71d7f43d47d226670b886b",
+  "generated_at_utc": "2026-12-06T05:14:20+00:00",
+  "inventory_id": "427797435f1b2f978a6ec6a508a71d08b6999e20b495e9054dfa155c8e32be69",
   "pdfs": [
     {
       "page_count": 335,
@@ -162,8 +162,8 @@
     }
   ],
   "repository": {
-    "branch": "main",
-    "commit_sha": "a069616dab77766732cb8b8a2fe551518adbb7a2",
+    "branch": "copilot/refresh-visual-qa-reports",
+    "commit_sha": "8369fd96e741b72807fb97d2a35af66fc6715997",
     "dependencies": {
       "Pillow": "13.0.0",
       "pypdf": "7.1.1",
